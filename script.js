@@ -5041,55 +5041,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function filterHistoryByTime(items) {
-        if (currentTimeFilter === 'all') return items;
-        const now = new Date();
-        const cutoffTime = new Date();
-        switch (currentTimeFilter) {
-            case 'today':
-                cutoffTime.setHours(0, 0, 0, 0);
-                break;
-            case 'week':
-                cutoffTime.setDate(now.getDate() - 7);
-                break;
-            case 'month':
-                cutoffTime.setDate(now.getDate() - 30);
-                break;
-            default:
-                return items;
-        }
-        return items.filter(item => {
-            const itemDate = new Date(item.mtime);
-            return itemDate >= cutoffTime;
-        });
+        return window.gvlHistoryView.filterByTime(items, currentTimeFilter);
     }
 
     function filterHistoryBySearch(items) {
         if (!historySearchTerm) return items;
         return items.filter(item => {
-            const title = item.name.toLowerCase();
+            const title = String(item.name || '').toLowerCase();
             const meta = formatHistoryFullTimestamp(item.mtime).toLowerCase();
             return title.includes(historySearchTerm) || meta.includes(historySearchTerm);
         });
     }
 
     function sortHistoryItems(items) {
-        const sorted = [...items];
-        switch (currentSort) {
-            case 'newest':
-                return sorted.sort((a, b) => new Date(b.mtime) - new Date(a.mtime));
-            case 'oldest':
-                return sorted.sort((a, b) => new Date(a.mtime) - new Date(b.mtime));
-            case 'name':
-                return sorted.sort((a, b) => a.name.localeCompare(b.name));
-            case 'size':
-                return sorted.sort((a, b) => {
-                    const sizeA = parseFloat(a.size) || 0;
-                    const sizeB = parseFloat(b.size) || 0;
-                    return sizeB - sizeA;
-                });
-            default:
-                return sorted;
-        }
+        return window.gvlHistoryView.sortItems(items, currentSort);
     }
 
     async function filterAndRenderHistory() {
@@ -5101,34 +5066,9 @@ document.addEventListener('DOMContentLoaded', () => {
         filteredItems = filterHistoryBySearch(filteredItems);
         filteredItems = sortHistoryItems(filteredItems);
 
-        // Group playlist items by playlistId for folder display
-        const playlistGroups = new Map();
-        const singleItems = [];
-
-        for (const item of filteredItems) {
-            if (item.isPlaylistItem && item.playlistId) {
-                // Group playlist items together
-                if (!playlistGroups.has(item.playlistId)) {
-                    playlistGroups.set(item.playlistId, {
-                        isFolder: true,
-                        name: item.playlistTitle || t('Playlist'),
-                        playlistId: item.playlistId,
-                        folder: item.folder,
-                        mtime: item.mtime,
-                        videos: []
-                    });
-                }
-                playlistGroups.get(item.playlistId).videos.push(item);
-            } else if (item.type === 'youtubePlaylists' && !item.isPlaylistItem) {
-                // Legacy playlist items without grouping info  
-                singleItems.push(item);
-            } else {
-                singleItems.push(item);
-            }
-        }
-
-        // Convert playlist groups to array
-        const playlistFolders = Array.from(playlistGroups.values());
+        // Playlist videos are shown as one folder per playlist.
+        const { folders: playlistFolders, singles: singleItems } =
+            window.gvlHistoryView.groupPlaylists(filteredItems, currentSort, t('Playlist'));
 
         const groupedItems = {
             youtubePlaylists: playlistFolders,
@@ -5141,37 +5081,39 @@ document.addEventListener('DOMContentLoaded', () => {
         updateItemCount(filteredItems.length);
     }
 
-    async function renderHistoryGroups(groupedItems) {
-        const rootFolder = getDownloadFolder();
-        Object.values(historyLists).forEach(list => {
-            if (list) list.innerHTML = '';
-        });
+    // Building a row waits on the file system, so a second render can start
+    // before the first has finished. Only the latest one may fill the lists,
+    // or rows from two different orders end up mixed together.
+    let historyRenderToken = 0;
 
-        const totalItems = Object.values(groupedItems).reduce((sum, items) => sum + items.length, 0);
+    async function renderHistoryGroups(groupedItems) {
+        const renderToken = ++historyRenderToken;
+        const rootFolder = getDownloadFolder();
+
         const activeTabKey = getActiveHistoryTabKey();
         const activeTabItems = groupedItems[activeTabKey]?.length || 0;
         if (historyEmptyState) {
             historyEmptyState.style.display = activeTabItems === 0 ? 'flex' : 'none';
         }
 
+        const renderedLists = {};
         for (const [type, items] of Object.entries(groupedItems)) {
-            const list = historyLists[type];
-            if (!list) continue;
+            if (!historyLists[type]) continue;
+            const elements = [];
             for (const [index, item] of items.entries()) {
                 // Check if this is a folder (playlist folder)
-                if (item.isFolder && item.videos && item.videos.length > 0) {
-                    const folderElement = await createFolderElement(item, index, rootFolder);
-                    if (folderElement) {
-                        list.appendChild(folderElement);
-                    }
-                } else {
-                    const historyItem = await createHistoryItemElement(item, index, rootFolder);
-                    if (historyItem) {
-                        list.appendChild(historyItem);
-                    }
-                }
+                const element = item.isFolder && item.videos && item.videos.length > 0
+                    ? await createFolderElement(item, index, rootFolder)
+                    : await createHistoryItemElement(item, index, rootFolder);
+                if (renderToken !== historyRenderToken) return;
+                if (element) elements.push(element);
             }
+            renderedLists[type] = elements;
         }
+
+        Object.entries(historyLists).forEach(([type, list]) => {
+            if (list) list.replaceChildren(...(renderedLists[type] || []));
+        });
         if (bulkSelectionMode) {
             applyBulkMode();
         }
