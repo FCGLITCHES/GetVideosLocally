@@ -1093,5 +1093,11 @@
   "Free · Made by one person": "مجاني · من صنع شخص واحد",
   "Needs your support": "يحتاج إلى دعمك",
   "Support my work": "ادعم عملي",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "دعمك يضمن استمرار التحديثات ويساعدني على إتاحته على منصات أخرى."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "دعمك يضمن استمرار التحديثات ويساعدني على إتاحته على منصات أخرى.",
+  "Menus that match your theme": "قوائم تطابق السمة",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "القوائم المنسدلة تُرسم الآن بأسلوب التطبيق نفسه وبزوايا مستديرة.",
+  "History sorts correctly": "السجل يُرتَّب بشكل صحيح",
+  "Sorting by size uses the real file size, and playlists stay in order.": "الترتيب حسب الحجم يعتمد على حجم الملف الفعلي، وقوائم التشغيل تبقى بترتيبها.",
+  "Fixes and polish": "إصلاحات وتحسينات",
+  "Text is easier to read in every language, plus performance and quality fixes.": "النص أسهل قراءة في كل اللغات، مع تحسينات في الأداء والجودة."
 }

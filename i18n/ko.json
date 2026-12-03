@@ -932,5 +932,11 @@
   "Free · Made by one person": "무료 · 한 사람이 만들었습니다",
   "Needs your support": "후원이 필요합니다",
   "Support my work": "개발자 후원하기",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "후원해 주시면 업데이트를 계속하고 더 많은 플랫폼을 지원하는 데 큰 도움이 됩니다."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "후원해 주시면 업데이트를 계속하고 더 많은 플랫폼을 지원하는 데 큰 도움이 됩니다.",
+  "Menus that match your theme": "테마에 어울리는 메뉴",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "드롭다운 목록이 이제 앱 고유의 스타일과 둥근 모서리로 표시됩니다.",
+  "History sorts correctly": "기록이 올바르게 정렬됩니다",
+  "Sorting by size uses the real file size, and playlists stay in order.": "크기순 정렬에 실제 파일 크기가 사용되고, 재생목록은 순서가 유지됩니다.",
+  "Fixes and polish": "수정 및 다듬기",
+  "Text is easier to read in every language, plus performance and quality fixes.": "모든 언어에서 글자가 더 읽기 쉬워졌고, 성능과 품질도 개선되었습니다."
 }

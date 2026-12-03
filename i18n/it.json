@@ -1024,5 +1024,11 @@
   "Free · Made by one person": "Gratis · Creato da una sola persona",
   "Needs your support": "Ha bisogno del tuo sostegno",
   "Support my work": "Sostieni il mio lavoro",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "Il tuo sostegno fa continuare gli aggiornamenti e mi aiuta a portarlo su altre piattaforme."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Il tuo sostegno fa continuare gli aggiornamenti e mi aiuta a portarlo su altre piattaforme.",
+  "Menus that match your theme": "Menu in linea con il tema",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "Gli elenchi a discesa ora hanno lo stile dell'app, con angoli arrotondati.",
+  "History sorts correctly": "La cronologia si ordina correttamente",
+  "Sorting by size uses the real file size, and playlists stay in order.": "L'ordinamento per dimensione usa la dimensione reale del file e le playlist restano in ordine.",
+  "Fixes and polish": "Correzioni e rifiniture",
+  "Text is easier to read in every language, plus performance and quality fixes.": "Il testo è più leggibile in ogni lingua, con miglioramenti a prestazioni e qualità."
 }

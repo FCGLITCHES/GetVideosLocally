@@ -6160,17 +6160,18 @@ const UPDATE_LAST_SEEN_KEY = 'gvl_lastSeenVersion';
 const UPDATE_POPUP_DELAY_MS = 2500;
 // The server stamps the running version into <html data-app-version>; this is
 // only a fallback. Keep the changelog below in step with each release.
-const DEFAULT_APP_VERSION = '3.2.13';
+const DEFAULT_APP_VERSION = '3.2.14';
 const FALLBACK_APP_CHANGELOG = {
-    version: '3.2.13',
-    title: t("What's new in {version}", { version: '3.2.13' }),
-    date: 'November 2026',
+    version: '3.2.14',
+    title: t("What's new in {version}", { version: '3.2.14' }),
+    date: 'December 2026',
     required: false,
     badge: '',
     summary: '',
     items: [
-        { icon: 'fa-language', title: t('Now in 41 languages'), desc: t('Pick your language in Settings → General → Appearance.') },
-        { icon: 'fa-font', title: t('Made for every script'), desc: t('Arabic, Hebrew, Persian and Urdu read right to left, and every language gets a clear font made for its script.') }
+        { icon: 'fa-list-check', title: t("Menus that match your theme"), desc: t("Dropdown lists are now drawn in the app's own style, with rounded corners.") },
+        { icon: 'fa-arrow-down-wide-short', title: t("History sorts correctly"), desc: t("Sorting by size uses the real file size, and playlists stay in order.") },
+        { icon: 'fa-wand-magic-sparkles', title: t("Fixes and polish"), desc: t("Text is easier to read in every language, plus performance and quality fixes.") }
     ]
 };
 let updatePopupTimer = null;

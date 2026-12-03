@@ -1001,5 +1001,11 @@
   "Free · Made by one person": "Ücretsiz · Tek kişi tarafından yapıldı",
   "Needs your support": "Desteğinize ihtiyacı var",
   "Support my work": "Çalışmamı destekleyin",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "Desteğiniz güncellemelerin sürmesini sağlar ve uygulamayı daha fazla platforma taşımama yardımcı olur."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Desteğiniz güncellemelerin sürmesini sağlar ve uygulamayı daha fazla platforma taşımama yardımcı olur.",
+  "Menus that match your theme": "Temaya uyan menüler",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "Açılır listeler artık uygulamanın kendi tarzında ve yuvarlatılmış köşelerle görünüyor.",
+  "History sorts correctly": "Geçmiş doğru sıralanıyor",
+  "Sorting by size uses the real file size, and playlists stay in order.": "Boyuta göre sıralama gerçek dosya boyutunu kullanıyor, oynatma listeleri de sırasını koruyor.",
+  "Fixes and polish": "Düzeltmeler ve iyileştirmeler",
+  "Text is easier to read in every language, plus performance and quality fixes.": "Metin her dilde daha kolay okunuyor; ayrıca performans ve kalite iyileştirmeleri var."
 }

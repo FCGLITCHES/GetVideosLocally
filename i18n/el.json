@@ -1001,5 +1001,11 @@
   "Free · Made by one person": "Δωρεάν · Φτιαγμένο από ένα άτομο",
   "Needs your support": "Χρειάζεται την υποστήριξή σας",
   "Support my work": "Υποστηρίξτε τη δουλειά μου",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "Η υποστήριξή σας εξασφαλίζει νέες ενημερώσεις και με βοηθά να το φέρω σε περισσότερες πλατφόρμες."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Η υποστήριξή σας εξασφαλίζει νέες ενημερώσεις και με βοηθά να το φέρω σε περισσότερες πλατφόρμες.",
+  "Menus that match your theme": "Μενού που ταιριάζουν με το θέμα",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "Οι αναπτυσσόμενες λίστες έχουν πλέον το στιλ της εφαρμογής, με στρογγυλεμένες γωνίες.",
+  "History sorts correctly": "Το ιστορικό ταξινομείται σωστά",
+  "Sorting by size uses the real file size, and playlists stay in order.": "Η ταξινόμηση κατά μέγεθος χρησιμοποιεί το πραγματικό μέγεθος αρχείου και οι λίστες αναπαραγωγής μένουν στη σειρά τους.",
+  "Fixes and polish": "Διορθώσεις και βελτιώσεις",
+  "Text is easier to read in every language, plus performance and quality fixes.": "Το κείμενο διαβάζεται πιο εύκολα σε κάθε γλώσσα, μαζί με βελτιώσεις απόδοσης και ποιότητας."
 }

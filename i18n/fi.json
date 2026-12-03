@@ -1001,5 +1001,11 @@
   "Free · Made by one person": "Ilmainen · Yhden ihmisen tekemä",
   "Needs your support": "Tarvitsee tukeasi",
   "Support my work": "Tue työtäni",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "Tukesi pitää päivitykset käynnissä ja auttaa minua tuomaan sovelluksen useammalle alustalle."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Tukesi pitää päivitykset käynnissä ja auttaa minua tuomaan sovelluksen useammalle alustalle.",
+  "Menus that match your theme": "Valikot sopivat teemaan",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "Pudotusvalikot piirretään nyt sovelluksen omalla tyylillä ja pyöristetyin kulmin.",
+  "History sorts correctly": "Historia järjestyy oikein",
+  "Sorting by size uses the real file size, and playlists stay in order.": "Koon mukaan järjestäminen käyttää todellista tiedostokokoa, ja soittolistat pysyvät järjestyksessä.",
+  "Fixes and polish": "Korjauksia ja viimeistelyä",
+  "Text is easier to read in every language, plus performance and quality fixes.": "Teksti on helpompi lukea kaikilla kielillä, ja suorituskykyä ja laatua on parannettu."
 }

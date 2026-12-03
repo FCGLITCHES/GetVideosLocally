@@ -1047,5 +1047,11 @@
   "Free · Made by one person": "Бесплатно · Создано одним человеком",
   "Needs your support": "Нужна ваша поддержка",
   "Support my work": "Поддержать мою работу",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "Ваша поддержка помогает мне выпускать обновления и переносить приложение на новые платформы."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Ваша поддержка помогает мне выпускать обновления и переносить приложение на новые платформы.",
+  "Menus that match your theme": "Меню в стиле темы оформления",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "Выпадающие списки теперь оформлены в стиле приложения, со скруглёнными углами.",
+  "History sorts correctly": "История сортируется правильно",
+  "Sorting by size uses the real file size, and playlists stay in order.": "Сортировка по размеру учитывает реальный размер файла, а плейлисты сохраняют порядок.",
+  "Fixes and polish": "Исправления и доработки",
+  "Text is easier to read in every language, plus performance and quality fixes.": "Текст стало легче читать на любом языке, а также улучшены скорость и качество."
 }

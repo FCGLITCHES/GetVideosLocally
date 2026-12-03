@@ -1001,5 +1001,11 @@
   "Free · Made by one person": "Gratis · Gjord av en person",
   "Needs your support": "Behöver ditt stöd",
   "Support my work": "Stöd mitt arbete",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "Ditt stöd håller uppdateringarna igång och hjälper mig att ta den till fler plattformar."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Ditt stöd håller uppdateringarna igång och hjälper mig att ta den till fler plattformar.",
+  "Menus that match your theme": "Menyer som matchar temat",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "Rullgardinslistor ritas nu i appens egen stil, med rundade hörn.",
+  "History sorts correctly": "Historiken sorteras rätt",
+  "Sorting by size uses the real file size, and playlists stay in order.": "Sortering efter storlek använder den verkliga filstorleken, och spellistor behåller sin ordning.",
+  "Fixes and polish": "Rättningar och finputs",
+  "Text is easier to read in every language, plus performance and quality fixes.": "Texten är lättare att läsa på alla språk, plus förbättringar av prestanda och kvalitet."
 }
