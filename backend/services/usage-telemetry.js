@@ -1,9 +1,13 @@
 "use strict";
 
-// Opt-in, anonymous usage statistics.
+// Anonymous usage statistics.
 //
-// Off by default. Nothing is recorded, stored or sent until the user turns on
-// "Share anonymous usage statistics" in Settings. Only coarse, allowlisted
+// This service starts off and records, stores and sends nothing until the app
+// window turns it on. New installs have "Share anonymous usage statistics"
+// switched on in the setup guide, and the window turns this service on only
+// after the user passes or skips that step (or turns it on in Settings); see
+// public/usage-stats-consent.js. Installs that finished the setup guide before
+// that change keep their choice. Only coarse, allowlisted
 // values leave the machine: app version, install channel, OS family/major
 // version, CPU architecture, UI language, and per-download outcome buckets.
 // Source URLs, titles, file names, paths, usernames, hostnames and cookies are

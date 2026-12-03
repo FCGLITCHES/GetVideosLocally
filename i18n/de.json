@@ -725,6 +725,7 @@
   "Send us an Email": "Senden Sie uns eine E-Mail",
   "Sending timed out. Check your connection and try again.": "Zeitüberschreitung beim Senden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "Sending...": "Wird gesendet ...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Sendet anonyme Nutzungszahlen wie die App-Version und ob Downloads funktioniert haben, niemals etwas Persönliches, Dateinamen oder Links, und du kannst es hier oder später in den Einstellungen ausschalten.",
   "Server disconnected": "Server getrennt",
   "Server Error": "Serverfehler",
   "Server is shutting down...": "Der Server wird heruntergefahren ...",

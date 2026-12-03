@@ -725,6 +725,7 @@
   "Send us an Email": "Padalhan Kami ng Email",
   "Sending timed out. Check your connection and try again.": "Nag-time out ang pagpapadala. Tingnan ang koneksyon at subukan ulit.",
   "Sending...": "Ipinapadala...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Nagpapadala ng anonymous na bilang ng paggamit, gaya ng bersyon ng app at kung gumana ang mga download, hindi kailanman anumang personal, pangalan ng file o link, at maaari mo itong i-off dito o mamaya sa Mga Setting.",
   "Server disconnected": "Nadiskonekta ang server",
   "Server Error": "Error sa Server",
   "Server is shutting down...": "Nagsasara ang server...",

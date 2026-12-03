@@ -725,6 +725,7 @@
   "Send us an Email": "Изпратете ни имейл",
   "Sending timed out. Check your connection and try again.": "Времето за изпращане изтече. Проверете връзката си и опитайте отново.",
   "Sending...": "Изпраща се...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Изпраща анонимни данни за използването, като версията на приложението и дали изтеглянията са успели, никога нищо лично, имена на файлове или връзки, и можете да го изключите тук или по-късно в Настройки.",
   "Server disconnected": "Сървърът е изключен",
   "Server Error": "Грешка на сървъра",
   "Server is shutting down...": "Сървърът се изключва...",

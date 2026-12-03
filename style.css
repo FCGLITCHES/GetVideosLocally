@@ -6852,6 +6852,15 @@ body {
     margin-top: 0.8rem;
 }
 
+.setup-usage-stats {
+    margin-top: 1.1rem;
+}
+
+/* The statistics note is longer than the other toggle notes; keep the icon square. */
+.setup-usage-stats .setup-toggle-copy > i {
+    flex: 0 0 auto;
+}
+
 .setup-toggle-row {
     display: flex;
     align-items: center;

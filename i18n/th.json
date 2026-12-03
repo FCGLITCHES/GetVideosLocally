@@ -677,6 +677,7 @@
   "Send us an Email": "ส่งอีเมลถึงเรา",
   "Sending timed out. Check your connection and try again.": "การส่งหมดเวลา ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "Sending...": "กำลังส่ง...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "ส่งตัวเลขการใช้งานแบบไม่ระบุตัวตน เช่น เวอร์ชันแอปและดาวน์โหลดสำเร็จหรือไม่ โดยไม่ส่งข้อมูลส่วนตัว ชื่อไฟล์ หรือลิงก์ใด ๆ และคุณปิดได้ที่นี่หรือภายหลังในการตั้งค่า",
   "Server disconnected": "เซิร์ฟเวอร์ตัดการเชื่อมต่อ",
   "Server Error": "ข้อผิดพลาดของเซิร์ฟเวอร์",
   "Server is shutting down...": "เซิร์ฟเวอร์กำลังปิดตัว...",

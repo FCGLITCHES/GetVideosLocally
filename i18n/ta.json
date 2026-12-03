@@ -725,6 +725,7 @@
   "Send us an Email": "எங்களுக்கு மின்னஞ்சல் அனுப்புங்கள்",
   "Sending timed out. Check your connection and try again.": "அனுப்புவது காலாவதியானது. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
   "Sending...": "அனுப்புகிறது...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "ஆப்ஸ் பதிப்பு, பதிவிறக்கங்கள் வெற்றிபெற்றனவா போன்ற பெயரில்லாப் பயன்பாட்டு எண்ணிக்கைகளை அனுப்புகிறது, தனிப்பட்ட தகவல், கோப்புப் பெயர்கள் அல்லது இணைப்புகள் ஒருபோதும் இல்லை, இதை இங்கே அல்லது பின்னர் அமைப்புகளில் அணைக்கலாம்.",
   "Server disconnected": "சேவையகம் துண்டிக்கப்பட்டது",
   "Server Error": "சேவையகப் பிழை",
   "Server is shutting down...": "சேவையகம் நிறுத்தப்படுகிறது...",

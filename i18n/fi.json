@@ -725,6 +725,7 @@
   "Send us an Email": "Lähetä meille sähköpostia",
   "Sending timed out. Check your connection and try again.": "Lähetys aikakatkaistiin. Tarkista yhteys ja yritä uudelleen.",
   "Sending...": "Lähetetään...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Lähettää nimettömiä käyttömääriä, kuten sovelluksen version ja sen, onnistuivatko lataukset, ei koskaan mitään henkilökohtaista, tiedostonimiä tai linkkejä, ja voit poistaa sen käytöstä tässä tai myöhemmin Asetuksissa.",
   "Server disconnected": "Yhteys palvelimeen katkesi",
   "Server Error": "Palvelinvirhe",
   "Server is shutting down...": "Palvelin sammuu...",

@@ -725,6 +725,7 @@
   "Send us an Email": "Send os en e-mail",
   "Sending timed out. Check your connection and try again.": "Afsendelsen tog for lang tid. Tjek din forbindelse, og prøv igen.",
   "Sending...": "Sender...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Sender anonyme brugstal som appversion og om downloads virkede, aldrig noget personligt, filnavne eller links, og du kan slå det fra her eller senere i Indstillinger.",
   "Server disconnected": "Serveren blev afbrudt",
   "Server Error": "Serverfejl",
   "Server is shutting down...": "Serveren lukker ned...",

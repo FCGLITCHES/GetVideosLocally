@@ -105,7 +105,7 @@
 - **CSP Headers**: Content Security Policy implemented
 - **Cookie Handling**: Secure cookie file management
 - **Local Storage**: User data stored locally, not transmitted
-- **No Telemetry**: Privacy-focused, no tracking
+- **Anonymous usage statistics**: On by default for new installs, with a switch in the setup guide and in Settings. Only coarse counts (app version, system type, download outcomes by site family); never links, titles, file names or paths
 - **Content Filtering**: Multi-layer URL filtering to block pornography and gambling sites
   - Frontend validation before download requests
   - Backend validation as security backup

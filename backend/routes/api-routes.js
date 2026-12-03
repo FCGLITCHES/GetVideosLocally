@@ -34,8 +34,9 @@ function registerApiRoutes(
   },
 ) {
   if (usageTelemetry) {
-    // Opt-in anonymous usage statistics. Off by default; turning it off deletes
-    // the local queue and install ID immediately.
+    // Anonymous usage statistics. The backend stays off until the window turns
+    // it on (setup guide or Settings); turning it off deletes the local queue
+    // and install ID immediately.
     app.get("/api/usage-stats", (req, res) => {
       res.json(usageTelemetry.getStatus());
     });

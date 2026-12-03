@@ -725,6 +725,7 @@
   "Send us an Email": "Bize e-posta gönderin",
   "Sending timed out. Check your connection and try again.": "Gönderme zaman aşımına uğradı. Bağlantınızı denetleyip yeniden deneyin.",
   "Sending...": "Gönderiliyor...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Uygulama sürümü ve indirmelerin çalışıp çalışmadığı gibi anonim kullanım sayıları gönderir, asla kişisel bir şey, dosya adı veya bağlantı göndermez; bunu burada ya da daha sonra Ayarlar'dan kapatabilirsiniz.",
   "Server disconnected": "Sunucu bağlantısı kesildi",
   "Server Error": "Sunucu hatası",
   "Server is shutting down...": "Sunucu kapanıyor...",

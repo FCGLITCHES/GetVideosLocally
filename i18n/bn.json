@@ -725,6 +725,7 @@
   "Send us an Email": "আমাদের একটি ইমেইল পাঠান",
   "Sending timed out. Check your connection and try again.": "পাঠাতে সময় শেষ হয়ে গেছে। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
   "Sending...": "পাঠানো হচ্ছে...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "অ্যাপের সংস্করণ ও ডাউনলোড সফল হয়েছে কি না, এমন বেনামি ব্যবহারের হিসাব পাঠায়, ব্যক্তিগত কিছু, ফাইলের নাম বা লিংক কখনোই নয়, আর আপনি এখানে বা পরে সেটিংসে এটি বন্ধ করতে পারেন।",
   "Server disconnected": "সার্ভারের সংযোগ বিচ্ছিন্ন হয়েছে",
   "Server Error": "সার্ভার ত্রুটি",
   "Server is shutting down...": "সার্ভার বন্ধ হচ্ছে...",

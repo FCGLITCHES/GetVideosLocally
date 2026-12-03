@@ -741,6 +741,7 @@
   "Send us an Email": "Trimiteți-ne un e-mail",
   "Sending timed out. Check your connection and try again.": "Trimiterea a expirat. Verificați conexiunea și încercați din nou.",
   "Sending...": "Se trimite...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Trimite date anonime de utilizare, cum ar fi versiunea aplicației și dacă descărcările au reușit, niciodată nimic personal, nume de fișiere sau linkuri, și poți dezactiva asta aici sau mai târziu din Setări.",
   "Server disconnected": "Server deconectat",
   "Server Error": "Eroare de server",
   "Server is shutting down...": "Serverul se oprește...",

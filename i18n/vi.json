@@ -677,6 +677,7 @@
   "Send us an Email": "Gửi email cho chúng tôi",
   "Sending timed out. Check your connection and try again.": "Gửi quá thời gian chờ. Hãy kiểm tra kết nối rồi thử lại.",
   "Sending...": "Đang gửi...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Gửi số liệu sử dụng ẩn danh, như phiên bản ứng dụng và việc tải xuống có thành công không, không bao giờ gửi thông tin cá nhân, tên tệp hay liên kết, và bạn có thể tắt tại đây hoặc sau này trong Cài đặt.",
   "Server disconnected": "Máy chủ đã ngắt kết nối",
   "Server Error": "Lỗi máy chủ",
   "Server is shutting down...": "Máy chủ đang tắt...",

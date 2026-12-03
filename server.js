@@ -168,7 +168,8 @@ const env = loadEnv(process.env);
     }
   }
 
-  // Opt-in anonymous usage statistics (off by default; see usage-telemetry.js).
+  // Anonymous usage statistics. Off here until the window turns it on after the
+  // setup guide or from Settings (see usage-telemetry.js).
   const usageTelemetry = createUsageTelemetry({
     userDataPath: writableDataRoot,
     appVersion: readAppVersion(),

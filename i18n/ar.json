@@ -789,6 +789,7 @@
   "Send us an Email": "أرسل لنا بريدًا إلكترونيًا",
   "Sending timed out. Check your connection and try again.": "انتهت مهلة الإرسال. تحقق من اتصالك وحاول مرة أخرى.",
   "Sending...": "جارٍ الإرسال...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "يرسل أعدادًا مجهولة عن الاستخدام، مثل إصدار التطبيق ونجاح التنزيلات، ولا يرسل أبدًا أي شيء شخصي أو أسماء ملفات أو روابط، ويمكنك إيقافه هنا أو لاحقًا من الإعدادات.",
   "Server disconnected": "انقطع الاتصال بالخادم",
   "Server Error": "خطأ في الخادم",
   "Server is shutting down...": "الخادم قيد الإيقاف...",

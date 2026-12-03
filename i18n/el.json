@@ -725,6 +725,7 @@
   "Send us an Email": "Στείλτε μας email",
   "Sending timed out. Check your connection and try again.": "Η αποστολή έληξε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "Sending...": "Αποστολή...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Στέλνει ανώνυμα στοιχεία χρήσης, όπως την έκδοση της εφαρμογής και αν οι λήψεις πέτυχαν, ποτέ τίποτα προσωπικό, ονόματα αρχείων ή συνδέσμους, και μπορείτε να το απενεργοποιήσετε εδώ ή αργότερα στις Ρυθμίσεις.",
   "Server disconnected": "Ο διακομιστής αποσυνδέθηκε",
   "Server Error": "Σφάλμα διακομιστή",
   "Server is shutting down...": "Ο διακομιστής τερματίζεται...",

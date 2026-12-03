@@ -741,6 +741,7 @@
   "Send us an Email": "Pošaljite nam e-poštu",
   "Sending timed out. Check your connection and try again.": "Slanje je isteklo. Provjerite vezu i pokušajte ponovno.",
   "Sending...": "Slanje...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Šalje anonimne podatke o korištenju, poput verzije aplikacije i jesu li preuzimanja uspjela, nikad ništa osobno, nazive datoteka ni poveznice, a možete to isključiti ovdje ili kasnije u Postavkama.",
   "Server disconnected": "Poslužitelj je prekinuo vezu",
   "Server Error": "Pogreška poslužitelja",
   "Server is shutting down...": "Poslužitelj se gasi...",
