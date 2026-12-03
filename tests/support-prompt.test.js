@@ -163,6 +163,8 @@ test('the window asks only when idle, focused and with no other dialog open', ()
         assert.ok(body.includes(guard), `missing guard: ${guard}`);
     }
     assert.ok(body.indexOf('supportPrompt.markShown()') > body.indexOf('isAnotherModalOpen()'), 'it is marked shown only when it opens');
+    // A dialog that is open when the moment comes only delays the popup.
+    assert.match(body, /if \(isAnotherModalOpen\(\)\) \{[^}]*setTimeout\(showSupportPopupIfEligible, SUPPORT_POPUP_RETRY_MS\);\s*return;/);
 });
 
 test('the popup shows the download count and offers only "Maybe later" as a way out', () => {

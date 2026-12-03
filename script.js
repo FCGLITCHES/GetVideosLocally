@@ -34,6 +34,7 @@ let isPowerSaveBlockerActive = false;
 const SUPPORT_POPUP_LAST_VERSION_KEY = 'gvl_supportPopupLastShownVersion';
 // Lets the finished download be seen before the popup opens over it.
 const SUPPORT_POPUP_DELAY_MS = 1500;
+const SUPPORT_POPUP_RETRY_MS = 3000;
 const SUPPORT_DONATION_URL = 'https://donate.stripe.com/6oU00i73R6eh2yc0oU5AQ00';
 const LOCAL_THUMBNAIL_PLACEHOLDER = '/assets/thumbnail-placeholder.svg';
 const SETUP_HEALTH_RUN_KEY = 'gvlSetupHealthHasRun';
@@ -4170,7 +4171,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // Ask when the work is done and someone is looking, never in the middle of a batch.
         if (hasBusyDownloads()) return;
         if (!document.hasFocus()) return;
-        if (isAnotherModalOpen()) return;
+        if (isAnotherModalOpen()) {
+            // Nothing announces that a dialog has closed, so look again shortly.
+            window.clearTimeout(supportPopupTimer);
+            supportPopupTimer = window.setTimeout(showSupportPopupIfEligible, SUPPORT_POPUP_RETRY_MS);
+            return;
+        }
 
         supportPopupWaiting = false;
         supportPrompt.markShown();
