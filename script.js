@@ -30,7 +30,10 @@ if (!['youtube', 'history'].includes(activeDownloader)) {
 let userSettings;
 let downloadItemsState;
 let isPowerSaveBlockerActive = false;
+// Written by versions up to 3.2.13, which showed the support popup once per release.
 const SUPPORT_POPUP_LAST_VERSION_KEY = 'gvl_supportPopupLastShownVersion';
+// Lets the finished download be seen before the popup opens over it.
+const SUPPORT_POPUP_DELAY_MS = 1500;
 const SUPPORT_DONATION_URL = 'https://donate.stripe.com/6oU00i73R6eh2yc0oU5AQ00';
 const LOCAL_THUMBNAIL_PLACEHOLDER = '/assets/thumbnail-placeholder.svg';
 const SETUP_HEALTH_RUN_KEY = 'gvlSetupHealthHasRun';
@@ -154,6 +157,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!response.ok) throw new Error(`Removal failed with ${response.status}`);
         }
     });
+    // When to ask is decided in public/support-prompt.js: after the third finished download,
+    // then at most once a month, and only after the app has been used again.
+    const supportPrompt = window.createSupportPrompt({
+        storage: localStorage,
+        legacyShown: localStorage.getItem(SUPPORT_POPUP_LAST_VERSION_KEY) !== null
+    });
+    let supportPopupTimer = null;
+    // Set by a finished download, so that coming back to the window can ask as well.
+    let supportPopupWaiting = false;
     const dismissedDownloadItems = downloadDismissals.dismissed;
     let removalRetryTimer;
     window.__GVL_ACTIVE_DOWNLOAD_COUNT = 0;
@@ -1468,6 +1480,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateDownloadStats();
                 break;
             case 'complete':
+                // Read before the item is marked complete: a repeated message is not a second download.
+                const alreadyComplete = currentItemState?.status === 'complete';
                 // Use clean title from server if available, otherwise fall back to filename or title
                 const displayTitle = data.title || title || filename || t('Download complete');
                 updateDownloadItemComplete(itemId, message, downloadUrl, filename, actualSize, source, fullPath, downloadFolder, thumbnail, displayTitle, shownMessage);
@@ -1478,11 +1492,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (userSettings.notificationPopup && !(isOnVideoTab && isWindowFocused)) {
                     showDesktopNotification(displayTitle, shownMessage || t('Download complete!'));
                 }
-                showSupportPopupIfEligible();
                 if (userSettings.removeCompleted) {
                     setTimeout(() => handleRemoveDownloadItem(itemId, source), 5000);
                 }
                 if (currentItemState) currentItemState.status = 'complete';
+                if (!alreadyComplete) noteCompletedDownloadForSupportPopup();
                 // Fix playlist categorization
                 let subtabKey = source;
                 if (source === 'youtube') {
@@ -4109,12 +4123,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function markSupportPopupShownForCurrentVersion() {
-        localStorage.setItem(SUPPORT_POPUP_LAST_VERSION_KEY, getCurrentAppVersion());
+    function isAnotherModalOpen() {
+        return Array.from(document.querySelectorAll('.modal')).some(
+            modal => modal !== supportModal && getComputedStyle(modal).display !== 'none'
+        );
     }
 
-    function hasSupportPopupBeenShownForCurrentVersion() {
-        return localStorage.getItem(SUPPORT_POPUP_LAST_VERSION_KEY) === getCurrentAppVersion();
+    function scheduleSupportPopupCheck() {
+        window.clearTimeout(supportPopupTimer);
+        supportPopupTimer = window.setTimeout(showSupportPopupIfEligible, SUPPORT_POPUP_DELAY_MS);
+    }
+
+    function noteCompletedDownloadForSupportPopup() {
+        supportPrompt.recordCompleted();
+        supportPopupWaiting = true;
+        scheduleSupportPopupCheck();
     }
 
     function closeSupportPopup() {
@@ -4125,11 +4148,21 @@ document.addEventListener('DOMContentLoaded', () => {
     function showSupportPopupIfEligible() {
         if (!supportModal) return;
         if (userSettings.supportPopupDisabled === true) return;
-        if (hasSupportPopupBeenShownForCurrentVersion()) return;
+        if (!supportPrompt.due()) return;
+        // Ask when the work is done and someone is looking, never in the middle of a batch.
+        if (hasBusyDownloads()) return;
+        if (!document.hasFocus()) return;
+        if (isAnotherModalOpen()) return;
 
-        markSupportPopupShownForCurrentVersion();
+        supportPopupWaiting = false;
+        supportPrompt.markShown();
         openModalWithFocus(supportModal, supportModalDonateBtn || closeSupportModalBtn);
     }
+
+    // Downloads often finish while the window is in the background. Ask when the user returns.
+    window.addEventListener('focus', () => {
+        if (supportPopupWaiting) scheduleSupportPopupCheck();
+    });
 
     if (supportModal) {
         if (closeSupportModalBtn) {
@@ -4143,6 +4176,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (supportModalDonateBtn) {
             supportModalDonateBtn.addEventListener('click', () => {
                 window.open(SUPPORT_DONATION_URL, '_blank', 'noopener,noreferrer');
+                supportPrompt.markDonated();
                 closeSupportPopup();
             });
         }
