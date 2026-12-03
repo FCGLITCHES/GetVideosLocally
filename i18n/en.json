@@ -8,10 +8,6 @@
     "one": "{count} download is currently in progress. What would you like to do?",
     "other": "{count} downloads are currently in progress. What would you like to do?"
   },
-  "{count} downloads wait for it": {
-    "one": "{count} download waits for it",
-    "other": "{count} downloads wait for it"
-  },
   "{count} items": {
     "one": "{count} item",
     "other": "{count} items"
@@ -46,15 +42,6 @@
   "{title} download progress": "{title} download progress",
   "{title} thumbnail": "{title} thumbnail",
   "{title}. {description}": "{title}. {description}",
-  "{tool} update downloaded and verified. It installs after the {count} running downloads finish; new downloads wait for it.": {
-    "one": "{tool} update downloaded and verified. It installs after the running download finishes; new downloads wait for it.",
-    "other": "{tool} update downloaded and verified. It installs after the {count} running downloads finish; new downloads wait for it."
-  },
-  "{tool} update installs after {count} downloads finish": {
-    "one": "{tool} update installs after {count} download finishes",
-    "other": "{tool} update installs after {count} downloads finish"
-  },
-  "{update}; {queue}": "{update}; {queue}",
   "* By downloading, you confirm you have the rights to this content.": "* By downloading, you confirm you have the rights to this content.",
   "© 2024-2026 GetVideosLocally.": "© 2024-2026 GetVideosLocally.",
   "© 2024-2026 GetVideosLocally. Code licensed under MIT.": "© 2024-2026 GetVideosLocally. Code licensed under MIT.",
@@ -471,7 +458,6 @@
   "Imported a browser-session login, which YouTube ends when that browser closes. Import again if downloads ask you to sign in": "Imported a browser-session login, which YouTube ends when that browser closes. Import again if downloads ask you to sign in",
   "In that same tab, enter <strong>https://www.youtube.com/robots.txt</strong> in the address bar. Keep only this one private tab open.": "In that same tab, enter <strong>https://www.youtube.com/robots.txt</strong> in the address bar. Keep only this one private tab open.",
   "Install a browser extension like <strong><a>cookies.txt</a></strong> for Chrome/Firefox": "Install a browser extension like <strong><a>cookies.txt</a></strong> for Chrome/Firefox",
-  "Installing {tool} update. Downloads resume right after": "Installing {tool} update. Downloads resume right after",
   "Internet connection looks available.": "Internet connection looks available.",
   "Invalid message format received.": "Invalid message format received.",
   "Invalid scheduled time.": "Invalid scheduled time.",
@@ -770,7 +756,6 @@
   "Starting conversion...": "Starting conversion...",
   "Starting optimized download...": "Starting optimized download...",
   "Starting up": "Starting up",
-  "Starting...": "Starting...",
   "Startup Error": "Startup Error",
   "Stay in the loop": "Stay in the loop",
   "Step {step} of {total}": "Step {step} of {total}",
@@ -843,12 +828,7 @@
   "Today": "Today",
   "Toggle {name}": "Toggle {name}",
   "Too many reports from this network. Try again in an hour.": "Too many reports from this network. Try again in an hour.",
-  "Tool update downloaded and verified. It installs after the {count} running downloads finish; new downloads wait for it.": {
-    "one": "Tool update downloaded and verified. It installs after the running download finishes; new downloads wait for it.",
-    "other": "Tool update downloaded and verified. It installs after the {count} running downloads finish; new downloads wait for it."
-  },
   "Tool Updated": "Tool Updated",
-  "tools": "tools",
   "Tools": "Tools",
   "Try again": "Try again",
   "Unable to check for updates. Please try again.": "Unable to check for updates. Please try again.",
@@ -863,7 +843,6 @@
   "Update check skipped (checked recently)": "Update check skipped (checked recently)",
   "Update tools": "Update tools",
   "Update Tools": "Update Tools",
-  "Update waiting": "Update waiting",
   "Update yt-dlp and try again in case support was added recently.": "Update yt-dlp and try again in case support was added recently.",
   "Update yt-dlp in Settings; YouTube changes its stream protection often.": "Update yt-dlp in Settings; YouTube changes its stream protection often.",
   "Updates": "Updates",
@@ -901,9 +880,7 @@
   "Wait a bit before retrying, especially after several quick attempts.": "Wait a bit before retrying, especially after several quick attempts.",
   "Wait a few minutes and retry the download.": "Wait a few minutes and retry the download.",
   "Waiting for a folder selection…": "Waiting for a folder selection…",
-  "Waiting for the {tool} update, starts right after": "Waiting for the {tool} update, starts right after",
   "Waiting for the download server to reconnect. Please retry once connected.": "Waiting for the download server to reconnect. Please retry once connected.",
-  "Waiting for the tool update, starts right after": "Waiting for the tool update, starts right after",
   "WAV": "WAV",
   "WAV Audio": "WAV Audio",
   "We could not open the folder picker. Please try again.": "We could not open the folder picker. Please try again.",

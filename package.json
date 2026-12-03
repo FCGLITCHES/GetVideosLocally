@@ -23,7 +23,8 @@
     "icon:generate": "node generate-icon.js",
     "icon:verify": "node check-icon-format.js",
     "icon:verify-exe": "node verify-icon.js",
-    "demo-videos:sync": "node scripts/sync-demo-videos.js"
+    "demo-videos:sync": "node scripts/sync-demo-videos.js",
+    "check:rtl": "node scripts/pseudo-rtl-check.js"
   },
   "keywords": [
     "getvideoslocally",
@@ -59,6 +60,7 @@
     "cross-env": "^7.0.3",
     "electron": "44.9.3",
     "electron-builder": "^26.15.3",
+    "playwright-core": "1.65.1",
     "rcedit": "^4.0.1",
     "sharp": "^0.35.5",
     "trim-repeated": "^1.0.0"

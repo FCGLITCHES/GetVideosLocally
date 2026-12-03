@@ -4502,6 +4502,22 @@ output {
     opacity: 0.85;
 }
 
+/* Icons and numbers only when the labels do not fit (set by fitHeaderStats).
+   The labels stay readable for screen readers; each counter also has a title. */
+.header .download-stats.is-compact .stat-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.header .download-stats.is-compact .stat-item {
+    padding: 0.25rem 0.5rem;
+    gap: 0.3rem;
+}
+
 @media (max-width: 599px) {
     .header .stat-item {
         padding: 0.25rem 0.5rem;

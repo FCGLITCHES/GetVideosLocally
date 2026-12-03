@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 const AdmZip = require("adm-zip");
+const { spawn } = require("child_process");
 
 const FFMPEG_BINARIES = ["ffmpeg.exe", "ffprobe.exe"];
 
@@ -113,18 +114,18 @@ async function downloadFile(downloadUrl, destinationPath) {
   });
 }
 
-async function installFfmpegFromZip({
+// Install a Windows FFmpeg release into its own folder in the tool store:
+// download the archive there, check it against the trust manifest, unpack
+// ffmpeg.exe and ffprobe.exe, test-run the new ffmpeg, then make the folder
+// current. Running jobs keep the FFmpeg they started with.
+async function installFfmpegRelease({
+  tool,
   downloadUrl,
   version,
   manifest,
-  binDir,
   testFFmpegWorking,
-  tmpDir,
   logger = console,
   downloader = downloadFile,
-  // Wraps the binary swap; the server passes the tool update gate so the
-  // download and extraction run while downloads continue.
-  runExclusive = (fn) => fn(),
 }) {
   const expectedChecksum = getManifestChecksum(manifest, version);
   if (!expectedChecksum) {
@@ -135,94 +136,34 @@ async function installFfmpegFromZip({
     };
   }
 
-  // Stage on the same volume as binDir so the final renames cannot fail
-  // with EXDEV when the app is installed on a different drive than %TEMP%.
-  const updateTmpDir =
-    tmpDir || path.join(binDir, `.ffmpeg-update-${Date.now()}`);
-  const zipPath = path.join(updateTmpDir, "ffmpeg-essentials.zip");
-  const stageDir = path.join(updateTmpDir, "stage");
-  const backups = [];
-  const installedFiles = [];
-
   try {
-    fs.mkdirSync(updateTmpDir, { recursive: true });
-    fs.mkdirSync(stageDir, { recursive: true });
-
-    logger.info?.(`Downloading FFmpeg ${version} from ${downloadUrl}...`);
-    await downloader(downloadUrl, zipPath);
-
-    const computedHash = await computeSha256(zipPath);
-    if (computedHash !== expectedChecksum) {
-      return {
-        success: false,
-        error: "Checksum verification failed",
-        expectedChecksum,
-        computedHash,
-      };
-    }
-
-    const extractedFiles = extractFfmpegBinariesToStage(zipPath, stageDir);
-    if (!FFMPEG_BINARIES.every(name => extractedFiles.includes(name))) {
-      return { success: false, error: "Archive must contain both FFmpeg and FFprobe" };
-    }
-
-    return await runExclusive(async () => {
-      for (const baseName of extractedFiles) {
-        const destinationPath = path.join(binDir, baseName);
-        const backupPath = destinationPath + ".bak";
-        const stagePath = path.join(stageDir, baseName);
-
-        if (fs.existsSync(destinationPath)) {
-          try {
-            if (fs.existsSync(backupPath)) {
-              fs.unlinkSync(backupPath);
-            }
-            fs.renameSync(destinationPath, backupPath);
-            backups.push({ baseName, backupPath, destinationPath });
-          } catch (error) {
-            rollbackInstalledFiles(installedFiles, binDir, backups);
-            rollbackBackups(backups);
-            return {
-              success: false,
-              error: `${baseName} is locked - close active downloads and try again`,
-            };
-          }
+    const installed = await tool.install({
+      version,
+      populate: async (folder) => {
+        const zipPath = path.join(folder, "ffmpeg-essentials.zip");
+        logger.info?.(`Downloading FFmpeg ${version} from ${downloadUrl}...`);
+        await downloader(downloadUrl, zipPath);
+        const computedHash = await computeSha256(zipPath);
+        if (computedHash !== expectedChecksum) {
+          const error = new Error("Checksum verification failed");
+          error.details = { expectedChecksum, computedHash };
+          throw error;
         }
-
-        try {
-          fs.renameSync(stagePath, destinationPath);
-          installedFiles.push(baseName);
-        } catch (error) {
-          rollbackInstalledFiles(installedFiles, binDir, backups);
-          rollbackBackups(backups);
-          return {
-            success: false,
-            error: `Failed to install ${baseName}: ${error.message}`,
-          };
+        const extractedFiles = extractFfmpegBinariesToStage(zipPath, folder);
+        fs.rmSync(zipPath, { force: true });
+        if (!FFMPEG_BINARIES.every((name) => extractedFiles.includes(name))) {
+          throw new Error("Archive must contain both FFmpeg and FFprobe");
         }
-      }
-
-      if (!(await testFFmpegWorking())) {
-        rollbackInstalledFiles(extractedFiles, binDir, backups);
-        return {
-          success: false,
-          error: "FFmpeg binary not working after update - rolled back",
-        };
-      }
-
-      cleanupBackups(backups);
-      return { success: true, extractedFiles };
+      },
+      verify: async (ffmpegPath) => {
+        if (!(await testFFmpegWorking(ffmpegPath))) {
+          throw new Error("The new FFmpeg did not run; the current one stays in use");
+        }
+      },
     });
+    return { success: true, version: installed.version, path: installed.path, extractedFiles: [...FFMPEG_BINARIES] };
   } catch (error) {
-    rollbackInstalledFiles(installedFiles, binDir, backups);
-    rollbackBackups(backups);
-    return { success: false, error: error.message };
-  } finally {
-    try {
-      if (fs.existsSync(updateTmpDir)) {
-        fs.rmSync(updateTmpDir, { recursive: true, force: true });
-      }
-    } catch (_) {}
+    return { success: false, error: error.message, ...(error.details || {}) };
   }
 }
 
@@ -243,48 +184,37 @@ function extractFfmpegBinariesToStage(zipPath, stageDir) {
   return extractedFiles;
 }
 
-function rollbackInstalledFiles(extractedFiles, binDir, backups) {
-  for (const baseName of extractedFiles) {
-    const destinationPath = path.join(binDir, baseName);
-    const backup = backups.find((entry) => entry.baseName === baseName);
-    try {
-      if (fs.existsSync(destinationPath)) {
-        fs.unlinkSync(destinationPath);
-      }
-      if (backup && fs.existsSync(backup.backupPath)) {
-        fs.renameSync(backup.backupPath, backup.destinationPath);
-      }
-    } catch (_) {}
-  }
+// "ffmpeg version 8.1.1-essentials_build-www.gyan.dev ..." -> "8.1.1"; null
+// when the build has no release number (for example a git snapshot).
+function parseFfmpegVersion(output) {
+  const match = String(output || "").match(/ffmpeg version\s+n?(\d+(?:\.\d+)+)/i);
+  return match ? match[1] : null;
 }
 
-function rollbackBackups(backups) {
-  for (const backup of backups.reverse()) {
+function readFfmpegVersion(executable, { timeout = 30000 } = {}) {
+  return new Promise((resolve) => {
+    let output = "";
+    let proc;
     try {
-      if (
-        !fs.existsSync(backup.destinationPath) &&
-        fs.existsSync(backup.backupPath)
-      ) {
-        fs.renameSync(backup.backupPath, backup.destinationPath);
-      }
-    } catch (_) {}
-  }
-}
-
-function cleanupBackups(backups) {
-  for (const backup of backups) {
-    try {
-      if (fs.existsSync(backup.backupPath)) {
-        fs.unlinkSync(backup.backupPath);
-      }
-    } catch (_) {}
-  }
+      proc = spawn(executable, ["-version"], { stdio: ["ignore", "pipe", "pipe"], timeout, windowsHide: true });
+    } catch {
+      resolve(null);
+      return;
+    }
+    proc.stdout.on("data", (chunk) => (output += chunk));
+    proc.stderr.on("data", (chunk) => (output += chunk));
+    proc.on("error", () => resolve(null));
+    proc.on("close", () => resolve(parseFfmpegVersion(output)));
+  });
 }
 
 module.exports = {
+  parseFfmpegVersion,
+  readFfmpegVersion,
   computeSha256,
   downloadFile,
   getManifestChecksum,
-  installFfmpegFromZip,
+  extractFfmpegBinariesToStage,
+  installFfmpegRelease,
   loadFfmpegChecksumManifest,
 };
