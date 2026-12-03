@@ -3595,8 +3595,15 @@ document.addEventListener('DOMContentLoaded', () => {
         startAppUpdateCardTimer();
     }
 
+    function appUpdateCardHeld() {
+        return Boolean(appUpdateCard) && (appUpdateCard.matches(':hover') || appUpdateCard.contains(document.activeElement));
+    }
+
     function startAppUpdateCardTimer() {
         window.clearTimeout(appUpdateCardTimer);
+        appUpdateCardTimer = null;
+        // Not while the pointer or keyboard focus is on it; leaving starts it.
+        if (appUpdateCardHeld()) return;
         appUpdateCardTimer = window.setTimeout(hideAppUpdateCard, APP_UPDATE_CARD_MS);
     }
 
@@ -3697,17 +3704,15 @@ document.addEventListener('DOMContentLoaded', () => {
     appUpdateBtn?.addEventListener('click', () => void installAppUpdate());
     appUpdateCardAction?.addEventListener('click', () => void installAppUpdate());
     appUpdateCardClose?.addEventListener('click', hideAppUpdateCard);
-    appUpdateCard?.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            event.stopPropagation();
-            hideAppUpdateCard();
-        }
+    // Escape closes the card wherever focus is; other Escape handlers
+    // (dialogs, lists) still get the key.
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && appUpdateCard && !appUpdateCard.hidden) hideAppUpdateCard();
     });
     // Reading or reaching for the card holds it; it leaves a few seconds after.
     const holdAppUpdateCard = () => window.clearTimeout(appUpdateCardTimer);
     const releaseAppUpdateCard = () => {
         if (!appUpdateCard || appUpdateCard.hidden) return;
-        if (appUpdateCard.matches(':hover') || appUpdateCard.contains(document.activeElement)) return;
         startAppUpdateCardTimer();
     };
     appUpdateCard?.addEventListener('pointerenter', holdAppUpdateCard);
@@ -3715,7 +3720,10 @@ document.addEventListener('DOMContentLoaded', () => {
     appUpdateCard?.addEventListener('pointerleave', releaseAppUpdateCard);
     appUpdateCard?.addEventListener('focusout', () => window.setTimeout(releaseAppUpdateCard, 0));
     window.addEventListener('online', () => {
-        if (userSettings.autoCheckUpdates !== false && appUpdateState?.status === 'error') void checkForAppUpdate();
+        // Also for a portable copy that already shows an update: a check that
+        // failed while offline keeps that state, and a newer one may be out.
+        const status = appUpdateState?.status;
+        if (userSettings.autoCheckUpdates !== false && (status === 'error' || status === 'available-manual')) void checkForAppUpdate();
     });
     checkAppUpdateBtn?.addEventListener('click', () => {
         if (appUpdateState?.status === 'ready' || appUpdateState?.status === 'available-manual') {
