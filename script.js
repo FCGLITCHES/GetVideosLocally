@@ -3567,13 +3567,15 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const response = await window.localApiAuth.authorizedFetch('/tools-status');
             const tools = await response.json();
-            setText('aboutYtdlp', tools?.ytdlp?.version);
+            // "error" / "unknown" mean the tool did not answer; show a dash, not the raw word.
+            const knownVersion = (value) => (/^(error|unknown|not configured)$/i.test(String(value || '').trim()) ? '' : value);
+            setText('aboutYtdlp', knownVersion(tools?.ytdlp?.version));
             // FFmpeg reports a whole banner ("ffmpeg version 9.0.2-essentials_build-… Copyright …").
             const ffmpegVersion = String(tools?.ffmpeg?.version || '')
                 .replace(/^ffmpeg version\s+/i, '')
                 .split(/\s/)[0]
                 .replace(/-(essentials|full)_build.*$/i, '');
-            setText('aboutFfmpeg', ffmpegVersion);
+            setText('aboutFfmpeg', knownVersion(ffmpegVersion));
         } catch (_) {
             // Tools status is informational; leave the dashes.
         }
