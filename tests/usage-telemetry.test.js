@@ -155,7 +155,7 @@ test("endpoint resolution: kill switch, dev builds and loopback-only override", 
   assert.equal(resolveEndpoint({ GVL_APP_PACKAGED: "1", GVL_TELEMETRY_ENDPOINT: "https://evil.example/collect" }).endpoint, null);
 });
 
-test("off by default: nothing is recorded, stored or sent", async () => {
+test("the backend starts off: nothing is recorded, stored or sent until the window turns it on", async () => {
   const { client, fetchImpl, statePath } = createClient();
   await client.init();
   assert.equal(client.getStatus().enabled, false);

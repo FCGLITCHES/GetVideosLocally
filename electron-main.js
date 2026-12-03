@@ -744,7 +744,7 @@ function startServer() {
           FFMPEG_PATH: ffmpegPath,
           NODE_BINARY: nodeBinaryPath,
           USER_DATA_PATH: app.getPath('userData'),
-          // Usage statistics (opt-in) only send from packaged builds.
+          // Usage statistics only send from packaged builds.
           GVL_APP_PACKAGED: app.isPackaged ? '1' : '0',
           GVL_APP_LOCALE: app.getLocale(),
           ELECTRON_RUN_AS_NODE: '1'

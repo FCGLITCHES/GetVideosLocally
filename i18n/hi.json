@@ -725,6 +725,7 @@
   "Send us an Email": "हमें ईमेल भेजें",
   "Sending timed out. Check your connection and try again.": "भेजने में बहुत समय लगा। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
   "Sending...": "भेजा जा रहा है...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "ऐप का वर्शन और डाउनलोड सफल हुए या नहीं जैसी गुमनाम उपयोग गिनती भेजता है, कभी भी कोई निजी जानकारी, फ़ाइल नाम या लिंक नहीं, और आप इसे यहाँ या बाद में सेटिंग में बंद कर सकते हैं।",
   "Server disconnected": "सर्वर से कनेक्शन टूट गया",
   "Server Error": "सर्वर त्रुटि",
   "Server is shutting down...": "सर्वर बंद हो रहा है...",

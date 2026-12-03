@@ -757,6 +757,7 @@
   "Send us an Email": "Napište nám e-mail",
   "Sending timed out. Check your connection and try again.": "Odesílání vypršelo. Zkontrolujte připojení a zkuste to znovu.",
   "Sending...": "Odesílá se...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Odesílá anonymní údaje o používání, například verzi aplikace a zda stahování fungovalo, nikdy nic osobního, názvy souborů ani odkazy, a vypnout to můžete tady nebo později v Nastavení.",
   "Server disconnected": "Server odpojen",
   "Server Error": "Chyba serveru",
   "Server is shutting down...": "Server se vypíná...",

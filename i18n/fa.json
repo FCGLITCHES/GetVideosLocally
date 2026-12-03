@@ -725,6 +725,7 @@
   "Send us an Email": "برای ما ایمیل بفرستید",
   "Sending timed out. Check your connection and try again.": "زمان ارسال به پایان رسید. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
   "Sending...": "در حال ارسال...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "آمار ناشناس استفاده، مانند نسخهٔ برنامه و موفق بودن دانلودها، را می‌فرستد و هرگز چیز شخصی، نام فایل یا پیوند نمی‌فرستد، و می‌توانید آن را همین‌جا یا بعداً در تنظیمات خاموش کنید.",
   "Server disconnected": "ارتباط با سرور قطع شد",
   "Server Error": "خطای سرور",
   "Server is shutting down...": "سرور در حال خاموش شدن است...",

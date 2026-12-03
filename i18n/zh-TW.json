@@ -677,6 +677,7 @@
   "Send us an Email": "傳送電子郵件給我們",
   "Sending timed out. Check your connection and try again.": "傳送逾時。請檢查網路連線後再試一次。",
   "Sending...": "正在傳送...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "傳送匿名使用次數，例如應用程式版本和下載是否成功，絕不包含任何個人資訊、檔案名稱或連結，你可以在這裡或稍後在設定中關閉。",
   "Server disconnected": "伺服器已中斷連線",
   "Server Error": "伺服器錯誤",
   "Server is shutting down...": "伺服器正在關閉...",

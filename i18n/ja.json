@@ -677,6 +677,7 @@
   "Send us an Email": "メールで連絡",
   "Sending timed out. Check your connection and try again.": "送信がタイムアウトしました。接続を確認して、もう一度お試しください。",
   "Sending...": "送信しています...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "アプリのバージョンやダウンロードの成否などの匿名の利用回数を送信します。個人情報、ファイル名、リンクは一切送信されず、ここまたは後から設定でオフにできます。",
   "Server disconnected": "サーバーとの接続が切れました",
   "Server Error": "サーバーエラー",
   "Server is shutting down...": "サーバーをシャットダウンしています...",

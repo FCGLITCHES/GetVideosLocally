@@ -208,6 +208,12 @@ async function main() {
         { name: "settings-network", open: () => click("settings-network", "#settingsTab-network") },
         { name: "settings-advanced", open: () => click("settings-advanced", "#settingsTab-advanced") },
         { name: "settings-about", open: () => click("settings-about", "#settingsTab-about") },
+        // The setup guide's first step, with the usage statistics switch.
+        { name: "setup-welcome", open: async () => {
+          await page.keyboard.press("Escape");
+          await page.evaluate(() => window.openOnboarding());
+          await page.waitForSelector("#onboardingUsageStats", { state: "attached" });
+        } },
       ];
       for (const screen of screens) {
         await screen.open();

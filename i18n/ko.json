@@ -677,6 +677,7 @@
   "Send us an Email": "이메일 보내기",
   "Sending timed out. Check your connection and try again.": "전송 시간이 초과되었습니다. 연결을 확인하고 다시 시도하세요.",
   "Sending...": "보내는 중...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "앱 버전, 다운로드 성공 여부 같은 익명 사용 집계를 보내며 개인 정보, 파일 이름, 링크는 절대 보내지 않습니다. 여기서 또는 나중에 설정에서 끌 수 있습니다.",
   "Server disconnected": "서버 연결이 끊어졌습니다",
   "Server Error": "서버 오류",
   "Server is shutting down...": "서버를 종료하는 중...",

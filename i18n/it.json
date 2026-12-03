@@ -741,6 +741,7 @@
   "Send us an Email": "Inviaci un’e-mail",
   "Sending timed out. Check your connection and try again.": "Invio scaduto. Controlla la connessione e riprova.",
   "Sending...": "Invio...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Invia conteggi di utilizzo anonimi, come la versione dell’app e l’esito dei download, mai nulla di personale, nomi di file o link, e puoi disattivarlo qui o più tardi nelle Impostazioni.",
   "Server disconnected": "Server disconnesso",
   "Server Error": "Errore del server",
   "Server is shutting down...": "Il server si sta arrestando...",

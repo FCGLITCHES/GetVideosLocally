@@ -725,6 +725,7 @@
   "Send us an Email": "Írjon nekünk e-mailt",
   "Sending timed out. Check your connection and try again.": "A küldés időtúllépés miatt megszakadt. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "Sending...": "Küldés...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Névtelen használati adatokat küld, például az alkalmazás verzióját és azt, hogy sikerültek-e a letöltések, soha semmi személyeset, fájlnevet vagy hivatkozást, és itt vagy később a Beállításokban kikapcsolhatod.",
   "Server disconnected": "A szerver kapcsolata megszakadt",
   "Server Error": "Szerverhiba",
   "Server is shutting down...": "A szerver leáll...",

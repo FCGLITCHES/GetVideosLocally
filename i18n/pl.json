@@ -757,6 +757,7 @@
   "Send us an Email": "Wyślij nam e-mail",
   "Sending timed out. Check your connection and try again.": "Przekroczono czas wysyłania. Sprawdź połączenie i spróbuj ponownie.",
   "Sending...": "Wysyłanie...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Wysyła anonimowe dane o użyciu, takie jak wersja aplikacji i to, czy pobieranie się udało, nigdy nic osobistego, nazw plików ani linków, a możesz to wyłączyć tutaj lub później w Ustawieniach.",
   "Server disconnected": "Serwer rozłączony",
   "Server Error": "Błąd serwera",
   "Server is shutting down...": "Serwer się zamyka...",

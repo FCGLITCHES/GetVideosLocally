@@ -757,6 +757,7 @@
   "Send us an Email": "Напишіть нам на пошту",
   "Sending timed out. Check your connection and try again.": "Час надсилання минув. Перевірте підключення й повторіть спробу.",
   "Sending...": "Надсилання...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Надсилає анонімні дані про використання, як-от версію застосунку і чи вдалися завантаження, але ніколи нічого особистого, назв файлів чи посилань. Вимкнути це можна тут або пізніше в Налаштуваннях.",
   "Server disconnected": "Сервер відключено",
   "Server Error": "Помилка сервера",
   "Server is shutting down...": "Сервер завершує роботу...",

@@ -64,6 +64,12 @@ A GetVideosLocally reliability improvement was [selected for the XERJ Corpus Hub
 
 **Trust and transparency:** The [source code](https://github.com/FCGLITCHES/GetVideosLocally), [release history](https://github.com/FCGLITCHES/GetVideosLocally/releases), [MIT licence](LICENSE), [automated tests](tests), and the security and reliability measures outlined above are public for review. GetVideosLocally operates locally without requiring an account or a cloud workflow.
 
+## Anonymous usage statistics
+
+New installs share anonymous usage statistics by default. The first step of the setup guide shows the "Share anonymous usage statistics" switch turned on, and nothing is recorded or sent until you pass or skip that step. Turn it off there or at any time in Settings → Advanced → Diagnostics.
+
+When it is on, the packaged app sends a random install ID (deleted when you turn statistics off), the app version, whether it is the installer or portable build and, with the time of each event, every app launch and update. A launch includes the operating system family, the Windows version (10 or 11), the CPU type and the system language. For each finished, failed or cancelled download it sends the outcome, audio or video, whether it was part of a playlist, the site family (for example YouTube, TikTok or "other"), an error category for failures, and rough length and size ranges. It never sends links, video titles, file names, folders, user names or cookies. Installs that finished the setup guide before this default changed keep their existing setting. Development builds never send, and `GVL_TELEMETRY=0` turns it off completely. See the [privacy policy](https://getvideoslocally.com/privacy).
+
 ## Quick start
 
 1. Open the [latest release](https://github.com/FCGLITCHES/GetVideosLocally/releases).

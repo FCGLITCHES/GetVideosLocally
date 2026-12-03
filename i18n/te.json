@@ -725,6 +725,7 @@
   "Send us an Email": "మాకు ఇమెయిల్ పంపండి",
   "Sending timed out. Check your connection and try again.": "పంపడం గడువు ముగిసింది. మీ కనెక్షన్‌ను తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
   "Sending...": "పంపుతున్నాం...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "యాప్ వెర్షన్, డౌన్‌లోడ్‌లు పని చేశాయా వంటి అజ్ఞాత వినియోగ లెక్కలను పంపుతుంది, వ్యక్తిగత సమాచారం, ఫైల్ పేర్లు లేదా లింక్‌లు ఎప్పటికీ కాదు, దీన్ని మీరు ఇక్కడ లేదా తర్వాత సెట్టింగ్‌లలో ఆఫ్ చేయవచ్చు.",
   "Server disconnected": "సర్వర్ డిస్‌కనెక్ట్ అయింది",
   "Server Error": "సర్వర్ లోపం",
   "Server is shutting down...": "సర్వర్ ఆగిపోతోంది...",

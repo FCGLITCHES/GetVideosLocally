@@ -741,6 +741,7 @@
   "Send us an Email": "שלח לנו אימייל",
   "Sending timed out. Check your connection and try again.": "זמן השליחה פג. בדוק את החיבור ונסה שוב.",
   "Sending...": "שולח...",
+  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "שולח נתוני שימוש אנונימיים, כמו גרסת האפליקציה והאם ההורדות הצליחו, אף פעם לא מידע אישי, שמות קבצים או קישורים, ואפשר לכבות את זה כאן או מאוחר יותר בהגדרות.",
   "Server disconnected": "השרת התנתק",
   "Server Error": "שגיאת שרת",
   "Server is shutting down...": "השרת נסגר...",
