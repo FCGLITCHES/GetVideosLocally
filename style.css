@@ -9710,7 +9710,7 @@ button.history-action-btn[class]:active:not(:disabled),
 }
 
 /* =========================================================================
-   Update card: bottom corner, stays until closed or acted on.
+   Update card: bottom corner, leaves after a few seconds.
    ========================================================================= */
 .app-update-card {
     position: fixed;

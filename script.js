@@ -3496,9 +3496,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Checks are due by the clock, so a computer that slept overnight checks
     // within minutes of waking instead of waiting out a paused timer.
     const APP_UPDATE_TICK_MS = 10 * 60 * 1000;
-    // The version whose update card the person closed; it is not shown again.
-    const APP_UPDATE_CARD_DISMISSED_KEY = 'gvl_updateCardDismissed';
+    // The card goes away on its own after this long; the header button stays.
+    const APP_UPDATE_CARD_MS = 5000;
     let appUpdateState = null;
+    let appUpdateCardShownFor = null;
+    let appUpdateCardTimer = null;
     let appUpdateFirstTimer = null;
     let appUpdateTimer = null;
     let appUpdateLastAttempt = 0;
@@ -3568,26 +3570,18 @@ document.addEventListener('DOMContentLoaded', () => {
         renderAppUpdateCard(state, view);
     }
 
-    function appUpdateCardKey(state) {
-        return String(state.latestVersion || state.status);
-    }
-
-    function readDismissedUpdateCard() {
-        try {
-            return localStorage.getItem(APP_UPDATE_CARD_DISMISSED_KEY) || '';
-        } catch (_) {
-            return '';
-        }
-    }
-
-    // The card in the corner announces a new version and stays until the person
-    // closes it or acts on it. After that, the header button is the reminder.
+    // The card in the corner announces a new version once per launch and goes
+    // away after a few seconds (not while the pointer or focus is on it). The
+    // header button stays as the way to install it.
     function renderAppUpdateCard(state, view) {
         if (!appUpdateCard) return;
-        if (!view.action || readDismissedUpdateCard() === appUpdateCardKey(state)) {
-            appUpdateCard.hidden = true;
+        if (!view.action) {
+            hideAppUpdateCard();
             return;
         }
+        const key = String(state.latestVersion || state.status);
+        if (appUpdateCardShownFor === key) return;
+        appUpdateCardShownFor = key;
         const title = document.getElementById('appUpdateCardTitle');
         const desc = document.getElementById('appUpdateCardDesc');
         if (title) title.textContent = view.title;
@@ -3598,17 +3592,18 @@ document.addEventListener('DOMContentLoaded', () => {
             appUpdateCardClose.title = t('Close');
         }
         appUpdateCard.hidden = false;
+        startAppUpdateCardTimer();
     }
 
-    function dismissAppUpdateCard() {
+    function startAppUpdateCardTimer() {
+        window.clearTimeout(appUpdateCardTimer);
+        appUpdateCardTimer = window.setTimeout(hideAppUpdateCard, APP_UPDATE_CARD_MS);
+    }
+
+    function hideAppUpdateCard() {
+        window.clearTimeout(appUpdateCardTimer);
+        appUpdateCardTimer = null;
         if (!appUpdateCard || appUpdateCard.hidden) return;
-        if (appUpdateState) {
-            try {
-                localStorage.setItem(APP_UPDATE_CARD_DISMISSED_KEY, appUpdateCardKey(appUpdateState));
-            } catch (_) {
-                // Without storage the card stays closed until the app restarts.
-            }
-        }
         const focusWasInside = appUpdateCard.contains(document.activeElement);
         appUpdateCard.hidden = true;
         if (focusWasInside && appUpdateBtn && !appUpdateBtn.hidden) appUpdateBtn.focus();
@@ -3701,13 +3696,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     appUpdateBtn?.addEventListener('click', () => void installAppUpdate());
     appUpdateCardAction?.addEventListener('click', () => void installAppUpdate());
-    appUpdateCardClose?.addEventListener('click', dismissAppUpdateCard);
+    appUpdateCardClose?.addEventListener('click', hideAppUpdateCard);
     appUpdateCard?.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             event.stopPropagation();
-            dismissAppUpdateCard();
+            hideAppUpdateCard();
         }
     });
+    // Reading or reaching for the card holds it; it leaves a few seconds after.
+    const holdAppUpdateCard = () => window.clearTimeout(appUpdateCardTimer);
+    const releaseAppUpdateCard = () => {
+        if (!appUpdateCard || appUpdateCard.hidden) return;
+        if (appUpdateCard.matches(':hover') || appUpdateCard.contains(document.activeElement)) return;
+        startAppUpdateCardTimer();
+    };
+    appUpdateCard?.addEventListener('pointerenter', holdAppUpdateCard);
+    appUpdateCard?.addEventListener('focusin', holdAppUpdateCard);
+    appUpdateCard?.addEventListener('pointerleave', releaseAppUpdateCard);
+    appUpdateCard?.addEventListener('focusout', () => window.setTimeout(releaseAppUpdateCard, 0));
     window.addEventListener('online', () => {
         if (userSettings.autoCheckUpdates !== false && appUpdateState?.status === 'error') void checkForAppUpdate();
     });
