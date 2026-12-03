@@ -3488,11 +3488,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- About tab & in-app updates ---
     const appUpdateBtn = document.getElementById('appUpdateBtn');
     const checkAppUpdateBtn = document.getElementById('checkAppUpdateBtn');
+    const appUpdateCard = document.getElementById('appUpdateCard');
+    const appUpdateCardAction = document.getElementById('appUpdateCardAction');
+    const appUpdateCardClose = document.getElementById('appUpdateCardClose');
     const APP_UPDATE_FIRST_CHECK_MS = 15000;
     const APP_UPDATE_INTERVAL_MS = 4 * 60 * 60 * 1000;
+    // Checks are due by the clock, so a computer that slept overnight checks
+    // within minutes of waking instead of waiting out a paused timer.
+    const APP_UPDATE_TICK_MS = 10 * 60 * 1000;
+    // The version whose update card the person closed; it is not shown again.
+    const APP_UPDATE_CARD_DISMISSED_KEY = 'gvl_updateCardDismissed';
     let appUpdateState = null;
+    let appUpdateFirstTimer = null;
     let appUpdateTimer = null;
-    let appUpdateReadyAnnounced = null;
+    let appUpdateLastAttempt = 0;
 
     function formatUpdateCheckedTime(timestamp) {
         if (!timestamp) return '';
@@ -3556,14 +3565,58 @@ document.addEventListener('DOMContentLoaded', () => {
         if (progress) progress.hidden = state.status !== 'downloading';
         if (progressFill) progressFill.style.width = `${Math.max(0, Math.min(100, state.progress || 0))}%`;
 
-        if (state.status === 'ready' && appUpdateReadyAnnounced !== state.latestVersion) {
-            appUpdateReadyAnnounced = state.latestVersion;
-            showNotification(t('{title}. Click "Restart to update" at the top when you\'re ready.', { title: view.title }), 'success');
+        renderAppUpdateCard(state, view);
+    }
+
+    function appUpdateCardKey(state) {
+        return String(state.latestVersion || state.status);
+    }
+
+    function readDismissedUpdateCard() {
+        try {
+            return localStorage.getItem(APP_UPDATE_CARD_DISMISSED_KEY) || '';
+        } catch (_) {
+            return '';
         }
+    }
+
+    // The card in the corner announces a new version and stays until the person
+    // closes it or acts on it. After that, the header button is the reminder.
+    function renderAppUpdateCard(state, view) {
+        if (!appUpdateCard) return;
+        if (!view.action || readDismissedUpdateCard() === appUpdateCardKey(state)) {
+            appUpdateCard.hidden = true;
+            return;
+        }
+        const title = document.getElementById('appUpdateCardTitle');
+        const desc = document.getElementById('appUpdateCardDesc');
+        if (title) title.textContent = view.title;
+        if (desc) desc.textContent = view.desc;
+        if (appUpdateCardAction) appUpdateCardAction.textContent = view.button;
+        if (appUpdateCardClose) {
+            appUpdateCardClose.setAttribute('aria-label', t('Close'));
+            appUpdateCardClose.title = t('Close');
+        }
+        appUpdateCard.hidden = false;
+    }
+
+    function dismissAppUpdateCard() {
+        if (!appUpdateCard || appUpdateCard.hidden) return;
+        if (appUpdateState) {
+            try {
+                localStorage.setItem(APP_UPDATE_CARD_DISMISSED_KEY, appUpdateCardKey(appUpdateState));
+            } catch (_) {
+                // Without storage the card stays closed until the app restarts.
+            }
+        }
+        const focusWasInside = appUpdateCard.contains(document.activeElement);
+        appUpdateCard.hidden = true;
+        if (focusWasInside && appUpdateBtn && !appUpdateBtn.hidden) appUpdateBtn.focus();
     }
 
     async function checkForAppUpdate() {
         if (!window.electronAPI?.checkForAppUpdate) return;
+        appUpdateLastAttempt = Date.now();
         try {
             renderAppUpdateState(await window.electronAPI.checkForAppUpdate());
         } catch (error) {
@@ -3586,18 +3639,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Looks for a new version shortly after launch, then every few hours while the
+    // app stays open (always at least once a day), and again when the connection
+    // comes back after a failed check.
     function scheduleAppUpdateChecks() {
         if (userSettings.autoCheckUpdates === false) {
-            window.clearTimeout(appUpdateTimer);
+            window.clearTimeout(appUpdateFirstTimer);
+            window.clearInterval(appUpdateTimer);
+            appUpdateFirstTimer = null;
             appUpdateTimer = null;
             return;
         }
         if (appUpdateTimer) return;
-        const run = () => {
-            void checkForAppUpdate();
-            appUpdateTimer = window.setTimeout(run, APP_UPDATE_INTERVAL_MS);
-        };
-        appUpdateTimer = window.setTimeout(run, APP_UPDATE_FIRST_CHECK_MS);
+        appUpdateFirstTimer = window.setTimeout(() => {
+            appUpdateFirstTimer = null;
+            if (!appUpdateLastAttempt) void checkForAppUpdate();
+        }, APP_UPDATE_FIRST_CHECK_MS);
+        appUpdateTimer = window.setInterval(() => {
+            if (Date.now() - appUpdateLastAttempt >= APP_UPDATE_INTERVAL_MS) void checkForAppUpdate();
+        }, APP_UPDATE_TICK_MS);
     }
 
     async function refreshAboutPanel() {
@@ -3640,6 +3700,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     appUpdateBtn?.addEventListener('click', () => void installAppUpdate());
+    appUpdateCardAction?.addEventListener('click', () => void installAppUpdate());
+    appUpdateCardClose?.addEventListener('click', dismissAppUpdateCard);
+    appUpdateCard?.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            event.stopPropagation();
+            dismissAppUpdateCard();
+        }
+    });
+    window.addEventListener('online', () => {
+        if (userSettings.autoCheckUpdates !== false && appUpdateState?.status === 'error') void checkForAppUpdate();
+    });
     checkAppUpdateBtn?.addEventListener('click', () => {
         if (appUpdateState?.status === 'ready' || appUpdateState?.status === 'available-manual') {
             void installAppUpdate();
@@ -5816,37 +5887,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /**
-     * Shows a premium-grade toast notification.
+     * Shows a short message in the status pill under Download Now.
      * @param {string} message - The message to display.
      * @param {'info' | 'success' | 'error' | 'warning'} type - The type of notification.
      */
     function showNotification(message, type = 'info') {
-        const existing = document.querySelector('.notification-toast');
-        if (existing) existing.remove();
-
-        const toast = document.createElement('div');
-        toast.className = `notification-toast toast-${type}`;
-
-        let icon = 'info-circle';
-        if (type === 'success') icon = 'check-circle';
-        if (type === 'error') icon = 'exclamation-circle';
-        if (type === 'warning') icon = 'exclamation-triangle';
-        const escapedMessage = escapeHtml(message);
-
-        toast.innerHTML = `
-            <div class="toast-content">
-                <i class="fas fa-${icon} toast-icon"></i>
-                <div class="toast-message">${escapedMessage}</div>
-            </div>
-            <div class="toast-progress"></div>
-        `;
-        document.body.appendChild(toast);
-
-        // Auto-remove after 4 seconds
-        setTimeout(() => {
-            toast.classList.add('toast-exit');
-            setTimeout(() => toast.remove(), 400);
-        }, 4000);
+        // The status pill is where the app shows its messages.
+        showStatus(message, null, type);
     }
 
 

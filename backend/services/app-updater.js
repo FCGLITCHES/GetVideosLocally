@@ -87,7 +87,10 @@ function createAppUpdater({
   }
 
   async function checkPortable() {
-    setState({ status: "checking", error: null });
+    // Once a newer version has been found, a later check must not hide it: the
+    // header button and the update card stay up while the copy looks again.
+    const foundEarlier = state.status === "available-manual";
+    if (!foundEarlier) setState({ status: "checking", error: null });
     try {
       const response = await fetchImpl(LATEST_RELEASE_API, {
         headers: { Accept: "application/vnd.github+json", "User-Agent": "GetVideosLocally-App" },
@@ -103,7 +106,7 @@ function createAppUpdater({
       });
     } catch (error) {
       logger.warn?.("Portable update check failed:", error.message);
-      setState({ status: "error", error: tr("Couldn't check for updates. Try again later.") });
+      if (!foundEarlier) setState({ status: "error", error: tr("Couldn't check for updates. Try again later.") });
     }
   }
 

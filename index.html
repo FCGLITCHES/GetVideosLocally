@@ -962,6 +962,19 @@
         </div>
     </div>
 
+    <!-- A new app version: stays until the person closes it or acts on it. -->
+    <aside id="appUpdateCard" class="app-update-card" role="status" aria-live="polite" aria-labelledby="appUpdateCardTitle" hidden>
+        <span class="app-update-card-icon" aria-hidden="true"><i class="fas fa-arrows-rotate"></i></span>
+        <div class="app-update-card-body">
+            <p id="appUpdateCardTitle" class="app-update-card-title">A new version is ready</p>
+            <p id="appUpdateCardDesc" class="app-update-card-desc">Restart to finish. Your settings and history stay the same.</p>
+            <button id="appUpdateCardAction" class="action-btn primary app-update-card-action" type="button">Restart to update</button>
+        </div>
+        <button id="appUpdateCardClose" class="app-update-card-close" type="button" aria-label="Close" title="Close">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+    </aside>
+
     <script src="/public/local-api-auth.js"></script>
     <script src="/public/download-dismissals.js"></script>
     <script src="/public/support-prompt.js"></script>

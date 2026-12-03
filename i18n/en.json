@@ -46,7 +46,6 @@
   "{title} download progress": "{title} download progress",
   "{title} thumbnail": "{title} thumbnail",
   "{title}. {description}": "{title}. {description}",
-  "{title}. Click \"Restart to update\" at the top when you're ready.": "{title}. Click \"Restart to update\" at the top when you're ready.",
   "{tool} update downloaded and verified. It installs after the {count} running downloads finish; new downloads wait for it.": {
     "one": "{tool} update downloaded and verified. It installs after the running download finishes; new downloads wait for it.",
     "other": "{tool} update downloaded and verified. It installs after the {count} running downloads finish; new downloads wait for it."
