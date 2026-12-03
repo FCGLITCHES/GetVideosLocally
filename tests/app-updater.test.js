@@ -145,6 +145,35 @@ test("portable copies point to the download page when a newer release exists", a
   assert.deepEqual(await portable.install(), { ok: false, reason: "not-ready" });
 });
 
+test("a portable copy keeps showing a found update while it checks again", async () => {
+  let answer = async () => ({ ok: true, json: async () => ({ tag_name: "v3.2.13" }) });
+  const seen = [];
+  const portable = createAppUpdater({
+    currentVersion: "3.2.12",
+    canSelfUpdate: false,
+    getAutoUpdater: () => {
+      throw new Error("portable copies never load electron-updater");
+    },
+    getActiveDownloadCount: () => 0,
+    fetchImpl: (...args) => answer(...args),
+    onStatus: (state) => seen.push(state.status),
+    logger: quietLogger,
+  });
+  assert.equal((await portable.check()).status, "available-manual");
+
+  seen.length = 0;
+  answer = async () => ({ ok: false, status: 503 });
+  const offline = await portable.check();
+  assert.equal(offline.status, "available-manual");
+  assert.equal(offline.latestVersion, "3.2.13");
+  assert.deepEqual(seen, [], "no checking or error state flashes the update away");
+
+  answer = async () => ({ ok: true, json: async () => ({ tag_name: "v3.2.14" }) });
+  const newer = await portable.check();
+  assert.equal(newer.status, "available-manual");
+  assert.equal(newer.latestVersion, "3.2.14");
+});
+
 test("release config publishes the files the in-app updater needs", () => {
   const builder = require("../electron-builder.json");
   const manifest = require("../package.json");
@@ -190,6 +219,9 @@ test("the app wires updates, settings backup and the About page", () => {
     "autoCheckUpdates",
     "aboutReportProblemBtn",
     "appUpdateBtn",
+    "appUpdateCard",
+    "appUpdateCardAction",
+    "appUpdateCardClose",
   ]) {
     assert.match(html, new RegExp(`id="${id}"`), `index.html has #${id}`);
   }
