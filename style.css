@@ -2425,11 +2425,61 @@ body.modal-open {
     box-shadow: none;
 }
 
+/* The header band already carries the accent colour. */
+.modal-content.support-modal::before {
+    display: none;
+}
+
+.support-modal .modal-close-btn {
+    z-index: 2;
+    color: #ffffff;
+    opacity: 0.85;
+}
+
+/* The band at the top: the person's own download count is the main thing in the popup. */
+.support-modal-hero {
+    position: relative;
+    /* Runs edge to edge, past the popup's padding. */
+    max-width: none;
+    margin: -1.75rem -1.75rem 1.4rem;
+    padding: 1.4rem 1.75rem 1.6rem;
+    background: linear-gradient(140deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 52%, #000000));
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* Rings spreading from the corner, like a record. */
+.support-modal-hero::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 70%;
+    background: repeating-radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 1.5px 22px);
+    -webkit-mask-image: linear-gradient(to left, #000000, transparent);
+    mask-image: linear-gradient(to left, #000000, transparent);
+    pointer-events: none;
+}
+
+[dir="rtl"] .support-modal-hero {
+    background: linear-gradient(220deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 52%, #000000));
+}
+
+[dir="rtl"] .support-modal-hero::after {
+    background: repeating-radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 1.5px 22px);
+    -webkit-mask-image: linear-gradient(to right, #000000, transparent);
+    mask-image: linear-gradient(to right, #000000, transparent);
+}
+
+.support-modal-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
 .support-modal-top {
     display: flex;
     align-items: center;
     gap: 0.7rem;
-    margin-bottom: 1.1rem;
     padding-inline-end: 2rem;
 }
 
@@ -2438,10 +2488,11 @@ body.modal-open {
     height: 2.25rem;
     border-radius: 9px;
     flex-shrink: 0;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
 }
 
 .support-modal-eyebrow {
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.86);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.09em;
@@ -2449,30 +2500,32 @@ body.modal-open {
 }
 
 .modal-content.support-modal h2 {
-    margin: 0 0 0.9rem;
-    font-size: 1.5rem;
+    margin: 0 0 0.55rem;
+    font-size: 1.4rem;
     line-height: 1.2;
     text-align: start;
     text-wrap: balance;
 }
 
 .support-modal-count {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    margin: 0 0 0.6rem;
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    line-height: 1.4;
+    display: grid;
+    gap: 0.45rem;
+    margin: 1.25rem 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
 }
 
 .support-modal-count strong {
-    color: var(--text-color);
+    color: #ffffff;
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-size: clamp(3.5rem, 17vw, 4.75rem);
     font-weight: 800;
-    line-height: 1;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
 }
 
 .support-modal-copy {
@@ -2484,7 +2537,7 @@ body.modal-open {
 
 .support-modal-platforms {
     list-style: none;
-    margin: 1.15rem 0;
+    margin: 1.1rem 0;
     padding: 0;
     border: 1px solid var(--border-color);
     border-radius: 12px;

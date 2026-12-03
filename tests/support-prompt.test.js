@@ -182,6 +182,10 @@ test('the popup shows the download count and offers only "Maybe later" as a way 
     assert.equal(script.includes('supportModalNeverBtn'), false);
     assert.equal(script.includes('supportPopupDisabled = true'), false, 'nothing switches the popup off for good any more');
     assert.match(script, /supportModalCount\.textContent = t\.formatNumber\(supportPrompt\.completed\)/);
+    // The count runs up when the popup opens, and stays still for people who asked for less motion.
+    const countUp = script.slice(script.indexOf('function countUpSupportPopup()'), script.indexOf('function showSupportPopupIfEligible()'));
+    assert.match(countUp, /prefers-reduced-motion: reduce[^\n]*return;/);
+    assert.match(countUp, /Math\.round\(total \* eased\)/);
     // Names of systems are not sent to the translators.
     for (const name of ['Windows', 'Linux', 'macOS']) assert.ok(popup.includes(`<span data-i18n-skip>${name}</span>`));
 });

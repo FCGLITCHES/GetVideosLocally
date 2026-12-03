@@ -35,6 +35,7 @@ const SUPPORT_POPUP_LAST_VERSION_KEY = 'gvl_supportPopupLastShownVersion';
 // Lets the finished download be seen before the popup opens over it.
 const SUPPORT_POPUP_DELAY_MS = 1500;
 const SUPPORT_POPUP_RETRY_MS = 3000;
+const SUPPORT_COUNT_UP_MS = 900;
 const SUPPORT_DONATION_URL = 'https://donate.stripe.com/6oU00i73R6eh2yc0oU5AQ00';
 const LOCAL_THUMBNAIL_PLACEHOLDER = '/assets/thumbnail-placeholder.svg';
 const SETUP_HEALTH_RUN_KEY = 'gvlSetupHealthHasRun';
@@ -4163,6 +4164,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // The count runs up from zero as the popup opens, so the eye lands on it.
+    function countUpSupportPopup() {
+        const total = supportPrompt.completed;
+        if (!supportModalCount || total < 2) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const started = performance.now();
+        const step = (now) => {
+            const progress = Math.min(1, (now - started) / SUPPORT_COUNT_UP_MS);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            supportModalCount.textContent = t.formatNumber(Math.round(total * eased));
+            if (progress < 1) window.requestAnimationFrame(step);
+        };
+        supportModalCount.textContent = t.formatNumber(0);
+        window.requestAnimationFrame(step);
+    }
+
     function showSupportPopupIfEligible() {
         if (!supportModal) return;
         // Versions up to 3.2.13 had a "Don't show again" button. That choice still stands.
@@ -4182,6 +4199,7 @@ document.addEventListener('DOMContentLoaded', () => {
         supportPrompt.markShown();
         fillSupportPopup();
         openModalWithFocus(supportModal, supportModalDonateBtn || closeSupportModalBtn);
+        countUpSupportPopup();
     }
 
     // Downloads often finish while the window is in the background. Ask when the user returns.
