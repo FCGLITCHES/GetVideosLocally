@@ -10051,3 +10051,16 @@ html[data-script="urdu"] .gvl-select-option {
         animation: none;
     }
 }
+
+/* ===== FOCUS OUTLINES STAY WHOLE =====
+   Rows that cut off overflowing content still leave room for the keyboard
+   focus ring of the controls at their edges. */
+.header-buttons {
+    overflow: clip;
+    overflow-clip-margin: 8px;
+}
+
+.footer .container {
+    overflow-x: clip;
+    overflow-y: visible;
+}
