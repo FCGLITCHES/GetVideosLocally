@@ -47,7 +47,7 @@
       "releaseType": "release"
     }
   ],
-  "afterPack": "scripts/brand-packaged-windows-executable.js",
+  "afterPack": "scripts/after-pack.js",
   "win": {
     "target": [
       {
@@ -79,8 +79,20 @@
     "category": "public.app-category.utilities"
   },
   "linux": {
-    "target": ["AppImage"],
-    "icon": "public/Logo1.ico",
-    "category": "Utility"
+    "target": [
+      {
+        "target": "AppImage",
+        "arch": ["x64"]
+      },
+      {
+        "target": "tar.gz",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "assets/icon.png",
+    "category": "AudioVideo",
+    "executableName": "getvideoslocally",
+    "artifactName": "GetVideosLocally-${version}-linux-${arch}.${ext}",
+    "synopsis": "Download and convert videos from 1000+ supported sites"
   }
 }

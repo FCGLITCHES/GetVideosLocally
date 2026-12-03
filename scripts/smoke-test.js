@@ -9,9 +9,10 @@ const TEST_URLS = {
 };
 
 const binDir = path.join(__dirname, "..", "bin");
-const ytdlpPath = path.join(binDir, "yt-dlp.exe");
-const ffmpegPath = path.join(binDir, "ffmpeg.exe");
-const ffprobePath = path.join(binDir, "ffprobe.exe");
+const exeSuffix = process.platform === "win32" ? ".exe" : "";
+const ytdlpPath = path.join(binDir, `yt-dlp${exeSuffix}`);
+const ffmpegPath = path.join(binDir, `ffmpeg${exeSuffix}`);
+const ffprobePath = path.join(binDir, `ffprobe${exeSuffix}`);
 
 const ytdlpExecutable = fs.existsSync(ytdlpPath) ? ytdlpPath : "yt-dlp";
 const ffmpegExecutable = fs.existsSync(ffmpegPath) ? ffmpegPath : "ffmpeg";

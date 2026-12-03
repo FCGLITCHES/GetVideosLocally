@@ -6,7 +6,11 @@
 //
 //   node scripts/fetch-tools.js          download anything missing or stale
 //   node scripts/fetch-tools.js --check  only verify, exit 1 on a mismatch
+//
+// Each tool in the manifest names the platform it is for ("win32" or
+// "linux"); only the tools for the machine running the build are fetched.
 
+const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const AdmZip = require("adm-zip");
@@ -14,12 +18,25 @@ const { computeSha256, downloadFile } = require("../backend/services/ffmpeg-upda
 
 const projectRoot = path.join(__dirname, "..");
 
-function loadManifest(manifestPath = path.join(projectRoot, "tools-manifest.json")) {
+const PLATFORMS = ["win32", "linux"];
+
+// The tools for one platform. An entry without a platform applies everywhere.
+function toolsFor(manifest, platform = process.platform) {
+  return (manifest.tools || []).filter((tool) => !tool.platform || tool.platform === platform);
+}
+
+function loadManifest(manifestPath = path.join(projectRoot, "tools-manifest.json"), platform = process.platform) {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   const hash = /^[a-f0-9]{64}$/;
   for (const tool of manifest.tools || []) {
     if (!/^https:\/\//.test(tool.url) || !hash.test(tool.sha256) || !tool.files?.length) {
       throw new Error(`tools-manifest.json: ${tool.name} needs an https url, a sha256 and files`);
+    }
+    if (tool.platform && !PLATFORMS.includes(tool.platform)) {
+      throw new Error(`tools-manifest.json: ${tool.name} has an unknown platform ${tool.platform}`);
+    }
+    if (tool.archive && tool.archive !== "tar.xz") {
+      throw new Error(`tools-manifest.json: ${tool.name} has an unknown archive type ${tool.archive}`);
     }
     for (const file of tool.files) {
       if (!hash.test(file.sha256) || path.basename(file.name) !== file.name) {
@@ -27,7 +44,21 @@ function loadManifest(manifestPath = path.join(projectRoot, "tools-manifest.json
       }
     }
   }
-  return manifest;
+  return { ...manifest, tools: toolsFor(manifest, platform) };
+}
+
+// Linux tools ship as .tar.xz, which the system tar unpacks.
+function extractTarEntry(sourcePath, entry, workDir) {
+  const outDir = path.join(workDir, "unpacked");
+  fs.mkdirSync(outDir, { recursive: true });
+  execFileSync("tar", ["-xJf", sourcePath, "-C", outDir, entry], { stdio: ["ignore", "ignore", "pipe"] });
+  return path.join(outDir, ...entry.split("/"));
+}
+
+// Linux runs a tool only when its executable bit is set, and a packaged
+// AppImage is read-only, so the bit has to be right before the build.
+function markExecutable(filePath) {
+  if (process.platform !== "win32" && fs.existsSync(filePath)) fs.chmodSync(filePath, 0o755);
 }
 
 async function fileMatches(filePath, expected) {
@@ -40,6 +71,7 @@ async function fetchTool(tool, { binDir, downloader = downloadFile, log = consol
     if (!(await fileMatches(path.join(binDir, file.name), file.sha256))) pending.push(file);
   }
   if (!pending.length) {
+    for (const file of tool.files) markExecutable(path.join(binDir, file.name));
     log(`  ok   ${tool.name} ${tool.version}`);
     return false;
   }
@@ -57,10 +89,13 @@ async function fetchTool(tool, { binDir, downloader = downloadFile, log = consol
       throw new Error(`${tool.name}: download sha256 ${sourceHash} does not match the manifest ${tool.sha256}`);
     }
 
-    const zip = pending.some((file) => file.entry) ? new AdmZip(sourcePath) : null;
+    const isTar = tool.archive === "tar.xz";
+    const zip = !isTar && pending.some((file) => file.entry) ? new AdmZip(sourcePath) : null;
     for (const file of pending) {
       const stagedPath = path.join(workDir, file.name);
-      if (file.entry) {
+      if (file.entry && isTar) {
+        fs.renameSync(extractTarEntry(sourcePath, file.entry, workDir), stagedPath);
+      } else if (file.entry) {
         const entry = zip.getEntry(file.entry);
         if (!entry) throw new Error(`${tool.name}: archive has no ${file.entry}`);
         fs.writeFileSync(stagedPath, entry.getData());
@@ -77,6 +112,9 @@ async function fetchTool(tool, { binDir, downloader = downloadFile, log = consol
       fs.rmSync(target, { force: true });
       fs.renameSync(path.join(workDir, file.name), target);
     }
+    // Every file of the tool, not only the ones fetched just now: a file that
+    // was already in place with the right contents may still lack the bit.
+    for (const file of tool.files) markExecutable(path.join(binDir, file.name));
     return true;
   } finally {
     fs.rmSync(workDir, { recursive: true, force: true });
@@ -121,4 +159,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { fetchTool, fetchTools, loadManifest };
+module.exports = { fetchTool, fetchTools, loadManifest, toolsFor };

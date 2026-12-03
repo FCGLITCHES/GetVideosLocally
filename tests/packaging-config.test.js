@@ -76,15 +76,15 @@ test("Windows brand icon owns executable, installer, window, and tray surfaces",
 
   assert.equal(builderConfig.win.icon, canonicalIcon);
   assert.equal(builderConfig.win.signAndEditExecutable, false);
-  assert.equal(
-    builderConfig.afterPack,
-    "scripts/brand-packaged-windows-executable.js",
+  assert.equal(builderConfig.afterPack, "scripts/after-pack.js");
+  assert.match(
+    fs.readFileSync(path.join(projectRoot, "scripts", "after-pack.js"), "utf8"),
+    /require\("\.\/brand-packaged-windows-executable"\)/,
   );
   assert.equal(builderConfig.nsis.installerIcon, canonicalIcon);
   assert.equal(builderConfig.nsis.uninstallerIcon, canonicalIcon);
   assert.equal(builderConfig.nsis.installerHeaderIcon, canonicalIcon);
   assert.equal(builderConfig.mac.icon, canonicalIcon);
-  assert.equal(builderConfig.linux.icon, canonicalIcon);
   assert.match(electronMain, /app\.setAppUserModelId\(APP_USER_MODEL_ID\)/);
   assert.match(electronMain, /'com\.getvideoslocally\.app\.dev'/);
   assert.match(electronMain, /app\.on\('browser-window-created'/);
@@ -98,8 +98,13 @@ test("Windows brand icon owns executable, installer, window, and tray surfaces",
   assert.match(electronMain, /relaunchDisplayName: 'GetVideosLocally'/);
   assert.match(electronMain, /path\.join\(__dirname, 'public', 'Logo1\.ico'\)/);
   assert.match(electronMain, /new Tray\(trayIcon\.resize/);
+  // Windows keeps the ICO; the window and tray pick the icon for the system.
+  assert.match(
+    electronMain,
+    /const APP_ICON_PATH = process\.platform === 'win32'\s*\? WINDOWS_BRAND_ICON_PATH/,
+  );
   assert.equal(
-    (electronMain.match(/icon: WINDOWS_BRAND_ICON_PATH/g) || []).length,
+    (electronMain.match(/icon: APP_ICON_PATH/g) || []).length,
     2,
   );
   assert.match(windowsBranding, /"public",\s*"Logo1\.ico"/);
@@ -142,9 +147,30 @@ test("public branding keeps only the canonical Logo1 icon", () => {
   assert.deepEqual(publicBrandAssets, ["Logo1.ico"]);
 });
 
+test("Linux build has a PNG icon, pinned tools and no personal details", () => {
+  const electronMain = fs.readFileSync(path.join(projectRoot, "electron-main.js"), "utf8");
+  const targets = builderConfig.linux.target.map(({ target }) => target);
+
+  assert.equal(builderConfig.linux.icon, "assets/icon.png");
+  const icon = fs.readFileSync(path.join(projectRoot, "assets", "icon.png"));
+  assert.equal(icon.subarray(1, 4).toString(), "PNG");
+  assert.equal(icon.readUInt32BE(16), 512, "icon width");
+  assert.equal(icon.readUInt32BE(20), 512, "icon height");
+  assert.match(electronMain, /path\.join\(process\.resourcesPath, 'assets', 'icon\.png'\)/);
+  assert.ok(targets.includes("AppImage"));
+  assert.equal(packageManifest.scripts["prebuild:linux"], "npm run tools:fetch");
+  // An AppImage moves around, so its startup entry and self-update use $APPIMAGE.
+  assert.match(electronMain, /path: process\.env\.APPIMAGE \|\| launcherFor\(app\.getPath\('exe'\)\)/);
+  assert.match(electronMain, /process\.platform !== 'linux' \|\| Boolean\(process\.env\.APPIMAGE\)/);
+});
+
 test("runtime tool payload excludes unused ffplay", () => {
   const toolsManifest = require("../tools-manifest.json");
-  const bundled = toolsManifest.tools.flatMap((tool) => tool.files.map((file) => file.name)).sort();
+  const bundledFor = (platform) => toolsManifest.tools
+    .filter((tool) => tool.platform === platform)
+    .flatMap((tool) => tool.files.map((file) => file.name)).sort();
+  const bundled = bundledFor("win32");
+  assert.deepEqual(bundledFor("linux"), ["ffmpeg", "ffprobe", "node", "yt-dlp"]);
   const ffmpegUpdater = fs.readFileSync(
     path.join(projectRoot, "backend", "services", "ffmpeg-update-security.js"),
     "utf8",

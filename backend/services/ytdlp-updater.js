@@ -10,6 +10,7 @@
 
 const fs = require("fs");
 const https = require("https");
+const path = require("path");
 const { spawn } = require("child_process");
 const { computeSha256, downloadFile } = require("./ffmpeg-update-security");
 
@@ -132,6 +133,78 @@ function removeQuietly(filePath) {
   }
 }
 
+function folderIsWritable(folder) {
+  try {
+    fs.accessSync(folder, fs.constants.W_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function bundledSignature(filePath) {
+  const stat = fs.statSync(filePath);
+  return `${stat.size}:${Math.round(stat.mtimeMs)}`;
+}
+
+// Where the app should run yt-dlp from.
+//
+// The updater replaces the binary next to itself, so it needs a folder it can
+// write to. An AppImage mounts the app read-only and a system-wide install
+// belongs to root; there the bundled binary is copied into the user's data
+// folder once and kept up to date in that place. The copy survives app
+// updates unless the new app ships a newer yt-dlp than the copy holds.
+async function resolveUpdatableBinary({
+  bundledPath,
+  writableDir,
+  platform = process.platform,
+  isWritable = folderIsWritable,
+  versionOf = readBinaryVersion,
+  logger = console,
+}) {
+  if (platform === "win32" || !bundledPath || !writableDir) return bundledPath;
+  if (!path.isAbsolute(bundledPath) || !fs.existsSync(bundledPath)) return bundledPath;
+  if (isWritable(path.dirname(bundledPath))) return bundledPath;
+
+  const copyPath = path.join(writableDir, path.basename(bundledPath));
+  if (path.resolve(copyPath) === path.resolve(bundledPath)) return bundledPath;
+  const markerPath = `${copyPath}.bundled`;
+
+  try {
+    const signature = bundledSignature(bundledPath);
+    if (fs.existsSync(copyPath)) {
+      let seenSignature = null;
+      try {
+        seenSignature = fs.readFileSync(markerPath, "utf8").trim();
+      } catch {
+        // No marker yet; fall through to the version comparison.
+      }
+      if (seenSignature === signature) return copyPath;
+
+      // The app was updated. Keep the copy when it is at least as new as the
+      // yt-dlp the new app ships.
+      const [copyVersion, bundledVersion] = await Promise.all([versionOf(copyPath), versionOf(bundledPath)]);
+      if (copyVersion && (!bundledVersion || compareReleaseVersions(copyVersion, bundledVersion) >= 0)) {
+        fs.writeFileSync(markerPath, signature);
+        return copyPath;
+      }
+    }
+
+    fs.mkdirSync(writableDir, { recursive: true });
+    const tempPath = `${copyPath}.copying`;
+    removeQuietly(tempPath);
+    fs.copyFileSync(bundledPath, tempPath);
+    fs.chmodSync(tempPath, 0o755);
+    fs.renameSync(tempPath, copyPath);
+    fs.writeFileSync(markerPath, signature);
+    logger.info?.(`yt-dlp copied to ${copyPath} so it can be kept up to date`);
+    return copyPath;
+  } catch (error) {
+    logger.warn?.(`Could not prepare an updatable yt-dlp in ${writableDir}: ${error.message}`);
+    return bundledPath;
+  }
+}
+
 // Download, verify and test-run the latest release without touching the live
 // binary. Resolves with null when the current binary is already current.
 async function prepareYtDlpUpdate({
@@ -212,5 +285,6 @@ module.exports = {
   parseChecksumList,
   prepareYtDlpUpdate,
   readBinaryVersion,
+  resolveUpdatableBinary,
   swapInStagedBinary,
 };

@@ -12,6 +12,12 @@ const APP_USER_MODEL_ID = app.isPackaged
 const WINDOWS_BRAND_ICON_PATH = app.isPackaged
   ? path.join(process.resourcesPath, 'assets', 'Logo1.ico')
   : path.join(__dirname, 'public', 'Logo1.ico');
+// ICO files only load on Windows. Linux and macOS use the PNG in assets/.
+const APP_ICON_PATH = process.platform === 'win32'
+  ? WINDOWS_BRAND_ICON_PATH
+  : app.isPackaged
+    ? path.join(process.resourcesPath, 'assets', 'icon.png')
+    : path.join(__dirname, 'assets', 'icon.png');
 
 if (process.platform === 'win32') {
   app.setAppUserModelId(APP_USER_MODEL_ID);
@@ -66,7 +72,7 @@ function hardenProcessLogging() {
 
 hardenProcessLogging();
 
-// Auto-launch configuration for Windows startup
+// Auto-launch configuration: start the app when the user signs in
 // IMPORTANT: Defer initialization until app is ready to avoid path issues with spaces
 let autoLauncher = null;
 function getAutoLauncher() {
@@ -76,7 +82,10 @@ function getAutoLauncher() {
     const AutoLaunch = require('auto-launch');
     autoLauncher = new AutoLaunch({
       name: 'GetVideosLocally',
-      path: app.getPath('exe'),
+      // An AppImage runs from a temporary mount that changes on every start,
+      // so the startup entry has to point at the AppImage file itself. The
+      // unpacked Linux build starts through its launcher, so point at that.
+      path: process.env.APPIMAGE || launcherFor(app.getPath('exe')),
       isHidden: false
     });
   } catch (err) {
@@ -92,6 +101,7 @@ function getAutoLauncher() {
 }
 const { fork, exec } = require('child_process');
 const fs = require('fs');
+const { launcherFor } = require('./backend/services/linux-launcher');
 const os = require('os'); // Required for os.platform()
 const net = require('net'); // Required for server readiness check
 const { validateDownloadPath, isDownloadsRoot } = require('./backend/utils/path-validator');
@@ -429,8 +439,10 @@ function createTrayIcon() {
 
   try {
     // Create tray icon
-    const trayIcon = nativeImage.createFromPath(WINDOWS_BRAND_ICON_PATH);
-    tray = new Tray(trayIcon.resize({ width: 16, height: 16 }));
+    const trayIcon = nativeImage.createFromPath(APP_ICON_PATH);
+    // Windows draws tray icons at 16px; Linux panels use 22px.
+    const traySize = process.platform === 'win32' ? 16 : 22;
+    tray = new Tray(trayIcon.resize({ width: traySize, height: traySize }));
 
     updateTrayMenu();
 
@@ -557,7 +569,7 @@ async function createWindow() {
         preload: path.join(__dirname, 'preload.js'),
         backgroundThrottling: false // CRITICAL: Prevent freezing when minimized/hidden
       },
-      icon: WINDOWS_BRAND_ICON_PATH
+      icon: APP_ICON_PATH
     };
 
     // Restore position if available and valid
@@ -868,8 +880,11 @@ const { createAppUpdater } = require('./backend/services/app-updater');
 // package.json ships inside the app, so this is right even when Electron is
 // started from another folder (where app.getVersion() reports Electron's).
 const APP_VERSION = require('./package.json').version;
+// On Linux only an AppImage can replace itself; the .tar.gz build checks
+// for a new version and points to the download page, like the portable ZIP.
 const appCanSelfUpdate = app.isPackaged &&
-  fs.existsSync(path.join(process.resourcesPath, 'app-update.yml'));
+  fs.existsSync(path.join(process.resourcesPath, 'app-update.yml')) &&
+  (process.platform !== 'linux' || Boolean(process.env.APPIMAGE));
 const appUpdater = createAppUpdater({
   currentVersion: APP_VERSION,
   canSelfUpdate: appCanSelfUpdate,
@@ -1136,7 +1151,7 @@ ipcMain.handle('open-cookies-helper', async (event) => {
     modal: false,
     show: true,
     title: mainT('Import Your Browser Cookies'),
-    icon: WINDOWS_BRAND_ICON_PATH,
+    icon: APP_ICON_PATH,
     minWidth: 320,
     minHeight: 200,
     resizable: true

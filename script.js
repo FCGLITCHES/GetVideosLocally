@@ -3338,6 +3338,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Handle Windows startup checkbox - fetch actual state from system
         const startWithWindowsCheckbox = document.getElementById('startWithWindows');
+        const desktopPlatform = window.electronAPI?.platform;
+        if (desktopPlatform && desktopPlatform !== 'win32') {
+            // Lets the stylesheet adjust for systems whose default control font is not Segoe UI.
+            document.documentElement.dataset.platform = desktopPlatform;
+            // Every translation keeps the word "Windows", so swap in the real system name.
+            const systemName = desktopPlatform === 'darwin' ? 'macOS' : 'Linux';
+            const startLabel = document.querySelector('label[for="startWithWindows"] .setting-label');
+            if (startLabel) startLabel.textContent = t('Start with Windows').replace('Windows', systemName);
+            // LAN discovery works through a Windows Firewall rule, so it is Windows-only for now.
+            document.getElementById('lanAccess')?.closest('.setting-item')?.classList.add('is-hidden-initial');
+        }
         if (startWithWindowsCheckbox) {
             // First set to saved value, then update with actual system state
             startWithWindowsCheckbox.checked = userSettings.startWithWindows === true;

@@ -9,6 +9,7 @@ const {
   fetchLatestRelease,
   parseChecksumList,
   prepareYtDlpUpdate,
+  resolveUpdatableBinary,
   swapInStagedBinary,
 } = require("../backend/services/ytdlp-updater");
 
@@ -161,4 +162,96 @@ test("a new binary that fails its self-test is rolled back", async () => {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+function readOnlyInstall() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gvl-ytdlp-ro-"));
+  const bundledPath = path.join(dir, "app", "yt-dlp");
+  fs.mkdirSync(path.dirname(bundledPath), { recursive: true });
+  fs.writeFileSync(bundledPath, "bundled-binary");
+  return { dir, bundledPath, writableDir: path.join(dir, "data", "bin") };
+}
+const quiet = { info() {}, warn() {} };
+const versionsByContent = (versions) => async (file) => versions[fs.readFileSync(file, "utf8")] || null;
+
+test("yt-dlp stays where it is when its folder can be written to", async () => {
+  const { bundledPath, writableDir } = readOnlyInstall();
+  const result = await resolveUpdatableBinary({
+    bundledPath,
+    writableDir,
+    platform: "linux",
+    isWritable: () => true,
+    logger: quiet,
+  });
+  assert.equal(result, bundledPath);
+  assert.equal(fs.existsSync(writableDir), false);
+});
+
+test("Windows keeps running the bundled yt-dlp", async () => {
+  const { bundledPath, writableDir } = readOnlyInstall();
+  const result = await resolveUpdatableBinary({
+    bundledPath,
+    writableDir,
+    platform: "win32",
+    isWritable: () => false,
+    logger: quiet,
+  });
+  assert.equal(result, bundledPath);
+});
+
+test("a read-only install runs yt-dlp from a copy in the data folder", async () => {
+  const { bundledPath, writableDir } = readOnlyInstall();
+  const options = { bundledPath, writableDir, platform: "linux", isWritable: () => false, logger: quiet };
+  const copyPath = await resolveUpdatableBinary(options);
+  assert.equal(copyPath, path.join(writableDir, "yt-dlp"));
+  assert.equal(fs.readFileSync(copyPath, "utf8"), "bundled-binary");
+
+  // An update the app installed later is kept on the next start, without
+  // running either binary again.
+  fs.writeFileSync(copyPath, "self-updated-binary");
+  const again = await resolveUpdatableBinary({
+    ...options,
+    versionOf: () => assert.fail("versions should not be read when the app is unchanged"),
+  });
+  assert.equal(again, copyPath);
+  assert.equal(fs.readFileSync(copyPath, "utf8"), "self-updated-binary");
+});
+
+test("an app update replaces the copy only when it ships a newer yt-dlp", async () => {
+  const { bundledPath, writableDir } = readOnlyInstall();
+  const options = { bundledPath, writableDir, platform: "linux", isWritable: () => false, logger: quiet };
+  const copyPath = await resolveUpdatableBinary(options);
+  fs.writeFileSync(copyPath, "self-updated-binary");
+
+  // New app, older yt-dlp inside it: the newer copy stays.
+  fs.writeFileSync(bundledPath, "bundled-binary-v2");
+  let result = await resolveUpdatableBinary({
+    ...options,
+    versionOf: versionsByContent({ "self-updated-binary": "2026.11.20", "bundled-binary-v2": "2026.11.02" }),
+  });
+  assert.equal(result, copyPath);
+  assert.equal(fs.readFileSync(copyPath, "utf8"), "self-updated-binary");
+
+  // New app with a newer yt-dlp than the copy: the copy is replaced.
+  fs.writeFileSync(bundledPath, "bundled-binary-v3-newer");
+  result = await resolveUpdatableBinary({
+    ...options,
+    versionOf: versionsByContent({ "self-updated-binary": "2026.11.20", "bundled-binary-v3-newer": "2026.12.01" }),
+  });
+  assert.equal(result, copyPath);
+  assert.equal(fs.readFileSync(copyPath, "utf8"), "bundled-binary-v3-newer");
+});
+
+test("the bundled yt-dlp is used when the data folder cannot hold a copy", async () => {
+  const { dir, bundledPath } = readOnlyInstall();
+  const blocker = path.join(dir, "not-a-folder");
+  fs.writeFileSync(blocker, "x");
+  const result = await resolveUpdatableBinary({
+    bundledPath,
+    writableDir: path.join(blocker, "bin"),
+    platform: "linux",
+    isWritable: () => false,
+    logger: quiet,
+  });
+  assert.equal(result, bundledPath);
 });
