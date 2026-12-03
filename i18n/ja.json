@@ -932,5 +932,11 @@
   "Free · Made by one person": "無料 · 個人開発",
   "Needs your support": "ご支援が必要です",
   "Support my work": "開発者を支援する",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "ご支援はアップデートの継続と、対応プラットフォームの拡大に役立てられます。"
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "ご支援はアップデートの継続と、対応プラットフォームの拡大に役立てられます。",
+  "Menus that match your theme": "テーマに合ったメニュー",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "ドロップダウンリストがアプリ独自のデザインになり、角が丸くなりました。",
+  "History sorts correctly": "履歴が正しく並び替えられます",
+  "Sorting by size uses the real file size, and playlists stay in order.": "サイズ順の並び替えで実際のファイルサイズが使われ、プレイリストの順番も保たれます。",
+  "Fixes and polish": "修正と改善",
+  "Text is easier to read in every language, plus performance and quality fixes.": "どの言語でも文字が読みやすくなり、パフォーマンスと品質も向上しました。"
 }

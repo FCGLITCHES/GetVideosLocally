@@ -1001,5 +1001,11 @@
   "Free · Made by one person": "निःशुल्क · एक व्यक्ति द्वारा बनाया गया",
   "Needs your support": "आपके सहयोग की ज़रूरत है",
   "Support my work": "मेरे काम को सहयोग दें",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "आपके सहयोग से अपडेट आते रहते हैं और मुझे इसे और प्लेटफ़ॉर्म पर लाने में मदद मिलती है।"
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "आपके सहयोग से अपडेट आते रहते हैं और मुझे इसे और प्लेटफ़ॉर्म पर लाने में मदद मिलती है।",
+  "Menus that match your theme": "थीम से मेल खाते मेन्यू",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "ड्रॉपडाउन सूचियाँ अब ऐप की अपनी शैली में, गोल कोनों के साथ दिखती हैं।",
+  "History sorts correctly": "इतिहास अब सही क्रम में लगता है",
+  "Sorting by size uses the real file size, and playlists stay in order.": "आकार के अनुसार क्रम में फ़ाइल का असली आकार इस्तेमाल होता है, और प्लेलिस्ट अपने क्रम में रहती हैं।",
+  "Fixes and polish": "सुधार और निखार",
+  "Text is easier to read in every language, plus performance and quality fixes.": "हर भाषा में टेक्स्ट पढ़ना आसान हुआ है, साथ ही प्रदर्शन और गुणवत्ता में सुधार।"
 }

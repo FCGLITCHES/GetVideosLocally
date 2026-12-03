@@ -1047,5 +1047,11 @@
   "Free · Made by one person": "Zdarma · Vytvořil jeden člověk",
   "Needs your support": "Potřebuje vaši podporu",
   "Support my work": "Podpořit mou práci",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "Vaše podpora umožňuje další aktualizace a pomáhá mi dostat aplikaci na další platformy."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Vaše podpora umožňuje další aktualizace a pomáhá mi dostat aplikaci na další platformy.",
+  "Menus that match your theme": "Nabídky, které ladí s motivem",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "Rozbalovací seznamy mají teď vlastní styl aplikace a zaoblené rohy.",
+  "History sorts correctly": "Historie se řadí správně",
+  "Sorting by size uses the real file size, and playlists stay in order.": "Řazení podle velikosti používá skutečnou velikost souboru a playlisty zůstávají ve správném pořadí.",
+  "Fixes and polish": "Opravy a vylepšení",
+  "Text is easier to read in every language, plus performance and quality fixes.": "Text se lépe čte v každém jazyce, navíc vylepšení výkonu a kvality."
 }

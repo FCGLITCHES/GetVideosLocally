@@ -1001,5 +1001,11 @@
   "Free · Made by one person": "Bila malipo · Imetengenezwa na mtu mmoja",
   "Needs your support": "Inahitaji msaada wako",
   "Support my work": "Unga mkono kazi yangu",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "Msaada wako huendeleza masasisho na hunisaidia kuileta kwenye majukwaa zaidi."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Msaada wako huendeleza masasisho na hunisaidia kuileta kwenye majukwaa zaidi.",
+  "Menus that match your theme": "Menyu zinazolingana na mandhari",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "Orodha kunjuzi sasa zina mtindo wa programu yenyewe, zikiwa na pembe za mviringo.",
+  "History sorts correctly": "Historia inapangwa ipasavyo",
+  "Sorting by size uses the real file size, and playlists stay in order.": "Kupanga kwa ukubwa hutumia ukubwa halisi wa faili, na orodha za kucheza hubaki katika mpangilio.",
+  "Fixes and polish": "Marekebisho na maboresho",
+  "Text is easier to read in every language, plus performance and quality fixes.": "Maandishi ni rahisi kusoma katika kila lugha, pamoja na maboresho ya utendaji na ubora."
 }

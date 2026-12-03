@@ -932,5 +932,11 @@
   "Free · Made by one person": "免费 · 由一人开发",
   "Needs your support": "需要你的支持",
   "Support my work": "支持我的工作",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "你的支持能让更新持续下去，并帮助我把它带到更多平台。"
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "你的支持能让更新持续下去，并帮助我把它带到更多平台。",
+  "Menus that match your theme": "与主题相配的菜单",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "下拉列表现在采用应用自己的风格，并带有圆角。",
+  "History sorts correctly": "历史记录排序更准确",
+  "Sorting by size uses the real file size, and playlists stay in order.": "按大小排序会使用真实的文件大小，播放列表也保持原有顺序。",
+  "Fixes and polish": "修复与优化",
+  "Text is easier to read in every language, plus performance and quality fixes.": "各种语言的文字都更易阅读，并改进了性能和质量。"
 }

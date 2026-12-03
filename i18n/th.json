@@ -932,5 +932,11 @@
   "Free · Made by one person": "ฟรี · สร้างโดยคนคนเดียว",
   "Needs your support": "ต้องการการสนับสนุนจากคุณ",
   "Support my work": "สนับสนุนผู้พัฒนา",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "การสนับสนุนของคุณช่วยให้มีการอัปเดตต่อเนื่อง และช่วยนำแอปไปยังแพลตฟอร์มอื่น ๆ เพิ่มเติม"
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "การสนับสนุนของคุณช่วยให้มีการอัปเดตต่อเนื่อง และช่วยนำแอปไปยังแพลตฟอร์มอื่น ๆ เพิ่มเติม",
+  "Menus that match your theme": "เมนูที่เข้ากับธีม",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "รายการแบบเลื่อนลงแสดงในสไตล์ของแอปเอง พร้อมมุมโค้งมน",
+  "History sorts correctly": "ประวัติเรียงลำดับได้ถูกต้อง",
+  "Sorting by size uses the real file size, and playlists stay in order.": "การเรียงตามขนาดใช้ขนาดไฟล์จริง และเพลย์ลิสต์ยังคงเรียงตามลำดับ",
+  "Fixes and polish": "การแก้ไขและการปรับปรุง",
+  "Text is easier to read in every language, plus performance and quality fixes.": "ข้อความอ่านง่ายขึ้นในทุกภาษา พร้อมการปรับปรุงประสิทธิภาพและคุณภาพ"
 }

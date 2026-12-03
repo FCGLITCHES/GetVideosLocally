@@ -1001,5 +1001,11 @@
   "Free · Made by one person": "Ingyenes · Egyetlen ember készítette",
   "Needs your support": "Szüksége van az ön támogatására",
   "Support my work": "Támogassa a munkámat",
-  "Your support keeps the updates coming and helps me bring it to more platforms.": "Az ön támogatása biztosítja a további frissítéseket, és segít, hogy több platformra is elhozzam."
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Az ön támogatása biztosítja a további frissítéseket, és segít, hogy több platformra is elhozzam.",
+  "Menus that match your theme": "A témához illő menük",
+  "Dropdown lists are now drawn in the app's own style, with rounded corners.": "A legördülő listák mostantól az alkalmazás saját stílusában, lekerekített sarkokkal jelennek meg.",
+  "History sorts correctly": "Az előzmények helyesen rendeződnek",
+  "Sorting by size uses the real file size, and playlists stay in order.": "A méret szerinti rendezés a valódi fájlméretet használja, a lejátszási listák pedig sorrendben maradnak.",
+  "Fixes and polish": "Javítások és csiszolások",
+  "Text is easier to read in every language, plus performance and quality fixes.": "A szöveg minden nyelven könnyebben olvasható, emellett javult a teljesítmény és a minőség."
 }
