@@ -22,6 +22,16 @@ function finish(prompt, times) {
     for (let i = 0; i < times; i += 1) prompt.recordCompleted();
 }
 
+// Shows the popup, then reports how many whole days pass before it is due again.
+function daysUntilDueAgain(prompt, now) {
+    prompt.markShown();
+    for (let days = 0; days <= 400; days += 1) {
+        if (prompt.due()) return days;
+        now.addDays(1);
+    }
+    return Infinity;
+}
+
 test('the first ask waits for the third finished download', () => {
     const prompt = createSupportPrompt({ storage: storage(), now: clock() });
     assert.equal(prompt.due(), false);
@@ -31,23 +41,24 @@ test('the first ask waits for the third finished download', () => {
     assert.equal(prompt.due(), true);
 });
 
-test('after it is shown, it needs both a month and ten more downloads', () => {
+test('each "Maybe later" makes the next wait longer, and it stops growing at a month', () => {
+    const now = clock();
+    const prompt = createSupportPrompt({ storage: storage(), now });
+    finish(prompt, 3);
+    const waits = [];
+    for (let ask = 0; ask < 7; ask += 1) waits.push(daysUntilDueAgain(prompt, now));
+    assert.deepEqual(waits, [3, 7, 14, 30, 30, 30, 30]);
+});
+
+test('heavy use does not bring it back before the wait is over', () => {
     const now = clock();
     const prompt = createSupportPrompt({ storage: storage(), now });
     finish(prompt, 3);
     prompt.markShown();
+    finish(prompt, 500);
+    now.addDays(2);
     assert.equal(prompt.due(), false);
-
-    finish(prompt, 50);
-    assert.equal(prompt.due(), false, 'heavy use alone does not bring it back');
-
-    now.addDays(30);
-    assert.equal(prompt.due(), true);
-
-    prompt.markShown();
-    now.addDays(90);
-    assert.equal(prompt.due(), false, 'time alone does not bring it back');
-    finish(prompt, 10);
+    now.addDays(1);
     assert.equal(prompt.due(), true);
 });
 
@@ -64,36 +75,62 @@ test('someone who used the donate button is left alone for half a year', () => {
     assert.equal(prompt.due(), true);
 });
 
-test('the count and the last ask survive a restart', () => {
+test('the count, the last ask and the number of asks survive a restart', () => {
     const saved = storage();
     const now = clock();
     const first = createSupportPrompt({ storage: saved, now });
     finish(first, 3);
     first.markShown();
+    now.addDays(3);
+    first.markShown();
 
     const restarted = createSupportPrompt({ storage: saved, now });
     assert.equal(restarted.completed, 3);
-    assert.equal(restarted.due(), false);
-    finish(restarted, 10);
-    now.addDays(30);
+    now.addDays(6);
+    assert.equal(restarted.due(), false, 'the second wait is a week, not three days');
+    now.addDays(1);
     assert.equal(restarted.due(), true);
+});
+
+test('downloads already in the history are counted once, when counting starts', () => {
+    const saved = storage();
+    const first = createSupportPrompt({ storage: saved, now: clock(), knownCompleted: 42 });
+    assert.equal(first.completed, 42);
+    assert.equal(first.due(), true);
+    finish(first, 1);
+
+    // The history has grown by one as well: it must not be added a second time.
+    const restarted = createSupportPrompt({ storage: saved, now: clock(), knownCompleted: 43 });
+    assert.equal(restarted.completed, 43);
+    assert.equal(createSupportPrompt({ storage: storage(), now: clock(), knownCompleted: NaN }).completed, 0);
 });
 
 test('a user who saw the popup in an earlier version is not asked again on updating', () => {
     const saved = storage();
     const now = clock();
-    const prompt = createSupportPrompt({ storage: saved, now, legacyShown: true });
-    finish(prompt, 9);
+    const prompt = createSupportPrompt({ storage: saved, now, legacyShown: true, knownCompleted: 9 });
     assert.equal(prompt.due(), false);
-    now.addDays(30);
+    now.addDays(2);
     assert.equal(prompt.due(), false);
-    finish(prompt, 1);
+    now.addDays(1);
     assert.equal(prompt.due(), true);
 
-    // The carried-over gap is set once, not on every start.
+    // The carried-over wait is set once, not on every start.
     now.addDays(5);
-    const restarted = createSupportPrompt({ storage: saved, now, legacyShown: true });
+    const restarted = createSupportPrompt({ storage: saved, now, legacyShown: true, knownCompleted: 9 });
     assert.equal(restarted.due(), true);
+});
+
+test('a saved state from before the growing wait counts as one ask', () => {
+    const saved = storage();
+    const now = clock();
+    saved.setItem('gvl_supportPrompt', JSON.stringify({ completed: 12, shownAt: now(), completedAtShown: 12, donatedAt: null }));
+    const prompt = createSupportPrompt({ storage: saved, now });
+    assert.equal(prompt.completed, 12);
+    now.addDays(2);
+    assert.equal(prompt.due(), false);
+    now.addDays(1);
+    assert.equal(prompt.due(), true);
 });
 
 test('broken or unwritable storage does not throw and does not ask early', () => {
@@ -126,4 +163,23 @@ test('the window asks only when idle, focused and with no other dialog open', ()
         assert.ok(body.includes(guard), `missing guard: ${guard}`);
     }
     assert.ok(body.indexOf('supportPrompt.markShown()') > body.indexOf('isAnotherModalOpen()'), 'it is marked shown only when it opens');
+});
+
+test('the popup shows the download count and offers only "Maybe later" as a way out', () => {
+    const root = path.join(__dirname, '..');
+    const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
+    const script = read('script.js');
+    const html = read('index.html');
+    const start = html.indexOf('<div id="supportModal"');
+    const popup = html.slice(start, html.indexOf('<div id="reportProblemModal"', start));
+
+    for (const id of ['supportModalCount', 'supportModalLinuxStatus', 'supportModalDonateBtn', 'supportModalDismissBtn', 'closeSupportModalBtn']) {
+        assert.ok(popup.includes(`id="${id}"`), `missing #${id}`);
+    }
+    assert.equal(/Don't Show Again|supportModalNeverBtn/.test(popup), false, 'no "Don\'t show again" button');
+    assert.equal(script.includes('supportModalNeverBtn'), false);
+    assert.equal(script.includes('supportPopupDisabled = true'), false, 'nothing switches the popup off for good any more');
+    assert.match(script, /supportModalCount\.textContent = t\.formatNumber\(supportPrompt\.completed\)/);
+    // Names of systems are not sent to the translators.
+    for (const name of ['Windows', 'Linux', 'macOS']) assert.ok(popup.includes(`<span data-i18n-skip>${name}</span>`));
 });

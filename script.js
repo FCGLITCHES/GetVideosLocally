@@ -158,10 +158,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     // When to ask is decided in public/support-prompt.js: after the third finished download,
-    // then at most once a month, and only after the app has been used again.
+    // then after a wait that grows with every "Maybe later", up to once a month.
+    let finishedBeforeCounting = 0;
+    try {
+        finishedBeforeCounting = JSON.parse(localStorage.getItem('ytdHistory') || '[]').length || 0;
+    } catch (_) {
+        finishedBeforeCounting = 0;
+    }
     const supportPrompt = window.createSupportPrompt({
         storage: localStorage,
-        legacyShown: localStorage.getItem(SUPPORT_POPUP_LAST_VERSION_KEY) !== null
+        legacyShown: localStorage.getItem(SUPPORT_POPUP_LAST_VERSION_KEY) !== null,
+        knownCompleted: finishedBeforeCounting
     });
     let supportPopupTimer = null;
     // Set by a finished download, so that coming back to the window can ask as well.
@@ -312,7 +319,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeSupportModalBtn = document.getElementById('closeSupportModalBtn');
     const supportModalDonateBtn = document.getElementById('supportModalDonateBtn');
     const supportModalDismissBtn = document.getElementById('supportModalDismissBtn');
-    const supportModalNeverBtn = document.getElementById('supportModalNeverBtn');
+    const supportModalCount = document.getElementById('supportModalCount');
+    const supportModalLinuxStatus = document.getElementById('supportModalLinuxStatus');
     const playlistSelectionModal = document.getElementById('playlistSelectionModal');
     const closePlaylistSelectionBtn = document.getElementById('closePlaylistSelectionBtn');
     const playlistSelectionSummary = document.getElementById('playlistSelectionSummary');
@@ -4145,8 +4153,18 @@ document.addEventListener('DOMContentLoaded', () => {
         closeModalWithFocusRestore(supportModal);
     }
 
+    function fillSupportPopup() {
+        if (supportModalCount) supportModalCount.textContent = t.formatNumber(supportPrompt.completed);
+        // The Linux build says so itself: there it is no longer "coming soon".
+        if (supportModalLinuxStatus && /Linux/.test(navigator.userAgent)) {
+            supportModalLinuxStatus.textContent = t('Available');
+            supportModalLinuxStatus.className = 'support-modal-pill is-available';
+        }
+    }
+
     function showSupportPopupIfEligible() {
         if (!supportModal) return;
+        // Versions up to 3.2.13 had a "Don't show again" button. That choice still stands.
         if (userSettings.supportPopupDisabled === true) return;
         if (!supportPrompt.due()) return;
         // Ask when the work is done and someone is looking, never in the middle of a batch.
@@ -4156,6 +4174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         supportPopupWaiting = false;
         supportPrompt.markShown();
+        fillSupportPopup();
         openModalWithFocus(supportModal, supportModalDonateBtn || closeSupportModalBtn);
     }
 
@@ -4177,15 +4196,6 @@ document.addEventListener('DOMContentLoaded', () => {
             supportModalDonateBtn.addEventListener('click', () => {
                 window.open(SUPPORT_DONATION_URL, '_blank', 'noopener,noreferrer');
                 supportPrompt.markDonated();
-                closeSupportPopup();
-            });
-        }
-
-        if (supportModalNeverBtn) {
-            supportModalNeverBtn.addEventListener('click', () => {
-                userSettings.supportPopupDisabled = true;
-                saveUserSettingsToStorage();
-                window.userSettings = userSettings;
                 closeSupportPopup();
             });
         }

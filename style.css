@@ -2398,79 +2398,148 @@ body.modal-open {
     flex-shrink: 0;
 }
 
-.support-modal {
-    max-width: min(48rem, calc(100vw - 2rem));
-    text-align: center;
-    padding: clamp(2rem, 5vw, 3.75rem);
+.modal-content.support-modal {
+    width: min(92vw, 27rem);
+    max-width: calc(100vw - 2rem);
+    padding: 1.75rem;
+    text-align: start;
     border: 1px solid color-mix(in srgb, var(--primary-color) 25%, var(--border-color));
-    border-radius: 24px;
-    background:
-        radial-gradient(circle at 50% 12%, color-mix(in srgb, var(--primary-color) 7%, transparent), transparent 26%),
-        var(--card-bg);
+    border-radius: 18px;
     box-shadow: none;
 }
 
-.support-modal-icon {
+.support-modal-top {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 6rem;
-    height: 6rem;
-    margin: 0 auto 2rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--primary-color) 8%, var(--card-bg));
-    border: 1px solid color-mix(in srgb, var(--primary-color) 24%, transparent);
-    color: var(--primary-color);
-    font-size: 2.15rem;
+    gap: 0.7rem;
+    margin-bottom: 1.1rem;
+    padding-inline-end: 2rem;
 }
 
-.support-modal h2 {
-    margin-bottom: 1rem;
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-    line-height: 1.15;
+.support-modal-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9px;
+    flex-shrink: 0;
 }
 
-.support-modal-copy,
-.support-modal-credit {
-    max-width: 38rem;
-    margin: 0 auto 1rem;
+.support-modal-eyebrow {
     color: var(--text-muted);
-    line-height: 1.6;
-    font-size: 1rem;
-}
-
-.support-modal-credit a {
-    color: var(--primary-color);
+    font-size: 0.72rem;
     font-weight: 800;
-    text-decoration: none;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
 }
 
-.support-modal-credit a:hover {
-    text-decoration: underline;
+.modal-content.support-modal h2 {
+    margin: 0 0 0.9rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    text-align: start;
+    text-wrap: balance;
+}
+
+.support-modal-count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0 0 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+.support-modal-count strong {
+    color: var(--text-color);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.support-modal-copy {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.support-modal-platforms {
+    list-style: none;
+    margin: 1.15rem 0;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.support-modal-platforms li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.support-modal-platforms li + li {
+    border-top: 1px solid var(--border-color);
+}
+
+.support-modal-platforms li.is-next {
+    background: color-mix(in srgb, var(--primary-color) 9%, transparent);
+}
+
+.support-modal-platforms li > i {
+    width: 1.25rem;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.support-modal-pill {
+    margin-inline-start: auto;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: end;
+}
+
+.support-modal-pill.is-available {
+    background: color-mix(in srgb, var(--success-color) 14%, transparent);
+    color: color-mix(in srgb, var(--success-color) 72%, var(--text-color));
+}
+
+.support-modal-pill.is-soon {
+    background: color-mix(in srgb, var(--text-color) 10%, transparent);
+    color: var(--text-color);
+}
+
+.support-modal-pill.is-needed {
+    background: color-mix(in srgb, var(--primary-color) 20%, transparent);
+    color: color-mix(in srgb, var(--primary-color) 55%, var(--text-color));
 }
 
 .support-modal-actions {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.9rem;
-    margin-top: 2.25rem;
+    justify-items: center;
+    gap: 0.85rem;
 }
 
 .support-modal-actions .action-btn {
     width: 100%;
-    min-height: 3.25rem;
+    min-height: 2.9rem;
     margin: 0;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--primary-color);
     border-radius: 10px;
+    background: var(--primary-color);
+    color: #ffffff;
     box-shadow: none;
     transform: none;
     font-weight: 700;
-}
-
-.support-modal-actions .action-btn.primary {
-    border-color: var(--primary-color);
-    background: var(--primary-color);
-    color: #ffffff;
 }
 
 .support-modal-actions .action-btn:hover:not(:disabled) {
@@ -2478,10 +2547,27 @@ body.modal-open {
     transform: none;
 }
 
-@media (max-width: 720px) {
-    .support-modal-actions {
-        grid-template-columns: 1fr;
-    }
+.support-modal-later {
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.support-modal-later:hover {
+    color: var(--text-color);
+}
+
+.support-modal-later:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
 }
 
 /* ==================== MODERN CLEAN CONFIRMATION MODAL ==================== */
