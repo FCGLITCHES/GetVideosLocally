@@ -1005,7 +1005,7 @@
   "Menus that match your theme": "منوهایی هماهنگ با پوسته",
   "Dropdown lists are now drawn in the app's own style, with rounded corners.": "فهرست‌های کشویی حالا به سبک خود برنامه و با گوشه‌های گرد نمایش داده می‌شوند.",
   "History sorts correctly": "تاریخچه درست مرتب می‌شود",
-  "Sorting by size uses the real file size, and playlists stay in order.": "مرتب‌سازی بر اساس حجم از حجم واقعی فایل استفاده می‌کند و فهرست‌های پخش به ترتیب می‌مانند.",
+  "Sorting by size uses the real file size, and playlists stay in order.": "مرتب‌سازی بر اساس حجم از حجم واقعی فایل استفاده می‌کند و فهرست‌های پخش ترتیب خود را حفظ می‌کنند.",
   "Fixes and polish": "رفع اشکال و بهبودها",
   "Text is easier to read in every language, plus performance and quality fixes.": "متن در همهٔ زبان‌ها خواناتر شده، همراه با بهبود کارایی و کیفیت."
 }

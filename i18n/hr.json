@@ -1028,7 +1028,7 @@
   "Menus that match your theme": "Izbornici usklađeni s temom",
   "Dropdown lists are now drawn in the app's own style, with rounded corners.": "Padajući popisi sada su u stilu aplikacije, sa zaobljenim kutovima.",
   "History sorts correctly": "Povijest se ispravno razvrstava",
-  "Sorting by size uses the real file size, and playlists stay in order.": "Razvrstavanje po veličini koristi stvarnu veličinu datoteke, a playliste ostaju po redu.",
+  "Sorting by size uses the real file size, and playlists stay in order.": "Razvrstavanje po veličini koristi stvarnu veličinu datoteke, a playlisti zadržavaju svoj redoslijed.",
   "Fixes and polish": "Ispravci i dorade",
   "Text is easier to read in every language, plus performance and quality fixes.": "Tekst je čitljiviji na svakom jeziku, uz poboljšanja brzine i kvalitete."
 }
