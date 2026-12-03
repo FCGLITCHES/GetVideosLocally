@@ -1,12 +1,13 @@
 "use strict";
 
-// Staged yt-dlp updates.
+// yt-dlp updates.
 //
 // `yt-dlp -U` rewrites its own executable in place, which crashes any other
-// yt-dlp process still reading from it. Instead the new release is downloaded
-// next to the current binary, verified against the release's SHA2-256SUMS and
-// test-run while downloads carry on. Only the final rename waits for the tool
-// update gate, so the window where downloads are paused is a few milliseconds.
+// yt-dlp process still reading from it. Instead each release goes into its
+// own folder in the tool store (see tool-store.js): downloaded, checked
+// against the release's SHA2-256SUMS and test-run there, then made current
+// by flipping the store's manifest. Running downloads keep the version they
+// started with.
 
 const fs = require("fs");
 const https = require("https");
@@ -125,91 +126,11 @@ function readBinaryVersion(executable, { timeout = 30000 } = {}) {
   });
 }
 
-function removeQuietly(filePath) {
-  try {
-    fs.rmSync(filePath, { force: true });
-  } catch {
-    // Best effort; a leftover staging file is replaced next time.
-  }
-}
-
-function folderIsWritable(folder) {
-  try {
-    fs.accessSync(folder, fs.constants.W_OK);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function bundledSignature(filePath) {
-  const stat = fs.statSync(filePath);
-  return `${stat.size}:${Math.round(stat.mtimeMs)}`;
-}
-
-// Where the app should run yt-dlp from.
-//
-// The updater replaces the binary next to itself, so it needs a folder it can
-// write to. An AppImage mounts the app read-only and a system-wide install
-// belongs to root; there the bundled binary is copied into the user's data
-// folder once and kept up to date in that place. The copy survives app
-// updates unless the new app ships a newer yt-dlp than the copy holds.
-async function resolveUpdatableBinary({
-  bundledPath,
-  writableDir,
-  platform = process.platform,
-  isWritable = folderIsWritable,
-  versionOf = readBinaryVersion,
-  logger = console,
-}) {
-  if (platform === "win32" || !bundledPath || !writableDir) return bundledPath;
-  if (!path.isAbsolute(bundledPath) || !fs.existsSync(bundledPath)) return bundledPath;
-  if (isWritable(path.dirname(bundledPath))) return bundledPath;
-
-  const copyPath = path.join(writableDir, path.basename(bundledPath));
-  if (path.resolve(copyPath) === path.resolve(bundledPath)) return bundledPath;
-  const markerPath = `${copyPath}.bundled`;
-
-  try {
-    const signature = bundledSignature(bundledPath);
-    if (fs.existsSync(copyPath)) {
-      let seenSignature = null;
-      try {
-        seenSignature = fs.readFileSync(markerPath, "utf8").trim();
-      } catch {
-        // No marker yet; fall through to the version comparison.
-      }
-      if (seenSignature === signature) return copyPath;
-
-      // The app was updated. Keep the copy when it is at least as new as the
-      // yt-dlp the new app ships.
-      const [copyVersion, bundledVersion] = await Promise.all([versionOf(copyPath), versionOf(bundledPath)]);
-      if (copyVersion && (!bundledVersion || compareReleaseVersions(copyVersion, bundledVersion) >= 0)) {
-        fs.writeFileSync(markerPath, signature);
-        return copyPath;
-      }
-    }
-
-    fs.mkdirSync(writableDir, { recursive: true });
-    const tempPath = `${copyPath}.copying`;
-    removeQuietly(tempPath);
-    fs.copyFileSync(bundledPath, tempPath);
-    fs.chmodSync(tempPath, 0o755);
-    fs.renameSync(tempPath, copyPath);
-    fs.writeFileSync(markerPath, signature);
-    logger.info?.(`yt-dlp copied to ${copyPath} so it can be kept up to date`);
-    return copyPath;
-  } catch (error) {
-    logger.warn?.(`Could not prepare an updatable yt-dlp in ${writableDir}: ${error.message}`);
-    return bundledPath;
-  }
-}
-
-// Download, verify and test-run the latest release without touching the live
-// binary. Resolves with null when the current binary is already current.
-async function prepareYtDlpUpdate({
-  executable,
-  currentVersion,
+// Download, verify and test-run the latest release in a new version folder,
+// then make it current. Resolves without downloading anything when the
+// running version is already the latest.
+async function updateYtDlpTool({
+  tool,
   platform = process.platform,
   getRelease = fetchLatestRelease,
   downloader = downloadFile,
@@ -217,64 +138,39 @@ async function prepareYtDlpUpdate({
   logger = console,
 }) {
   const release = await getRelease({ platform });
-  const current = extractVersion(currentVersion);
+  const current = extractVersion(await tool.version());
   if (current && compareReleaseVersions(current, release.version) >= 0) {
     return { upToDate: true, version: current, latestVersion: release.version };
   }
 
-  const stagedPath = `${executable}.new`;
-  const sumsPath = `${executable}.sha256sums`;
-  removeQuietly(stagedPath);
-  try {
-    await downloader(release.sumsUrl, sumsPath);
-    const expected = parseChecksumList(fs.readFileSync(sumsPath, "utf8"), release.assetName);
-    if (!expected) {
-      throw new Error(`SHA2-256SUMS has no entry for ${release.assetName}`);
-    }
+  const fileName = platform === "win32" ? "yt-dlp.exe" : "yt-dlp";
+  let sha256 = null;
+  const installed = await tool.install({
+    version: release.version,
+    populate: async (folder) => {
+      const sumsPath = path.join(folder, "SHA2-256SUMS");
+      await downloader(release.sumsUrl, sumsPath);
+      const expected = parseChecksumList(fs.readFileSync(sumsPath, "utf8"), release.assetName);
+      fs.rmSync(sumsPath, { force: true });
+      if (!expected) throw new Error(`SHA2-256SUMS has no entry for ${release.assetName}`);
 
-    logger.info?.(`📥 Downloading yt-dlp ${release.version} to a staging file...`);
-    await downloader(release.assetUrl, stagedPath);
-    const actual = await computeSha256(stagedPath);
-    if (actual !== expected) {
-      throw new Error(`Checksum mismatch for yt-dlp ${release.version} (expected ${expected}, got ${actual})`);
-    }
-    if (platform !== "win32") fs.chmodSync(stagedPath, 0o755);
-
-    const stagedVersion = await versionOf(stagedPath);
-    if (stagedVersion !== release.version) {
-      throw new Error(`Staged yt-dlp reported version ${stagedVersion || "nothing"}, expected ${release.version}`);
-    }
-    return { upToDate: false, stagedPath, version: release.version, sha256: actual };
-  } catch (error) {
-    removeQuietly(stagedPath);
-    throw error;
-  } finally {
-    removeQuietly(sumsPath);
-  }
-}
-
-// Swap a verified staged binary into place. Must run while no tool process
-// is alive (inside the update gate). Rolls back if the new binary fails.
-async function swapInStagedBinary({ executable, stagedPath, expectedVersion, versionOf = readBinaryVersion }) {
-  const backupPath = `${executable}.old`;
-  removeQuietly(backupPath);
-  const hadCurrent = fs.existsSync(executable);
-  if (hadCurrent) fs.renameSync(executable, backupPath);
-  try {
-    fs.renameSync(stagedPath, executable);
-  } catch (error) {
-    if (hadCurrent) fs.renameSync(backupPath, executable);
-    throw new Error(`Could not move the new yt-dlp into place: ${error.message}`);
-  }
-
-  const installedVersion = await versionOf(executable);
-  if (installedVersion !== expectedVersion) {
-    removeQuietly(executable);
-    if (hadCurrent) fs.renameSync(backupPath, executable);
-    throw new Error(`New yt-dlp failed its self-test (reported ${installedVersion || "nothing"}); rolled back`);
-  }
-  removeQuietly(backupPath);
-  return installedVersion;
+      logger.info?.(`📥 Downloading yt-dlp ${release.version} into its own folder...`);
+      const target = path.join(folder, fileName);
+      await downloader(release.assetUrl, target);
+      sha256 = await computeSha256(target);
+      if (sha256 !== expected) {
+        throw new Error(`Checksum mismatch for yt-dlp ${release.version} (expected ${expected}, got ${sha256})`);
+      }
+      if (platform !== "win32") fs.chmodSync(target, 0o755);
+    },
+    verify: async (executable) => {
+      const reported = await versionOf(executable);
+      if (reported !== release.version) {
+        throw new Error(`New yt-dlp reported version ${reported || "nothing"}, expected ${release.version}`);
+      }
+    },
+  });
+  return { upToDate: false, version: installed.version, previousVersion: current, sha256, path: installed.path };
 }
 
 module.exports = {
@@ -283,8 +179,6 @@ module.exports = {
   extractVersion,
   fetchLatestRelease,
   parseChecksumList,
-  prepareYtDlpUpdate,
   readBinaryVersion,
-  resolveUpdatableBinary,
-  swapInStagedBinary,
+  updateYtDlpTool,
 };

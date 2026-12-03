@@ -14,8 +14,7 @@ function registerApiRoutes(
     getToolVersion,
     getLastUpdateCheck,
     setLastUpdateCheck,
-    ytdlpExecutable,
-    ffmpegExecutable,
+    getExecutables = () => ({}),
     getVideoInfo,
     historyIndex,
     getRecoverableDownloads,
@@ -350,7 +349,7 @@ function registerApiRoutes(
   app.post("/update-tools", async (req, res) => {
     try {
       logger.log("🔄 Manual tool update request received");
-      const result = await checkAndUpdateTools(true, true, { returnWhenDeferred: true });
+      const result = await checkAndUpdateTools(true, true);
       res.json(result);
     } catch (error) {
       logger.error("❌ Error in manual update endpoint:", error);
@@ -360,6 +359,7 @@ function registerApiRoutes(
 
   app.get("/tools-status", async (req, res) => {
     try {
+      const { ytdlp: ytdlpExecutable, ffmpeg: ffmpegExecutable } = getExecutables();
       const ytdlpVersion = await getToolVersion(ytdlpExecutable);
       const ffmpegVersion = await getToolVersion(ffmpegExecutable);
 
@@ -391,7 +391,7 @@ function registerApiRoutes(
   app.post("/force-update-tools", async (req, res) => {
     try {
       logger.log("🔄 Force update request received");
-      const result = await checkAndUpdateTools(true, true, { returnWhenDeferred: true });
+      const result = await checkAndUpdateTools(true, true);
       res.json(result);
     } catch (error) {
       logger.error("❌ Error in force update endpoint:", error);
@@ -411,6 +411,7 @@ function registerApiRoutes(
         ({ text } = await collectDiagnostics({ renderer }));
       } else {
         const packageJson = require("../../package.json");
+        const { ytdlp: ytdlpExecutable, ffmpeg: ffmpegExecutable } = getExecutables();
         text = [
           "# GetVideosLocally Diagnostics Report",
           `Generated: ${new Date().toISOString()} · ${packageJson.name} ${packageJson.version}`,

@@ -29,3 +29,6 @@ Youtube-feed-customizer_v2.2.zip
 # Local runtime logs and reproducible demo renders
 data/app.log
 remotion*/out/
+
+# Pseudo right-to-left check screenshots (npm run check:rtl)
+pseudo-rtl-shots/

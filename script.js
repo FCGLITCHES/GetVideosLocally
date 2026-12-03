@@ -435,28 +435,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const STATUS_PILL_MAX_MS = 7000;
     let serverConnection = 'starting'; // 'starting' | 'ready' | 'reconnecting'
     let statusPillTimer = null;
-    // Mirrors the server's tool update gate: 'idle' | 'waiting' | 'installing'.
-    let toolUpdateState = { phase: 'idle', tool: null, activeCount: 0, waitingCount: 0 };
-
-    function getToolUpdateStatus() {
-        const { phase, tool, activeCount, waitingCount } = toolUpdateState;
-        const name = tool || t('tools');
-        if (phase === 'waiting' && activeCount > 0) {
-            const installs = t.plural(activeCount, '{tool} update installs after {count} download finishes', '{tool} update installs after {count} downloads finish', { tool: name });
-            const message = waitingCount > 0
-                ? t('{update}; {queue}', {
-                    update: installs,
-                    queue: t.plural(waitingCount, '{count} download waits for it', '{count} downloads wait for it')
-                })
-                : installs;
-            return { message, type: 'updating', label: t('Update waiting'), wave: 'ready' };
-        }
-        if (phase === 'waiting' || phase === 'installing') {
-            return { message: t('Installing {tool} update. Downloads resume right after', { tool: name }), type: 'updating', label: t('Updating'), wave: 'ready' };
-        }
-        return null;
-    }
-
     function getConnectionStatus() {
         if (serverConnection === 'starting') {
             return { message: t('Connecting to server'), type: 'connecting', label: t('Starting up'), wave: 'connecting' };
@@ -467,16 +445,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (navigator.onLine === false) {
             return { message: t("You're offline. Reconnect to download"), type: 'offline', label: t('Offline'), wave: 'offline' };
         }
-        return getToolUpdateStatus() ||
-            { message: t('Connected to server'), type: 'success', label: t('Ready'), wave: 'ready', idle: true };
-    }
-
-    function setToolUpdateState(next) {
-        const wasIdle = toolUpdateState.phase === 'idle';
-        toolUpdateState = { ...toolUpdateState, ...next };
-        if (wasIdle && toolUpdateState.phase === 'idle') return;
-        // Leave a timed message up; the pill falls back to this state after it.
-        if (!statusPillTimer) showConnectionStatus({ announce: wasIdle || toolUpdateState.phase === 'idle' });
+        return { message: t('Connected to server'), type: 'success', label: t('Ready'), wave: 'ready', idle: true };
     }
 
     function renderStatusPill(message, type, label, idle = false) {
@@ -1342,8 +1311,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ws.onopen = () => {
             void flushDismissedDownloads();
             console.log('WebSocket connection established.');
-            // The server re-sends its update state on connect if one is running.
-            toolUpdateState = { phase: 'idle', tool: null, activeCount: 0, waitingCount: 0 };
             setServerConnection('ready');
             void refreshCookieHealth({ warn: true });
 
@@ -1570,28 +1537,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 updateDownloadStats();
                 break;
-            case 'tool_update_state':
-                setToolUpdateState({
-                    phase: data.phase || 'idle',
-                    tool: data.tool || null,
-                    activeCount: Number(data.activeCount) || 0,
-                    waitingCount: Number(data.waitingCount) || 0
-                });
-                break;
-            case 'tool_update_wait': {
-                const waitingItemState = downloadItemsState.get(itemId);
-                if (!waitingItemState) break;
-                if (data.waiting) {
-                    waitingItemState.waitingForToolUpdate = true;
-                    updateDownloadItemStatus(itemId, data.tool
-                        ? t('Waiting for the {tool} update, starts right after', { tool: data.tool })
-                        : t('Waiting for the tool update, starts right after'), source);
-                } else if (waitingItemState.waitingForToolUpdate) {
-                    waitingItemState.waitingForToolUpdate = false;
-                    updateDownloadItemStatus(itemId, t('Starting...'), source);
-                }
-                break;
-            }
             case 'tool_update_complete':
                 // Handle automatic tool update notifications (yt-dlp only for auto-updates)
                 if ((data.ytdlp && data.ytdlp.updated) || (data.ffmpeg && data.ffmpeg.updated)) {
@@ -3709,14 +3654,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const result = await window.updateTools();
 
-                if (result && result.deferred) {
-                    const count = result.waitingFor || 1;
-                    showUpdateStatus(result.tool
-                        ? t.plural(count, '{tool} update downloaded and verified. It installs after the running download finishes; new downloads wait for it.', '{tool} update downloaded and verified. It installs after the {count} running downloads finish; new downloads wait for it.', { tool: result.tool })
-                        : t.plural(count, 'Tool update downloaded and verified. It installs after the running download finishes; new downloads wait for it.', 'Tool update downloaded and verified. It installs after the {count} running downloads finish; new downloads wait for it.'), 'success');
-                    return;
-                }
-
                 if (result && result.error) {
                     showUpdateStatus(t('Error: {error}', { error: serverError(result) }), 'error');
                     updateToolsBtn.disabled = false;
@@ -4465,6 +4402,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const downloadedCount = document.getElementById('downloadedCount');
 
     // Update download stats widget
+    // The counter labels ("Queued", "Downloading", "Downloaded") take icons
+    // and numbers only when they do not fit next to the other header controls.
+    // Label length differs by language, so this is measured, not a breakpoint.
+    const headerStats = document.querySelector('.header .download-stats');
+    const headerButtons = document.querySelector('.header .header-buttons');
+    function fitHeaderStats() {
+        if (!headerStats) return;
+        headerStats.classList.remove('is-compact');
+        const crowded = headerStats.scrollWidth > headerStats.clientWidth + 1 ||
+            (headerButtons && headerButtons.scrollWidth > headerButtons.clientWidth + 1);
+        headerStats.classList.toggle('is-compact', crowded);
+    }
+    if (headerStats && typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => fitHeaderStats()).observe(document.querySelector('.header') || headerStats);
+    }
+    window.addEventListener('resize', fitHeaderStats);
+    document.fonts?.ready?.then(fitHeaderStats);
+    fitHeaderStats();
+
     function updateDownloadStats() {
         const queuedItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'queued').length;
         const downloadingItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'downloading').length;
@@ -4476,6 +4432,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (downloadedCount) downloadedCount.textContent = t.formatNumber(completedItems);
         [[queuedCount, queuedItems], [downloadingCount, downloadingItems], [downloadedCount, completedItems]]
             .forEach(([counter, value]) => counter?.closest('.stat-item')?.classList.toggle('is-active', value > 0));
+        fitHeaderStats();
 
         const totalCount = downloadItemsState.size;
         if (emptyDownloadState) {

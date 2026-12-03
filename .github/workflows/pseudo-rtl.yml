@@ -1,0 +1,49 @@
+name: Pseudo RTL
+
+# Opens the app in a made-up right-to-left language built from the English
+# strings and checks the main screens: nothing off screen, no sideways
+# scrolling, no control covered, no hard-coded (untranslated) text.
+# Screenshots are kept as an artifact either way.
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pseudo-rtl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the screens in pseudo right-to-left
+        # Uses the Google Chrome that ships on the runner.
+        env:
+          PW_CHANNEL: chrome
+        run: node scripts/pseudo-rtl-check.js pseudo-rtl-shots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pseudo-rtl-screenshots
+          path: pseudo-rtl-shots/
+          if-no-files-found: warn
+          retention-days: 14

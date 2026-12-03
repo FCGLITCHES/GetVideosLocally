@@ -28,7 +28,7 @@ const {
   uiException,
   classificationFields,
 } = require("./backend/utils/ui-message");
-const { createToolUpdateGate } = require("./backend/utils/tool-update-gate");
+const { createManagedTool } = require("./backend/services/tool-store");
 const {
   collectDiagnostics,
   inspectCookies,
@@ -68,13 +68,13 @@ const {
 } = require("./backend/services/site-request-guard");
 const { sendProblemReport } = require("./backend/services/problem-report");
 const {
-  installFfmpegFromZip,
+  installFfmpegRelease,
   loadFfmpegChecksumManifest,
+  readFfmpegVersion,
 } = require("./backend/services/ffmpeg-update-security");
 const {
-  prepareYtDlpUpdate,
-  resolveUpdatableBinary,
-  swapInStagedBinary,
+  readBinaryVersion,
+  updateYtDlpTool,
 } = require("./backend/services/ytdlp-updater");
 const {
   buildSubtitleArgs,
@@ -218,55 +218,96 @@ const env = loadEnv(process.env);
   await historyIndex._loadPromise;
 
   // Set up executables with unified env var reading (support legacy names for compatibility)
-  let ytdlpExecutable = process.env.YTDLP_PATH || process.env.YTDLPPATH;
-  let ffmpegExecutable = process.env.FFMPEG_PATH || process.env.FFMPEGPATH;
+  const exeName = (name) => (process.platform === "win32" ? `${name}.exe` : name);
+  // The tools bundled with the app (bin/ in development).
+  const bundledTool = (name) => path.join(__dirname, "bin", exeName(name));
+  const pickBundled = (fromEnv, name) => {
+    if (fromEnv) return fromEnv;
+    return fs.existsSync(bundledTool(name)) ? bundledTool(name) : null;
+  };
+  const bundledYtdlp = pickBundled(process.env.YTDLP_PATH || process.env.YTDLPPATH, "yt-dlp");
+  const bundledFfmpeg = pickBundled(process.env.FFMPEG_PATH || process.env.FFMPEGPATH, "ffmpeg");
   let nodeExecutable = process.env.NODE_BINARY;
-
-  // Fallback to local bin directory for dev mode. The bundled tools carry
-  // an .exe suffix on Windows only.
-  const bundledTool = (name) =>
-    path.join(__dirname, "bin", process.platform === "win32" ? `${name}.exe` : name);
-
-  if (!ytdlpExecutable && fs.existsSync(bundledTool("yt-dlp"))) {
-    ytdlpExecutable = bundledTool("yt-dlp");
-  } else if (!ytdlpExecutable) {
-    ytdlpExecutable = "yt-dlp";
-  }
-
-  // yt-dlp updates itself, which needs a writable folder. Inside an AppImage
-  // or a system-wide install it runs from a copy in the user's data folder.
-  ytdlpExecutable = await resolveUpdatableBinary({
-    bundledPath: ytdlpExecutable,
-    writableDir: path.join(writableDataRoot, "bin"),
-    logger,
-  });
-
-  if (!ffmpegExecutable && fs.existsSync(bundledTool("ffmpeg"))) {
-    ffmpegExecutable = bundledTool("ffmpeg");
-  } else if (!ffmpegExecutable) {
-    ffmpegExecutable = "ffmpeg";
-  }
-
   if (!nodeExecutable && fs.existsSync(bundledTool("node"))) {
     nodeExecutable = bundledTool("node");
   }
 
-  let ffprobeExecutable = "ffprobe";
-  if (ffmpegExecutable && fs.existsSync(ffmpegExecutable)) {
-    const ffmpegDirectory = path.dirname(ffmpegExecutable);
-    const ffprobeCandidate =
-      process.platform === "win32"
-        ? path.join(ffmpegDirectory, "ffprobe.exe")
-        : path.join(ffmpegDirectory, "ffprobe");
-    if (fs.existsSync(ffprobeCandidate)) {
-      ffprobeExecutable = ffprobeCandidate;
-    }
-  }
+  // Updates go into versioned folders under the data folder (see
+  // backend/services/tool-store.js); the bundled copies are never changed.
+  // A tool on the system PATH is left to the package manager.
+  const toolsRoot = path.join(writableDataRoot, "tools");
+  const isUpdatableFile = (filePath) => Boolean(filePath) && path.isAbsolute(filePath) && fs.existsSync(filePath);
+  const ytdlpTool = await createManagedTool({
+    name: "yt-dlp",
+    mainFile: exeName("yt-dlp"),
+    rootDir: toolsRoot,
+    bundledPath: bundledYtdlp || "yt-dlp",
+    // Copy kept up to date by earlier versions of the app (AppImage and
+    // system-wide installs).
+    extraPaths: [path.join(writableDataRoot, "bin", exeName("yt-dlp"))],
+    updatable: isUpdatableFile(bundledYtdlp),
+    versionOf: readBinaryVersion,
+    logger,
+  });
+  const ffmpegTool = await createManagedTool({
+    name: "ffmpeg",
+    mainFile: exeName("ffmpeg"),
+    rootDir: toolsRoot,
+    bundledPath: bundledFfmpeg || "ffmpeg",
+    // The in-app FFmpeg update installs the Windows build. On Linux and
+    // macOS, FFmpeg ships with the app and changes when the app updates.
+    updatable: process.platform === "win32" && isUpdatableFile(bundledFfmpeg),
+    versionOf: readFfmpegVersion,
+    logger,
+  });
+  await Promise.all([ytdlpTool.init(), ffmpegTool.init()]);
 
-  global.ytdlpExecutable = ytdlpExecutable;
-  global.ffmpegExecutable = ffmpegExecutable;
-  global.ffprobeExecutable = ffprobeExecutable;
+  // ffprobe always comes from the same folder as the FFmpeg it belongs to.
+  const ffprobeFor = (ffmpegPath) => {
+    if (!ffmpegPath || !path.isAbsolute(ffmpegPath)) return "ffprobe";
+    const candidate = path.join(path.dirname(ffmpegPath), exeName("ffprobe"));
+    return fs.existsSync(candidate) ? candidate : "ffprobe";
+  };
+
+  // The versions new processes start with. Running processes keep theirs.
+  let ytdlpExecutable = ytdlpTool.get().path;
+  let ffmpegExecutable = ffmpegTool.get().path;
+  let ffprobeExecutable = ffprobeFor(ffmpegExecutable);
+  function refreshToolPaths() {
+    ytdlpExecutable = ytdlpTool.get().path;
+    ffmpegExecutable = ffmpegTool.get().path;
+    ffprobeExecutable = ffprobeFor(ffmpegExecutable);
+    global.ytdlpExecutable = ytdlpExecutable;
+    global.ffmpegExecutable = ffmpegExecutable;
+    global.ffprobeExecutable = ffprobeExecutable;
+  }
+  refreshToolPaths();
   global.nodeExecutable = nodeExecutable;
+
+  // Every process the app starts takes the current yt-dlp and FFmpeg for its
+  // whole life: their folders stay on disk until it exits, even if an update
+  // makes a newer version current meanwhile. yt-dlp needs both, because it
+  // runs FFmpeg itself for merging.
+  function leaseTools() {
+    const ytdlp = ytdlpTool.lease();
+    const ffmpeg = ffmpegTool.lease();
+    let released = false;
+    return {
+      ytdlp: ytdlp.path,
+      ffmpeg: ffmpeg.path,
+      ffprobe: ffprobeFor(ffmpeg.path),
+      release() {
+        if (released) return;
+        released = true;
+        ytdlp.release();
+        ffmpeg.release();
+      },
+    };
+  }
+  function releaseOnExit(child, release) {
+    child.once("close", release);
+    child.once("error", release);
+  }
 
   logger.info("[server.js] Effective ytdlpExecutable: ", ytdlpExecutable);
   logger.info("[server.js] Effective ffmpegExecutable: ", ffmpegExecutable);
@@ -277,19 +318,14 @@ const env = loadEnv(process.env);
   );
 
   // ==================== AUTO-UPDATE SYSTEM ====================
-  // Tool binaries must never be replaced while a yt-dlp/ffmpeg process is
-  // using them. New releases are downloaded and verified while downloads keep
-  // running; only the final file swap waits on the gate. Once a swap is
-  // queued, running processes finish and new ones wait until it is done.
-  const toolUpdateGate = createToolUpdateGate();
+  // A tool update never touches a binary that is running: the new version
+  // goes into its own folder and becomes current for processes started after
+  // it, so downloads never wait for an update and updates never wait for
+  // downloads.
   let toolUpdateRun = null;
   let toolUpdateRunForced = false;
 
-  function checkAndUpdateTools(
-    forceCheck = false,
-    notifyClients = false,
-    { returnWhenDeferred = false } = {},
-  ) {
+  function checkAndUpdateTools(forceCheck = false, notifyClients = false) {
     // Callers share one run. A forced check that arrives during a routine one
     // would only get its "checked recently" result, so it runs right after.
     if (!toolUpdateRun || (forceCheck && !toolUpdateRunForced)) {
@@ -305,45 +341,7 @@ const env = loadEnv(process.env);
       toolUpdateRun = next;
       toolUpdateRunForced = forceCheck;
     }
-    const run = toolUpdateRun;
-    if (!returnWhenDeferred) return run;
-
-    // Manual updates answer right away when the swap has to wait for
-    // downloads; the outcome then arrives as tool_update_complete.
-    return new Promise((resolve, reject) => {
-      const check = (state) => {
-        if (state.phase === "waiting" && state.activeCount > 0) {
-          stop();
-          resolve({
-            deferred: true,
-            tool: state.tool,
-            waitingFor: state.activeCount,
-          });
-        }
-      };
-      const stop = toolUpdateGate.onChange(check);
-      check(toolUpdateGate.getState());
-      run.then(
-        (result) => {
-          stop();
-          resolve(result);
-        },
-        (error) => {
-          stop();
-          reject(error);
-        },
-      );
-    });
-  }
-
-  function installWhenIdle(label, install) {
-    const running = toolUpdateGate.activeCount;
-    if (running > 0) {
-      logger.info(
-        `⏸️ ${label} update is ready; installing after ${running} running yt-dlp/ffmpeg process(es) finish. New downloads wait until then.`,
-      );
-    }
-    return toolUpdateGate.runWhenIdle(install, { label });
+    return toolUpdateRun;
   }
 
   async function runToolUpdates(forceCheck, notifyClients) {
@@ -404,7 +402,7 @@ const env = loadEnv(process.env);
         }
       }
 
-      if (!path.isAbsolute(ytdlpExecutable) || !fs.existsSync(ytdlpExecutable)) {
+      if (!ytdlpTool.canUpdate) {
         return {
           updated: false,
           currentVersion,
@@ -412,15 +410,11 @@ const env = loadEnv(process.env);
         };
       }
 
-      const prepared = await prepareYtDlpUpdate({
-        executable: ytdlpExecutable,
-        currentVersion,
-        logger,
-      });
+      const result = await updateYtDlpTool({ tool: ytdlpTool, logger });
       setLastUpdateCheck("ytdlp");
 
-      if (prepared.upToDate) {
-        logger.info(`ℹ️ yt-dlp is up to date (${prepared.version})`);
+      if (result.upToDate) {
+        logger.info(`ℹ️ yt-dlp is up to date (${result.version})`);
         return {
           updated: false,
           currentVersion,
@@ -428,24 +422,14 @@ const env = loadEnv(process.env);
         };
       }
 
+      refreshToolPaths();
       logger.info(
-        `✅ yt-dlp ${prepared.version} downloaded and verified (sha256 ${prepared.sha256})`,
+        `✅ yt-dlp ${result.version} verified (sha256 ${result.sha256}) and current: ${currentVersion} → ${result.version}. Running downloads keep the version they started with.`,
       );
-      const newVersion = await installWhenIdle("yt-dlp", () =>
-        swapInStagedBinary({
-          executable: ytdlpExecutable,
-          stagedPath: prepared.stagedPath,
-          expectedVersion: prepared.version,
-        }),
-      );
-      logger.info(
-        `✅ yt-dlp updated successfully! ${currentVersion} → ${newVersion}`,
-      );
-      global.ytdlpExecutable = ytdlpExecutable;
       return {
         updated: true,
         oldVersion: currentVersion,
-        newVersion: `yt-dlp ${newVersion}`,
+        newVersion: `yt-dlp ${result.version}`,
       };
     } catch (error) {
       logger.error("❌ Error updating yt-dlp:", error.message);
@@ -482,7 +466,7 @@ const env = loadEnv(process.env);
 
       // The in-app FFmpeg update installs the Windows build. On Linux and
       // macOS, FFmpeg ships with the app and changes when the app updates.
-      if (process.platform !== "win32") {
+      if (!ffmpegTool.canUpdate) {
         return {
           updated: false,
           currentVersion,
@@ -531,6 +515,7 @@ const env = loadEnv(process.env);
         );
 
         if (downloadResult.success) {
+          refreshToolPaths();
           const newVersion = await getToolVersion(ffmpegExecutable);
           logger.info(
             `✅ FFmpeg updated successfully! ${currentVersion} → ${newVersion}`,
@@ -725,14 +710,13 @@ const env = loadEnv(process.env);
   }
 
   async function downloadAndInstallFFmpeg(downloadUrl, version) {
-    return await installFfmpegFromZip({
+    return await installFfmpegRelease({
+      tool: ffmpegTool,
       downloadUrl,
       version,
       manifest: ffmpegChecksums,
-      binDir: path.dirname(ffmpegExecutable),
       testFFmpegWorking,
       logger,
-      runExclusive: (swap) => installWhenIdle("FFmpeg", swap),
     });
   }
 
@@ -777,11 +761,11 @@ const env = loadEnv(process.env);
     }
   }
 
-  async function testFFmpegWorking() {
+  async function testFFmpegWorking(executable = ffmpegExecutable) {
     try {
       return await new Promise((resolve) => {
         const testProc = spawn(
-          ffmpegExecutable,
+          executable,
           [
             "-f",
             "lavfi",
@@ -859,12 +843,6 @@ const env = loadEnv(process.env);
     urlParser: url,
     state: downloadState,
     logger: logger,
-    onConnect: (clientId) => {
-      const state = toolUpdateGate.getState();
-      if (state.phase !== "idle") {
-        wsHub.sendMessageToClient(clientId, toolUpdateStateMessage(state));
-      }
-    },
     onMessage: async (clientId, messageData) => {
       const { type, itemId } = messageData;
 
@@ -899,17 +877,6 @@ const env = loadEnv(process.env);
 
   sendMessageToClient = wsHub.sendMessageToClient;
 
-  // Tell every window when a tool update is waiting for downloads or
-  // installing, so queued downloads can say why they have not started.
-  function toolUpdateStateMessage(state = toolUpdateGate.getState()) {
-    return { type: "tool_update_state", ...state };
-  }
-  let lastToolUpdateBroadcast = "idle";
-  toolUpdateGate.onChange((state) => {
-    if (state.phase === "idle" && lastToolUpdateBroadcast === "idle") return;
-    lastToolUpdateBroadcast = state.phase;
-    wsHub.broadcast(toolUpdateStateMessage(state));
-  });
 
   function applyQueueProfile(profileName) {
     const normalizedProfile = String(profileName || "balanced").toLowerCase();
@@ -1265,11 +1232,10 @@ const env = loadEnv(process.env);
       return null;
     }
 
-    // FFmpeg updates replace ffprobe.exe too, so probes share the update gate.
-    const releaseToolSlot = await toolUpdateGate.acquire();
+    const tools = leaseTools();
     return new Promise((resolve) => {
       const ffprobeProc = spawn(
-        ffprobeExecutable,
+        tools.ffprobe,
         [
           "-v",
           "error",
@@ -1284,7 +1250,7 @@ const env = loadEnv(process.env);
           windowsHide: true,
         },
       );
-      toolUpdateGate.releaseOnExit(ffprobeProc, releaseToolSlot);
+      releaseOnExit(ffprobeProc, tools.release);
 
       let stdout = "";
       let stderr = "";
@@ -2684,10 +2650,7 @@ const env = loadEnv(process.env);
     if (getCachedVideoInfo(videoUrl)) {
       return metadataService.getVideoInfo(clientId, videoUrl, itemId);
     }
-    // The lookup, or the preview lookup it joins, can be held by an update.
-    return whileToolUpdateHolds(clientId, itemId, activeProcesses.get(itemId)?.source, () =>
-      metadataService.getVideoInfo(clientId, videoUrl, itemId),
-    );
+    return metadataService.getVideoInfo(clientId, videoUrl, itemId);
   }
 
   function getCachedVideoInfo(videoUrl) {
@@ -4243,11 +4206,11 @@ const env = loadEnv(process.env);
       );
     }
 
-    const releaseToolSlot = await acquireToolSlotFor(
-      clientId,
-      itemId,
-      itemProcInfoRef?.source || activeProcesses.get(itemId)?.source,
-    );
+    // This run keeps these yt-dlp and FFmpeg versions until it exits.
+    const tools = leaseTools();
+    const releaseToolSlot = tools.release;
+    const ffmpegFlag = finalArgs.indexOf("--ffmpeg-location");
+    if (ffmpegFlag !== -1) finalArgs[ffmpegFlag + 1] = tools.ffmpeg;
 
     return new Promise((resolve, reject) => {
       const currentProcInfo = itemProcInfoRef || activeProcesses.get(itemId);
@@ -4299,13 +4262,13 @@ const env = loadEnv(process.env);
       }
 
       logger.info(`[${itemId}] 🚀 Starting yt-dlp...`);
-      const ytdlpProc = spawn(ytdlpExecutable, finalArgs, {
+      const ytdlpProc = spawn(tools.ytdlp, finalArgs, {
         detached: os.platform() !== "win32",
         stdio: ["ignore", "pipe", "pipe"],
         windowsHide: true,
         env: { ...process.env, PYTHONIOENCODING: "utf-8", LANG: "en_US.UTF-8" },
       });
-      toolUpdateGate.releaseOnExit(ytdlpProc, releaseToolSlot);
+      releaseOnExit(ytdlpProc, releaseToolSlot);
 
       if (currentProcInfo) currentProcInfo.ytdlpProc = ytdlpProc;
       else if (itemProcInfoRef && typeof itemProcInfoRef === "object")
@@ -4611,14 +4574,14 @@ const env = loadEnv(process.env);
 
       ytdlpProc.on("error", (error) => {
         logger.error(
-          `[${itemId}] yt-dlp spawn error using ${ytdlpExecutable}: ${error.message}`,
+          `[${itemId}] yt-dlp spawn error using ${tools.ytdlp}: ${error.message}`,
         );
         if (currentProcInfo) currentProcInfo.ytdlpProc = null;
         if (!itemProcInfoRef) activeProcesses.delete(itemId);
         reject(
           createClassifiedError({
             code: "TOOLING",
-            message: `yt-dlp process failed to start (${ytdlpExecutable}): ${error.message}`,
+            message: `yt-dlp process failed to start (${tools.ytdlp}): ${error.message}`,
             siteKey,
           }),
         );
@@ -4845,49 +4808,15 @@ const env = loadEnv(process.env);
     });
   }
 
-  // Runs work for a download, telling its window while a pending tool
-  // update holds that work back.
-  async function whileToolUpdateHolds(clientId, itemId, source, work) {
-    const state = toolUpdateGate.getState();
-    const held = state.phase !== "idle" && clientId && itemId;
-    if (held) {
-      sendMessageToClient(clientId, {
-        type: "tool_update_wait",
-        itemId,
-        source,
-        tool: state.tool,
-        waiting: true,
-      });
-    }
-    try {
-      return await work();
-    } finally {
-      if (held) {
-        sendMessageToClient(clientId, {
-          type: "tool_update_wait",
-          itemId,
-          source,
-          waiting: false,
-        });
-      }
-    }
-  }
-
-  function acquireToolSlotFor(clientId, itemId, source) {
-    return whileToolUpdateHolds(clientId, itemId, source, () => toolUpdateGate.acquire());
-  }
-
   async function runFFmpegCommand(
     clientId,
     ffmpegArgs,
     itemId,
     itemProcInfoRef,
   ) {
-    const releaseToolSlot = await acquireToolSlotFor(
-      clientId,
-      itemId,
-      itemProcInfoRef?.source,
-    );
+    // This conversion keeps this FFmpeg version until it exits.
+    const tools = leaseTools();
+    const releaseToolSlot = tools.release;
 
     return new Promise((resolve, reject) => {
       const currentProcInfo = itemProcInfoRef || activeProcesses.get(itemId);
@@ -4905,11 +4834,11 @@ const env = loadEnv(process.env);
         message: tr("Starting conversion..."),
         itemId,
       });
-      const ffmpegProc = spawn(ffmpegExecutable, ffmpegArgs, {
+      const ffmpegProc = spawn(tools.ffmpeg, ffmpegArgs, {
         stdio: ["ignore", "pipe", "pipe"],
         windowsHide: true,
       });
-      toolUpdateGate.releaseOnExit(ffmpegProc, releaseToolSlot);
+      releaseOnExit(ffmpegProc, releaseToolSlot);
 
       if (currentProcInfo) currentProcInfo.ffmpegProc = ffmpegProc;
       else if (itemProcInfoRef && typeof itemProcInfoRef === "object")
@@ -4923,13 +4852,13 @@ const env = loadEnv(process.env);
 
       ffmpegProc.on("error", (error) => {
         logger.error(
-          `[${itemId}] ffmpeg spawn error using ${ffmpegExecutable}: ${error.message}`,
+          `[${itemId}] ffmpeg spawn error using ${tools.ffmpeg}: ${error.message}`,
         );
         if (currentProcInfo) currentProcInfo.ffmpegProc = null;
         if (!itemProcInfoRef) activeProcesses.delete(itemId);
         reject(
           new Error(
-            `ffmpeg process failed to start (${ffmpegExecutable}): ${error.message}`,
+            `ffmpeg process failed to start (${tools.ffmpeg}): ${error.message}`,
           ),
         );
       });
@@ -4971,9 +4900,15 @@ const env = loadEnv(process.env);
       cookiesPath: getCookiesFilePath(env.USER_DATA_PATH || fallbackUserDataRoot),
     },
     executables: {
-      ytdlp: ytdlpExecutable,
-      ffmpeg: ffmpegExecutable,
-      ffprobe: ffprobeExecutable,
+      get ytdlp() {
+        return ytdlpExecutable;
+      },
+      get ffmpeg() {
+        return ffmpegExecutable;
+      },
+      get ffprobe() {
+        return ffprobeExecutable;
+      },
       node: nodeExecutable,
     },
     getToolVersion,
@@ -4986,7 +4921,18 @@ const env = loadEnv(process.env);
       scheduledDownloads,
       failedDownloads,
     },
-    toolUpdateGate,
+    toolVersions: () =>
+      [ytdlpTool, ffmpegTool].map((tool) => {
+        const active = tool.get();
+        const folder = active.folder;
+        return {
+          name: tool.name,
+          version: active.version,
+          source: active.source,
+          path: active.path,
+          runningProcesses: folder && tool.store ? tool.store.leaseCount(folder) : null,
+        };
+      }),
     isAutoUpdateEnabled: () =>
       clientAutoUpdateSettings.size ? wsHub.hasAnyClientAutoUpdateEnabled() : null,
   };
@@ -4998,8 +4944,7 @@ const env = loadEnv(process.env);
     getToolVersion,
     getLastUpdateCheck,
     setLastUpdateCheck,
-    ytdlpExecutable,
-    ffmpegExecutable,
+    getExecutables: () => ({ ytdlp: ytdlpExecutable, ffmpeg: ffmpegExecutable }),
     getVideoInfo,
     historyIndex,
     getRecoverableDownloads,

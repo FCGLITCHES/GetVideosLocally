@@ -8,8 +8,10 @@ const AdmZip = require("adm-zip");
 const {
   computeSha256,
   downloadFile,
-  installFfmpegFromZip,
+  installFfmpegRelease,
+  parseFfmpegVersion,
 } = require("../backend/services/ffmpeg-update-security");
+const { createManagedTool } = require("../backend/services/tool-store");
 
 test("FFmpeg download rejects insecure URLs and destination stream errors", async () => {
   const root = makeTempDir("gvl-ffmpeg-stream-");
@@ -58,12 +60,6 @@ function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 }
 
-function writeExistingBinaries(binDir) {
-  fs.mkdirSync(binDir, { recursive: true });
-  fs.writeFileSync(path.join(binDir, "ffmpeg.exe"), "old-ffmpeg");
-  fs.writeFileSync(path.join(binDir, "ffprobe.exe"), "old-ffprobe");
-}
-
 function createFfmpegZip(zipPath, contentPrefix = "new") {
   const zip = new AdmZip();
   zip.addFile(
@@ -85,317 +81,148 @@ function silentLogger() {
   return { info() {}, warn() {}, error() {} };
 }
 
-test("a locked second binary rolls back the already-installed first binary", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-second-lock-");
-  const originalRename = fs.renameSync;
-  try {
-    const source = path.join(tmpDir, "source.zip"); const binDir = path.join(tmpDir, "bin");
-    createFfmpegZip(source); writeExistingBinaries(binDir);
-    const checksum = await computeSha256(source);
-    fs.renameSync = (from, to) => {
-      if (from.endsWith("ffprobe.exe") && to.endsWith(".bak")) throw Object.assign(new Error("locked"), { code: "EBUSY" });
-      return originalRename(from, to);
-    };
-    const result = await installFfmpegFromZip({ version: "9.9", manifest: { "9.9": checksum }, binDir,
-      testFFmpegWorking: async () => true, tmpDir: path.join(tmpDir, "install"), logger: silentLogger(),
-      downloader: async (_, dest) => fs.copyFileSync(source, dest) });
-    assert.equal(result.success, false);
-    assert.equal(fs.readFileSync(path.join(binDir, "ffmpeg.exe"), "utf8"), "old-ffmpeg");
-    assert.equal(fs.readFileSync(path.join(binDir, "ffprobe.exe"), "utf8"), "old-ffprobe");
-  } finally { fs.renameSync = originalRename; fs.rmSync(tmpDir, { recursive: true, force: true }); }
+// The bundled FFmpeg plus an empty tool store, as on a fresh install.
+async function ffmpegFixture(t) {
+  const root = makeTempDir("gvl-ffmpeg-store-");
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const bundled = path.join(root, "bin", "ffmpeg.exe");
+  fs.mkdirSync(path.dirname(bundled), { recursive: true });
+  fs.writeFileSync(bundled, "old-ffmpeg");
+  fs.writeFileSync(path.join(root, "bin", "ffprobe.exe"), "old-ffprobe");
+  const tool = await createManagedTool({
+    name: "ffmpeg",
+    mainFile: "ffmpeg.exe",
+    rootDir: path.join(root, "tools"),
+    bundledPath: bundled,
+    versionOf: async () => "8.1",
+    logger: silentLogger(),
+  });
+  await tool.init();
+  const zipPath = path.join(root, "release.zip");
+  createFfmpegZip(zipPath);
+  const fromZip = async (url, destination) => fs.copyFileSync(zipPath, destination);
+  return { root, bundled, tool, zipPath, fromZip, storeDir: path.join(root, "tools", "ffmpeg") };
+}
+
+test("a trusted release installs ffmpeg and ffprobe into their own folder", async (t) => {
+  const { bundled, tool, zipPath, fromZip, storeDir } = await ffmpegFixture(t);
+  const running = tool.lease(); // a conversion already running on the bundled FFmpeg
+  const tested = [];
+  const result = await installFfmpegRelease({
+    tool,
+    downloadUrl: "https://example.test/ffmpeg.zip",
+    version: "9.9",
+    manifest: { "9.9": await computeSha256(zipPath) },
+    testFFmpegWorking: async (ffmpegPath) => {
+      tested.push(ffmpegPath);
+      return true;
+    },
+    downloader: fromZip,
+    logger: silentLogger(),
+  });
+  assert.equal(result.success, true, result.error);
+  const folder = path.join(storeDir, "9.9");
+  assert.deepEqual(fs.readdirSync(folder).sort(), ["ffmpeg.exe", "ffprobe.exe"], "no archive or ffplay left behind");
+  assert.equal(fs.readFileSync(path.join(folder, "ffmpeg.exe"), "utf8"), "new-ffmpeg");
+  assert.deepEqual(tested, [path.join(folder, "ffmpeg.exe")], "the new FFmpeg is test-run where it will live");
+  assert.equal(fs.readFileSync(bundled, "utf8"), "old-ffmpeg");
+  assert.equal(running.path, bundled);
+  assert.equal(tool.get().path, path.join(folder, "ffmpeg.exe"));
+  running.release();
 });
 
-test("incomplete trusted archives leave both installed binaries untouched", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-incomplete-");
-  try {
-    const source = path.join(tmpDir, "source.zip"); const binDir = path.join(tmpDir, "bin");
-    const zip = new AdmZip(); zip.addFile("ffmpeg/bin/ffmpeg.exe", Buffer.from("new")); zip.writeZip(source);
-    writeExistingBinaries(binDir); const checksum = await computeSha256(source);
-    const result = await installFfmpegFromZip({ version: "9.9", manifest: { "9.9": checksum }, binDir,
-      testFFmpegWorking: async () => true, tmpDir: path.join(tmpDir, "install"), logger: silentLogger(),
-      downloader: async (_, dest) => fs.copyFileSync(source, dest) });
-    assert.equal(result.success, false); assert.match(result.error, /both FFmpeg and FFprobe/);
-    assert.equal(fs.readFileSync(path.join(binDir, "ffmpeg.exe"), "utf8"), "old-ffmpeg");
-  } finally { fs.rmSync(tmpDir, { recursive: true, force: true }); }
+test("a mismatched archive hash changes nothing", async (t) => {
+  const { bundled, tool, fromZip, storeDir } = await ffmpegFixture(t);
+  const result = await installFfmpegRelease({
+    tool,
+    downloadUrl: "https://example.test/ffmpeg.zip",
+    version: "9.9",
+    manifest: { "9.9": "0".repeat(64) },
+    testFFmpegWorking: async () => assert.fail("an unverified build is never run"),
+    downloader: fromZip,
+    logger: silentLogger(),
+  });
+  assert.equal(result.success, false);
+  assert.equal(result.error, "Checksum verification failed");
+  assert.equal(result.expectedChecksum, "0".repeat(64));
+  assert.equal(tool.get().path, bundled);
+  assert.deepEqual(fs.readdirSync(storeDir), []);
 });
 
-test("matching SHA256 installs staged binaries and removes backups", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-pass-");
-  try {
-    const sourceZip = path.join(tmpDir, "source.zip");
-    const installTmp = path.join(tmpDir, "install");
-    const binDir = path.join(tmpDir, "bin");
-    createFfmpegZip(sourceZip);
-    writeExistingBinaries(binDir);
-
-    const checksum = await computeSha256(sourceZip);
-    const result = await installFfmpegFromZip({
-      downloadUrl: "https://example.test/ffmpeg.zip",
-      version: "9.9",
-      manifest: { 9.9: checksum },
-      binDir,
-      testFFmpegWorking: async () => true,
-      tmpDir: installTmp,
-      logger: silentLogger(),
-      downloader: async (_, destinationPath) =>
-        fs.copyFileSync(sourceZip, destinationPath),
-    });
-
-    assert.equal(result.success, true);
-    assert.equal(
-      fs.readFileSync(path.join(binDir, "ffmpeg.exe"), "utf8"),
-      "new-ffmpeg",
-    );
-    assert.equal(fs.existsSync(path.join(binDir, "ffmpeg.exe.bak")), false);
-    assert.equal(fs.existsSync(installTmp), false);
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
+test("a version missing from the trust manifest is not downloaded", async (t) => {
+  const { tool } = await ffmpegFixture(t);
+  const result = await installFfmpegRelease({
+    tool,
+    downloadUrl: "https://example.test/ffmpeg.zip",
+    version: "9.9",
+    manifest: {},
+    testFFmpegWorking: async () => true,
+    downloader: async () => assert.fail("nothing should download"),
+    logger: silentLogger(),
+  });
+  assert.equal(result.success, false);
+  assert.equal(result.skippedBeforeDownload, true);
 });
 
-test("default staging lives inside binDir so swaps never cross drives", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-stage-");
-  try {
-    const sourceZip = path.join(tmpDir, "source.zip");
-    const binDir = path.join(tmpDir, "bin");
-    createFfmpegZip(sourceZip);
-    writeExistingBinaries(binDir);
-    const checksum = await computeSha256(sourceZip);
-    let downloadedTo = null;
-    const result = await installFfmpegFromZip({
-      downloadUrl: "https://example.test/ffmpeg.zip",
-      version: "9.9",
-      manifest: { 9.9: checksum },
-      binDir,
-      testFFmpegWorking: async () => true,
-      logger: silentLogger(),
-      downloader: async (_, destinationPath) => {
-        downloadedTo = destinationPath;
-        fs.copyFileSync(sourceZip, destinationPath);
-      },
-    });
-
-    assert.equal(result.success, true);
-    assert.equal(path.dirname(path.dirname(downloadedTo)), binDir);
-    assert.deepEqual(fs.readdirSync(binDir).sort(), ["ffmpeg.exe", "ffprobe.exe"]);
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
+test("an archive without ffprobe is refused", async (t) => {
+  const { bundled, tool, root, storeDir } = await ffmpegFixture(t);
+  const partial = path.join(root, "partial.zip");
+  const zip = new AdmZip();
+  zip.addFile("ffmpeg-9.9/bin/ffmpeg.exe", Buffer.from("new-ffmpeg"));
+  zip.writeZip(partial);
+  const result = await installFfmpegRelease({
+    tool,
+    downloadUrl: "https://example.test/ffmpeg.zip",
+    version: "9.9",
+    manifest: { "9.9": await computeSha256(partial) },
+    testFFmpegWorking: async () => true,
+    downloader: async (url, destination) => fs.copyFileSync(partial, destination),
+    logger: silentLogger(),
+  });
+  assert.equal(result.success, false);
+  assert.match(result.error, /both FFmpeg and FFprobe/);
+  assert.equal(tool.get().path, bundled);
+  assert.deepEqual(fs.readdirSync(storeDir), []);
 });
 
-test("mismatched SHA256 rejects and leaves current binaries untouched", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-mismatch-");
-  try {
-    const sourceZip = path.join(tmpDir, "source.zip");
-    const binDir = path.join(tmpDir, "bin");
-    createFfmpegZip(sourceZip);
-    writeExistingBinaries(binDir);
-
-    const result = await installFfmpegFromZip({
-      downloadUrl: "https://example.test/ffmpeg.zip",
-      version: "9.9",
-      manifest: { 9.9: "0".repeat(64) },
-      binDir,
-      testFFmpegWorking: async () => true,
-      tmpDir: path.join(tmpDir, "install"),
-      logger: silentLogger(),
-      downloader: async (_, destinationPath) =>
-        fs.copyFileSync(sourceZip, destinationPath),
-    });
-
-    assert.equal(result.success, false);
-    assert.match(result.error, /Checksum verification failed/);
-    assert.equal(
-      fs.readFileSync(path.join(binDir, "ffmpeg.exe"), "utf8"),
-      "old-ffmpeg",
-    );
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
+test("an FFmpeg that fails its test run never becomes current", async (t) => {
+  const { bundled, tool, zipPath, fromZip, storeDir } = await ffmpegFixture(t);
+  const result = await installFfmpegRelease({
+    tool,
+    downloadUrl: "https://example.test/ffmpeg.zip",
+    version: "9.9",
+    manifest: { "9.9": await computeSha256(zipPath) },
+    testFFmpegWorking: async () => false,
+    downloader: fromZip,
+    logger: silentLogger(),
+  });
+  assert.equal(result.success, false);
+  assert.match(result.error, /did not run/);
+  assert.equal(tool.get().path, bundled);
+  assert.deepEqual(fs.readdirSync(storeDir), []);
 });
 
-test("version not in manifest aborts before download attempt", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-untrusted-");
-  try {
-    const binDir = path.join(tmpDir, "bin");
-    writeExistingBinaries(binDir);
-    let downloadAttempted = false;
-
-    const result = await installFfmpegFromZip({
-      downloadUrl: "https://example.test/ffmpeg.zip",
-      version: "10.0",
-      manifest: { 9.9: "1".repeat(64) },
-      binDir,
-      testFFmpegWorking: async () => true,
-      tmpDir: path.join(tmpDir, "install"),
-      logger: silentLogger(),
-      downloader: async () => {
-        downloadAttempted = true;
-      },
-    });
-
-    assert.equal(result.success, false);
-    assert.equal(result.skippedBeforeDownload, true);
-    assert.equal(downloadAttempted, false);
-    assert.equal(
-      fs.readFileSync(path.join(binDir, "ffmpeg.exe"), "utf8"),
-      "old-ffmpeg",
-    );
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
+test("a failed download leaves the current FFmpeg in use", async (t) => {
+  const { bundled, tool, zipPath, storeDir } = await ffmpegFixture(t);
+  const result = await installFfmpegRelease({
+    tool,
+    downloadUrl: "https://example.test/ffmpeg.zip",
+    version: "9.9",
+    manifest: { "9.9": await computeSha256(zipPath) },
+    testFFmpegWorking: async () => true,
+    downloader: async () => {
+      throw new Error("network down");
+    },
+    logger: silentLogger(),
+  });
+  assert.equal(result.success, false);
+  assert.match(result.error, /network down/);
+  assert.equal(tool.get().path, bundled);
+  assert.deepEqual(fs.readdirSync(storeDir), []);
 });
 
-test("download failure leaves current ffmpeg untouched", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-download-fail-");
-  try {
-    const binDir = path.join(tmpDir, "bin");
-    writeExistingBinaries(binDir);
-
-    const result = await installFfmpegFromZip({
-      downloadUrl: "https://example.test/ffmpeg.zip",
-      version: "9.9",
-      manifest: { 9.9: "1".repeat(64) },
-      binDir,
-      testFFmpegWorking: async () => true,
-      tmpDir: path.join(tmpDir, "install"),
-      logger: silentLogger(),
-      downloader: async () => {
-        throw new Error("network unavailable");
-      },
-    });
-
-    assert.equal(result.success, false);
-    assert.match(result.error, /network unavailable/);
-    assert.equal(
-      fs.readFileSync(path.join(binDir, "ffmpeg.exe"), "utf8"),
-      "old-ffmpeg",
-    );
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
-});
-
-test("locked existing binary aborts cleanly and keeps current binary", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-locked-");
-  const originalRenameSync = fs.renameSync;
-  try {
-    const sourceZip = path.join(tmpDir, "source.zip");
-    const binDir = path.join(tmpDir, "bin");
-    createFfmpegZip(sourceZip);
-    writeExistingBinaries(binDir);
-    const checksum = await computeSha256(sourceZip);
-
-    fs.renameSync = (from, to) => {
-      if (from.endsWith("ffmpeg.exe") && to.endsWith("ffmpeg.exe.bak")) {
-        const error = new Error("file is locked");
-        error.code = "EBUSY";
-        throw error;
-      }
-      return originalRenameSync(from, to);
-    };
-
-    const result = await installFfmpegFromZip({
-      downloadUrl: "https://example.test/ffmpeg.zip",
-      version: "9.9",
-      manifest: { 9.9: checksum },
-      binDir,
-      testFFmpegWorking: async () => true,
-      tmpDir: path.join(tmpDir, "install"),
-      logger: silentLogger(),
-      downloader: async (_, destinationPath) =>
-        fs.copyFileSync(sourceZip, destinationPath),
-    });
-
-    assert.equal(result.success, false);
-    assert.match(result.error, /ffmpeg\.exe is locked/);
-    assert.equal(
-      fs.readFileSync(path.join(binDir, "ffmpeg.exe"), "utf8"),
-      "old-ffmpeg",
-    );
-  } finally {
-    fs.renameSync = originalRenameSync;
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
-});
-
-test("working check failure rolls back installed binaries", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-rollback-");
-  try {
-    const sourceZip = path.join(tmpDir, "source.zip");
-    const binDir = path.join(tmpDir, "bin");
-    createFfmpegZip(sourceZip);
-    writeExistingBinaries(binDir);
-    const checksum = await computeSha256(sourceZip);
-
-    const result = await installFfmpegFromZip({
-      downloadUrl: "https://example.test/ffmpeg.zip",
-      version: "9.9",
-      manifest: { 9.9: checksum },
-      binDir,
-      testFFmpegWorking: async () => false,
-      tmpDir: path.join(tmpDir, "install"),
-      logger: silentLogger(),
-      downloader: async (_, destinationPath) =>
-        fs.copyFileSync(sourceZip, destinationPath),
-    });
-
-    assert.equal(result.success, false);
-    assert.match(result.error, /rolled back/);
-    assert.equal(
-      fs.readFileSync(path.join(binDir, "ffmpeg.exe"), "utf8"),
-      "old-ffmpeg",
-    );
-    assert.equal(
-      fs.readFileSync(path.join(binDir, "ffprobe.exe"), "utf8"),
-      "old-ffprobe",
-    );
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
-});
-
-test("mid-install move failure rolls back binaries already replaced", async () => {
-  const tmpDir = makeTempDir("gvl-ffmpeg-mid-fail-");
-  const originalRenameSync = fs.renameSync;
-  try {
-    const sourceZip = path.join(tmpDir, "source.zip");
-    const binDir = path.join(tmpDir, "bin");
-    createFfmpegZip(sourceZip);
-    writeExistingBinaries(binDir);
-    const checksum = await computeSha256(sourceZip);
-
-    fs.renameSync = (from, to) => {
-      if (from.endsWith("ffprobe.exe") && to.endsWith("ffprobe.exe")) {
-        throw new Error("simulated move failure");
-      }
-      return originalRenameSync(from, to);
-    };
-
-    const result = await installFfmpegFromZip({
-      downloadUrl: "https://example.test/ffmpeg.zip",
-      version: "9.9",
-      manifest: { 9.9: checksum },
-      binDir,
-      testFFmpegWorking: async () => true,
-      tmpDir: path.join(tmpDir, "install"),
-      logger: silentLogger(),
-      downloader: async (_, destinationPath) =>
-        fs.copyFileSync(sourceZip, destinationPath),
-    });
-
-    assert.equal(result.success, false);
-    assert.match(result.error, /Failed to install ffprobe\.exe/);
-    assert.equal(
-      fs.readFileSync(path.join(binDir, "ffmpeg.exe"), "utf8"),
-      "old-ffmpeg",
-    );
-    assert.equal(
-      fs.readFileSync(path.join(binDir, "ffprobe.exe"), "utf8"),
-      "old-ffprobe",
-    );
-  } finally {
-    fs.renameSync = originalRenameSync;
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
+test("FFmpeg version numbers are read from -version output", () => {
+  assert.equal(parseFfmpegVersion("ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright"), "8.1.1");
+  assert.equal(parseFfmpegVersion("ffmpeg version n8.0 Copyright"), "8.0");
+  assert.equal(parseFfmpegVersion("ffmpeg version N-121503-gabc Copyright"), null);
 });

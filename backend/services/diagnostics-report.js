@@ -41,8 +41,8 @@ const SIGNATURES = [
       "If the binary is swapped (yt-dlp -U auto-update, antivirus quarantine/restore, or a partial download) " +
       "while a job runs, the live process reads garbage and dies with a zlib error.",
     fix:
-      "Make sure tool updates never overlap running yt-dlp/ffmpeg processes (backend/utils/tool-update-gate.js). " +
-      "If no update overlapped the job, check antivirus logs and re-verify the yt-dlp.exe checksum.",
+      "App updates never rewrite a running yt-dlp: each version gets its own folder (backend/services/tool-store.js). " +
+      "Check antivirus logs and re-verify the yt-dlp.exe checksum.",
     workaround: "Retry the download; it succeeds once the new binary is in place.",
   },
   {
@@ -654,18 +654,6 @@ function detectIssues(data) {
       }
       issues.add({ ...signature, pattern: undefined, evidence, affected: [label] });
     }
-    if (job.overlappingUpdates.length && !job.signatures.some((s) => s.id === "binary-replaced")) {
-      issues.add({
-        id: "update-overlap",
-        severity: "warning",
-        title: "A tool update ran while a download was in progress",
-        cause: "Tool binaries were replaced mid-job; this can crash or corrupt running downloads.",
-        fix: "Ensure checkAndUpdateTools goes through toolUpdateGate.runWhenIdle.",
-        workaround: "Retry the download.",
-        evidence: job.overlappingUpdates.map((u) => `${u.timestamp} ${u.message.split("\n")[0]} during ${label}`),
-        affected: [label],
-      });
-    }
     if (!job.signatures.length) {
       issues.add({
         id: "unrecognized-failure",
@@ -938,7 +926,7 @@ async function collectDiagnostics(context, { renderer = null, now = Date.now() }
     getToolVersion,
     getLastUpdateCheck = () => 0,
     state = {},
-    toolUpdateGate = null,
+    toolVersions = () => null,
     isAutoUpdateEnabled = () => null,
     probeNetwork = true,
     redact = createRedactor(),
@@ -1039,9 +1027,7 @@ async function collectDiagnostics(context, { renderer = null, now = Date.now() }
     scheduled: mapValues(state.scheduledDownloads).length,
     failed: failedRaw.length,
     clients: state.clients?.size ?? null,
-    gate: toolUpdateGate
-      ? { activeToolProcesses: toolUpdateGate.activeCount, updating: toolUpdateGate.isUpdating }
-      : null,
+    tools: toolVersions(),
   };
 
   const autoUpdate = isAutoUpdateEnabled();
@@ -1219,7 +1205,9 @@ function renderReport(data) {
   const q = data.queue;
   out.push("## 8. Queue state at report time");
   out.push(`- Active: ${q.active.length} · Queued: ${q.queued} · Paused: ${q.paused} · Scheduled: ${q.scheduled} · Failed: ${q.failed} · Connected windows: ${q.clients ?? "?"}`);
-  if (q.gate) out.push(`- Tool update gate: ${q.gate.activeToolProcesses} running tool process(es), update in progress: ${q.gate.updating ? "yes" : "no"}`);
+  for (const tool of q.tools || []) {
+    out.push(`- ${tool.name}: ${tool.version || "unknown version"} from ${tool.source}${tool.runningProcesses ? ` · ${tool.runningProcesses} running process(es) on this version` : ""}`);
+  }
   q.active.slice(0, 10).forEach((item) => out.push(`    ${item.id}: ${item.title || "?"}${item.paused ? " [paused]" : ""}${item.cancelled ? " [cancelled]" : ""} yt-dlp=${item.hasYtdlp ? "running" : "-"} ffmpeg=${item.hasFfmpeg ? "running" : "-"}`));
   out.push("");
 
