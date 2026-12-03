@@ -57,7 +57,10 @@
 
         function due() {
             if (state.shownAt === null) return state.completed >= limits.firstAfterDownloads;
-            return now() - state.shownAt >= gapDays() * DAY_MS;
+            // The wait after a donation starts when the donate button was used, which can
+            // be some time after the popup opened.
+            const since = state.donatedAt === null ? state.shownAt : Math.max(state.shownAt, state.donatedAt);
+            return now() - since >= gapDays() * DAY_MS;
         }
 
         function markShown() {

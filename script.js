@@ -4185,11 +4185,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Versions up to 3.2.13 had a "Don't show again" button. That choice still stands.
         if (userSettings.supportPopupDisabled === true) return;
         if (!supportPrompt.due()) return;
-        // Ask when the work is done and someone is looking, never in the middle of a batch.
-        if (hasBusyDownloads()) return;
+        // Ask when someone is looking and the work is done, never in the middle of a batch.
         if (!document.hasFocus()) return;
-        if (isAnotherModalOpen()) {
-            // Nothing announces that a dialog has closed, so look again shortly.
+        if (hasBusyDownloads() || isAnotherModalOpen()) {
+            // Nothing announces that the last download has stopped (it may fail or be
+            // cancelled) or that a dialog has closed, so look again shortly.
             window.clearTimeout(supportPopupTimer);
             supportPopupTimer = window.setTimeout(showSupportPopupIfEligible, SUPPORT_POPUP_RETRY_MS);
             return;

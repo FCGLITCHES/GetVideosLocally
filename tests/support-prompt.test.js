@@ -75,6 +75,25 @@ test('someone who used the donate button is left alone for half a year', () => {
     assert.equal(prompt.due(), true);
 });
 
+test('the half year starts when the donate button is used, not when the popup opened', () => {
+    const now = clock();
+    const prompt = createSupportPrompt({ storage: storage(), now });
+    finish(prompt, 3);
+    prompt.markShown();
+    now.addDays(2);
+    prompt.markDonated();
+    now.addDays(179);
+    assert.equal(prompt.due(), false);
+    now.addDays(1);
+    assert.equal(prompt.due(), true);
+    // The next time it opens, the wait runs from that opening.
+    prompt.markShown();
+    now.addDays(179);
+    assert.equal(prompt.due(), false);
+    now.addDays(1);
+    assert.equal(prompt.due(), true);
+});
+
 test('the count, the last ask and the number of asks survive a restart', () => {
     const saved = storage();
     const now = clock();
@@ -163,8 +182,8 @@ test('the window asks only when idle, focused and with no other dialog open', ()
         assert.ok(body.includes(guard), `missing guard: ${guard}`);
     }
     assert.ok(body.indexOf('supportPrompt.markShown()') > body.indexOf('isAnotherModalOpen()'), 'it is marked shown only when it opens');
-    // A dialog that is open when the moment comes only delays the popup.
-    assert.match(body, /if \(isAnotherModalOpen\(\)\) \{[^}]*setTimeout\(showSupportPopupIfEligible, SUPPORT_POPUP_RETRY_MS\);\s*return;/);
+    // A download still running, or a dialog that is open, only delays the popup.
+    assert.match(body, /if \(hasBusyDownloads\(\) \|\| isAnotherModalOpen\(\)\) \{[^}]*setTimeout\(showSupportPopupIfEligible, SUPPORT_POPUP_RETRY_MS\);\s*return;/);
 });
 
 test('the popup shows the download count and offers only "Maybe later" as a way out', () => {
