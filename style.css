@@ -9724,7 +9724,6 @@ button.history-action-btn[class]:active:not(:disabled),
     padding: 0.9rem;
     padding-inline-end: 0.75rem;
     border: 1px solid var(--border-color);
-    border-inline-start: 4px solid var(--primary-color);
     border-radius: var(--radius-lg);
     background: var(--card-bg);
     color: var(--text-color);
