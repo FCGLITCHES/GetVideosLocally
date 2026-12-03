@@ -6654,7 +6654,7 @@ function initOnboarding() {
             </div>
             <div class="setup-quality-row">
                 <label for="onboardingQuality">${escapeOnboardingText(t('Preferred quality'))}</label>
-                <select id="onboardingQuality">
+                <select id="onboardingQuality" data-dropdown-tone="setup">
                     ${qualityOptions.map(([quality, label]) => `<option value="${quality}" ${selectedQuality === quality ? 'selected' : ''}>${escapeOnboardingText(label)}</option>`).join('')}
                 </select>
             </div>
