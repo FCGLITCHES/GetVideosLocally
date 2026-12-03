@@ -68,14 +68,12 @@
 }
 
 /* Manrope - Local variable font for the primary application type system.
-   Every Manrope face must declare the same weight range. The browser groups
-   faces by range and picks one group per weight, so a face with a different
-   range (the Latin one, once) drops out and its text falls back to a system
-   font. */
+   Every file must give the same weight range: the browser groups the files by
+   range and uses one group, so a file with a different range is never used. */
 @font-face {
     font-family: 'Manrope';
     font-style: normal;
-    font-weight: 400 800;
+    font-weight: 200 800;
     font-display: swap;
     src: url('/public/fonts/manrope-latin.woff2') format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC,
@@ -86,7 +84,7 @@
 @font-face {
     font-family: 'Manrope';
     font-style: normal;
-    font-weight: 400 800;
+    font-weight: 200 800;
     font-display: swap;
     src: url('/public/fonts/manrope-latin-ext.woff2') format('woff2');
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -94,7 +92,7 @@
 @font-face {
     font-family: 'Manrope';
     font-style: normal;
-    font-weight: 400 800;
+    font-weight: 200 800;
     font-display: swap;
     src: url('/public/fonts/manrope-cyrillic.woff2') format('woff2');
     unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
@@ -102,7 +100,7 @@
 @font-face {
     font-family: 'Manrope';
     font-style: normal;
-    font-weight: 400 800;
+    font-weight: 200 800;
     font-display: swap;
     src: url('/public/fonts/manrope-cyrillic-ext.woff2') format('woff2');
     unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
@@ -110,7 +108,7 @@
 @font-face {
     font-family: 'Manrope';
     font-style: normal;
-    font-weight: 400 800;
+    font-weight: 200 800;
     font-display: swap;
     src: url('/public/fonts/manrope-greek.woff2') format('woff2');
     unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
@@ -118,19 +116,22 @@
 @font-face {
     font-family: 'Manrope';
     font-style: normal;
-    font-weight: 400 800;
+    font-weight: 200 800;
     font-display: swap;
     src: url('/public/fonts/manrope-vietnamese.woff2') format('woff2');
     unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 
 /* Script fonts. Each covers only its own script, so Latin words, numbers and
-   brand names inside a translated sentence keep using Manrope. */
+   brand names inside a translated sentence keep using Manrope.
+   size-adjust draws the letters larger at the same font size: these scripts
+   look smaller than Latin at equal size, most of all on buttons and menus. */
 @font-face {
     font-family: 'GVL Arabic';
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
+    size-adjust: 114%;
     src: url('/public/fonts/noto-sans-arabic.woff2') format('woff2');
     unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
@@ -139,6 +140,7 @@
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
+    size-adjust: 108%;
     src: url('/public/fonts/vazirmatn-arabic.woff2') format('woff2');
     unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
@@ -147,6 +149,7 @@
     font-style: normal;
     font-weight: 400 700;
     font-display: swap;
+    size-adjust: 115%;
     src: url('/public/fonts/noto-nastaliq-urdu.woff2') format('woff2');
     unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
@@ -155,6 +158,7 @@
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
+    size-adjust: 108%;
     src: url('/public/fonts/heebo-hebrew.woff2') format('woff2');
     unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
 }
@@ -163,6 +167,7 @@
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
+    size-adjust: 108%;
     src: url('/public/fonts/noto-sans-devanagari.woff2') format('woff2');
     unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
 }
@@ -171,6 +176,7 @@
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
+    size-adjust: 108%;
     src: url('/public/fonts/noto-sans-bengali.woff2') format('woff2');
     unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
 }
@@ -187,6 +193,7 @@
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
+    size-adjust: 106%;
     src: url('/public/fonts/noto-sans-telugu.woff2') format('woff2');
     unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
 }
@@ -195,6 +202,7 @@
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
+    size-adjust: 110%;
     src: url('/public/fonts/noto-sans-thai-looped.woff2') format('woff2');
     unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
@@ -219,6 +227,11 @@ html[data-script="korean"] { --font-text: 'Manrope', 'Malgun Gothic', 'Apple SD 
 html[data-script="han-sc"] { --font-text: 'Manrope', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif; }
 html[data-script="han-tc"] { --font-text: 'Manrope', 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; }
 html:not([data-script="latin"]):not([data-script="cyrillic"]):not([data-script="greek"]) { --font-display: var(--font-text); }
+/* Buttons, fields and menus do not take the page font on their own; they fall back
+   to Arial, whose Arabic, Indic and Thai letters are small and thin. */
+:where(button, input, select, textarea, optgroup, option) {
+    font-family: inherit;
+}
 
 /* Letter-spacing breaks Arabic joining and crowds Indic, Thai and CJK text. */
 html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="hebrew"],
@@ -2409,79 +2422,201 @@ body.modal-open {
     flex-shrink: 0;
 }
 
-.support-modal {
-    max-width: min(48rem, calc(100vw - 2rem));
-    text-align: center;
-    padding: clamp(2rem, 5vw, 3.75rem);
+.modal-content.support-modal {
+    width: min(92vw, 27rem);
+    max-width: calc(100vw - 2rem);
+    padding: 1.75rem;
+    text-align: start;
     border: 1px solid color-mix(in srgb, var(--primary-color) 25%, var(--border-color));
-    border-radius: 24px;
-    background:
-        radial-gradient(circle at 50% 12%, color-mix(in srgb, var(--primary-color) 7%, transparent), transparent 26%),
-        var(--card-bg);
+    border-radius: 18px;
     box-shadow: none;
 }
 
-.support-modal-icon {
+/* The header band already carries the accent colour. */
+.modal-content.support-modal::before {
+    display: none;
+}
+
+.support-modal .modal-close-btn {
+    z-index: 2;
+    color: #ffffff;
+    opacity: 0.85;
+}
+
+/* The band at the top: the person's own download count is the main thing in the popup. */
+.support-modal-hero {
+    position: relative;
+    /* Runs edge to edge, past the popup's padding. */
+    max-width: none;
+    margin: -1.75rem -1.75rem 1.4rem;
+    padding: 1.4rem 1.75rem 1.6rem;
+    background: linear-gradient(140deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 52%, #000000));
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* Rings spreading from the corner, like a record. */
+.support-modal-hero::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 70%;
+    background: repeating-radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 1.5px 22px);
+    -webkit-mask-image: linear-gradient(to left, #000000, transparent);
+    mask-image: linear-gradient(to left, #000000, transparent);
+    pointer-events: none;
+}
+
+[dir="rtl"] .support-modal-hero {
+    background: linear-gradient(220deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 52%, #000000));
+}
+
+[dir="rtl"] .support-modal-hero::after {
+    background: repeating-radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 1.5px 22px);
+    -webkit-mask-image: linear-gradient(to right, #000000, transparent);
+    mask-image: linear-gradient(to right, #000000, transparent);
+}
+
+.support-modal-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.support-modal-top {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 6rem;
-    height: 6rem;
-    margin: 0 auto 2rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--primary-color) 8%, var(--card-bg));
-    border: 1px solid color-mix(in srgb, var(--primary-color) 24%, transparent);
-    color: var(--primary-color);
-    font-size: 2.15rem;
+    gap: 0.7rem;
+    padding-inline-end: 2rem;
 }
 
-.support-modal h2 {
-    margin-bottom: 1rem;
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-    line-height: 1.15;
+.support-modal-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9px;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
 }
 
-.support-modal-copy,
-.support-modal-credit {
-    max-width: 38rem;
-    margin: 0 auto 1rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    font-size: 1rem;
-}
-
-.support-modal-credit a {
-    color: var(--primary-color);
+.support-modal-eyebrow {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.72rem;
     font-weight: 800;
-    text-decoration: none;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
 }
 
-.support-modal-credit a:hover {
-    text-decoration: underline;
+.modal-content.support-modal h2 {
+    margin: 0 0 0.55rem;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    text-align: start;
+    text-wrap: balance;
+}
+
+.support-modal-count {
+    display: grid;
+    gap: 0.45rem;
+    margin: 1.25rem 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.support-modal-count strong {
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 17vw, 4.75rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+}
+
+.support-modal-copy {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.support-modal-platforms {
+    list-style: none;
+    margin: 1.1rem 0;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.support-modal-platforms li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.support-modal-platforms li + li {
+    border-top: 1px solid var(--border-color);
+}
+
+.support-modal-platforms li.is-next {
+    background: color-mix(in srgb, var(--primary-color) 9%, transparent);
+}
+
+.support-modal-platforms li > i {
+    width: 1.25rem;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.support-modal-pill {
+    margin-inline-start: auto;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: end;
+}
+
+.support-modal-pill.is-available {
+    background: color-mix(in srgb, var(--success-color) 14%, transparent);
+    color: color-mix(in srgb, var(--success-color) 72%, var(--text-color));
+}
+
+.support-modal-pill.is-soon {
+    background: color-mix(in srgb, var(--text-color) 10%, transparent);
+    color: var(--text-color);
+}
+
+.support-modal-pill.is-needed {
+    background: color-mix(in srgb, var(--primary-color) 20%, transparent);
+    color: color-mix(in srgb, var(--primary-color) 55%, var(--text-color));
 }
 
 .support-modal-actions {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.9rem;
-    margin-top: 2.25rem;
+    justify-items: center;
+    gap: 0.85rem;
 }
 
 .support-modal-actions .action-btn {
     width: 100%;
-    min-height: 3.25rem;
+    min-height: 2.9rem;
     margin: 0;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--primary-color);
     border-radius: 10px;
+    background: var(--primary-color);
+    color: #ffffff;
     box-shadow: none;
     transform: none;
     font-weight: 700;
-}
-
-.support-modal-actions .action-btn.primary {
-    border-color: var(--primary-color);
-    background: var(--primary-color);
-    color: #ffffff;
 }
 
 .support-modal-actions .action-btn:hover:not(:disabled) {
@@ -2489,10 +2624,27 @@ body.modal-open {
     transform: none;
 }
 
-@media (max-width: 720px) {
-    .support-modal-actions {
-        grid-template-columns: 1fr;
-    }
+.support-modal-later {
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.support-modal-later:hover {
+    color: var(--text-color);
+}
+
+.support-modal-later:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
 }
 
 /* ==================== MODERN CLEAN CONFIRMATION MODAL ==================== */

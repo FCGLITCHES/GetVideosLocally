@@ -925,5 +925,12 @@
   "Now in 41 languages": "现已支持 41 种语言",
   "Arabic, Hebrew, Persian and Urdu read right to left, and every language gets a clear font made for its script.": "阿拉伯语、希伯来语、波斯语和乌尔都语从右向左显示，每种语言都使用为其文字设计的清晰字体。",
   "Pick your language in Settings → General → Appearance.": "在 设置 → 常规 → 外观 中选择语言。",
-  "Made for every script": "适配每一种文字"
+  "Made for every script": "适配每一种文字",
+  "Available": "已推出",
+  "Coming soon": "即将推出",
+  "Downloads you have finished": "你已完成的下载",
+  "Free · Made by one person": "免费 · 由一人开发",
+  "Needs your support": "需要你的支持",
+  "Support my work": "支持我的工作",
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "你的支持能让更新持续下去，并帮助我把它带到更多平台。"
 }

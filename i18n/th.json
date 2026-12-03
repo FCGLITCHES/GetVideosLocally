@@ -925,5 +925,12 @@
   "Now in 41 languages": "รองรับ 41 ภาษาแล้ว",
   "Arabic, Hebrew, Persian and Urdu read right to left, and every language gets a clear font made for its script.": "ภาษาอาหรับ ฮีบรู เปอร์เซีย และอูรดูอ่านจากขวาไปซ้าย และทุกภาษาใช้ฟอนต์ที่อ่านง่ายซึ่งออกแบบมาสำหรับอักษรของภาษานั้น",
   "Pick your language in Settings → General → Appearance.": "เลือกภาษาได้ที่ การตั้งค่า → ทั่วไป → รูปลักษณ์",
-  "Made for every script": "ออกแบบมาสำหรับทุกอักษร"
+  "Made for every script": "ออกแบบมาสำหรับทุกอักษร",
+  "Available": "พร้อมใช้งาน",
+  "Coming soon": "เร็ว ๆ นี้",
+  "Downloads you have finished": "การดาวน์โหลดที่คุณทำเสร็จแล้ว",
+  "Free · Made by one person": "ฟรี · สร้างโดยคนคนเดียว",
+  "Needs your support": "ต้องการการสนับสนุนจากคุณ",
+  "Support my work": "สนับสนุนผู้พัฒนา",
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "การสนับสนุนของคุณช่วยให้มีการอัปเดตต่อเนื่อง และช่วยนำแอปไปยังแพลตฟอร์มอื่น ๆ เพิ่มเติม"
 }

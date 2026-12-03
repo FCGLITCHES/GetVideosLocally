@@ -925,5 +925,12 @@
   "Now in 41 languages": "41 言語に対応",
   "Arabic, Hebrew, Persian and Urdu read right to left, and every language gets a clear font made for its script.": "アラビア語、ヘブライ語、ペルシア語、ウルドゥー語は右から左に表示され、どの言語にもその文字のために作られた読みやすいフォントを使います。",
   "Pick your language in Settings → General → Appearance.": "言語は 設定 → 一般 → 外観 で選べます。",
-  "Made for every script": "あらゆる文字に合わせて"
+  "Made for every script": "あらゆる文字に合わせて",
+  "Available": "利用可能",
+  "Coming soon": "近日公開",
+  "Downloads you have finished": "完了したダウンロード数",
+  "Free · Made by one person": "無料 · 個人開発",
+  "Needs your support": "ご支援が必要です",
+  "Support my work": "開発者を支援する",
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "ご支援はアップデートの継続と、対応プラットフォームの拡大に役立てられます。"
 }
