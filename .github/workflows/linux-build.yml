@@ -1,0 +1,79 @@
+name: Linux Build
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Fetch pinned tools
+        # Downloads the Linux yt-dlp, FFmpeg, ffprobe and Node from
+        # tools-manifest.json and verifies each sha256 before it lands in bin/.
+        run: npm run tools:fetch
+
+      - name: Tool and extractor smoke tests
+        run: node scripts/smoke-test.js
+
+      - name: Check server starts
+        env:
+          PORT: '9875'
+          USER_DATA_PATH: ${{ runner.temp }}/gvl-data
+        run: |
+          node server.js &
+          server=$!
+          trap 'kill $server 2>/dev/null || true' EXIT
+          status=000
+          for i in $(seq 1 30); do
+            status=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/" || true)
+            [ "$status" = "200" ] && break
+            sleep 1
+          done
+          [ "$status" = "200" ] || { echo "Server did not answer on port $PORT (last status $status)"; exit 1; }
+          echo "Server started - Status: $status"
+
+          # The API must refuse requests without the app's session token.
+          status=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/tools-status" || true)
+          [ "$status" = "401" ] || { echo "Expected 401 from an unauthenticated API call, got $status"; exit 1; }
+          echo "Unauthenticated API call refused - Status: $status"
+
+      - name: Build the AppImage and .tar.gz
+        run: npx electron-builder --linux --x64 -c electron-builder.json --publish never
+
+      - name: Launch the packaged app
+        run: xvfb-run -a node scripts/ci-launch-check.js dist/linux-unpacked/getvideoslocally
+
+      - name: Upload the Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: GetVideosLocally-linux-x64
+          path: |
+            dist/*.AppImage
+            dist/*.tar.gz
+            dist/latest-linux.yml
+          if-no-files-found: error
+          retention-days: 14

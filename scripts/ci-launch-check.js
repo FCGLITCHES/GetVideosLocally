@@ -1,7 +1,8 @@
 "use strict";
 // Launches the packaged app and checks that Electron starts, opens the main
 // window and serves it from the local backend. Used by CI after packaging.
-//   node scripts/ci-launch-check.js [path/to/GetVideosLocally.exe]
+//   node scripts/ci-launch-check.js [path/to/GetVideosLocally.exe] [extra app arguments]
+// On Linux, start it under a display (xvfb-run) and pass the app or AppImage.
 const { spawn, execFileSync } = require("child_process");
 const path = require("path");
 
@@ -22,7 +23,12 @@ async function getJson(pathname) {
 async function main() {
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
-  const app = spawn(exe, [`--remote-debugging-port=${port}`], { stdio: "ignore", env });
+  const app = spawn(exe, [`--remote-debugging-port=${port}`, ...process.argv.slice(3)], {
+    stdio: "ignore",
+    env,
+    // Its own process group on Linux, so the whole app can be stopped at the end.
+    detached: process.platform !== "win32",
+  });
   try {
     let version = null;
     let page = null;
@@ -44,7 +50,11 @@ async function main() {
     console.log(`Main window loaded from ${page.url}`);
   } finally {
     try {
-      execFileSync("taskkill", ["/PID", String(app.pid), "/T", "/F"], { stdio: "ignore" });
+      if (process.platform === "win32") {
+        execFileSync("taskkill", ["/PID", String(app.pid), "/T", "/F"], { stdio: "ignore" });
+      } else {
+        process.kill(-app.pid, "SIGKILL");
+      }
     } catch {}
   }
 }

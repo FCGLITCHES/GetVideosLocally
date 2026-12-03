@@ -73,6 +73,7 @@ const {
 } = require("./backend/services/ffmpeg-update-security");
 const {
   prepareYtDlpUpdate,
+  resolveUpdatableBinary,
   swapInStagedBinary,
 } = require("./backend/services/ytdlp-updater");
 const {
@@ -221,35 +222,33 @@ const env = loadEnv(process.env);
   let ffmpegExecutable = process.env.FFMPEG_PATH || process.env.FFMPEGPATH;
   let nodeExecutable = process.env.NODE_BINARY;
 
-  // Fallback to local bin directory for dev mode
-  if (
-    !ytdlpExecutable &&
-    fs.existsSync(path.join(__dirname, "bin", "yt-dlp.exe"))
-  ) {
-    ytdlpExecutable = path.join(__dirname, "bin", "yt-dlp.exe");
+  // Fallback to local bin directory for dev mode. The bundled tools carry
+  // an .exe suffix on Windows only.
+  const bundledTool = (name) =>
+    path.join(__dirname, "bin", process.platform === "win32" ? `${name}.exe` : name);
+
+  if (!ytdlpExecutable && fs.existsSync(bundledTool("yt-dlp"))) {
+    ytdlpExecutable = bundledTool("yt-dlp");
   } else if (!ytdlpExecutable) {
     ytdlpExecutable = "yt-dlp";
   }
 
-  if (
-    !ffmpegExecutable &&
-    fs.existsSync(path.join(__dirname, "bin", "ffmpeg.exe"))
-  ) {
-    ffmpegExecutable = path.join(__dirname, "bin", "ffmpeg.exe");
+  // yt-dlp updates itself, which needs a writable folder. Inside an AppImage
+  // or a system-wide install it runs from a copy in the user's data folder.
+  ytdlpExecutable = await resolveUpdatableBinary({
+    bundledPath: ytdlpExecutable,
+    writableDir: path.join(writableDataRoot, "bin"),
+    logger,
+  });
+
+  if (!ffmpegExecutable && fs.existsSync(bundledTool("ffmpeg"))) {
+    ffmpegExecutable = bundledTool("ffmpeg");
   } else if (!ffmpegExecutable) {
     ffmpegExecutable = "ffmpeg";
   }
 
-  if (
-    !nodeExecutable &&
-    fs.existsSync(path.join(__dirname, "bin", "node.exe"))
-  ) {
-    nodeExecutable = path.join(__dirname, "bin", "node.exe");
-  } else if (
-    !nodeExecutable &&
-    fs.existsSync(path.join(__dirname, "bin", "node"))
-  ) {
-    nodeExecutable = path.join(__dirname, "bin", "node");
+  if (!nodeExecutable && fs.existsSync(bundledTool("node"))) {
+    nodeExecutable = bundledTool("node");
   }
 
   let ffprobeExecutable = "ffprobe";
@@ -479,6 +478,16 @@ const env = loadEnv(process.env);
             ? "✅ FFmpeg is working but version detection failed"
             : "❌ FFmpeg executable is not working",
         );
+      }
+
+      // The in-app FFmpeg update installs the Windows build. On Linux and
+      // macOS, FFmpeg ships with the app and changes when the app updates.
+      if (process.platform !== "win32") {
+        return {
+          updated: false,
+          currentVersion,
+          reason: tr("Already up to date"),
+        };
       }
 
       if (!forceCheck) {
@@ -2547,14 +2556,23 @@ const env = loadEnv(process.env);
           resolve();
         });
       } else {
-        // Unix: Try SIGTERM first, then SIGKILL after timeout
+        // Unix: Try SIGTERM first, then SIGKILL after timeout. Downloads run
+        // in their own process group, so signal the group to also stop the
+        // FFmpeg that yt-dlp started; fall back to the single process.
+        const signalTree = (signal) => {
+          try {
+            process.kill(-pid, signal);
+          } catch (groupError) {
+            process.kill(pid, signal);
+          }
+        };
         try {
-          process.kill(pid, "SIGTERM");
+          signalTree("SIGTERM");
 
           // Set timeout for force kill
           const forceKillTimeout = setTimeout(() => {
             try {
-              process.kill(pid, "SIGKILL");
+              signalTree("SIGKILL");
               logger.info(`[${itemId}] Force killed PID ${pid}`);
             } catch (e) {
               // Already dead

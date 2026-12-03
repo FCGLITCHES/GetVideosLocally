@@ -68,3 +68,21 @@ test("Settings checkboxes and labels share a centered line box", () => {
     /\.settings-modal \.setting-item\.checkbox-group label\s*\{[^}]*display:\s*flex;[^}]*align-items:\s*center;[^}]*margin:\s*0;[^}]*line-height:\s*1\.25;/s,
   );
 });
+
+test("every face of a font family declares the same weight range", () => {
+  // The browser groups @font-face rules by weight range and uses one group per
+  // weight. A face with a different range drops out of the family, and its
+  // script silently falls back to a system font.
+  const rangesByFamily = new Map();
+  for (const [, block] of stylesheet.matchAll(/@font-face\s*\{([^}]*)\}/g)) {
+    const family = /font-family:\s*['"]?([^'";]+)['"]?\s*;/.exec(block)?.[1].trim();
+    const weight = /font-weight:\s*([^;]+);/.exec(block)?.[1].trim();
+    if (!family || !weight) continue;
+    if (!rangesByFamily.has(family)) rangesByFamily.set(family, new Set());
+    rangesByFamily.get(family).add(weight);
+  }
+  assert.ok(rangesByFamily.has("Manrope"));
+  for (const [family, ranges] of rangesByFamily) {
+    assert.equal(ranges.size, 1, `${family} declares several weight ranges: ${[...ranges].join(", ")}`);
+  }
+});

@@ -18,7 +18,8 @@
     "prebuild:installer": "npm run tools:fetch",
     "build:installer": "electron-builder --win --x64 -c electron-builder.json --publish never",
     "build:mac": "electron-builder --mac -c electron-builder.json",
-    "build:linux": "electron-builder --linux -c electron-builder.json",
+    "prebuild:linux": "npm run tools:fetch",
+    "build:linux": "electron-builder --linux --x64 -c electron-builder.json --publish never",
     "icon:generate": "node generate-icon.js",
     "icon:verify": "node check-icon-format.js",
     "icon:verify-exe": "node verify-icon.js",
@@ -35,6 +36,7 @@
     "electron"
   ],
   "author": "FCGLITCHES",
+  "desktopName": "getvideoslocally.desktop",
   "license": "MIT",
   "dependencies": {
     "adm-zip": "^0.6.1",

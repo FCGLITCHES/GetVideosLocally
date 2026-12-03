@@ -140,8 +140,10 @@ function describeSystem({
 
 // The NSIS installer places an uninstaller next to the executable; the
 // portable build does not.
-function detectChannel(execPath = process.execPath, fsImpl = fs) {
+function detectChannel(execPath = process.execPath, fsImpl = fs, env = process.env) {
   try {
+    // An AppImage updates itself like an installed copy.
+    if (env.APPIMAGE) return "installer";
     const directory = path.dirname(String(execPath || ""));
     return fsImpl.existsSync(path.join(directory, "Uninstall GetVideosLocally.exe"))
       ? "installer"

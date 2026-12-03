@@ -1,6 +1,8 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("electronAPI", {
+  // "win32", "linux" or "darwin": lets the window hide Windows-only settings.
+  platform: process.platform,
   openFolderDialog: async () => {
     return await ipcRenderer.invoke("dialog:openFolder");
   },

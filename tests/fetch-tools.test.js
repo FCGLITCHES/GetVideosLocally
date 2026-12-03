@@ -7,6 +7,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const AdmZip = require("adm-zip");
+const { execFileSync } = require("child_process");
 const { fetchTools, loadManifest } = require("../scripts/fetch-tools");
 
 const sha = (data) => crypto.createHash("sha256").update(data).digest("hex");
@@ -45,10 +46,61 @@ function fixture() {
   return { dir, binDir: path.join(dir, "bin"), manifest, sources, downloader, requested };
 }
 
+const bundledNames = (platform) =>
+  loadManifest(undefined, platform).tools.flatMap((tool) => tool.files.map((file) => file.name)).sort();
+
 test("the real manifest pins https sources and every bundled binary", () => {
-  const manifest = loadManifest();
-  const names = manifest.tools.flatMap((tool) => tool.files.map((file) => file.name)).sort();
-  assert.deepEqual(names, ["ffmpeg.exe", "ffprobe.exe", "node.exe", "yt-dlp.exe"]);
+  assert.deepEqual(bundledNames("win32"), ["ffmpeg.exe", "ffprobe.exe", "node.exe", "yt-dlp.exe"]);
+});
+
+test("the real manifest pins the same four tools for Linux", () => {
+  assert.deepEqual(bundledNames("linux"), ["ffmpeg", "ffprobe", "node", "yt-dlp"]);
+  const linux = loadManifest(undefined, "linux").tools;
+  const windows = loadManifest(undefined, "win32").tools;
+  const version = (tools, name) => tools.find((tool) => tool.name === name).version;
+  assert.equal(version(linux, "yt-dlp"), version(windows, "yt-dlp"));
+  assert.equal(version(linux, "Node.js"), version(windows, "Node.js"));
+  assert.deepEqual(bundledNames("darwin"), [], "no macOS tools are pinned yet");
+});
+
+test("only the tools for the build platform are fetched", async () => {
+  const f = fixture();
+  try {
+    f.manifest.tools[0].platform = process.platform;
+    f.manifest.tools[1].platform = process.platform === "win32" ? "linux" : "win32";
+    const { toolsFor } = require("../scripts/fetch-tools");
+    const manifest = { ...f.manifest, tools: toolsFor(f.manifest) };
+    assert.deepEqual(await fetchTools({ ...f, manifest, log: quiet }), []);
+    assert.deepEqual(f.requested, ["https://example.test/pkg.zip"]);
+    assert.deepEqual(fs.readdirSync(f.binDir).sort(), ["tool-a.exe", "tool-b.exe"]);
+  } finally {
+    fs.rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
+test("a .tar.xz tool is unpacked, verified and made executable", { skip: process.platform === "win32" }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gvl-fetch-tar-"));
+  try {
+    fs.mkdirSync(path.join(dir, "src", "pkg", "bin"), { recursive: true });
+    fs.writeFileSync(path.join(dir, "src", "pkg", "bin", "tool"), "linux tool");
+    const archive = path.join(dir, "pkg.tar.xz");
+    execFileSync("tar", ["-cJf", archive, "-C", path.join(dir, "src"), "pkg"]);
+    const manifest = {
+      tools: [{
+        name: "Pkg", version: "1", archive: "tar.xz", url: "https://example.test/pkg.tar.xz",
+        sha256: sha(fs.readFileSync(archive)),
+        files: [{ name: "tool", entry: "pkg/bin/tool", sha256: sha("linux tool") }],
+      }],
+    };
+    const binDir = path.join(dir, "bin");
+    const downloader = async (url, dest) => fs.copyFileSync(archive, dest);
+    assert.deepEqual(await fetchTools({ binDir, manifest, downloader, log: quiet }), []);
+    assert.equal(fs.readFileSync(path.join(binDir, "tool"), "utf8"), "linux tool");
+    assert.equal(fs.statSync(path.join(binDir, "tool")).mode & 0o111, 0o111);
+    assert.deepEqual(fs.readdirSync(binDir), ["tool"]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("fetches, verifies and then skips tools that are already in place", async () => {
