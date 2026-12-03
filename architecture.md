@@ -236,4 +236,6 @@ Electron user data is stored under `%APPDATA%\GetVideosLocally`. Caches, cookies
 
 Application branding has one source of truth: `public/Logo1.ico`. The ICO contains 16, 24, 32, 48, 64, 128, and 256 pixel images. `scripts/windows-branding.js` owns the shared Windows resource-editing contract: Electron Builder calls it from its Windows `afterPack` hook, and the portable packaging path calls the same helper.
 
+On Linux the same hook (`scripts/after-pack.js`) moves the program to `getvideoslocally-bin` and puts a small shell launcher in its place (`backend/services/linux-launcher.js`). Chromium's sandbox needs user namespaces an ordinary program may create, or a root-owned setuid `chrome-sandbox`; Ubuntu 23.10 and later block the first for programs without an AppArmor profile, and an AppImage or unpacked folder cannot carry the second. The launcher starts the app with `--no-sandbox` only in that case (and for root); otherwise the sandbox stays on.
+
 The builders, NSIS installer/uninstaller, Electron windows, system tray, desktop and Start Menu shortcuts, web favicons, and Apps & Features registration all reference this icon. `com.getvideoslocally.app` is both the package app ID and Windows AppUserModelID. No alternate logo files are kept under `public`.

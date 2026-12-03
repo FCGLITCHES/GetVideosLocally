@@ -103,6 +103,23 @@ test("a .tar.xz tool is unpacked, verified and made executable", { skip: process
   }
 });
 
+test("a partial fetch leaves every file of the tool executable", { skip: process.platform === "win32" }, async () => {
+  const f = fixture();
+  try {
+    // tool-a is already in place with the right contents but cannot be run;
+    // tool-b is missing, so only it is fetched.
+    fs.mkdirSync(f.binDir, { recursive: true });
+    fs.writeFileSync(path.join(f.binDir, "tool-a.exe"), "tool a", { mode: 0o644 });
+    fs.chmodSync(path.join(f.binDir, "tool-a.exe"), 0o644);
+    assert.deepEqual(await fetchTools({ ...f, log: quiet }), []);
+    for (const name of ["tool-a.exe", "tool-b.exe", "single.exe"]) {
+      assert.equal(fs.statSync(path.join(f.binDir, name)).mode & 0o111, 0o111, name);
+    }
+  } finally {
+    fs.rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
 test("fetches, verifies and then skips tools that are already in place", async () => {
   const f = fixture();
   try {

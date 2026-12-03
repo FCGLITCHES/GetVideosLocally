@@ -76,9 +76,10 @@ test("Windows brand icon owns executable, installer, window, and tray surfaces",
 
   assert.equal(builderConfig.win.icon, canonicalIcon);
   assert.equal(builderConfig.win.signAndEditExecutable, false);
-  assert.equal(
-    builderConfig.afterPack,
-    "scripts/brand-packaged-windows-executable.js",
+  assert.equal(builderConfig.afterPack, "scripts/after-pack.js");
+  assert.match(
+    fs.readFileSync(path.join(projectRoot, "scripts", "after-pack.js"), "utf8"),
+    /require\("\.\/brand-packaged-windows-executable"\)/,
   );
   assert.equal(builderConfig.nsis.installerIcon, canonicalIcon);
   assert.equal(builderConfig.nsis.uninstallerIcon, canonicalIcon);
@@ -159,7 +160,7 @@ test("Linux build has a PNG icon, pinned tools and no personal details", () => {
   assert.ok(targets.includes("AppImage"));
   assert.equal(packageManifest.scripts["prebuild:linux"], "npm run tools:fetch");
   // An AppImage moves around, so its startup entry and self-update use $APPIMAGE.
-  assert.match(electronMain, /path: process\.env\.APPIMAGE \|\| app\.getPath\('exe'\)/);
+  assert.match(electronMain, /path: process\.env\.APPIMAGE \|\| launcherFor\(app\.getPath\('exe'\)\)/);
   assert.match(electronMain, /process\.platform !== 'linux' \|\| Boolean\(process\.env\.APPIMAGE\)/);
 });
 

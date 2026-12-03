@@ -83,8 +83,9 @@ function getAutoLauncher() {
     autoLauncher = new AutoLaunch({
       name: 'GetVideosLocally',
       // An AppImage runs from a temporary mount that changes on every start,
-      // so the startup entry has to point at the AppImage file itself.
-      path: process.env.APPIMAGE || app.getPath('exe'),
+      // so the startup entry has to point at the AppImage file itself. The
+      // unpacked Linux build starts through its launcher, so point at that.
+      path: process.env.APPIMAGE || launcherFor(app.getPath('exe')),
       isHidden: false
     });
   } catch (err) {
@@ -100,6 +101,7 @@ function getAutoLauncher() {
 }
 const { fork, exec } = require('child_process');
 const fs = require('fs');
+const { launcherFor } = require('./backend/services/linux-launcher');
 const os = require('os'); // Required for os.platform()
 const net = require('net'); // Required for server readiness check
 const { validateDownloadPath, isDownloadsRoot } = require('./backend/utils/path-validator');

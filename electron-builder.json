@@ -47,7 +47,7 @@
       "releaseType": "release"
     }
   ],
-  "afterPack": "scripts/brand-packaged-windows-executable.js",
+  "afterPack": "scripts/after-pack.js",
   "win": {
     "target": [
       {

@@ -65,7 +65,20 @@ jobs:
         run: npx electron-builder --linux --x64 -c electron-builder.json --publish never
 
       - name: Launch the packaged app
-        run: xvfb-run -a node scripts/ci-launch-check.js dist/linux-unpacked/getvideoslocally
+        # Started the way a person starts it: as a normal user, no extra flags.
+        run: |
+          for setting in kernel/apparmor_restrict_unprivileged_userns kernel/unprivileged_userns_clone user/max_user_namespaces; do
+            echo "$setting = $(cat /proc/sys/$setting 2>/dev/null || echo 'not present')"
+          done
+          xvfb-run -a node scripts/ci-launch-check.js dist/linux-unpacked/getvideoslocally
+
+      - name: Launch the AppImage
+        # An AppImage needs FUSE 2 to mount itself.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libfuse2t64 || sudo apt-get install -y -qq libfuse2
+          chmod +x dist/*.AppImage
+          xvfb-run -a node scripts/ci-launch-check.js dist/*.AppImage
 
       - name: Upload the Linux build
         uses: actions/upload-artifact@v4

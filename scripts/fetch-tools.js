@@ -111,8 +111,10 @@ async function fetchTool(tool, { binDir, downloader = downloadFile, log = consol
       const target = path.join(binDir, file.name);
       fs.rmSync(target, { force: true });
       fs.renameSync(path.join(workDir, file.name), target);
-      markExecutable(target);
     }
+    // Every file of the tool, not only the ones fetched just now: a file that
+    // was already in place with the right contents may still lack the bit.
+    for (const file of tool.files) markExecutable(path.join(binDir, file.name));
     return true;
   } finally {
     fs.rmSync(workDir, { recursive: true, force: true });

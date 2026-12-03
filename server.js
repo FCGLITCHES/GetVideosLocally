@@ -2559,15 +2559,18 @@ const env = loadEnv(process.env);
         // Unix: Try SIGTERM first, then SIGKILL after timeout. Downloads run
         // in their own process group, so signal the group to also stop the
         // FFmpeg that yt-dlp started; fall back to the single process.
+        // Returns true when the whole group took the signal.
         const signalTree = (signal) => {
           try {
             process.kill(-pid, signal);
+            return true;
           } catch (groupError) {
             process.kill(pid, signal);
+            return false;
           }
         };
         try {
-          signalTree("SIGTERM");
+          const usesGroup = signalTree("SIGTERM");
 
           // Set timeout for force kill
           const forceKillTimeout = setTimeout(() => {
@@ -2583,9 +2586,12 @@ const env = loadEnv(process.env);
           // Check if process died
           const checkInterval = setInterval(() => {
             try {
-              process.kill(pid, 0); // Check if alive
+              // yt-dlp can exit while the FFmpeg it started is still
+              // running, so watch the group that was signalled, not only
+              // its first process. The force kill stays armed until then.
+              process.kill(usesGroup ? -pid : pid, 0);
             } catch (e) {
-              // Process is dead
+              // Nothing left to stop
               clearTimeout(forceKillTimeout);
               clearInterval(checkInterval);
               resolve();
