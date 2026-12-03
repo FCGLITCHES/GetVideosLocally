@@ -1040,5 +1040,12 @@
   "Now in 41 languages": "Теперь на 41 языке",
   "Arabic, Hebrew, Persian and Urdu read right to left, and every language gets a clear font made for its script.": "Арабский, иврит, персидский и урду читаются справа налево, а у каждого языка есть чёткий шрифт, созданный для его письменности.",
   "Pick your language in Settings → General → Appearance.": "Выберите язык в разделе Настройки → Общие → Оформление.",
-  "Made for every script": "Для любой письменности"
+  "Made for every script": "Для любой письменности",
+  "Available": "Доступно",
+  "Coming soon": "Скоро",
+  "Downloads you have finished": "Завершённые вами загрузки",
+  "Free · Made by one person": "Бесплатно · Создано одним человеком",
+  "Needs your support": "Нужна ваша поддержка",
+  "Support my work": "Поддержать мою работу",
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Ваша поддержка помогает мне выпускать обновления и переносить приложение на новые платформы."
 }

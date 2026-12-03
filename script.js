@@ -30,7 +30,12 @@ if (!['youtube', 'history'].includes(activeDownloader)) {
 let userSettings;
 let downloadItemsState;
 let isPowerSaveBlockerActive = false;
+// Written by versions up to 3.2.13, which showed the support popup once per release.
 const SUPPORT_POPUP_LAST_VERSION_KEY = 'gvl_supportPopupLastShownVersion';
+// Lets the finished download be seen before the popup opens over it.
+const SUPPORT_POPUP_DELAY_MS = 1500;
+const SUPPORT_POPUP_RETRY_MS = 3000;
+const SUPPORT_COUNT_UP_MS = 900;
 const SUPPORT_DONATION_URL = 'https://donate.stripe.com/6oU00i73R6eh2yc0oU5AQ00';
 const LOCAL_THUMBNAIL_PLACEHOLDER = '/assets/thumbnail-placeholder.svg';
 const SETUP_HEALTH_RUN_KEY = 'gvlSetupHealthHasRun';
@@ -154,6 +159,22 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!response.ok) throw new Error(`Removal failed with ${response.status}`);
         }
     });
+    // When to ask is decided in public/support-prompt.js: after the third finished download,
+    // then after a wait that grows with every "Maybe later", up to once a month.
+    let finishedBeforeCounting = 0;
+    try {
+        finishedBeforeCounting = JSON.parse(localStorage.getItem('ytdHistory') || '[]').length || 0;
+    } catch (_) {
+        finishedBeforeCounting = 0;
+    }
+    const supportPrompt = window.createSupportPrompt({
+        storage: localStorage,
+        legacyShown: localStorage.getItem(SUPPORT_POPUP_LAST_VERSION_KEY) !== null,
+        knownCompleted: finishedBeforeCounting
+    });
+    let supportPopupTimer = null;
+    // Set by a finished download, so that coming back to the window can ask as well.
+    let supportPopupWaiting = false;
     const dismissedDownloadItems = downloadDismissals.dismissed;
     let removalRetryTimer;
     window.__GVL_ACTIVE_DOWNLOAD_COUNT = 0;
@@ -300,7 +321,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeSupportModalBtn = document.getElementById('closeSupportModalBtn');
     const supportModalDonateBtn = document.getElementById('supportModalDonateBtn');
     const supportModalDismissBtn = document.getElementById('supportModalDismissBtn');
-    const supportModalNeverBtn = document.getElementById('supportModalNeverBtn');
+    const supportModalCount = document.getElementById('supportModalCount');
+    const supportModalLinuxStatus = document.getElementById('supportModalLinuxStatus');
     const playlistSelectionModal = document.getElementById('playlistSelectionModal');
     const closePlaylistSelectionBtn = document.getElementById('closePlaylistSelectionBtn');
     const playlistSelectionSummary = document.getElementById('playlistSelectionSummary');
@@ -1468,6 +1490,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateDownloadStats();
                 break;
             case 'complete':
+                // Read before the item is marked complete: a repeated message is not a second download.
+                const alreadyComplete = currentItemState?.status === 'complete';
                 // Use clean title from server if available, otherwise fall back to filename or title
                 const displayTitle = data.title || title || filename || t('Download complete');
                 updateDownloadItemComplete(itemId, message, downloadUrl, filename, actualSize, source, fullPath, downloadFolder, thumbnail, displayTitle, shownMessage);
@@ -1478,11 +1502,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (userSettings.notificationPopup && !(isOnVideoTab && isWindowFocused)) {
                     showDesktopNotification(displayTitle, shownMessage || t('Download complete!'));
                 }
-                showSupportPopupIfEligible();
                 if (userSettings.removeCompleted) {
                     setTimeout(() => handleRemoveDownloadItem(itemId, source), 5000);
                 }
                 if (currentItemState) currentItemState.status = 'complete';
+                if (!alreadyComplete) noteCompletedDownloadForSupportPopup();
                 // Fix playlist categorization
                 let subtabKey = source;
                 if (source === 'youtube') {
@@ -4109,12 +4133,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function markSupportPopupShownForCurrentVersion() {
-        localStorage.setItem(SUPPORT_POPUP_LAST_VERSION_KEY, getCurrentAppVersion());
+    function isAnotherModalOpen() {
+        return Array.from(document.querySelectorAll('.modal')).some(
+            modal => modal !== supportModal && getComputedStyle(modal).display !== 'none'
+        );
     }
 
-    function hasSupportPopupBeenShownForCurrentVersion() {
-        return localStorage.getItem(SUPPORT_POPUP_LAST_VERSION_KEY) === getCurrentAppVersion();
+    function scheduleSupportPopupCheck() {
+        window.clearTimeout(supportPopupTimer);
+        supportPopupTimer = window.setTimeout(showSupportPopupIfEligible, SUPPORT_POPUP_DELAY_MS);
+    }
+
+    function noteCompletedDownloadForSupportPopup() {
+        supportPrompt.recordCompleted();
+        supportPopupWaiting = true;
+        scheduleSupportPopupCheck();
     }
 
     function closeSupportPopup() {
@@ -4122,14 +4155,57 @@ document.addEventListener('DOMContentLoaded', () => {
         closeModalWithFocusRestore(supportModal);
     }
 
+    function fillSupportPopup() {
+        if (supportModalCount) supportModalCount.textContent = t.formatNumber(supportPrompt.completed);
+        // The Linux build says so itself: there it is no longer "coming soon".
+        if (supportModalLinuxStatus && /Linux/.test(navigator.userAgent)) {
+            supportModalLinuxStatus.textContent = t('Available');
+            supportModalLinuxStatus.className = 'support-modal-pill is-available';
+        }
+    }
+
+    // The count runs up from zero as the popup opens, so the eye lands on it.
+    function countUpSupportPopup() {
+        const total = supportPrompt.completed;
+        if (!supportModalCount || total < 2) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const started = performance.now();
+        const step = (now) => {
+            const progress = Math.min(1, (now - started) / SUPPORT_COUNT_UP_MS);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            supportModalCount.textContent = t.formatNumber(Math.round(total * eased));
+            if (progress < 1) window.requestAnimationFrame(step);
+        };
+        supportModalCount.textContent = t.formatNumber(0);
+        window.requestAnimationFrame(step);
+    }
+
     function showSupportPopupIfEligible() {
         if (!supportModal) return;
+        // Versions up to 3.2.13 had a "Don't show again" button. That choice still stands.
         if (userSettings.supportPopupDisabled === true) return;
-        if (hasSupportPopupBeenShownForCurrentVersion()) return;
+        if (!supportPrompt.due()) return;
+        // Ask when someone is looking and the work is done, never in the middle of a batch.
+        if (!document.hasFocus()) return;
+        if (hasBusyDownloads() || isAnotherModalOpen()) {
+            // Nothing announces that the last download has stopped (it may fail or be
+            // cancelled) or that a dialog has closed, so look again shortly.
+            window.clearTimeout(supportPopupTimer);
+            supportPopupTimer = window.setTimeout(showSupportPopupIfEligible, SUPPORT_POPUP_RETRY_MS);
+            return;
+        }
 
-        markSupportPopupShownForCurrentVersion();
+        supportPopupWaiting = false;
+        supportPrompt.markShown();
+        fillSupportPopup();
         openModalWithFocus(supportModal, supportModalDonateBtn || closeSupportModalBtn);
+        countUpSupportPopup();
     }
+
+    // Downloads often finish while the window is in the background. Ask when the user returns.
+    window.addEventListener('focus', () => {
+        if (supportPopupWaiting) scheduleSupportPopupCheck();
+    });
 
     if (supportModal) {
         if (closeSupportModalBtn) {
@@ -4143,15 +4219,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (supportModalDonateBtn) {
             supportModalDonateBtn.addEventListener('click', () => {
                 window.open(SUPPORT_DONATION_URL, '_blank', 'noopener,noreferrer');
-                closeSupportPopup();
-            });
-        }
-
-        if (supportModalNeverBtn) {
-            supportModalNeverBtn.addEventListener('click', () => {
-                userSettings.supportPopupDisabled = true;
-                saveUserSettingsToStorage();
-                window.userSettings = userSettings;
+                supportPrompt.markDonated();
                 closeSupportPopup();
             });
         }

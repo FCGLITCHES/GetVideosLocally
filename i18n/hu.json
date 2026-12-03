@@ -994,5 +994,12 @@
   "Now in 41 languages": "Már 41 nyelven",
   "Arabic, Hebrew, Persian and Urdu read right to left, and every language gets a clear font made for its script.": "Az arab, a héber, a perzsa és az urdu jobbról balra olvasható, és minden nyelv a saját írásához készült, jól olvasható betűtípust kap.",
   "Pick your language in Settings → General → Appearance.": "A nyelvet a Beállítások → Általános → Megjelenés menüben választhatja ki.",
-  "Made for every script": "Minden íráshoz"
+  "Made for every script": "Minden íráshoz",
+  "Available": "Elérhető",
+  "Coming soon": "Hamarosan",
+  "Downloads you have finished": "Befejezett letöltései",
+  "Free · Made by one person": "Ingyenes · Egyetlen ember készítette",
+  "Needs your support": "Szüksége van az ön támogatására",
+  "Support my work": "Támogassa a munkámat",
+  "Your support keeps the updates coming and helps me bring it to more platforms.": "Az ön támogatása biztosítja a további frissítéseket, és segít, hogy több platformra is elhozzam."
 }
