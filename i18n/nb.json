@@ -1007,5 +1007,33 @@
   "History sorts correctly": "Historikken sorteres riktig",
   "Sorting by size uses the real file size, and playlists stay in order.": "Sortering etter størrelse bruker den faktiske filstørrelsen, og spillelister beholder rekkefølgen.",
   "Fixes and polish": "Rettelser og finpuss",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Teksten er lettere å lese på alle språk, pluss forbedringer i ytelse og kvalitet."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Teksten er lettere å lese på alle språk, pluss forbedringer i ytelse og kvalitet.",
+  "{count} links added to the queue.": {
+    "one": "{count} lenke lagt til i køen.",
+    "other": "{count} lenker lagt til i køen."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} lenke klar. Hver lenke legges til i køen.",
+    "other": "{count} lenker klare. Hver lenke legges til i køen."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{started} av {total} lenker ble lagt til. De andre kunne ikke startes.",
+  "Close the window when the page shows the video normally.": "Lukk vinduet når siden viser videoen som normalt.",
+  "Complete the check in the window that opened, then close it.": "Fullfør kontrollen i vinduet som åpnet seg, og lukk det deretter.",
+  "Complete the check, then close this window": "Fullfør kontrollen, og lukk deretter dette vinduet",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Åpne verifiseringsvinduet og fullfør kontrollen, eller logg inn hvis nettstedet ber om det.",
+  "Open Verification Window": "Åpne verifiseringsvinduet",
+  "Paste a link, or several at once": "Lim inn en lenke, eller flere samtidig",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Økten er lagret. Prøver {count} nedlasting på nytt.",
+    "other": "Økten er lagret. Prøver {count} nedlastinger på nytt."
+  },
+  "Session saved. Start the download again.": "Økten er lagret. Start nedlastingen på nytt.",
+  "The app keeps that session and retries the download.": "Appen beholder økten og prøver nedlastingen på nytt.",
+  "The session from the verification window could not be saved.": "Økten fra verifiseringsvinduet kunne ikke lagres.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Nettstedet ba om bekreftelse på at du ikke er en robot. Åpne verifiseringsvinduet, fullfør kontrollen selv, og prøv på nytt.",
+  "The site wants to check you are a person.": "Nettstedet vil kontrollere at du er et menneske.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Kilden svarte med sitt eget verifiseringstrinn i stedet for videoen. Du fullfører det selv i et eget vindu; appen verken løser det eller hopper over det.",
+  "The verification window could not be opened.": "Verifiseringsvinduet kunne ikke åpnes.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Verifiseringsvinduet ga ingen økt å lagre. Prøv igjen, eller importer informasjonskapsler i stedet.",
+  "This link cannot be opened for verification.": "Denne lenken kan ikke åpnes for verifisering."
 }

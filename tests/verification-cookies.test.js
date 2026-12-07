@@ -1,0 +1,115 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+  browserUserAgent,
+  mergeCookiesText,
+  normalizeVerificationUrl,
+  toNetscapeCookieLine,
+} = require("../backend/utils/verification-cookies");
+const { isValidCookiesText } = require("../backend/utils/cookie-storage");
+const { classifyRuntimeError, ERROR_CODES } = require("../backend/services/error-classifier");
+
+const sessionCookie = {
+  name: "sid",
+  value: "abc",
+  domain: ".example.com",
+  hostOnly: false,
+  path: "/",
+  secure: true,
+  httpOnly: true,
+  session: false,
+  expirationDate: 1900000000.75,
+};
+
+test("only plain web pages can be opened for verification", () => {
+  assert.equal(normalizeVerificationUrl(" https://example.com/watch?v=1 "), "https://example.com/watch?v=1");
+  assert.equal(normalizeVerificationUrl("http://example.com"), "http://example.com/");
+  for (const value of [
+    "file:///C:/Windows/win.ini",
+    "javascript:alert(1)",
+    "chrome://settings",
+    "https://user:pass@example.com/",
+    "not a link",
+    "",
+    null,
+    `https://example.com/${"a".repeat(5000)}`,
+  ]) {
+    assert.equal(normalizeVerificationUrl(value), null, String(value).slice(0, 40));
+  }
+});
+
+test("a browser cookie becomes one cookies.txt row", () => {
+  assert.equal(
+    toNetscapeCookieLine(sessionCookie),
+    "#HttpOnly_.example.com\tTRUE\t/\tTRUE\t1900000000\tsid\tabc",
+  );
+  assert.equal(
+    toNetscapeCookieLine({ name: "pref", value: "", domain: "example.com", hostOnly: true, path: "/a", session: true }),
+    "example.com\tFALSE\t/a\tFALSE\t0\tpref\t",
+  );
+});
+
+test("cookies the file format cannot hold are skipped", () => {
+  assert.equal(toNetscapeCookieLine({ name: "", value: "x", domain: "example.com", path: "/" }), null);
+  assert.equal(toNetscapeCookieLine({ name: "a", value: "x\ty", domain: "example.com", path: "/" }), null);
+  assert.equal(toNetscapeCookieLine({ name: "a", value: "x\nexample.org\tTRUE", domain: "example.com", path: "/" }), null);
+  assert.equal(toNetscapeCookieLine({ name: "a", value: "x", domain: "", path: "/" }), null);
+  assert.equal(toNetscapeCookieLine(null), null);
+});
+
+test("the saved session is a cookies file the app accepts", () => {
+  const { added, text } = mergeCookiesText("", [sessionCookie, { name: "", value: "x", domain: "example.com" }]);
+  assert.equal(added, 1);
+  assert.ok(text.startsWith("# Netscape HTTP Cookie File\n"));
+  assert.equal(isValidCookiesText(text), true);
+});
+
+test("imported cookies are kept and a newer cookie replaces the same one", () => {
+  const existing = [
+    "# Netscape HTTP Cookie File",
+    "# exported by a browser extension",
+    "",
+    ".example.com\tTRUE\t/\tTRUE\t1800000000\tsid\told",
+    ".other.example\tTRUE\t/\tFALSE\t1800000000\tkeep\tme",
+    "",
+  ].join("\r\n");
+  const { added, text } = mergeCookiesText(existing, [sessionCookie]);
+  const rows = text.trim().split("\n").filter((line) => line && !line.startsWith("# "));
+  assert.equal(added, 1);
+  assert.deepEqual(rows, [
+    "#HttpOnly_.example.com\tTRUE\t/\tTRUE\t1900000000\tsid\tabc",
+    ".other.example\tTRUE\t/\tFALSE\t1800000000\tkeep\tme",
+  ]);
+  assert.equal(isValidCookiesText(text), true);
+});
+
+test("nothing is written when the window left no cookies", () => {
+  assert.deepEqual(mergeCookiesText("", []), { added: 0, text: "" });
+});
+
+test("the window identifies as the browser engine it is", () => {
+  const userAgent =
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) GetVideosLocally/3.2.14 Chrome/140.0.0.0 Electron/44.0.0 Safari/537.36";
+  assert.equal(
+    browserUserAgent(userAgent, "GetVideosLocally"),
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+  );
+});
+
+test("a bot check without cookies asks the user to verify, not to import cookies", () => {
+  for (const message of [
+    "ERROR: [youtube] abc: Sign in to confirm you're not a bot.",
+    "ERROR: Unable to download webpage: got a captcha page",
+    "ERROR: [generic] The site is using an anti-bot challenge",
+  ]) {
+    const result = classifyRuntimeError({ message, hasCookies: false, siteKey: "youtube" });
+    assert.equal(result.code, ERROR_CODES.verificationRequired, message);
+    assert.match(result.userMessage, /verification window/i);
+    assert.equal(result.retryable, false);
+  }
+});
+
+test("a captcha page is a verification step even when cookies were imported", () => {
+  const result = classifyRuntimeError({ message: "Blocked by a captcha page", hasCookies: true, siteKey: "generic" });
+  assert.equal(result.code, ERROR_CODES.verificationRequired);
+});

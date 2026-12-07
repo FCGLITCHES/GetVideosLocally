@@ -1007,5 +1007,33 @@
   "History sorts correctly": "تاریخچه درست مرتب می‌شود",
   "Sorting by size uses the real file size, and playlists stay in order.": "مرتب‌سازی بر اساس حجم از حجم واقعی فایل استفاده می‌کند و فهرست‌های پخش ترتیب خود را حفظ می‌کنند.",
   "Fixes and polish": "رفع اشکال و بهبودها",
-  "Text is easier to read in every language, plus performance and quality fixes.": "متن در همهٔ زبان‌ها خواناتر شده، همراه با بهبود کارایی و کیفیت."
+  "Text is easier to read in every language, plus performance and quality fixes.": "متن در همهٔ زبان‌ها خواناتر شده، همراه با بهبود کارایی و کیفیت.",
+  "{count} links added to the queue.": {
+    "one": "{count} پیوند به صف اضافه شد.",
+    "other": "{count} پیوند به صف اضافه شد."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} پیوند آماده است. به صف اضافه می‌شود.",
+    "other": "{count} پیوند آماده است. هر کدام به صف اضافه می‌شود."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{started} پیوند از {total} پیوند اضافه شد. بقیه شروع نشدند.",
+  "Close the window when the page shows the video normally.": "وقتی صفحه ویدیو را به‌طور عادی نشان داد، پنجره را ببندید.",
+  "Complete the check in the window that opened, then close it.": "بررسی را در پنجره‌ای که باز شده کامل کنید و سپس آن را ببندید.",
+  "Complete the check, then close this window": "بررسی را کامل کنید و سپس این پنجره را ببندید",
+  "Open the verification window and complete the check, or sign in if the site asks.": "پنجرهٔ تأیید را باز کنید و بررسی را کامل کنید، یا اگر سایت خواست وارد حساب شوید.",
+  "Open Verification Window": "باز کردن پنجرهٔ تأیید",
+  "Paste a link, or several at once": "یک پیوند یا چند پیوند را یک‌جا جای‌گذاری کنید",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "نشست ذخیره شد. تلاش مجدد برای {count} دانلود.",
+    "other": "نشست ذخیره شد. تلاش مجدد برای {count} دانلود."
+  },
+  "Session saved. Start the download again.": "نشست ذخیره شد. دانلود را دوباره شروع کنید.",
+  "The app keeps that session and retries the download.": "برنامه آن نشست را نگه می‌دارد و دانلود را دوباره امتحان می‌کند.",
+  "The session from the verification window could not be saved.": "نشستِ پنجرهٔ تأیید ذخیره نشد.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "سایت خواست تأیید کنید که ربات نیستید. پنجرهٔ تأیید را باز کنید، بررسی را خودتان کامل کنید و سپس دوباره امتحان کنید.",
+  "The site wants to check you are a person.": "سایت می‌خواهد مطمئن شود که شما انسان هستید.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "منبع به‌جای ویدیو، با مرحلهٔ تأیید خودش پاسخ داد. خودتان آن را در پنجره‌ای جداگانه کامل می‌کنید؛ برنامه آن را حل نمی‌کند و از آن رد نمی‌شود.",
+  "The verification window could not be opened.": "پنجرهٔ تأیید باز نشد.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "پنجرهٔ تأیید نشستی برای ذخیره باقی نگذاشت. دوباره امتحان کنید یا به‌جای آن کوکی‌ها را وارد کنید.",
+  "This link cannot be opened for verification.": "این پیوند را نمی‌توان برای تأیید باز کرد."
 }

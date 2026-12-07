@@ -1007,5 +1007,33 @@
   "History sorts correctly": "इतिहास अब सही क्रम में दिखता है",
   "Sorting by size uses the real file size, and playlists stay in order.": "आकार के अनुसार क्रमबद्ध करने पर फ़ाइल का असली आकार इस्तेमाल होता है, और प्लेलिस्ट अपने क्रम में रहती हैं।",
   "Fixes and polish": "सुधार और निखार",
-  "Text is easier to read in every language, plus performance and quality fixes.": "हर भाषा में टेक्स्ट पढ़ना आसान हुआ है, साथ ही प्रदर्शन और गुणवत्ता में सुधार।"
+  "Text is easier to read in every language, plus performance and quality fixes.": "हर भाषा में टेक्स्ट पढ़ना आसान हुआ है, साथ ही प्रदर्शन और गुणवत्ता में सुधार।",
+  "{count} links added to the queue.": {
+    "one": "{count} लिंक कतार में जोड़ा गया।",
+    "other": "{count} लिंक कतार में जोड़े गए।"
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} लिंक तैयार है। इसे कतार में जोड़ा जाता है।",
+    "other": "{count} लिंक तैयार हैं। हर लिंक कतार में जोड़ा जाता है।"
+  },
+  "{started} of {total} links were added. The others could not be started.": "{total} में से {started} लिंक जोड़े गए। बाकी शुरू नहीं हो सके।",
+  "Close the window when the page shows the video normally.": "जब पेज पर वीडियो सामान्य रूप से दिखने लगे, तब विंडो बंद करें।",
+  "Complete the check in the window that opened, then close it.": "जो विंडो खुली है उसमें जाँच पूरी करें, फिर उसे बंद करें।",
+  "Complete the check, then close this window": "जाँच पूरी करें, फिर यह विंडो बंद करें",
+  "Open the verification window and complete the check, or sign in if the site asks.": "सत्यापन विंडो खोलें और जाँच पूरी करें, या साइट कहे तो साइन इन करें।",
+  "Open Verification Window": "सत्यापन विंडो खोलें",
+  "Paste a link, or several at once": "एक लिंक पेस्ट करें, या एक साथ कई",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "सेशन सहेजा गया। {count} डाउनलोड की दोबारा कोशिश हो रही है।",
+    "other": "सेशन सहेजा गया। {count} डाउनलोड की दोबारा कोशिश हो रही है।"
+  },
+  "Session saved. Start the download again.": "सेशन सहेजा गया। डाउनलोड फिर से शुरू करें।",
+  "The app keeps that session and retries the download.": "ऐप उस सेशन को बनाए रखता है और डाउनलोड की दोबारा कोशिश करता है।",
+  "The session from the verification window could not be saved.": "सत्यापन विंडो का सेशन सहेजा नहीं जा सका।",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "साइट ने यह पुष्टि करने को कहा कि आप बॉट नहीं हैं। सत्यापन विंडो खोलें, जाँच खुद पूरी करें, फिर दोबारा कोशिश करें।",
+  "The site wants to check you are a person.": "साइट जाँचना चाहती है कि आप इंसान हैं।",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "स्रोत ने वीडियो की जगह अपना सत्यापन चरण भेजा। इसे आप खुद एक अलग विंडो में पूरा करते हैं; ऐप इसे न हल करता है, न छोड़ता है।",
+  "The verification window could not be opened.": "सत्यापन विंडो नहीं खुल सकी।",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "सत्यापन विंडो से सहेजने लायक कोई सेशन नहीं मिला। फिर कोशिश करें, या इसके बजाय कुकीज़ इंपोर्ट करें।",
+  "This link cannot be opened for verification.": "यह लिंक सत्यापन के लिए नहीं खोला जा सकता।"
 }

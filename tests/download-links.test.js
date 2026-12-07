@@ -1,0 +1,68 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+  extractDownloadUrls,
+  normalizeUrlFieldText,
+  mergePastedLinks,
+  batchPlaylistAction,
+} = require("../public/download-links");
+
+test("links are read from any mix of lines, spaces and separators", () => {
+  const text = "https://a.example/watch?v=1\r\nhttps://b.example/v/2,  https://c.example/3;\n\nnot a link";
+  assert.deepEqual(extractDownloadUrls(text), [
+    "https://a.example/watch?v=1",
+    "https://b.example/v/2",
+    "https://c.example/3",
+  ]);
+});
+
+test("a repeated link is queued once and the order is kept", () => {
+  assert.deepEqual(
+    extractDownloadUrls("https://a.example/1 https://b.example/2 https://a.example/1"),
+    ["https://a.example/1", "https://b.example/2"],
+  );
+});
+
+test("only web links count", () => {
+  assert.deepEqual(extractDownloadUrls("file:///C:/video.mp4 javascript:alert(1) ftp://x.example/a"), []);
+  assert.deepEqual(extractDownloadUrls(""), []);
+  assert.deepEqual(extractDownloadUrls(null), []);
+});
+
+test("a single link or plain text is left as typed", () => {
+  assert.equal(normalizeUrlFieldText("  https://a.example/1  "), "https://a.example/1");
+  assert.equal(normalizeUrlFieldText("half typed"), "half typed");
+});
+
+test("several links become one line the single-line field can hold", () => {
+  assert.equal(
+    normalizeUrlFieldText("https://a.example/1\nhttps://b.example/2"),
+    "https://a.example/1 https://b.example/2",
+  );
+});
+
+test("pasting a list replaces the selection and keeps what was already there", () => {
+  const current = "https://a.example/1";
+  assert.equal(
+    mergePastedLinks(current, "https://b.example/2\nhttps://c.example/3", current.length, current.length),
+    "https://a.example/1 https://b.example/2 https://c.example/3",
+  );
+  assert.equal(
+    mergePastedLinks(current, "https://b.example/2\nhttps://c.example/3", 0, current.length),
+    "https://b.example/2 https://c.example/3",
+  );
+});
+
+test("pasting one link into an empty field is left to the browser", () => {
+  assert.equal(mergePastedLinks("", "https://a.example/1", 0, 0), null);
+});
+
+test("a batch downloads whole playlists and channels but single videos from a playlist link", () => {
+  assert.equal(batchPlaylistAction("https://www.youtube.com/playlist?list=PL123"), "full");
+  assert.equal(batchPlaylistAction("https://www.youtube.com/@name/videos"), "full");
+  assert.equal(batchPlaylistAction("https://www.youtube.com/channel/UC123"), "full");
+  assert.equal(batchPlaylistAction("https://www.youtube.com/watch?v=abc&list=PL123"), "single");
+  assert.equal(batchPlaylistAction("https://www.youtube.com/watch?v=abc"), "single");
+  assert.equal(batchPlaylistAction("https://vimeo.com/12345"), "single");
+  assert.equal(batchPlaylistAction("not a link"), "single");
+});

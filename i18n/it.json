@@ -1030,5 +1030,36 @@
   "History sorts correctly": "La cronologia viene ordinata correttamente",
   "Sorting by size uses the real file size, and playlists stay in order.": "L'ordinamento per dimensione usa la dimensione reale del file e le playlist mantengono il loro ordine.",
   "Fixes and polish": "Correzioni e rifiniture",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Il testo è più leggibile in ogni lingua, con miglioramenti a prestazioni e qualità."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Il testo è più leggibile in ogni lingua, con miglioramenti a prestazioni e qualità.",
+  "{count} links added to the queue.": {
+    "one": "{count} link aggiunto alla coda.",
+    "many": "{count} link aggiunti alla coda.",
+    "other": "{count} link aggiunti alla coda."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} link pronto. Viene aggiunto alla coda.",
+    "many": "{count} link pronti. Ognuno viene aggiunto alla coda.",
+    "other": "{count} link pronti. Ognuno viene aggiunto alla coda."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Link aggiunti: {started} su {total}. Non è stato possibile avviare gli altri.",
+  "Close the window when the page shows the video normally.": "Chiudi la finestra quando la pagina mostra il video normalmente.",
+  "Complete the check in the window that opened, then close it.": "Completa la verifica nella finestra che si è aperta, poi chiudila.",
+  "Complete the check, then close this window": "Completa la verifica, poi chiudi questa finestra",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Apri la finestra di verifica e completa la verifica, oppure accedi se il sito lo richiede.",
+  "Open Verification Window": "Apri la finestra di verifica",
+  "Paste a link, or several at once": "Incolla un link, o più link insieme",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Sessione salvata. Nuovo tentativo per {count} download.",
+    "many": "Sessione salvata. Nuovo tentativo per {count} download.",
+    "other": "Sessione salvata. Nuovo tentativo per {count} download."
+  },
+  "Session saved. Start the download again.": "Sessione salvata. Avvia di nuovo il download.",
+  "The app keeps that session and retries the download.": "L’app conserva quella sessione e riprova il download.",
+  "The session from the verification window could not be saved.": "Non è stato possibile salvare la sessione della finestra di verifica.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Il sito ha chiesto di confermare che non sei un bot. Apri la finestra di verifica, completa tu la verifica, poi riprova.",
+  "The site wants to check you are a person.": "Il sito vuole verificare che tu sia una persona.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "La fonte ha risposto con un proprio passaggio di verifica invece del video. Lo completi tu in una finestra separata; l’app non lo risolve né lo salta.",
+  "The verification window could not be opened.": "Non è stato possibile aprire la finestra di verifica.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "La finestra di verifica non ha lasciato una sessione da salvare. Riprova, oppure importa i cookie.",
+  "This link cannot be opened for verification.": "Questo link non può essere aperto per la verifica."
 }

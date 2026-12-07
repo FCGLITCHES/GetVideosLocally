@@ -1030,5 +1030,36 @@
   "History sorts correctly": "ההיסטוריה ממוינת נכון",
   "Sorting by size uses the real file size, and playlists stay in order.": "מיון לפי גודל משתמש בגודל הקובץ האמיתי, ורשימות השמעה נשארות לפי הסדר.",
   "Fixes and polish": "תיקונים וליטושים",
-  "Text is easier to read in every language, plus performance and quality fixes.": "הטקסט קל יותר לקריאה בכל שפה, לצד שיפורי ביצועים ואיכות."
+  "Text is easier to read in every language, plus performance and quality fixes.": "הטקסט קל יותר לקריאה בכל שפה, לצד שיפורי ביצועים ואיכות.",
+  "{count} links added to the queue.": {
+    "one": "קישור אחד התווסף לתור.",
+    "two": "{count} קישורים התווספו לתור.",
+    "other": "{count} קישורים התווספו לתור."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "קישור אחד מוכן. הוא מתווסף לתור.",
+    "two": "{count} קישורים מוכנים. כל אחד מהם מתווסף לתור.",
+    "other": "{count} קישורים מוכנים. כל אחד מהם מתווסף לתור."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{started} מתוך {total} קישורים התווספו. לא ניתן היה להתחיל את האחרים.",
+  "Close the window when the page shows the video normally.": "סגור את החלון כשהדף מציג את הסרטון כרגיל.",
+  "Complete the check in the window that opened, then close it.": "השלם את הבדיקה בחלון שנפתח, ואז סגור אותו.",
+  "Complete the check, then close this window": "השלם את הבדיקה ואז סגור חלון זה",
+  "Open the verification window and complete the check, or sign in if the site asks.": "פתח את חלון האימות והשלם את הבדיקה, או התחבר אם האתר מבקש זאת.",
+  "Open Verification Window": "פתח חלון אימות",
+  "Paste a link, or several at once": "הדבק קישור, או כמה בבת אחת",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "ההפעלה נשמרה. מנסה שוב הורדה אחת.",
+    "two": "ההפעלה נשמרה. מנסה שוב {count} הורדות.",
+    "other": "ההפעלה נשמרה. מנסה שוב {count} הורדות."
+  },
+  "Session saved. Start the download again.": "ההפעלה נשמרה. התחל את ההורדה מחדש.",
+  "The app keeps that session and retries the download.": "האפליקציה שומרת את ההפעלה הזו ומנסה שוב את ההורדה.",
+  "The session from the verification window could not be saved.": "לא ניתן היה לשמור את ההפעלה מחלון האימות.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "האתר ביקש לאשר שאינך בוט. פתח את חלון האימות, השלם את הבדיקה בעצמך ואז נסה שוב.",
+  "The site wants to check you are a person.": "האתר רוצה לוודא שאתה אדם.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "המקור השיב בשלב אימות משלו במקום בסרטון. אתה משלים אותו בעצמך בחלון נפרד; האפליקציה אינה פותרת אותו ואינה מדלגת עליו.",
+  "The verification window could not be opened.": "לא ניתן היה לפתוח את חלון האימות.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "חלון האימות לא השאיר הפעלה לשמירה. נסה שוב, או ייבא קובצי Cookie במקום זאת.",
+  "This link cannot be opened for verification.": "לא ניתן לפתוח קישור זה לאימות."
 }

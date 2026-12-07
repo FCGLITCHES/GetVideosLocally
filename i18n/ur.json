@@ -1007,5 +1007,33 @@
   "History sorts correctly": "ہسٹری اب درست ترتیب میں آتی ہے",
   "Sorting by size uses the real file size, and playlists stay in order.": "سائز کے لحاظ سے ترتیب میں فائل کا اصل سائز استعمال ہوتا ہے، اور پلے لسٹیں اپنی ترتیب میں رہتی ہیں۔",
   "Fixes and polish": "اصلاحات اور بہتریاں",
-  "Text is easier to read in every language, plus performance and quality fixes.": "ہر زبان میں متن پڑھنا آسان ہو گیا ہے، ساتھ ہی کارکردگی اور معیار میں بہتری۔"
+  "Text is easier to read in every language, plus performance and quality fixes.": "ہر زبان میں متن پڑھنا آسان ہو گیا ہے، ساتھ ہی کارکردگی اور معیار میں بہتری۔",
+  "{count} links added to the queue.": {
+    "one": "{count} لنک قطار میں شامل ہو گیا۔",
+    "other": "{count} لنکس قطار میں شامل ہو گئے۔"
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} لنک تیار ہے۔ اسے قطار میں شامل کیا جاتا ہے۔",
+    "other": "{count} لنکس تیار ہیں۔ ہر ایک قطار میں شامل کیا جاتا ہے۔"
+  },
+  "{started} of {total} links were added. The others could not be started.": "{total} میں سے {started} لنکس شامل ہوئے۔ باقی شروع نہیں ہو سکے۔",
+  "Close the window when the page shows the video normally.": "جب صفحہ ویڈیو معمول کے مطابق دکھانے لگے تو ونڈو بند کر دیں۔",
+  "Complete the check in the window that opened, then close it.": "کھلنے والی ونڈو میں تصدیق مکمل کریں، پھر اسے بند کر دیں۔",
+  "Complete the check, then close this window": "تصدیق مکمل کریں، پھر یہ ونڈو بند کر دیں",
+  "Open the verification window and complete the check, or sign in if the site asks.": "تصدیقی ونڈو کھولیں اور تصدیق مکمل کریں، یا اگر سائٹ کہے تو سائن اِن کریں۔",
+  "Open Verification Window": "تصدیقی ونڈو کھولیں",
+  "Paste a link, or several at once": "ایک لنک یا ایک ساتھ کئی لنکس پیسٹ کریں",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "سیشن محفوظ ہو گیا۔ {count} ڈاؤن لوڈ دوبارہ آزمایا جا رہا ہے۔",
+    "other": "سیشن محفوظ ہو گیا۔ {count} ڈاؤن لوڈز دوبارہ آزمائے جا رہے ہیں۔"
+  },
+  "Session saved. Start the download again.": "سیشن محفوظ ہو گیا۔ ڈاؤن لوڈ دوبارہ شروع کریں۔",
+  "The app keeps that session and retries the download.": "ایپ اس سیشن کو برقرار رکھتی ہے اور ڈاؤن لوڈ دوبارہ آزماتی ہے۔",
+  "The session from the verification window could not be saved.": "تصدیقی ونڈو کا سیشن محفوظ نہیں ہو سکا۔",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "سائٹ نے تصدیق مانگی ہے کہ آپ بوٹ نہیں ہیں۔ تصدیقی ونڈو کھولیں، تصدیق خود مکمل کریں، پھر دوبارہ کوشش کریں۔",
+  "The site wants to check you are a person.": "سائٹ یہ جانچنا چاہتی ہے کہ آپ انسان ہیں۔",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "ذریعے نے ویڈیو کے بجائے اپنے تصدیقی مرحلے کے ساتھ جواب دیا۔ آپ اسے الگ ونڈو میں خود مکمل کرتے ہیں؛ ایپ اسے نہ حل کرتی ہے نہ چھوڑتی ہے۔",
+  "The verification window could not be opened.": "تصدیقی ونڈو نہیں کھل سکی۔",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "تصدیقی ونڈو سے محفوظ کرنے کے لیے کوئی سیشن نہیں ملا۔ دوبارہ کوشش کریں، یا اس کے بجائے کوکیز امپورٹ کریں۔",
+  "This link cannot be opened for verification.": "یہ لنک تصدیق کے لیے نہیں کھولا جا سکتا۔"
 }

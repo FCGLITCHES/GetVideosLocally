@@ -984,5 +984,30 @@
   "History sorts correctly": "Sejarah diisih dengan betul",
   "Sorting by size uses the real file size, and playlists stay in order.": "Isihan mengikut saiz menggunakan saiz fail sebenar, dan senarai main kekal mengikut urutan.",
   "Fixes and polish": "Pembaikan dan penambahbaikan",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Teks lebih mudah dibaca dalam setiap bahasa, serta penambahbaikan prestasi dan kualiti."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Teks lebih mudah dibaca dalam setiap bahasa, serta penambahbaikan prestasi dan kualiti.",
+  "{count} links added to the queue.": {
+    "other": "{count} pautan ditambahkan ke baris gilir."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "other": "{count} pautan sedia. Setiap satu ditambahkan ke baris gilir."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{started} daripada {total} pautan telah ditambahkan. Yang lain tidak dapat dimulakan.",
+  "Close the window when the page shows the video normally.": "Tutup tetingkap apabila halaman memaparkan video seperti biasa.",
+  "Complete the check in the window that opened, then close it.": "Selesaikan semakan dalam tetingkap yang dibuka, kemudian tutup tetingkap itu.",
+  "Complete the check, then close this window": "Selesaikan semakan, kemudian tutup tetingkap ini",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Buka tetingkap pengesahan dan selesaikan semakan, atau log masuk jika tapak memintanya.",
+  "Open Verification Window": "Buka Tetingkap Pengesahan",
+  "Paste a link, or several at once": "Tampal satu pautan, atau beberapa sekali gus",
+  "Session saved. Retrying {count} downloads.": {
+    "other": "Sesi disimpan. Mencuba semula {count} muat turun."
+  },
+  "Session saved. Start the download again.": "Sesi disimpan. Mulakan muat turun sekali lagi.",
+  "The app keeps that session and retries the download.": "Apl menyimpan sesi itu dan mencuba semula muat turun.",
+  "The session from the verification window could not be saved.": "Sesi daripada tetingkap pengesahan tidak dapat disimpan.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Tapak meminta pengesahan bahawa anda bukan robot. Buka tetingkap pengesahan, selesaikan semakan sendiri, kemudian cuba semula.",
+  "The site wants to check you are a person.": "Tapak mahu memastikan anda seorang manusia.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Sumber membalas dengan langkah pengesahannya sendiri dan bukannya video. Anda melengkapkannya sendiri dalam tetingkap berasingan; apl tidak menyelesaikan atau melangkaunya.",
+  "The verification window could not be opened.": "Tetingkap pengesahan tidak dapat dibuka.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Tetingkap pengesahan tidak meninggalkan sesi untuk disimpan. Cuba lagi, atau import kuki sebagai ganti.",
+  "This link cannot be opened for verification.": "Pautan ini tidak boleh dibuka untuk pengesahan."
 }

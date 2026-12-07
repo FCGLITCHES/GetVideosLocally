@@ -1007,5 +1007,33 @@
   "History sorts correctly": "Tama na ang pagkakasunod-sunod sa History",
   "Sorting by size uses the real file size, and playlists stay in order.": "Ginagamit ng pagbubukod-bukod ayon sa laki ang totoong laki ng file, at nananatili ang pagkakasunod-sunod ng mga playlist.",
   "Fixes and polish": "Mga pag-aayos at pagpapaganda",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Mas madaling basahin ang teksto sa bawat wika, at may mga pagpapahusay sa bilis at kalidad."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Mas madaling basahin ang teksto sa bawat wika, at may mga pagpapahusay sa bilis at kalidad.",
+  "{count} links added to the queue.": {
+    "one": "Naidagdag sa pila ang {count} link.",
+    "other": "Naidagdag sa pila ang {count} link."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "Handa na ang {count} link. Idaragdag ito sa pila.",
+    "other": "Handa na ang {count} link. Idaragdag sa pila ang bawat isa."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{started} sa {total} link ang naidagdag. Hindi nasimulan ang iba.",
+  "Close the window when the page shows the video normally.": "Isara ang window kapag normal nang ipinapakita ng pahina ang video.",
+  "Complete the check in the window that opened, then close it.": "Tapusin ang verification sa nagbukas na window, pagkatapos ay isara ito.",
+  "Complete the check, then close this window": "Tapusin ang verification, pagkatapos ay isara ang window na ito",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Buksan ang verification window at tapusin ang verification, o mag-sign in kung hihilingin ng site.",
+  "Open Verification Window": "Buksan ang Verification Window",
+  "Paste a link, or several at once": "Mag-paste ng link, o ilan nang sabay-sabay",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Nai-save ang session. Sinusubukan ulit ang {count} download.",
+    "other": "Nai-save ang session. Sinusubukan ulit ang {count} download."
+  },
+  "Session saved. Start the download again.": "Nai-save ang session. Simulan ulit ang download.",
+  "The app keeps that session and retries the download.": "Itinatabi ng app ang session na iyon at sinusubukan ulit ang download.",
+  "The session from the verification window could not be saved.": "Hindi nai-save ang session mula sa verification window.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Hiniling ng site na kumpirmahing hindi ka bot. Buksan ang verification window, tapusin mo mismo ang verification, pagkatapos ay subukan ulit.",
+  "The site wants to check you are a person.": "Gustong tiyakin ng site na tao ka.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Sa halip na video, sariling hakbang sa verification ang isinagot ng source. Ikaw mismo ang tatapos nito sa hiwalay na window; hindi ito nilulutas o nilalaktawan ng app.",
+  "The verification window could not be opened.": "Hindi mabuksan ang verification window.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Walang naiwang session na mase-save ang verification window. Subukan ulit, o mag-import na lang ng mga cookie.",
+  "This link cannot be opened for verification.": "Hindi mabubuksan ang link na ito para sa verification."
 }

@@ -3352,6 +3352,7 @@ const env = loadEnv(process.env);
           ),
           itemId,
           source,
+          videoUrl,
         });
         usageTelemetry.recordDownloadFinished({
           result: "failed",
@@ -3840,7 +3841,7 @@ const env = loadEnv(process.env);
         thumbnail: itemProcInfo.thumbnail || itemData.thumbnail || null,
         ...messageFields, failedAt: new Date().toISOString(), playlistAction: "single",
       });
-      sendMessageToClient(clientId, { type: "error", ...messageFields, itemId, source });
+      sendMessageToClient(clientId, { type: "error", ...messageFields, itemId, source, videoUrl });
       usageTelemetry.recordDownloadFinished({
         result: "failed",
         url: videoUrl,

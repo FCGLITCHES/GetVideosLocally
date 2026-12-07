@@ -1053,5 +1053,39 @@
   "History sorts correctly": "Historie se řadí správně",
   "Sorting by size uses the real file size, and playlists stay in order.": "Řazení podle velikosti používá skutečnou velikost souboru a playlisty zůstávají ve správném pořadí.",
   "Fixes and polish": "Opravy a vylepšení",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Text se lépe čte v každém jazyce, navíc vylepšení výkonu a kvality."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Text se lépe čte v každém jazyce, navíc vylepšení výkonu a kvality.",
+  "{count} links added to the queue.": {
+    "one": "{count} odkaz přidán do fronty.",
+    "few": "{count} odkazy přidány do fronty.",
+    "many": "{count} odkazu přidáno do fronty.",
+    "other": "{count} odkazů přidáno do fronty."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} odkaz připraven. Přidá se do fronty.",
+    "few": "{count} odkazy připraveny. Každý se přidá do fronty.",
+    "many": "{count} odkazu připraveno. Každý se přidá do fronty.",
+    "other": "{count} odkazů připraveno. Každý se přidá do fronty."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Přidáno {started} z {total} odkazů. Ostatní se nepodařilo spustit.",
+  "Close the window when the page shows the video normally.": "Zavřete okno, až stránka zobrazí video normálně.",
+  "Complete the check in the window that opened, then close it.": "Dokončete kontrolu v okně, které se otevřelo, a pak ho zavřete.",
+  "Complete the check, then close this window": "Dokončete kontrolu a pak toto okno zavřete",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Otevřete ověřovací okno a dokončete kontrolu, nebo se přihlaste, pokud to web vyžaduje.",
+  "Open Verification Window": "Otevřít ověřovací okno",
+  "Paste a link, or several at once": "Vložte odkaz nebo několik najednou",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Relace uložena. Opakuje se {count} stahování.",
+    "few": "Relace uložena. Opakují se {count} stahování.",
+    "many": "Relace uložena. Opakuje se {count} stahování.",
+    "other": "Relace uložena. Opakuje se {count} stahování."
+  },
+  "Session saved. Start the download again.": "Relace uložena. Spusťte stahování znovu.",
+  "The app keeps that session and retries the download.": "Aplikace si tuto relaci ponechá a stahování zopakuje.",
+  "The session from the verification window could not be saved.": "Relaci z ověřovacího okna se nepodařilo uložit.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Web požádal o potvrzení, že nejste robot. Otevřete ověřovací okno, sami dokončete kontrolu a pak to zkuste znovu.",
+  "The site wants to check you are a person.": "Web chce ověřit, že jste člověk.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Zdroj místo videa odpověděl vlastním ověřovacím krokem. Dokončíte ho sami v samostatném okně; aplikace ho neřeší ani nepřeskakuje.",
+  "The verification window could not be opened.": "Ověřovací okno se nepodařilo otevřít.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Ověřovací okno nezanechalo žádnou relaci k uložení. Zkuste to znovu, nebo místo toho importujte soubory cookie.",
+  "This link cannot be opened for verification.": "Tento odkaz nelze otevřít k ověření."
 }

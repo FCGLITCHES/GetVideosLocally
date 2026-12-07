@@ -1030,5 +1030,36 @@
   "History sorts correctly": "L'historique se trie correctement",
   "Sorting by size uses the real file size, and playlists stay in order.": "Le tri par taille utilise la taille réelle du fichier, et les playlists restent dans l'ordre.",
   "Fixes and polish": "Corrections et finitions",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Le texte est plus lisible dans toutes les langues, avec des améliorations de performance et de qualité."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Le texte est plus lisible dans toutes les langues, avec des améliorations de performance et de qualité.",
+  "{count} links added to the queue.": {
+    "one": "{count} lien ajouté à la file d’attente.",
+    "many": "{count} liens ajoutés à la file d’attente.",
+    "other": "{count} liens ajoutés à la file d’attente."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} lien prêt. Il est ajouté à la file d’attente.",
+    "many": "{count} liens prêts. Chacun est ajouté à la file d’attente.",
+    "other": "{count} liens prêts. Chacun est ajouté à la file d’attente."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Liens ajoutés : {started} sur {total}. Les autres n’ont pas pu être lancés.",
+  "Close the window when the page shows the video normally.": "Fermez la fenêtre lorsque la page affiche la vidéo normalement.",
+  "Complete the check in the window that opened, then close it.": "Effectuez la vérification dans la fenêtre qui s’est ouverte, puis fermez-la.",
+  "Complete the check, then close this window": "Effectuez la vérification, puis fermez cette fenêtre",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Ouvrez la fenêtre de vérification et effectuez la vérification, ou connectez-vous si le site le demande.",
+  "Open Verification Window": "Ouvrir la fenêtre de vérification",
+  "Paste a link, or several at once": "Collez un lien, ou plusieurs à la fois",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Session enregistrée. Relance de {count} téléchargement.",
+    "many": "Session enregistrée. Relance de {count} téléchargements.",
+    "other": "Session enregistrée. Relance de {count} téléchargements."
+  },
+  "Session saved. Start the download again.": "Session enregistrée. Relancez le téléchargement.",
+  "The app keeps that session and retries the download.": "L’application conserve cette session et relance le téléchargement.",
+  "The session from the verification window could not be saved.": "La session de la fenêtre de vérification n’a pas pu être enregistrée.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Le site a demandé de confirmer que vous n’êtes pas un robot. Ouvrez la fenêtre de vérification, effectuez vous-même la vérification, puis réessayez.",
+  "The site wants to check you are a person.": "Le site veut vérifier que vous êtes une personne réelle.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "La source a répondu par sa propre étape de vérification au lieu de la vidéo. Vous l’effectuez vous-même dans une fenêtre séparée ; l’application ne la résout pas et ne la contourne pas.",
+  "The verification window could not be opened.": "La fenêtre de vérification n’a pas pu être ouverte.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "La fenêtre de vérification n’a laissé aucune session à enregistrer. Réessayez, ou importez plutôt des cookies.",
+  "This link cannot be opened for verification.": "Ce lien ne peut pas être ouvert pour la vérification."
 }

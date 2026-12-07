@@ -1007,5 +1007,33 @@
   "History sorts correctly": "Historik sorteres korrekt",
   "Sorting by size uses the real file size, and playlists stay in order.": "Sortering efter størrelse bruger den faktiske filstørrelse, og playlister beholder deres rækkefølge.",
   "Fixes and polish": "Rettelser og finpudsning",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Teksten er lettere at læse på alle sprog, plus forbedringer af ydeevne og kvalitet."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Teksten er lettere at læse på alle sprog, plus forbedringer af ydeevne og kvalitet.",
+  "{count} links added to the queue.": {
+    "one": "{count} link føjet til køen.",
+    "other": "{count} links føjet til køen."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} link klar. Det føjes til køen.",
+    "other": "{count} links klar. Hvert link føjes til køen."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{started} af {total} links blev tilføjet. De øvrige kunne ikke startes.",
+  "Close the window when the page shows the video normally.": "Luk vinduet, når siden viser videoen normalt.",
+  "Complete the check in the window that opened, then close it.": "Gennemfør tjekket i det vindue, der åbnede, og luk det derefter.",
+  "Complete the check, then close this window": "Gennemfør tjekket, og luk derefter dette vindue",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Åbn verificeringsvinduet, og gennemfør tjekket, eller log ind, hvis hjemmesiden beder om det.",
+  "Open Verification Window": "Åbn verificeringsvindue",
+  "Paste a link, or several at once": "Indsæt et link eller flere på én gang",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Sessionen er gemt. Prøver {count} download igen.",
+    "other": "Sessionen er gemt. Prøver {count} downloads igen."
+  },
+  "Session saved. Start the download again.": "Sessionen er gemt. Start downloaden igen.",
+  "The app keeps that session and retries the download.": "Appen beholder sessionen og prøver at downloade igen.",
+  "The session from the verification window could not be saved.": "Sessionen fra verificeringsvinduet kunne ikke gemmes.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Hjemmesiden bad om bekræftelse på, at du ikke er en bot. Åbn verificeringsvinduet, gennemfør tjekket selv, og prøv igen.",
+  "The site wants to check you are a person.": "Hjemmesiden vil tjekke, at du er et menneske.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Kilden svarede med sit eget verificeringstrin i stedet for videoen. Du gennemfører det selv i et separat vindue; appen løser det ikke og springer det ikke over.",
+  "The verification window could not be opened.": "Verificeringsvinduet kunne ikke åbnes.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Verificeringsvinduet efterlod ingen session, der kunne gemmes. Prøv igen, eller importér cookies i stedet.",
+  "This link cannot be opened for verification.": "Dette link kan ikke åbnes til verificering."
 }

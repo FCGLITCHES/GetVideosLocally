@@ -103,9 +103,10 @@ test("Windows brand icon owns executable, installer, window, and tray surfaces",
     electronMain,
     /const APP_ICON_PATH = process\.platform === 'win32'\s*\? WINDOWS_BRAND_ICON_PATH/,
   );
+  // Main window, cookies helper and verification window.
   assert.equal(
     (electronMain.match(/icon: APP_ICON_PATH/g) || []).length,
-    2,
+    3,
   );
   assert.match(windowsBranding, /"public",\s*"Logo1\.ico"/);
   assert.match(windowsBranding, /["']product-version["']: version/);

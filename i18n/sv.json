@@ -1007,5 +1007,33 @@
   "History sorts correctly": "Historiken sorteras rätt",
   "Sorting by size uses the real file size, and playlists stay in order.": "Sortering efter storlek använder den verkliga filstorleken, och spellistor behåller sin ordning.",
   "Fixes and polish": "Rättningar och finputs",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Texten är lättare att läsa på alla språk, plus förbättringar av prestanda och kvalitet."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Texten är lättare att läsa på alla språk, plus förbättringar av prestanda och kvalitet.",
+  "{count} links added to the queue.": {
+    "one": "{count} länk har lagts till i kön.",
+    "other": "{count} länkar har lagts till i kön."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} länk klar. Varje länk läggs till i kön.",
+    "other": "{count} länkar klara. Varje länk läggs till i kön."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{started} av {total} länkar lades till. De övriga kunde inte startas.",
+  "Close the window when the page shows the video normally.": "Stäng fönstret när sidan visar videon som vanligt.",
+  "Complete the check in the window that opened, then close it.": "Slutför kontrollen i fönstret som öppnades och stäng det sedan.",
+  "Complete the check, then close this window": "Slutför kontrollen och stäng sedan det här fönstret",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Öppna verifieringsfönstret och slutför kontrollen, eller logga in om webbplatsen ber om det.",
+  "Open Verification Window": "Öppna verifieringsfönstret",
+  "Paste a link, or several at once": "Klistra in en länk, eller flera på en gång",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Sessionen sparad. Försöker igen med {count} nedladdning.",
+    "other": "Sessionen sparad. Försöker igen med {count} nedladdningar."
+  },
+  "Session saved. Start the download again.": "Sessionen sparad. Starta nedladdningen igen.",
+  "The app keeps that session and retries the download.": "Appen behåller sessionen och försöker ladda ner igen.",
+  "The session from the verification window could not be saved.": "Sessionen från verifieringsfönstret kunde inte sparas.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Webbplatsen bad dig bekräfta att du inte är en robot. Öppna verifieringsfönstret, slutför kontrollen själv och försök sedan igen.",
+  "The site wants to check you are a person.": "Webbplatsen vill kontrollera att du är en människa.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Källan svarade med ett eget verifieringssteg i stället för videon. Du slutför det själv i ett separat fönster; appen varken löser det eller hoppar över det.",
+  "The verification window could not be opened.": "Verifieringsfönstret kunde inte öppnas.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Verifieringsfönstret lämnade ingen session att spara. Försök igen, eller importera cookies i stället.",
+  "This link cannot be opened for verification.": "Den här länken kan inte öppnas för verifiering."
 }
