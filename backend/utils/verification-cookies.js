@@ -115,7 +115,14 @@ function createCookieReset(clear, store = {}) {
       return false;
     }
   }
+  // Called before an import is written. Unlike setPending, a failure to record
+  // the marker is thrown, so the import stops instead of running unprotected.
+  function markPending() {
+    store.write?.(true);
+    pending = true;
+  }
   return {
+    markPending,
     reset,
     ensureReset: () => (pending ? reset() : Promise.resolve(true)),
     isPending: () => pending,

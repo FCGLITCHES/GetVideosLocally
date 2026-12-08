@@ -1071,6 +1071,10 @@ ipcMain.handle('save-cookies-txt', async (event, content) => {
       fs.mkdirSync(cookiesDir, { recursive: true });
     }
 
+    // Record that the verification cookies must be cleared before the import is
+    // written, so a crash after the write still leaves the clear pending. If the
+    // marker cannot be recorded, the import stops here.
+    getVerificationCookieReset().markPending();
     fs.writeFileSync(cookiesPath, content, 'utf8');
     // The imported file is now the session to use. Forget what the verification
     // window stored, so an older session from it cannot replace the import later.

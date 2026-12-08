@@ -48,6 +48,34 @@ test("a clear interrupted before it finishes stays recorded", async () => {
   assert.equal(marked, true, "marked before the clear starts, so a crash leaves it pending");
 });
 
+test("an import cannot go ahead when its marker cannot be recorded", () => {
+  const cookieReset = createCookieReset(async () => {}, {
+    read: () => false,
+    write: () => { throw new Error("read-only folder"); },
+  });
+  assert.throws(() => cookieReset.markPending(), /read-only folder/);
+});
+
+test("a crash right after an import still leaves the clear pending", async () => {
+  let marked = false;
+  const store = { read: () => marked, write: (value) => { marked = value; } };
+  createCookieReset(async () => {}, store).markPending();
+  // The app stops here, after cookies.txt is written and before the clear runs.
+  let clears = 0;
+  const afterRestart = createCookieReset(async () => { clears += 1; }, store);
+  assert.equal(afterRestart.isPending(), true);
+  assert.equal(await afterRestart.ensureReset(), true);
+  assert.equal(clears, 1);
+});
+
+test("the cookie import records its marker before it writes cookies.txt", () => {
+  const source = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "electron-main.js"), "utf8");
+  const handler = source.slice(source.indexOf("ipcMain.handle('save-cookies-txt'"));
+  const marked = handler.indexOf("markPending()");
+  const written = handler.indexOf("fs.writeFileSync(cookiesPath");
+  assert.ok(marked > 0 && written > 0 && marked < written);
+});
+
 test("verification stays blocked while the clear keeps failing", async () => {
   const cookieReset = createCookieReset(async () => { throw new Error("locked"); });
   assert.equal(await cookieReset.reset(), false);
