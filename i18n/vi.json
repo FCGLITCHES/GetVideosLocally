@@ -958,5 +958,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Nguồn đã phản hồi bằng bước xác minh riêng thay vì video. Bạn tự hoàn tất bước này trong một cửa sổ riêng; ứng dụng không giải hay bỏ qua bước đó.",
   "The verification window could not be opened.": "Không thể mở cửa sổ xác minh.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Cửa sổ xác minh không để lại phiên nào để lưu. Hãy thử lại hoặc nhập cookie thay thế.",
-  "This link cannot be opened for verification.": "Không thể mở liên kết này để xác minh."
+  "This link cannot be opened for verification.": "Không thể mở liên kết này để xác minh.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Muốn hỏi công khai? Hãy đăng trong <a>r/GetVideosLocally</a>, nơi nhà phát triển trả lời.",
+  "Reddit": "Reddit"
 }

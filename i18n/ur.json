@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "ذریعے نے ویڈیو کے بجائے اپنے تصدیقی مرحلے کے ساتھ جواب دیا۔ آپ اسے الگ ونڈو میں خود مکمل کرتے ہیں؛ ایپ اسے نہ حل کرتی ہے نہ چھوڑتی ہے۔",
   "The verification window could not be opened.": "تصدیقی ونڈو نہیں کھل سکی۔",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "تصدیقی ونڈو سے محفوظ کرنے کے لیے کوئی سیشن نہیں ملا۔ دوبارہ کوشش کریں، یا اس کے بجائے کوکیز امپورٹ کریں۔",
-  "This link cannot be opened for verification.": "یہ لنک تصدیق کے لیے نہیں کھولا جا سکتا۔"
+  "This link cannot be opened for verification.": "یہ لنک تصدیق کے لیے نہیں کھولا جا سکتا۔",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "عوامی طور پر پوچھنا چاہتے ہیں؟ <a>r/GetVideosLocally</a> پر پوسٹ کریں، جہاں ڈویلپر جواب دیتا ہے۔",
+  "Reddit": "Reddit"
 }

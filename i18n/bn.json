@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "উৎসটি ভিডিওর বদলে নিজস্ব যাচাইকরণ ধাপ দেখিয়েছে। আপনি নিজে আলাদা একটি উইন্ডোতে তা সম্পন্ন করবেন; অ্যাপ তা সমাধান করে না বা এড়িয়ে যায় না।",
   "The verification window could not be opened.": "যাচাইকরণ উইন্ডো খোলা যায়নি।",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "যাচাইকরণ উইন্ডো থেকে সংরক্ষণ করার মতো কোনো সেশন পাওয়া যায়নি। আবার চেষ্টা করুন, অথবা এর বদলে কুকি ইমপোর্ট করুন।",
-  "This link cannot be opened for verification.": "এই লিংকটি যাচাইয়ের জন্য খোলা যাবে না।"
+  "This link cannot be opened for verification.": "এই লিংকটি যাচাইয়ের জন্য খোলা যাবে না।",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "প্রকাশ্যে জিজ্ঞেস করতে চান? <a>r/GetVideosLocally</a>-এ পোস্ট করুন, যেখানে ডেভেলপার উত্তর দেন।",
+  "Reddit": "Reddit"
 }

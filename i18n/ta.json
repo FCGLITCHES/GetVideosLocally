@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "மூலம் வீடியோவுக்குப் பதிலாகத் தன் சொந்தச் சரிபார்ப்புப் படியுடன் பதிலளித்தது. அதைத் தனிச் சாளரத்தில் நீங்களே முடிக்க வேண்டும்; ஆப்ஸ் அதைத் தீர்க்கவோ தவிர்க்கவோ செய்யாது.",
   "The verification window could not be opened.": "சரிபார்ப்புச் சாளரத்தைத் திறக்க முடியவில்லை.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "சரிபார்ப்புச் சாளரத்திலிருந்து சேமிக்க எந்த அமர்வும் கிடைக்கவில்லை. மீண்டும் முயலவும், அல்லது அதற்குப் பதிலாகக் குக்கீகளை இறக்குமதி செய்யவும்.",
-  "This link cannot be opened for verification.": "இந்த இணைப்பைச் சரிபார்ப்புக்காகத் திறக்க முடியாது."
+  "This link cannot be opened for verification.": "இந்த இணைப்பைச் சரிபார்ப்புக்காகத் திறக்க முடியாது.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "பொதுவில் கேட்க விரும்புகிறீர்களா? டெவலப்பர் பதிலளிக்கும் <a>r/GetVideosLocally</a> இல் பதிவிடுங்கள்.",
+  "Reddit": "Reddit"
 }

@@ -1010,5 +1010,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Sumber membalas dengan langkah pengesahannya sendiri dan bukannya video. Anda melengkapkannya sendiri dalam tetingkap berasingan; apl tidak menyelesaikan atau melangkaunya.",
   "The verification window could not be opened.": "Tetingkap pengesahan tidak dapat dibuka.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Tetingkap pengesahan tidak meninggalkan sesi untuk disimpan. Cuba lagi, atau import kuki sebagai ganti.",
-  "This link cannot be opened for verification.": "Pautan ini tidak boleh dibuka untuk pengesahan."
+  "This link cannot be opened for verification.": "Pautan ini tidak boleh dibuka untuk pengesahan.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Lebih suka bertanya secara terbuka? Hantar di <a>r/GetVideosLocally</a>, tempat pembangun menjawab.",
+  "Reddit": "Reddit"
 }

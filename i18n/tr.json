@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Kaynak, video yerine kendi doğrulama adımıyla yanıt verdi. Bu adımı ayrı bir pencerede kendiniz tamamlarsınız; uygulama onu çözmez veya atlamaz.",
   "The verification window could not be opened.": "Doğrulama penceresi açılamadı.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Doğrulama penceresi kaydedilecek bir oturum bırakmadı. Yeniden deneyin veya bunun yerine çerezleri içe aktarın.",
-  "This link cannot be opened for verification.": "Bu bağlantı doğrulama için açılamıyor."
+  "This link cannot be opened for verification.": "Bu bağlantı doğrulama için açılamıyor.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Herkese açık sormayı mı tercih edersiniz? Geliştiricinin yanıt verdiği <a>r/GetVideosLocally</a> topluluğunda paylaşın.",
+  "Reddit": "Reddit"
 }

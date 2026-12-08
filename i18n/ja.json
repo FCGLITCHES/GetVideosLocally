@@ -958,5 +958,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "ソースから、動画ではなく独自の認証ステップが返されました。認証は別のウィンドウでご自身で行ってください。アプリが代わりに解いたり、スキップしたりすることはありません。",
   "The verification window could not be opened.": "認証ウィンドウを開けませんでした。",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "認証ウィンドウから、保存できるセッションが得られませんでした。もう一度試すか、代わりにCookieをインポートしてください。",
-  "This link cannot be opened for verification.": "このリンクは認証用に開けません。"
+  "This link cannot be opened for verification.": "このリンクは認証用に開けません。",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "公開の場で質問したい場合は、開発者が回答している <a>r/GetVideosLocally</a> に投稿してください。",
+  "Reddit": "Reddit"
 }

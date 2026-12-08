@@ -1088,5 +1088,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Zdroj namiesto videa odpovedal vlastným krokom overenia. Dokončíte ho sami v samostatnom okne; aplikácia ho nerieši ani nepreskakuje.",
   "The verification window could not be opened.": "Overovacie okno sa nepodarilo otvoriť.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Overovacie okno nezanechalo žiadnu reláciu na uloženie. Skúste to znova alebo namiesto toho importujte súbory cookie.",
-  "This link cannot be opened for verification.": "Tento odkaz sa nedá otvoriť na overenie."
+  "This link cannot be opened for verification.": "Tento odkaz sa nedá otvoriť na overenie.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Radšej sa spýtate verejne? Napíšte do <a>r/GetVideosLocally</a>, kde odpovedá vývojár.",
+  "Reddit": "Reddit"
 }

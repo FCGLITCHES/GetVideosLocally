@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Η πηγή απάντησε με δικό της βήμα επαλήθευσης αντί για το βίντεο. Το ολοκληρώνετε μόνοι σας σε ξεχωριστό παράθυρο· η εφαρμογή δεν το λύνει ούτε το παρακάμπτει.",
   "The verification window could not be opened.": "Το παράθυρο επαλήθευσης δεν ήταν δυνατό να ανοίξει.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Το παράθυρο επαλήθευσης δεν άφησε συνεδρία για αποθήκευση. Δοκιμάστε ξανά ή, εναλλακτικά, εισαγάγετε cookies.",
-  "This link cannot be opened for verification.": "Αυτός ο σύνδεσμος δεν μπορεί να ανοίξει για επαλήθευση."
+  "This link cannot be opened for verification.": "Αυτός ο σύνδεσμος δεν μπορεί να ανοίξει για επαλήθευση.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Προτιμάτε να ρωτήσετε δημόσια; Δημοσιεύστε στο <a>r/GetVideosLocally</a>, όπου απαντά ο προγραμματιστής.",
+  "Reddit": "Reddit"
 }

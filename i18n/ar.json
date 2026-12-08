@@ -1140,5 +1140,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "ردّ المصدر بخطوة تحقق خاصة به بدلًا من الفيديو. تُكملها بنفسك في نافذة منفصلة؛ التطبيق لا يحلّها ولا يتخطاها.",
   "The verification window could not be opened.": "تعذّر فتح نافذة التحقق.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "لم تترك نافذة التحقق جلسة لحفظها. حاول مرة أخرى، أو استورد ملفات تعريف الارتباط بدلًا من ذلك.",
-  "This link cannot be opened for verification.": "لا يمكن فتح هذا الرابط للتحقق."
+  "This link cannot be opened for verification.": "لا يمكن فتح هذا الرابط للتحقق.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "تفضّل السؤال علنًا؟ انشر في <a>r/GetVideosLocally</a>، حيث يجيب المطوّر.",
+  "Reddit": "Reddit"
 }

@@ -958,5 +958,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "來源網站回傳的是它自己的驗證步驟，而不是影片。你需要在另一個視窗中自行完成；應用程式不會代為破解或略過。",
   "The verification window could not be opened.": "無法開啟驗證視窗。",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "驗證視窗沒有留下可儲存的工作階段。請重試，或改為匯入 Cookie。",
-  "This link cannot be opened for verification.": "無法開啟此連結進行驗證。"
+  "This link cannot be opened for verification.": "無法開啟此連結進行驗證。",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "想公開提問？請在 <a>r/GetVideosLocally</a> 發文，開發者會在那裡回覆。",
+  "Reddit": "Reddit"
 }

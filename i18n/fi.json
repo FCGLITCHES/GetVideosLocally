@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Lähde vastasi videon sijaan omalla vahvistusvaiheellaan. Suoritat sen itse erillisessä ikkunassa; sovellus ei ratkaise eikä ohita sitä.",
   "The verification window could not be opened.": "Vahvistusikkunaa ei voitu avata.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Vahvistusikkunasta ei jäänyt tallennettavaa istuntoa. Yritä uudelleen tai tuo sen sijaan evästeet.",
-  "This link cannot be opened for verification.": "Tätä linkkiä ei voi avata vahvistusta varten."
+  "This link cannot be opened for verification.": "Tätä linkkiä ei voi avata vahvistusta varten.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Kysytkö mieluummin julkisesti? Kirjoita <a>r/GetVideosLocally</a>-yhteisöön, jossa kehittäjä vastaa.",
+  "Reddit": "Reddit"
 }

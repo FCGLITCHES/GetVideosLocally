@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Kilden svarede med sit eget verificeringstrin i stedet for videoen. Du gennemfører det selv i et separat vindue; appen løser det ikke og springer det ikke over.",
   "The verification window could not be opened.": "Verificeringsvinduet kunne ikke åbnes.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Verificeringsvinduet efterlod ingen session, der kunne gemmes. Prøv igen, eller importér cookies i stedet.",
-  "This link cannot be opened for verification.": "Dette link kan ikke åbnes til verificering."
+  "This link cannot be opened for verification.": "Dette link kan ikke åbnes til verificering.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Vil du hellere spørge offentligt? Skriv i <a>r/GetVideosLocally</a>, hvor udvikleren svarer.",
+  "Reddit": "Reddit"
 }

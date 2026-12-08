@@ -1062,5 +1062,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Sursa a răspuns cu propriul pas de verificare în locul videoclipului. Îl finalizați dvs. într-o fereastră separată; aplicația nu îl rezolvă și nu îl ocolește.",
   "The verification window could not be opened.": "Fereastra de verificare nu a putut fi deschisă.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Fereastra de verificare nu a lăsat nicio sesiune de salvat. Încercați din nou sau importați cookie-uri.",
-  "This link cannot be opened for verification.": "Acest link nu poate fi deschis pentru verificare."
+  "This link cannot be opened for verification.": "Acest link nu poate fi deschis pentru verificare.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Preferi să întrebi public? Postează în <a>r/GetVideosLocally</a>, unde răspunde dezvoltatorul.",
+  "Reddit": "Reddit"
 }

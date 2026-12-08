@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Chanzo kimejibu kwa hatua yake ya uthibitishaji badala ya video. Unaikamilisha mwenyewe kwenye dirisha tofauti; programu haiitatui wala kuiruka.",
   "The verification window could not be opened.": "Dirisha la uthibitishaji halikuweza kufunguliwa.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Dirisha la uthibitishaji halikuacha kipindi cha kuhifadhi. Jaribu tena, au ingiza vidakuzi badala yake.",
-  "This link cannot be opened for verification.": "Kiungo hiki hakiwezi kufunguliwa kwa uthibitishaji."
+  "This link cannot be opened for verification.": "Kiungo hiki hakiwezi kufunguliwa kwa uthibitishaji.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Ungependa kuuliza hadharani? Chapisha kwenye <a>r/GetVideosLocally</a>, ambapo msanidi programu hujibu.",
+  "Reddit": "Reddit"
 }

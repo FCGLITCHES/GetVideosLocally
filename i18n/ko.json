@@ -958,5 +958,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "소스에서 동영상 대신 자체 인증 단계를 보냈습니다. 인증은 별도의 창에서 직접 완료해야 하며, 앱이 대신 풀거나 건너뛰지 않습니다.",
   "The verification window could not be opened.": "인증 창을 열지 못했습니다.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "인증 창에서 저장할 세션을 얻지 못했습니다. 다시 시도하거나 대신 쿠키를 가져오세요.",
-  "This link cannot be opened for verification.": "이 링크는 인증용으로 열 수 없습니다."
+  "This link cannot be opened for verification.": "이 링크는 인증용으로 열 수 없습니다.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "공개적으로 묻고 싶으신가요? 개발자가 답변하는 <a>r/GetVideosLocally</a>에 글을 올려 주세요.",
+  "Reddit": "Reddit"
 }

@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "A forrás a videó helyett saját ellenőrzési lépéssel válaszolt. Ezt Ön végzi el egy külön ablakban; az alkalmazás nem oldja meg és nem hagyja ki.",
   "The verification window could not be opened.": "Az ellenőrző ablakot nem sikerült megnyitni.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Az ellenőrző ablak után nem maradt menthető munkamenet. Próbálja újra, vagy importáljon inkább sütiket.",
-  "This link cannot be opened for verification.": "Ez a hivatkozás nem nyitható meg ellenőrzésre."
+  "This link cannot be opened for verification.": "Ez a hivatkozás nem nyitható meg ellenőrzésre.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Inkább nyilvánosan kérdezne? Írjon a <a>r/GetVideosLocally</a> közösségbe, ott a fejlesztő válaszol.",
+  "Reddit": "Reddit"
 }

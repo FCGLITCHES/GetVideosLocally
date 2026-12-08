@@ -1062,5 +1062,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "La source a répondu par sa propre étape de vérification au lieu de la vidéo. Vous l’effectuez vous-même dans une fenêtre séparée ; l’application ne la résout pas et ne la contourne pas.",
   "The verification window could not be opened.": "La fenêtre de vérification n’a pas pu être ouverte.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "La fenêtre de vérification n’a laissé aucune session à enregistrer. Réessayez, ou importez plutôt des cookies.",
-  "This link cannot be opened for verification.": "Ce lien ne peut pas être ouvert pour la vérification."
+  "This link cannot be opened for verification.": "Ce lien ne peut pas être ouvert pour la vérification.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Vous préférez demander en public ? Publiez sur <a>r/GetVideosLocally</a>, où le développeur répond.",
+  "Reddit": "Reddit"
 }

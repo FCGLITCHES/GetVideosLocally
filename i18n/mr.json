@@ -1036,5 +1036,7 @@
   "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "स्रोताने व्हिडिओऐवजी स्वतःची पडताळणीची पायरी पाठवली. ती तुम्ही स्वतः वेगळ्या विंडोमध्ये पूर्ण करता; अॅप ती सोडवत नाही किंवा वगळत नाही.",
   "The verification window could not be opened.": "पडताळणी विंडो उघडता आली नाही.",
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "पडताळणी विंडोमधून जतन करण्यासारखे सेशन मिळाले नाही. पुन्हा प्रयत्न करा, किंवा त्याऐवजी कुकीज इंपोर्ट करा.",
-  "This link cannot be opened for verification.": "ही लिंक पडताळणीसाठी उघडता येत नाही."
+  "This link cannot be opened for verification.": "ही लिंक पडताळणीसाठी उघडता येत नाही.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "सार्वजनिकपणे विचारायचे आहे? <a>r/GetVideosLocally</a> वर पोस्ट करा, जिथे डेव्हलपर उत्तर देतात.",
+  "Reddit": "Reddit"
 }
