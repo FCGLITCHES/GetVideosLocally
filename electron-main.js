@@ -108,7 +108,7 @@ const { validateDownloadPath, isDownloadsRoot } = require('./backend/utils/path-
 const { createDesktopFileActions } = require('./backend/services/desktop-file-actions');
 const desktopFileActions = createDesktopFileActions({ shell });
 const { getCookiesFilePath, isValidCookiesText } = require('./backend/utils/cookie-storage');
-const { browserUserAgent, cookieMatchesHosts, mergeCookiesText, normalizeVerificationUrl } = require('./backend/utils/verification-cookies');
+const { browserUserAgent, cookieMatchesHosts, createCookieReset, mergeCookiesText, normalizeVerificationUrl } =require('./backend/utils/verification-cookies');
 const { contentFilter_isBlockedUrl } = require('./backend/shared/content-filter');
 const { matchLanguage, matchFirstLanguage } = require('./public/i18n/languages.js');
 const { tr, fillUiText } = require('./backend/utils/ui-message');
@@ -1074,12 +1074,9 @@ ipcMain.handle('save-cookies-txt', async (event, content) => {
     fs.writeFileSync(cookiesPath, content, 'utf8');
     // The imported file is now the session to use. Forget what the verification
     // window stored, so an older session from it cannot replace the import later.
-    try {
-      await getVerificationSession().clearStorageData({ storages: ['cookies'] });
-    } catch (error) {
-      console.warn('Could not clear verification window cookies:', error.message);
-    }
-    return { success: true, path: cookiesPath };
+    // If that fails, verification stays blocked until a retry clears it.
+    const verificationCleared = await verificationCookieReset.reset();
+    return { success: true, path: cookiesPath, verificationCleared };
   } catch (err) {
     console.error('Failed to save cookies.txt:', err);
     return { success: false, error: err.message };
@@ -1219,6 +1216,10 @@ function getVerificationSession() {
   return verificationSession;
 }
 
+const verificationCookieReset = createCookieReset(
+  () => getVerificationSession().clearStorageData({ storages: ['cookies'] })
+);
+
 function isAllowedVerificationUrl(value) {
   const url = normalizeVerificationUrl(value);
   return Boolean(url) && !contentFilter_isBlockedUrl(url).blocked;
@@ -1246,6 +1247,12 @@ async function saveVerificationCookies(verificationSession, visitedHosts, change
 ipcMain.handle('open-verification-window', async (event, targetUrl) => {
   assertTrustedIpcSender(event);
   const requestedUrl = isAllowedVerificationUrl(targetUrl) ? normalizeVerificationUrl(targetUrl) : null;
+  // Cookies left over from before the last import must be gone first, or a new
+  // window could export them over the imported session. Checked before the
+  // open-window test so nothing awaits between that test and opening a window.
+  if (!(await verificationCookieReset.ensureReset())) {
+    return { success: false, error: tr('The verification window could not be opened.') };
+  }
   if (verificationWindow && !verificationWindow.isDestroyed()) {
     verificationWindow.focus();
     // A window opened for another link says nothing about this one.

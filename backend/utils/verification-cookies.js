@@ -90,9 +90,33 @@ function browserUserAgent(userAgent, appName) {
     .trim();
 }
 
+// Tracks whether the verification window's stored cookies still need to be
+// cleared. A failed clear stays pending, and the next verification retries it
+// before any cookies from that store can be exported again.
+function createCookieReset(clear) {
+  let pending = false;
+  async function reset() {
+    try {
+      await clear();
+      pending = false;
+      return true;
+    } catch (error) {
+      pending = true;
+      console.warn("Could not clear verification window cookies:", error?.message || error);
+      return false;
+    }
+  }
+  return {
+    reset,
+    ensureReset: () => (pending ? reset() : Promise.resolve(true)),
+    isPending: () => pending,
+  };
+}
+
 module.exports = {
   browserUserAgent,
   cookieMatchesHosts,
+  createCookieReset,
   mergeCookiesText,
   normalizeVerificationUrl,
   toNetscapeCookieLine,

@@ -3,10 +3,34 @@ const assert = require("node:assert/strict");
 const {
   browserUserAgent,
   cookieMatchesHosts,
+  createCookieReset,
   mergeCookiesText,
   normalizeVerificationUrl,
   toNetscapeCookieLine,
 } = require("../backend/utils/verification-cookies");
+
+test("a failed cookie clear blocks verification until a retry succeeds", async () => {
+  let failures = 1;
+  let clears = 0;
+  const cookieReset = createCookieReset(async () => {
+    clears += 1;
+    if (failures > 0) { failures -= 1; throw new Error("busy"); }
+  });
+  assert.equal(await cookieReset.ensureReset(), true, "nothing pending before an import");
+  assert.equal(clears, 0);
+  assert.equal(await cookieReset.reset(), false, "the import reports the failed clear");
+  assert.equal(cookieReset.isPending(), true);
+  assert.equal(await cookieReset.ensureReset(), true, "the next verification retries the clear");
+  assert.equal(clears, 2);
+  assert.equal(cookieReset.isPending(), false);
+});
+
+test("verification stays blocked while the clear keeps failing", async () => {
+  const cookieReset = createCookieReset(async () => { throw new Error("locked"); });
+  assert.equal(await cookieReset.reset(), false);
+  assert.equal(await cookieReset.ensureReset(), false);
+  assert.equal(cookieReset.isPending(), true);
+});
 const { isValidCookiesText } = require("../backend/utils/cookie-storage");
 const { classifyRuntimeError, ERROR_CODES } = require("../backend/services/error-classifier");
 
