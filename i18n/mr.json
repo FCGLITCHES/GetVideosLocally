@@ -205,6 +205,7 @@
   "Close settings": "सेटिंग्ज बंद करा",
   "Close setup": "सेटअप बंद करा",
   "Close support popup": "सहाय्य पॉप-अप बंद करा",
+  "Close the open verification window first.": "आधी उघडी असलेली पडताळणी विंडो बंद करा.",
   "Close what's new": "नवीन काय आहे ते बंद करा",
   "Collect logs to attach to a bug report": "बग रिपोर्टसोबत जोडण्यासाठी लॉग गोळा करा",
   "Color scheme for the whole app": "संपूर्ण अॅपसाठी रंगसंगती",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "आकारानुसार क्रम लावताना फाइलचा खरा आकार वापरला जातो आणि प्लेलिस्ट क्रमाने राहतात.",
   "Fixes and polish": "दुरुस्त्या आणि सुधारणा",
   "Text is easier to read in every language, plus performance and quality fixes.": "प्रत्येक भाषेत मजकूर वाचणे सोपे झाले आहे, तसेच कार्यक्षमता आणि गुणवत्तेत सुधारणा.",
+  "{count} links added to the queue.": {
+    "one": "{count} लिंक रांगेत जोडली.",
+    "other": "{count} लिंक रांगेत जोडल्या."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} लिंक तयार. प्रत्येक लिंक रांगेत जोडली जाईल.",
+    "other": "{count} लिंक तयार. प्रत्येक लिंक रांगेत जोडली जाईल."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{total} पैकी {started} लिंक जोडल्या. उरलेल्या सुरू करता आल्या नाहीत.",
+  "Close the window when the page shows the video normally.": "पेजवर व्हिडिओ नेहमीप्रमाणे दिसू लागल्यावर विंडो बंद करा.",
+  "Complete the check in the window that opened, then close it.": "उघडलेल्या विंडोमध्ये तपासणी पूर्ण करा, मग ती बंद करा.",
+  "Complete the check, then close this window": "तपासणी पूर्ण करा, मग ही विंडो बंद करा",
+  "Open the verification window and complete the check, or sign in if the site asks.": "पडताळणी विंडो उघडा आणि तपासणी पूर्ण करा, किंवा साइटने सांगितल्यास साइन इन करा.",
+  "Open Verification Window": "पडताळणी विंडो उघडा",
+  "Paste a link, or several at once": "एक लिंक किंवा एकाच वेळी अनेक लिंक पेस्ट करा",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "सेशन जतन केले. {count} डाउनलोड पुन्हा करून पाहत आहे.",
+    "other": "सेशन जतन केले. {count} डाउनलोड पुन्हा करून पाहत आहे."
+  },
+  "Session saved. Start the download again.": "सेशन जतन केले. डाउनलोड पुन्हा सुरू करा.",
+  "The app keeps that session and retries the download.": "अॅप ते सेशन जपून ठेवते आणि डाउनलोड पुन्हा करून पाहते.",
+  "The session from the verification window could not be saved.": "पडताळणी विंडोमधील सेशन जतन करता आले नाही.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "तुम्ही रोबोट नाही याची खात्री करण्यास साइटने सांगितले. पडताळणी विंडो उघडा, तपासणी स्वतः पूर्ण करा, मग पुन्हा प्रयत्न करा.",
+  "The site wants to check you are a person.": "तुम्ही माणूस आहात याची साइटला खात्री करायची आहे.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "स्रोताने व्हिडिओऐवजी स्वतःची पडताळणीची पायरी पाठवली. ती तुम्ही स्वतः वेगळ्या विंडोमध्ये पूर्ण करता; अॅप ती सोडवत नाही किंवा वगळत नाही.",
+  "The verification window could not be opened.": "पडताळणी विंडो उघडता आली नाही.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "पडताळणी विंडोमधून जतन करण्यासारखे सेशन मिळाले नाही. पुन्हा प्रयत्न करा, किंवा त्याऐवजी कुकीज इंपोर्ट करा.",
+  "This link cannot be opened for verification.": "ही लिंक पडताळणीसाठी उघडता येत नाही.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "सार्वजनिकपणे विचारायचे आहे? <a>r/GetVideosLocally</a> वर पोस्ट करा, जिथे डेव्हलपर उत्तर देतात.",
   "Reddit": "Reddit"
 }

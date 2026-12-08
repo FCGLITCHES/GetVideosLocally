@@ -205,6 +205,7 @@
   "Close settings": "Funga mipangilio",
   "Close setup": "Funga usanidi",
   "Close support popup": "Funga dirisha la msaada",
+  "Close the open verification window first.": "Funga kwanza dirisha la uthibitishaji lililo wazi.",
   "Close what's new": "Funga mambo mapya",
   "Collect logs to attach to a bug report": "Kusanya kumbukumbu za kuambatisha kwenye ripoti ya hitilafu",
   "Color scheme for the whole app": "Mpangilio wa rangi wa programu nzima",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Kupanga kwa ukubwa hutumia ukubwa halisi wa faili, na orodha za kucheza hubaki katika mpangilio wake.",
   "Fixes and polish": "Marekebisho na maboresho",
   "Text is easier to read in every language, plus performance and quality fixes.": "Maandishi ni rahisi zaidi kusoma katika kila lugha, pamoja na maboresho ya utendaji na ubora.",
+  "{count} links added to the queue.": {
+    "one": "Kiungo {count} kimeongezwa kwenye foleni.",
+    "other": "Viungo {count} vimeongezwa kwenye foleni."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "Kiungo {count} kiko tayari. Kinaongezwa kwenye foleni.",
+    "other": "Viungo {count} viko tayari. Kila kimoja kinaongezwa kwenye foleni."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Viungo {started} kati ya {total} vimeongezwa. Vingine havikuweza kuanzishwa.",
+  "Close the window when the page shows the video normally.": "Funga dirisha ukurasa unapoonyesha video kama kawaida.",
+  "Complete the check in the window that opened, then close it.": "Kamilisha uthibitishaji kwenye dirisha lililofunguka, kisha ulifunge.",
+  "Complete the check, then close this window": "Kamilisha uthibitishaji, kisha funga dirisha hili",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Fungua dirisha la uthibitishaji na ukamilishe uthibitishaji, au ingia ikiwa tovuti itakuomba.",
+  "Open Verification Window": "Fungua Dirisha la Uthibitishaji",
+  "Paste a link, or several at once": "Bandika kiungo, au kadhaa kwa pamoja",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Kipindi kimehifadhiwa. Inajaribu tena upakuaji {count}.",
+    "other": "Kipindi kimehifadhiwa. Inajaribu tena upakuaji {count}."
+  },
+  "Session saved. Start the download again.": "Kipindi kimehifadhiwa. Anza kupakua tena.",
+  "The app keeps that session and retries the download.": "Programu huhifadhi kipindi hicho na kujaribu tena kupakua.",
+  "The session from the verification window could not be saved.": "Kipindi kutoka kwenye dirisha la uthibitishaji hakikuweza kuhifadhiwa.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Tovuti imeomba uthibitishe kuwa wewe si roboti. Fungua dirisha la uthibitishaji, kamilisha uthibitishaji mwenyewe, kisha ujaribu tena.",
+  "The site wants to check you are a person.": "Tovuti inataka kuhakikisha kuwa wewe ni binadamu.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Chanzo kimejibu kwa hatua yake ya uthibitishaji badala ya video. Unaikamilisha mwenyewe kwenye dirisha tofauti; programu haiitatui wala kuiruka.",
+  "The verification window could not be opened.": "Dirisha la uthibitishaji halikuweza kufunguliwa.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Dirisha la uthibitishaji halikuacha kipindi cha kuhifadhi. Jaribu tena, au ingiza vidakuzi badala yake.",
+  "This link cannot be opened for verification.": "Kiungo hiki hakiwezi kufunguliwa kwa uthibitishaji.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Ungependa kuuliza hadharani? Chapisha kwenye <a>r/GetVideosLocally</a>, ambapo msanidi programu hujibu.",
   "Reddit": "Reddit"
 }

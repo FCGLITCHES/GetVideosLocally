@@ -27,6 +27,7 @@ const ERROR_CODES = Object.freeze({
   tooling: "TOOLING",
   toolReplaced: "TOOL_REPLACED",
   unknown: "UNKNOWN",
+  verificationRequired: "VERIFICATION_REQUIRED",
 });
 
 function normalizeMessage(value) {
@@ -118,6 +119,29 @@ function classifyRuntimeError({
       retryable: true,
       userMessage:
         tr("YouTube refused the media stream (HTTP 403). This is YouTube's stream protection, not your cookies. Retry later or update yt-dlp in Settings."),
+    };
+  }
+
+  // The site wants a person to pass its own bot check. The user does that in
+  // the verification window; the app never solves or skips a check itself.
+  // With imported cookies, YouTube's "sign in to confirm" means that session
+  // was rejected, which the next rule explains.
+  if (
+    includesAny(combined, [
+      "not a bot",
+      "not a robot",
+      "captcha",
+      "anti-bot challenge",
+    ]) &&
+    !(hasCookies && combined.includes("sign in to confirm"))
+  ) {
+    return {
+      ...baseResult,
+      category: ERROR_CATEGORIES.auth,
+      code: ERROR_CODES.verificationRequired,
+      retryable: false,
+      userMessage:
+        tr("The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry."),
     };
   }
 

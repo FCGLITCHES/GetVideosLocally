@@ -205,6 +205,7 @@
   "Close settings": "సెట్టింగ్‌లను మూసివేయి",
   "Close setup": "సెటప్‌ను మూసివేయి",
   "Close support popup": "సపోర్ట్ పాప్అప్‌ను మూసివేయి",
+  "Close the open verification window first.": "ముందుగా తెరిచి ఉన్న ధృవీకరణ విండోను మూసివేయండి.",
   "Close what's new": "కొత్తవేంటో విభాగాన్ని మూసివేయి",
   "Collect logs to attach to a bug report": "బగ్ నివేదికకు జతచేయడానికి లాగ్‌లను సేకరించండి",
   "Color scheme for the whole app": "మొత్తం యాప్ కోసం రంగుల థీమ్",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "పరిమాణం ప్రకారం క్రమబద్ధీకరణ అసలు ఫైల్ పరిమాణాన్ని వాడుతుంది, ప్లేలిస్ట్‌లు క్రమంలోనే ఉంటాయి.",
   "Fixes and polish": "సవరణలు మరియు మెరుగులు",
   "Text is easier to read in every language, plus performance and quality fixes.": "ప్రతి భాషలో టెక్స్ట్ చదవడం సులభమైంది, అలాగే పనితీరు, నాణ్యత మెరుగుదలలు.",
+  "{count} links added to the queue.": {
+    "one": "{count} లింక్ క్యూకు జోడించబడింది.",
+    "other": "{count} లింక్‌లు క్యూకు జోడించబడ్డాయి."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} లింక్ సిద్ధంగా ఉంది. అది క్యూకు జోడించబడుతుంది.",
+    "other": "{count} లింక్‌లు సిద్ధంగా ఉన్నాయి. ప్రతి ఒక్కటి క్యూకు జోడించబడుతుంది."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{total} లింక్‌లలో {started} జోడించబడ్డాయి. మిగతావి ప్రారంభించడం సాధ్యపడలేదు.",
+  "Close the window when the page shows the video normally.": "పేజీ వీడియోను సాధారణంగా చూపినప్పుడు విండోను మూసివేయండి.",
+  "Complete the check in the window that opened, then close it.": "తెరుచుకున్న విండోలో ధృవీకరణను పూర్తి చేసి, ఆపై దాన్ని మూసివేయండి.",
+  "Complete the check, then close this window": "ధృవీకరణను పూర్తి చేసి, ఈ విండోను మూసివేయండి",
+  "Open the verification window and complete the check, or sign in if the site asks.": "ధృవీకరణ విండోను తెరిచి ధృవీకరణను పూర్తి చేయండి, లేదా సైట్ అడిగితే సైన్ ఇన్ చేయండి.",
+  "Open Verification Window": "ధృవీకరణ విండోను తెరువు",
+  "Paste a link, or several at once": "ఒక లింక్‌ను లేదా ఒకేసారి అనేక లింక్‌లను పేస్ట్ చేయండి",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "సెషన్ సేవ్ అయింది. {count} డౌన్‌లోడ్‌ను మళ్లీ ప్రయత్నిస్తున్నాం.",
+    "other": "సెషన్ సేవ్ అయింది. {count} డౌన్‌లోడ్‌లను మళ్లీ ప్రయత్నిస్తున్నాం."
+  },
+  "Session saved. Start the download again.": "సెషన్ సేవ్ అయింది. డౌన్‌లోడ్‌ను మళ్లీ ప్రారంభించండి.",
+  "The app keeps that session and retries the download.": "యాప్ ఆ సెషన్‌ను ఉంచుకుని డౌన్‌లోడ్‌ను మళ్లీ ప్రయత్నిస్తుంది.",
+  "The session from the verification window could not be saved.": "ధృవీకరణ విండోలోని సెషన్‌ను సేవ్ చేయడం సాధ్యపడలేదు.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "మీరు బాట్ కాదని నిర్ధారించమని సైట్ అడిగింది. ధృవీకరణ విండోను తెరిచి, ధృవీకరణను మీరే పూర్తి చేసి, ఆపై మళ్లీ ప్రయత్నించండి.",
+  "The site wants to check you are a person.": "మీరు మనిషేనని సైట్ నిర్ధారించుకోవాలనుకుంటోంది.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "సోర్స్ వీడియోకు బదులుగా తన సొంత ధృవీకరణ దశతో స్పందించింది. దాన్ని మీరే వేరే విండోలో పూర్తి చేస్తారు; యాప్ దాన్ని పరిష్కరించదు, దాటవేయదు.",
+  "The verification window could not be opened.": "ధృవీకరణ విండోను తెరవడం సాధ్యపడలేదు.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "ధృవీకరణ విండో సేవ్ చేయడానికి ఏ సెషన్‌నూ మిగల్చలేదు. మళ్లీ ప్రయత్నించండి, లేదా బదులుగా కుకీలను దిగుమతి చేయండి.",
+  "This link cannot be opened for verification.": "ఈ లింక్‌ను ధృవీకరణ కోసం తెరవడం సాధ్యపడదు.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "బహిరంగంగా అడగాలనుకుంటున్నారా? డెవలపర్ సమాధానమిచ్చే <a>r/GetVideosLocally</a>లో పోస్ట్ చేయండి.",
   "Reddit": "Reddit"
 }

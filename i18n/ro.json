@@ -217,6 +217,7 @@
   "Close settings": "Închide setările",
   "Close setup": "Închide configurarea",
   "Close support popup": "Închide fereastra de suport",
+  "Close the open verification window first.": "Închideți mai întâi fereastra de verificare deschisă.",
   "Close what's new": "Închide Noutăți",
   "Collect logs to attach to a bug report": "Colectează jurnale de atașat la un raport de eroare",
   "Color scheme for the whole app": "Schema de culori pentru întreaga aplicație",
@@ -1031,6 +1032,37 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Sortarea după dimensiune folosește dimensiunea reală a fișierului, iar playlisturile își păstrează ordinea.",
   "Fixes and polish": "Remedieri și finisaje",
   "Text is easier to read in every language, plus performance and quality fixes.": "Textul se citește mai ușor în orice limbă, plus îmbunătățiri de performanță și calitate.",
+  "{count} links added to the queue.": {
+    "one": "{count} link adăugat în coadă.",
+    "few": "{count} linkuri adăugate în coadă.",
+    "other": "{count} de linkuri adăugate în coadă."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} link pregătit. Fiecare este adăugat în coadă.",
+    "few": "{count} linkuri pregătite. Fiecare este adăugat în coadă.",
+    "other": "{count} de linkuri pregătite. Fiecare este adăugat în coadă."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Au fost adăugate {started} din {total} linkuri. Celelalte nu au putut fi pornite.",
+  "Close the window when the page shows the video normally.": "Închideți fereastra când pagina afișează videoclipul în mod normal.",
+  "Complete the check in the window that opened, then close it.": "Finalizați verificarea în fereastra care s-a deschis, apoi închideți-o.",
+  "Complete the check, then close this window": "Finalizați verificarea, apoi închideți această fereastră",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Deschideți fereastra de verificare și finalizați verificarea sau autentificați-vă dacă site-ul o cere.",
+  "Open Verification Window": "Deschide fereastra de verificare",
+  "Paste a link, or several at once": "Lipiți un link sau mai multe deodată",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Sesiune salvată. Se reîncearcă {count} descărcare.",
+    "few": "Sesiune salvată. Se reîncearcă {count} descărcări.",
+    "other": "Sesiune salvată. Se reîncearcă {count} de descărcări."
+  },
+  "Session saved. Start the download again.": "Sesiune salvată. Porniți din nou descărcarea.",
+  "The app keeps that session and retries the download.": "Aplicația păstrează sesiunea și reîncearcă descărcarea.",
+  "The session from the verification window could not be saved.": "Sesiunea din fereastra de verificare nu a putut fi salvată.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Site-ul a cerut confirmarea că nu sunteți robot. Deschideți fereastra de verificare, finalizați dvs. verificarea, apoi reîncercați.",
+  "The site wants to check you are a person.": "Site-ul vrea să verifice că sunteți o persoană.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Sursa a răspuns cu propriul pas de verificare în locul videoclipului. Îl finalizați dvs. într-o fereastră separată; aplicația nu îl rezolvă și nu îl ocolește.",
+  "The verification window could not be opened.": "Fereastra de verificare nu a putut fi deschisă.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Fereastra de verificare nu a lăsat nicio sesiune de salvat. Încercați din nou sau importați cookie-uri.",
+  "This link cannot be opened for verification.": "Acest link nu poate fi deschis pentru verificare.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Preferi să întrebi public? Postează în <a>r/GetVideosLocally</a>, unde răspunde dezvoltatorul.",
   "Reddit": "Reddit"
 }

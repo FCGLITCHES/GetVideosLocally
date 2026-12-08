@@ -217,6 +217,7 @@
   "Close settings": "Fechar as configurações",
   "Close setup": "Fechar a configuração inicial",
   "Close support popup": "Fechar a janela de apoio",
+  "Close the open verification window first.": "Feche primeiro a janela de verificação aberta.",
   "Close what's new": "Fechar as novidades",
   "Collect logs to attach to a bug report": "Reúne registros para anexar a um relatório de erro",
   "Color scheme for the whole app": "Esquema de cores de todo o app",
@@ -1031,6 +1032,37 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "A ordenação por tamanho usa o tamanho real do arquivo, e as playlists mantêm a ordem.",
   "Fixes and polish": "Correções e melhorias",
   "Text is easier to read in every language, plus performance and quality fixes.": "O texto está mais fácil de ler em todos os idiomas, além de melhorias de desempenho e qualidade.",
+  "{count} links added to the queue.": {
+    "one": "{count} link adicionado à fila.",
+    "many": "{count} de links adicionados à fila.",
+    "other": "{count} links adicionados à fila."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} link pronto. Cada link é adicionado à fila.",
+    "many": "{count} de links prontos. Cada link é adicionado à fila.",
+    "other": "{count} links prontos. Cada link é adicionado à fila."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{started} de {total} links foram adicionados. Os outros não puderam ser iniciados.",
+  "Close the window when the page shows the video normally.": "Feche a janela quando a página mostrar o vídeo normalmente.",
+  "Complete the check in the window that opened, then close it.": "Conclua a verificação na janela que foi aberta e depois feche-a.",
+  "Complete the check, then close this window": "Conclua a verificação e depois feche esta janela",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Abra a janela de verificação e conclua a verificação, ou faça login se o site pedir.",
+  "Open Verification Window": "Abrir janela de verificação",
+  "Paste a link, or several at once": "Cole um link ou vários de uma vez",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Sessão salva. Tentando {count} download novamente.",
+    "many": "Sessão salva. Tentando {count} de downloads novamente.",
+    "other": "Sessão salva. Tentando {count} downloads novamente."
+  },
+  "Session saved. Start the download again.": "Sessão salva. Inicie o download novamente.",
+  "The app keeps that session and retries the download.": "O app mantém essa sessão e tenta o download novamente.",
+  "The session from the verification window could not be saved.": "Não foi possível salvar a sessão da janela de verificação.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "O site pediu para confirmar que você não é um robô. Abra a janela de verificação, conclua a verificação você mesmo e tente novamente.",
+  "The site wants to check you are a person.": "O site quer verificar se você é uma pessoa.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "A fonte respondeu com uma etapa de verificação própria em vez do vídeo. Você mesmo a conclui em uma janela separada; o app não a resolve nem a ignora.",
+  "The verification window could not be opened.": "Não foi possível abrir a janela de verificação.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "A janela de verificação não deixou nenhuma sessão para salvar. Tente novamente ou importe cookies.",
+  "This link cannot be opened for verification.": "Este link não pode ser aberto para verificação.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Prefere perguntar em público? Poste em <a>r/GetVideosLocally</a>, onde o desenvolvedor responde.",
   "Reddit": "Reddit"
 }

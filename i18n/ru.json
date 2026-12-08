@@ -229,6 +229,7 @@
   "Close settings": "Закрыть настройки",
   "Close setup": "Закрыть мастер настройки",
   "Close support popup": "Закрыть окно поддержки",
+  "Close the open verification window first.": "Сначала закройте открытое окно проверки.",
   "Close what's new": "Закрыть «Что нового»",
   "Collect logs to attach to a bug report": "Соберите журналы, чтобы приложить их к сообщению об ошибке",
   "Color scheme for the whole app": "Цветовая схема всего приложения",
@@ -1054,6 +1055,40 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Сортировка по размеру учитывает реальный размер файла, а плейлисты сохраняют порядок.",
   "Fixes and polish": "Исправления и доработки",
   "Text is easier to read in every language, plus performance and quality fixes.": "Текст стало легче читать на любом языке, а также улучшены скорость и качество.",
+  "{count} links added to the queue.": {
+    "one": "{count} ссылка добавлена в очередь.",
+    "few": "{count} ссылки добавлены в очередь.",
+    "many": "{count} ссылок добавлено в очередь.",
+    "other": "{count} ссылки добавлено в очередь."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} ссылка готова. Каждая будет добавлена в очередь.",
+    "few": "{count} ссылки готовы. Каждая будет добавлена в очередь.",
+    "many": "{count} ссылок готово. Каждая будет добавлена в очередь.",
+    "other": "{count} ссылки готово. Каждая будет добавлена в очередь."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Добавлено ссылок: {started} из {total}. Остальные запустить не удалось.",
+  "Close the window when the page shows the video normally.": "Закройте окно, когда страница начнёт показывать видео как обычно.",
+  "Complete the check in the window that opened, then close it.": "Пройдите проверку в открывшемся окне, затем закройте его.",
+  "Complete the check, then close this window": "Пройдите проверку, затем закройте это окно",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Откройте окно проверки и пройдите проверку или войдите в аккаунт, если сайт попросит.",
+  "Open Verification Window": "Открыть окно проверки",
+  "Paste a link, or several at once": "Вставьте ссылку или сразу несколько",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Сеанс сохранён. Повтор {count} загрузки.",
+    "few": "Сеанс сохранён. Повтор {count} загрузок.",
+    "many": "Сеанс сохранён. Повтор {count} загрузок.",
+    "other": "Сеанс сохранён. Повтор {count} загрузки."
+  },
+  "Session saved. Start the download again.": "Сеанс сохранён. Запустите загрузку снова.",
+  "The app keeps that session and retries the download.": "Приложение сохраняет этот сеанс и повторяет загрузку.",
+  "The session from the verification window could not be saved.": "Не удалось сохранить сеанс из окна проверки.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Сайт попросил подтвердить, что вы не робот. Откройте окно проверки, пройдите проверку сами и повторите попытку.",
+  "The site wants to check you are a person.": "Сайт хочет убедиться, что вы человек.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Вместо видео источник ответил собственной проверкой. Вы проходите её сами в отдельном окне; приложение не решает и не пропускает её.",
+  "The verification window could not be opened.": "Не удалось открыть окно проверки.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Окно проверки не оставило сеанса для сохранения. Повторите попытку или импортируйте cookies.",
+  "This link cannot be opened for verification.": "Эту ссылку нельзя открыть для проверки.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Хотите спросить публично? Напишите в <a>r/GetVideosLocally</a>, там отвечает разработчик.",
   "Reddit": "Reddit"
 }

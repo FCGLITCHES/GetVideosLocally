@@ -229,6 +229,7 @@
   "Close settings": "Закрити налаштування",
   "Close setup": "Закрити майстер налаштування",
   "Close support popup": "Закрити вікно підтримки",
+  "Close the open verification window first.": "Спочатку закрийте відкрите вікно перевірки.",
   "Close what's new": "Закрити «Що нового»",
   "Collect logs to attach to a bug report": "Зберіть журнали, щоб додати їх до повідомлення про помилку",
   "Color scheme for the whole app": "Колірна схема всього застосунку",
@@ -1054,6 +1055,40 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Сортування за розміром враховує справжній розмір файлу, а плейлісти зберігають порядок.",
   "Fixes and polish": "Виправлення та доопрацювання",
   "Text is easier to read in every language, plus performance and quality fixes.": "Текст стало легше читати будь-якою мовою, а також покращено швидкість і якість.",
+  "{count} links added to the queue.": {
+    "one": "{count} посилання додано до черги.",
+    "few": "{count} посилання додано до черги.",
+    "many": "{count} посилань додано до черги.",
+    "other": "{count} посилання додано до черги."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} посилання готове. Воно додається до черги.",
+    "few": "{count} посилання готові. Кожне додається до черги.",
+    "many": "{count} посилань готово. Кожне додається до черги.",
+    "other": "{count} посилання готово. Кожне додається до черги."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Додано посилань: {started} із {total}. Решту не вдалося запустити.",
+  "Close the window when the page shows the video normally.": "Закрийте вікно, коли сторінка нормально показуватиме відео.",
+  "Complete the check in the window that opened, then close it.": "Пройдіть перевірку у вікні, що відкрилося, а потім закрийте його.",
+  "Complete the check, then close this window": "Пройдіть перевірку, а потім закрийте це вікно",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Відкрийте вікно перевірки та пройдіть перевірку або ввійдіть, якщо сайт попросить.",
+  "Open Verification Window": "Відкрити вікно перевірки",
+  "Paste a link, or several at once": "Вставте посилання або кілька одразу",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Сеанс збережено. Повторюємо {count} завантаження.",
+    "few": "Сеанс збережено. Повторюємо {count} завантаження.",
+    "many": "Сеанс збережено. Повторюємо {count} завантажень.",
+    "other": "Сеанс збережено. Повторюємо {count} завантаження."
+  },
+  "Session saved. Start the download again.": "Сеанс збережено. Почніть завантаження знову.",
+  "The app keeps that session and retries the download.": "Застосунок зберігає цей сеанс і повторює завантаження.",
+  "The session from the verification window could not be saved.": "Не вдалося зберегти сеанс із вікна перевірки.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Сайт попросив підтвердити, що ви не бот. Відкрийте вікно перевірки, пройдіть перевірку самостійно, а потім повторіть спробу.",
+  "The site wants to check you are a person.": "Сайт хоче переконатися, що ви людина.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Замість відео джерело відповіло власним кроком перевірки. Ви проходите його самостійно в окремому вікні; застосунок не розв’язує і не пропускає його.",
+  "The verification window could not be opened.": "Не вдалося відкрити вікно перевірки.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Вікно перевірки не залишило сеансу для збереження. Повторіть спробу або імпортуйте cookies.",
+  "This link cannot be opened for verification.": "Це посилання не можна відкрити для перевірки.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Хочете запитати публічно? Напишіть у <a>r/GetVideosLocally</a>, там відповідає розробник.",
   "Reddit": "Reddit"
 }

@@ -205,6 +205,7 @@
   "Close settings": "Sulje asetukset",
   "Close setup": "Sulje käyttöönotto",
   "Close support popup": "Sulje tukiikkuna",
+  "Close the open verification window first.": "Sulje ensin avoinna oleva vahvistusikkuna.",
   "Close what's new": "Sulje Uudet ominaisuudet",
   "Collect logs to attach to a bug report": "Kerää lokit virheraporttiin liitettäväksi",
   "Color scheme for the whole app": "Koko sovelluksen väriteema",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Koon mukaan järjestäminen käyttää todellista tiedostokokoa, ja soittolistat pysyvät järjestyksessä.",
   "Fixes and polish": "Korjauksia ja viimeistelyä",
   "Text is easier to read in every language, plus performance and quality fixes.": "Teksti on helpompi lukea kaikilla kielillä, ja suorituskykyä ja laatua on parannettu.",
+  "{count} links added to the queue.": {
+    "one": "{count} linkki lisätty jonoon.",
+    "other": "{count} linkkiä lisätty jonoon."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} linkki valmiina. Se lisätään jonoon.",
+    "other": "{count} linkkiä valmiina. Jokainen lisätään jonoon."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{total} linkistä lisättiin {started}. Muita ei voitu käynnistää.",
+  "Close the window when the page shows the video normally.": "Sulje ikkuna, kun sivu näyttää videon normaalisti.",
+  "Complete the check in the window that opened, then close it.": "Suorita tarkistus avautuneessa ikkunassa ja sulje se sitten.",
+  "Complete the check, then close this window": "Suorita tarkistus ja sulje sitten tämä ikkuna",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Avaa vahvistusikkuna ja suorita tarkistus, tai kirjaudu sisään, jos sivusto pyytää sitä.",
+  "Open Verification Window": "Avaa vahvistusikkuna",
+  "Paste a link, or several at once": "Liitä linkki tai useita kerralla",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Istunto tallennettu. Yritetään {count} latausta uudelleen.",
+    "other": "Istunto tallennettu. Yritetään {count} latausta uudelleen."
+  },
+  "Session saved. Start the download again.": "Istunto tallennettu. Aloita lataus uudelleen.",
+  "The app keeps that session and retries the download.": "Sovellus säilyttää istunnon ja yrittää latausta uudelleen.",
+  "The session from the verification window could not be saved.": "Vahvistusikkunan istuntoa ei voitu tallentaa.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Sivusto pyysi vahvistamaan, ettet ole botti. Avaa vahvistusikkuna, suorita tarkistus itse ja yritä sitten uudelleen.",
+  "The site wants to check you are a person.": "Sivusto haluaa tarkistaa, että olet ihminen.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Lähde vastasi videon sijaan omalla vahvistusvaiheellaan. Suoritat sen itse erillisessä ikkunassa; sovellus ei ratkaise eikä ohita sitä.",
+  "The verification window could not be opened.": "Vahvistusikkunaa ei voitu avata.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Vahvistusikkunasta ei jäänyt tallennettavaa istuntoa. Yritä uudelleen tai tuo sen sijaan evästeet.",
+  "This link cannot be opened for verification.": "Tätä linkkiä ei voi avata vahvistusta varten.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Kysytkö mieluummin julkisesti? Kirjoita <a>r/GetVideosLocally</a>-yhteisöön, jossa kehittäjä vastaa.",
   "Reddit": "Reddit"
 }

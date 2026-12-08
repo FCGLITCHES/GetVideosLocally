@@ -205,6 +205,7 @@
   "Close settings": "Затваряне на настройките",
   "Close setup": "Затваряне на настройването",
   "Close support popup": "Затваряне на прозореца за подкрепа",
+  "Close the open verification window first.": "Първо затворете отворения прозорец за проверка.",
   "Close what's new": "Затваряне на „Какво е новото“",
   "Collect logs to attach to a bug report": "Събиране на журнали, които да се прикачат към съобщение за грешка",
   "Color scheme for the whole app": "Цветова схема за цялото приложение",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Подреждането по размер използва реалния размер на файла, а плейлистите запазват реда си.",
   "Fixes and polish": "Поправки и подобрения",
   "Text is easier to read in every language, plus performance and quality fixes.": "Текстът се чете по-лесно на всеки език, плюс подобрения в бързината и качеството.",
+  "{count} links added to the queue.": {
+    "one": "{count} връзка е добавена в опашката.",
+    "other": "{count} връзки са добавени в опашката."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} връзка е готова. Тя се добавя в опашката.",
+    "other": "{count} връзки са готови. Всяка се добавя в опашката."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Добавени са {started} от {total} връзки. Останалите не можаха да бъдат стартирани.",
+  "Close the window when the page shows the video normally.": "Затворете прозореца, когато страницата покаже видеото нормално.",
+  "Complete the check in the window that opened, then close it.": "Завършете проверката в отворилия се прозорец и след това го затворете.",
+  "Complete the check, then close this window": "Завършете проверката, след което затворете този прозорец",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Отворете прозореца за проверка и завършете проверката или влезте в акаунта си, ако сайтът го поиска.",
+  "Open Verification Window": "Отваряне на прозореца за проверка",
+  "Paste a link, or several at once": "Поставете връзка или няколко наведнъж",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Сесията е запазена. Повторен опит за {count} изтегляне.",
+    "other": "Сесията е запазена. Повторен опит за {count} изтегляния."
+  },
+  "Session saved. Start the download again.": "Сесията е запазена. Стартирайте изтеглянето отново.",
+  "The app keeps that session and retries the download.": "Приложението запазва тази сесия и опитва изтеглянето отново.",
+  "The session from the verification window could not be saved.": "Сесията от прозореца за проверка не можа да бъде запазена.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Сайтът поиска потвърждение, че не сте бот. Отворете прозореца за проверка, завършете проверката сами и опитайте отново.",
+  "The site wants to check you are a person.": "Сайтът иска да провери дали сте човек.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Източникът отговори със собствена стъпка за проверка вместо с видеото. Завършвате я сами в отделен прозорец; приложението не я решава и не я пропуска.",
+  "The verification window could not be opened.": "Прозорецът за проверка не можа да бъде отворен.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Прозорецът за проверка не остави сесия за запазване. Опитайте отново или вместо това импортирайте бисквитки.",
+  "This link cannot be opened for verification.": "Тази връзка не може да бъде отворена за проверка.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Предпочитате да попитате публично? Публикувайте в <a>r/GetVideosLocally</a>, където отговаря разработчикът.",
   "Reddit": "Reddit"
 }

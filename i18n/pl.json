@@ -229,6 +229,7 @@
   "Close settings": "Zamknij ustawienia",
   "Close setup": "Zamknij konfigurację",
   "Close support popup": "Zamknij okno wsparcia",
+  "Close the open verification window first.": "Najpierw zamknij otwarte okno weryfikacji.",
   "Close what's new": "Zamknij okno „Co nowego”",
   "Collect logs to attach to a bug report": "Zbierz dzienniki, aby dołączyć je do zgłoszenia błędu",
   "Color scheme for the whole app": "Motyw kolorystyczny całej aplikacji",
@@ -1054,6 +1055,40 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Sortowanie według rozmiaru używa rzeczywistego rozmiaru pliku, a playlisty zachowują kolejność.",
   "Fixes and polish": "Poprawki i szlify",
   "Text is easier to read in every language, plus performance and quality fixes.": "Tekst jest czytelniejszy w każdym języku, a do tego poprawki wydajności i jakości.",
+  "{count} links added to the queue.": {
+    "one": "Dodano {count} link do kolejki.",
+    "few": "Dodano {count} linki do kolejki.",
+    "many": "Dodano {count} linków do kolejki.",
+    "other": "Dodano {count} linku do kolejki."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} link gotowy. Każdy zostanie dodany do kolejki.",
+    "few": "{count} linki gotowe. Każdy zostanie dodany do kolejki.",
+    "many": "{count} linków gotowych. Każdy zostanie dodany do kolejki.",
+    "other": "{count} linku gotowe. Każdy zostanie dodany do kolejki."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Dodano {started} z {total} linków. Pozostałych nie udało się uruchomić.",
+  "Close the window when the page shows the video normally.": "Zamknij okno, gdy strona wyświetli film normalnie.",
+  "Complete the check in the window that opened, then close it.": "Przejdź weryfikację w otwartym oknie, a następnie je zamknij.",
+  "Complete the check, then close this window": "Przejdź weryfikację, a następnie zamknij to okno",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Otwórz okno weryfikacji i przejdź weryfikację lub zaloguj się, jeśli witryna o to poprosi.",
+  "Open Verification Window": "Otwórz okno weryfikacji",
+  "Paste a link, or several at once": "Wklej link lub kilka naraz",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Sesja zapisana. Ponawianie {count} pobierania.",
+    "few": "Sesja zapisana. Ponawianie {count} pobrań.",
+    "many": "Sesja zapisana. Ponawianie {count} pobrań.",
+    "other": "Sesja zapisana. Ponawianie {count} pobrania."
+  },
+  "Session saved. Start the download again.": "Sesja zapisana. Rozpocznij pobieranie ponownie.",
+  "The app keeps that session and retries the download.": "Aplikacja zachowuje tę sesję i ponawia pobieranie.",
+  "The session from the verification window could not be saved.": "Nie udało się zapisać sesji z okna weryfikacji.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Witryna poprosiła o potwierdzenie, że nie jesteś robotem. Otwórz okno weryfikacji, przejdź weryfikację samodzielnie, a następnie spróbuj ponownie.",
+  "The site wants to check you are a person.": "Witryna chce sprawdzić, czy jesteś człowiekiem.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Zamiast filmu źródło odpowiedziało własnym krokiem weryfikacji. Przechodzisz go samodzielnie w osobnym oknie; aplikacja go nie rozwiązuje ani nie pomija.",
+  "The verification window could not be opened.": "Nie udało się otworzyć okna weryfikacji.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Okno weryfikacji nie pozostawiło sesji do zapisania. Spróbuj ponownie lub zaimportuj pliki cookie.",
+  "This link cannot be opened for verification.": "Tego linku nie można otworzyć do weryfikacji.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Wolisz zapytać publicznie? Napisz na <a>r/GetVideosLocally</a>, gdzie odpowiada twórca.",
   "Reddit": "Reddit"
 }

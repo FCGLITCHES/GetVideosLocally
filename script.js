@@ -534,6 +534,30 @@ document.addEventListener('DOMContentLoaded', () => {
         return url.includes('list=') || url.includes('/playlist') || url.includes('/videos') || url.includes('/channel/') || url.includes('/user/');
     }
 
+    // Several links pasted into the field at once are queued one by one.
+    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction } = window.downloadLinks;
+    const batchLinksHint = document.getElementById('batchLinksHint');
+
+    function getBatchUrls() {
+        const urls = youtubeUrlInput ? extractDownloadUrls(youtubeUrlInput.value) : [];
+        return urls.length > 1 ? urls : [];
+    }
+
+    function updateBatchLinksHint() {
+        if (!batchLinksHint) return;
+        const count = getBatchUrls().length;
+        batchLinksHint.hidden = count === 0;
+        batchLinksHint.textContent = count
+            ? t.plural(count, '{count} link ready. Each one is added to the queue.', '{count} links ready. Each one is added to the queue.')
+            : '';
+    }
+
+    function setUrlFieldText(text) {
+        youtubeUrlInput.value = normalizeUrlFieldText(text);
+        // The input event runs playlist detection and the batch hint.
+        youtubeUrlInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
     function getCachedPreviewInfo(url) {
         const normalizedUrl = normalizePreviewUrl(url);
         const cachedEntry = previewInfoCache.get(normalizedUrl);
@@ -570,7 +594,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const normalizedUrl = normalizePreviewUrl(youtubeUrlInput.value);
 
         window.clearTimeout(scheduleYoutubePreview._timer);
-        if (!normalizedUrl || !isPreviewableUrl(normalizedUrl) || isLikelyPlaylistUrl(normalizedUrl) || navigator.onLine === false) {
+        if (!normalizedUrl || getBatchUrls().length || !isPreviewableUrl(normalizedUrl) || isLikelyPlaylistUrl(normalizedUrl) || navigator.onLine === false) {
             return;
         }
 
@@ -763,6 +787,43 @@ document.addEventListener('DOMContentLoaded', () => {
         window.open('public/cookies.html', 'ImportCookies', 'width=600,height=500');
     }
 
+    // Shows the failed page in its own window so the user can pass the site's
+    // check. The main process saves that window's session when it closes.
+    async function openVerificationFlow() {
+        const pageUrl = failureHelpUrl || extractDownloadUrls(youtubeUrlInput?.value || '')[0] || '';
+        if (!pageUrl || !window.electronAPI?.openVerificationWindow) {
+            return openCookiesHelperFlow();
+        }
+        showStatus(t('Complete the check in the window that opened, then close it.'), 'youtube', 'info');
+        // The help panel this check was opened from; a later failure may replace it.
+        const helpRevision = failureHelpRevision;
+        const result = await window.electronAPI.openVerificationWindow(pageUrl);
+        if (!result?.success) {
+            showStatus(serverError(result, t('The verification window could not be opened.')), 'youtube', 'error');
+            return;
+        }
+        if (!result.saved) {
+            showStatus(t('The verification window did not leave a session to save. Try again, or import cookies instead.'), 'youtube', 'error');
+            return;
+        }
+        refreshCookieHealth();
+        const waiting = [...downloadItemsState]
+            .filter(([, state]) => state.status === 'error' && state.retryable && state.failureKind === 'bot_check')
+            .map(([itemId]) => itemId);
+        let retried = 0;
+        for (const itemId of waiting) {
+            if (await handleRetryDownload(itemId)) retried += 1;
+        }
+        showStatus(
+            retried
+                ? t.plural(retried, 'Session saved. Retrying {count} download.', 'Session saved. Retrying {count} downloads.')
+                : t('Session saved. Start the download again.'),
+            'youtube',
+            'success'
+        );
+        if (retried && failureHelpRevision === helpRevision) setElementHiddenState(failureHelpPanel, true);
+    }
+
     async function getSavedCookiesInfo() {
         if (!window.electronAPI || !window.electronAPI.getCookiesTxt) {
             return {
@@ -852,6 +913,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 ],
                 actionLabel: tr('Import Fresh Cookies'),
                 action: () => openCookiesHelperFlow()
+            },
+            {
+                id: 'bot_check',
+                pattern: /(not a bot|not a robot|captcha|anti-bot challenge)/i,
+                title: tr('The site wants to check you are a person.'),
+                description: tr('The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.'),
+                steps: [
+                    tr('Open the verification window and complete the check, or sign in if the site asks.'),
+                    tr('Close the window when the page shows the video normally.'),
+                    tr('The app keeps that session and retries the download.')
+                ],
+                actionLabel: tr('Open Verification Window'),
+                action: () => openVerificationFlow()
             },
             {
                 id: 'private_video',
@@ -964,14 +1038,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 'failure' after a failed download, 'cookies' for the login expiry warning.
     let failureHelpKind = null;
+    // The page behind the failure the help panel is currently explaining.
+    let failureHelpUrl = '';
+    // Counts every time the panel shows something new.
+    let failureHelpRevision = 0;
 
-    function showFailureHelp(errorMessage) {
+    function showFailureHelp(errorMessage, pageUrl = '') {
         if (!failureHelpPanel || !errorMessage) return;
+        failureHelpUrl = pageUrl || '';
         renderHelpPanel(buildFailureHelpConfig(errorMessage), t('Why did this fail?'), 'failure');
     }
 
     function renderHelpPanel(config, eyebrow, kind) {
         failureHelpKind = kind;
+        failureHelpRevision += 1;
         if (failureHelpEyebrow) {
             failureHelpEyebrow.textContent = eyebrow;
         }
@@ -1359,23 +1439,25 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
+    // True when the message went out.
     function sendMessageToServer(type, payload) {
         if (ws && ws.readyState === WebSocket.OPEN) {
             const message = JSON.stringify({ type, ...payload });
             ws.send(message);
             console.log('WebSocket message sent:', message);
-        } else {
-            console.error('WebSocket is not connected.');
-            const currentStatusDiv = youtubeStatusDiv;
-            if (currentStatusDiv) {
-                showStatus(t('Not connected to server yet.'), 'youtube', 'error', t('Not connected'));
-            }
+            return true;
         }
+        console.error('WebSocket is not connected.');
+        const currentStatusDiv = youtubeStatusDiv;
+        if (currentStatusDiv) {
+            showStatus(t('Not connected to server yet.'), 'youtube', 'error', t('Not connected'));
+        }
+        return false;
     }
 
     // --- Message Handling ---
     function handleWebSocketMessage(data) {
-        const { type, message, itemId, downloadUrl, filename, title, actualSize, percent, rawSpeed, speedBytesPerSec, source = activeDownloader, isPlaylistItem, playlistIndex, playlistId, playlistTitle, thumbnail, fullPath, downloadFolder, format, quality } = data;
+        const { type, message, itemId, downloadUrl, filename, title, actualSize, percent, rawSpeed, speedBytesPerSec, source = activeDownloader, isPlaylistItem, playlistIndex, playlistId, playlistTitle, thumbnail, fullPath, downloadFolder, format, quality, videoUrl } = data;
         if (itemId && (dismissedDownloadItems.has(itemId))) return;
         const currentItemState = downloadItemsState.get(itemId);
         // `message` stays English for the checks below; `shownMessage` is what the user reads.
@@ -1453,8 +1535,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 break;
             case 'progress':
                 updateDownloadItemProgress(itemId, shownMessage, percent, rawSpeed, source, speedBytesPerSec);
-                if (currentItemState) currentItemState.status = 'downloading';
-                updateDownloadStats();
+                // Progress arrives several times a second per download. The
+                // counters only change when an item starts downloading.
+                if (currentItemState && currentItemState.status !== 'downloading') {
+                    currentItemState.status = 'downloading';
+                    updateDownloadStats();
+                }
                 break;
             case 'complete':
                 // Read before the item is marked complete: a repeated message is not a second download.
@@ -1516,7 +1602,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     break;
                 }
                 createDownloadItemStructure(itemId, title || t('Download failed'), source, isPlaylistItem);
-                updateDownloadItemError(itemId, message, source, { displayMessage: shownMessage });
+                updateDownloadItemError(itemId, message, source, { displayMessage: shownMessage, videoUrl });
                 break;
             case 'cancel_confirm':
                 dismissedDownloadItems.add(itemId);
@@ -2042,11 +2128,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // errorMessage is the server's English text (matched against known causes);
     // displayMessage is its translation when the server sent a message key.
-    function updateDownloadItemError(itemId, errorMessage, source, { restored = false, displayMessage = '' } = {}) {
+    function updateDownloadItemError(itemId, errorMessage, source, { restored = false, displayMessage = '', videoUrl = '' } = {}) {
         const itemDiv = document.getElementById(`item-${itemId}`);
         const itemState = downloadItemsState.get(itemId);
         if (itemDiv) {
             const help = buildFailureHelpConfig(errorMessage);
+            if (itemState) {
+                itemState.failureKind = help.id;
+                itemState.videoUrl = videoUrl || itemState.videoUrl || '';
+            }
             const summary = help.id === 'generic' ? t('Download failed. Retry or view the error details.') : help.title;
             updateDownloadItemStatus(itemId, summary, source, 'error');
             let details = itemDiv.querySelector('.item-error-details');
@@ -2070,7 +2160,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         updateDownloadStats();
         // A failure restored from a past session must not hide the login warning.
-        if (!(restored && failureHelpKind === 'cookies')) showFailureHelp(errorMessage);
+        if (!(restored && failureHelpKind === 'cookies')) showFailureHelp(errorMessage, videoUrl);
     }
 
     function disableCancelButton(itemId, source) {
@@ -2535,7 +2625,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 (data.items || []).forEach((failed) => {
                     if (dismissedDownloadItems.has(failed.itemId)) return;
                     createDownloadItemStructure(failed.itemId, failed.title || t('Failed download'), failed.source || 'youtube', false);
-                    updateDownloadItemError(failed.itemId, failed.message || 'Download failed', failed.source || 'youtube', { restored: true, displayMessage: serverText(failed, serverError(failed, t('Download failed'))) });
+                    updateDownloadItemError(failed.itemId, failed.message || 'Download failed', failed.source || 'youtube', { restored: true, displayMessage: serverText(failed, serverError(failed, t('Download failed'))), videoUrl: failed.videoUrl });
                     if (failed.thumbnail) updateDownloadItemThumbnail(failed.itemId, failed.thumbnail);
                     if (failed.format) updateDownloadItemFormat(failed.itemId, failed.format);
                     if (failed.quality) updateDownloadItemQuality(failed.itemId, failed.quality);
@@ -2565,11 +2655,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const statusDiv = youtubeStatusDiv;
         if (!url) {
             if (statusDiv) showStatus(t('Please paste a URL.'), source, 'error');
-            return;
+            return false;
         }
         if (navigator.onLine === false) {
             if (statusDiv) showStatus(t("You're offline. Reconnect to download."), source, 'offline');
-            return;
+            return false;
         }
 
         // Check if URL is blocked
@@ -2581,7 +2671,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     : t('Gambling sites are not allowed.');
                 showStatus(reason, source, 'error');
             }
-            return;
+            return false;
         }
 
         if (statusDiv) showStatus(t('Requesting download...'), source, 'info');
@@ -2606,7 +2696,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const scheduledFor = scheduleDownloadToggle?.checked ? scheduleDownloadAt?.value : '';
         if (scheduledFor) {
             payload.scheduledFor = scheduledFor;
-            payload.previewTitle = youtubeUrlInput?.value?.trim() || url;
+            payload.previewTitle = options.previewTitle || youtubeUrlInput?.value?.trim() || url;
             const response = await window.localApiAuth.authorizedFetch('/scheduled-downloads', {
                 method: 'POST',
                 headers: {
@@ -2632,15 +2722,52 @@ document.addEventListener('DOMContentLoaded', () => {
             if (statusDiv) {
                 showStatus(t('Download scheduled for {time}.', { time: t.formatDate(new Date(scheduled.scheduledFor), { dateStyle: 'short', timeStyle: 'medium' }) }), source, 'success');
             }
-            return;
+            return true;
         }
         const normalizedUrl = normalizePreviewUrl(url);
-        if (source === 'youtube' && isPreviewableUrl(normalizedUrl) && !isLikelyPlaylistUrl(normalizedUrl) && !getCachedPreviewInfo(normalizedUrl)) {
+        // A batch skips this: one extra lookup per link would only slow the queue down.
+        if (!options.batch && source === 'youtube' && isPreviewableUrl(normalizedUrl) && !isLikelyPlaylistUrl(normalizedUrl) && !getCachedPreviewInfo(normalizedUrl)) {
             fetchVideoInfo(normalizedUrl, source, { showErrors: false }).catch((error) => {
                 console.warn('Failed to warm preview metadata before download:', error);
             });
         }
-        sendMessageToServer('download_request', payload);
+        return sendMessageToServer('download_request', payload);
+    }
+
+    // Queue every link in the field. Whole playlists and channels download in
+    // full; there is no item picker when several links start together.
+    async function startBatchDownload(urls, format, quality, playlistConcurrency, singleConcurrency) {
+        // Links typed while this batch is being sent are not part of it.
+        const submittedText = youtubeUrlInput.value;
+        const fieldUnchanged = () => youtubeUrlInput.value === submittedText;
+        let started = 0;
+        let lastError = null;
+        const notStarted = [];
+        for (const link of urls) {
+            const playlistAction = batchPlaylistAction(link);
+            try {
+                const accepted = await startDownloadCommon(link, format, quality, 'youtube', playlistAction,
+                    playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency, { batch: true, previewTitle: link });
+                if (accepted) started += 1;
+                else notStarted.push(link);
+            } catch (error) {
+                lastError = error;
+                notStarted.push(link);
+            }
+        }
+        if (started === urls.length) {
+            showStatus(t.plural(started, '{count} link added to the queue.', '{count} links added to the queue.'), 'youtube', 'success');
+            // The list is still on the clipboard; do not paste it back into the emptied field.
+            lastClipboardUrl = (await readClipboardText()).trim();
+            if (fieldUnchanged()) setUrlFieldText('');
+        } else if (lastError && started === 0) {
+            throw lastError;
+        } else {
+            showStatus(t('{started} of {total} links were added. The others could not be started.', { started, total: urls.length }), 'youtube', 'error');
+            // Leave only the links that did not start, so Start does not queue
+            // or schedule the others a second time.
+            if (started && fieldUnchanged()) setUrlFieldText(notStarted.join(' '));
+        }
     }
 
     if (startYoutubeDownloadBtn) {
@@ -2669,7 +2796,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            const url = youtubeUrlInput.value.trim();
+            const fieldText = youtubeUrlInput.value.trim();
+            const fieldUrls = extractDownloadUrls(fieldText);
+            // The same link entered twice is still one link.
+            const url = hasSeveralLinks(fieldText) && fieldUrls.length === 1 ? fieldUrls[0] : fieldText;
             const format = formatSelect.value;
             const qualityVal = qualitySelect.value;
             const singleConcurrencySelect = document.getElementById('singleConcurrencySelect');
@@ -2678,6 +2808,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const isPlaylist = playlistOptionsDiv && playlistOptionsDiv.style.display !== 'none';
             const playlistAction = isPlaylist && playlistActionSelect ? playlistActionSelect.value : 'single';
             const concurrency = isPlaylist && playlistAction === 'full' && playlistConcurrencySelect ? playlistConcurrencySelect.value : 1;
+
+            const batchUrls = getBatchUrls();
+            if (batchUrls.length) {
+                try {
+                    await startBatchDownload(batchUrls, format, qualityVal,
+                        parseInt(playlistConcurrencySelect?.value || '1') || 1, parseInt(singleConcurrency));
+                } catch (error) {
+                    showStatus(t('Could not start download: {error}', { error: error.displayMessage || error.message }), 'youtube', 'error');
+                }
+                return;
+            }
 
             // Use 'youtube' source for backwards compatibility, but backend will handle all sites uniformly
             const requestPayload = {
@@ -2826,8 +2967,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function detectPlaylist() {
         if (!youtubeUrlInput || !playlistOptionsDiv) return;
         const url = youtubeUrlInput.value.trim();
-        // Check for common playlist indicators (yt-dlp will handle actual detection)
-        const isPlaylist = isLikelyPlaylistUrl(url);
+        updateBatchLinksHint();
+        // Check for common playlist indicators (yt-dlp will handle actual detection).
+        // Several links at once have no playlist options: each link decides for itself.
+        const isPlaylist = !getBatchUrls().length && isLikelyPlaylistUrl(url);
         playlistOptionsDiv.style.display = isPlaylist ? 'block' : 'none';
         if (playlistOptionsDiv.style.display === 'block' && playlistActionSelect) {
             playlistActionSelect.dispatchEvent(new Event('change'));
@@ -2840,6 +2983,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         youtubeUrlInput.addEventListener('blur', () => {
             scheduleYoutubePreview({ immediate: true });
+        });
+        // Pasting a list of links (or one more link next to those already there)
+        // keeps them apart instead of gluing them into one unusable address.
+        youtubeUrlInput.addEventListener('paste', (event) => {
+            const pasted = event.clipboardData?.getData('text') || '';
+            if (!extractDownloadUrls(pasted).length) return;
+            const merged = mergePastedLinks(youtubeUrlInput.value, pasted, youtubeUrlInput.selectionStart, youtubeUrlInput.selectionEnd);
+            if (merged === null) return;
+            event.preventDefault();
+            setUrlFieldText(merged);
         });
         detectPlaylist();
     }
@@ -4411,24 +4564,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // Paste button logic
     if (pasteYoutubeUrlBtn && youtubeUrlInput) {
         pasteYoutubeUrlBtn.onclick = () => navigator.clipboard.readText().then(clipboardText => {
-            youtubeUrlInput.value = clipboardText;
-            // Dispatch input event to trigger playlist detection
-            youtubeUrlInput.dispatchEvent(new Event('input', { bubbles: true }));
+            setUrlFieldText(clipboardText);
             scheduleYoutubePreview({ immediate: true, showErrors: true });
         });
     }
     // Auto-paste URL on window focus
     let lastClipboardUrl = '';
 
-    async function checkClipboardAndPaste() {
+    async function readClipboardText() {
         try {
-            let clipboardText = '';
             // Use electronAPI if available, otherwise use navigator.clipboard
             if (window.electronAPI && window.electronAPI.readClipboardText) {
-                clipboardText = await window.electronAPI.readClipboardText();
-            } else if (navigator.clipboard && navigator.clipboard.readText) {
-                clipboardText = await navigator.clipboard.readText();
+                return (await window.electronAPI.readClipboardText()) || '';
             }
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                return (await navigator.clipboard.readText()) || '';
+            }
+        } catch (err) {
+            // Clipboard access may be denied.
+            console.warn('Could not read clipboard:', err.message);
+        }
+        return '';
+    }
+
+    async function checkClipboardAndPaste() {
+        try {
+            let clipboardText = await readClipboardText();
 
             if (!clipboardText) return;
             clipboardText = clipboardText.trim();
@@ -4446,9 +4607,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Only paste if the input field is empty
             if (activeInput && !activeInput.value.trim()) {
-                activeInput.value = clipboardText;
-                // Dispatch input event to trigger playlist detection
-                activeInput.dispatchEvent(new Event('input', { bubbles: true }));
+                setUrlFieldText(clipboardText);
                 console.log('[Auto-paste] URL pasted from clipboard:', clipboardText);
             }
         } catch (err) {
@@ -4508,11 +4667,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.fonts?.ready?.then(fitHeaderStats);
     fitHeaderStats();
 
+    let lastReportedActiveCount = null;
     function updateDownloadStats() {
-        const queuedItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'queued').length;
-        const downloadingItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'downloading').length;
-        const completedItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'complete').length;
-        const pausedItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'paused').length;
+        let queuedItems = 0;
+        let downloadingItems = 0;
+        let completedItems = 0;
+        let pausedItems = 0;
+        for (const item of downloadItemsState.values()) {
+            if (item.status === 'queued') queuedItems += 1;
+            else if (item.status === 'downloading') downloadingItems += 1;
+            else if (item.status === 'complete') completedItems += 1;
+            else if (item.status === 'paused') pausedItems += 1;
+        }
 
         if (queuedCount) queuedCount.textContent = t.formatNumber(queuedItems);
         if (downloadingCount) downloadingCount.textContent = t.formatNumber(downloadingItems);
@@ -4533,8 +4699,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const activeCount = queuedItems + downloadingItems + pausedItems;
         window.__GVL_ACTIVE_DOWNLOAD_COUNT = activeCount;
 
-        // Update the main process for tray icon and close confirmation
-        if (window.electronAPI && window.electronAPI.updateDownloadCount) {
+        // Update the main process for tray icon and close confirmation. It
+        // rebuilds the tray menu, so only tell it when the number changes.
+        if (activeCount !== lastReportedActiveCount && window.electronAPI && window.electronAPI.updateDownloadCount) {
+            lastReportedActiveCount = activeCount;
             window.electronAPI.updateDownloadCount(activeCount).catch(err => {
                 console.warn('Failed to update download count:', err);
             });

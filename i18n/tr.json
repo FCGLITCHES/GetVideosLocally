@@ -205,6 +205,7 @@
   "Close settings": "Ayarları kapat",
   "Close setup": "Kurulumu kapat",
   "Close support popup": "Destek penceresini kapat",
+  "Close the open verification window first.": "Önce açık olan doğrulama penceresini kapatın.",
   "Close what's new": "Yenilikler penceresini kapat",
   "Collect logs to attach to a bug report": "Hata bildirimine eklemek için günlükleri topla",
   "Color scheme for the whole app": "Tüm uygulama için renk düzeni",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Boyuta göre sıralama gerçek dosya boyutunu kullanıyor, oynatma listeleri de sırasını koruyor.",
   "Fixes and polish": "Düzeltmeler ve iyileştirmeler",
   "Text is easier to read in every language, plus performance and quality fixes.": "Metin her dilde daha kolay okunuyor; ayrıca performans ve kalite iyileştirmeleri var.",
+  "{count} links added to the queue.": {
+    "one": "{count} bağlantı kuyruğa eklendi.",
+    "other": "{count} bağlantı kuyruğa eklendi."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} bağlantı hazır. Kuyruğa eklenir.",
+    "other": "{count} bağlantı hazır. Her biri kuyruğa eklenir."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{total} bağlantıdan {started} tanesi eklendi. Diğerleri başlatılamadı.",
+  "Close the window when the page shows the video normally.": "Sayfa videoyu normal şekilde gösterdiğinde pencereyi kapatın.",
+  "Complete the check in the window that opened, then close it.": "Açılan pencerede doğrulamayı tamamlayın, ardından pencereyi kapatın.",
+  "Complete the check, then close this window": "Doğrulamayı tamamlayın, ardından bu pencereyi kapatın",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Doğrulama penceresini açıp doğrulamayı tamamlayın veya site isterse oturum açın.",
+  "Open Verification Window": "Doğrulama penceresini aç",
+  "Paste a link, or several at once": "Bir bağlantı veya aynı anda birkaç bağlantı yapıştırın",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Oturum kaydedildi. {count} indirme yeniden deneniyor.",
+    "other": "Oturum kaydedildi. {count} indirme yeniden deneniyor."
+  },
+  "Session saved. Start the download again.": "Oturum kaydedildi. İndirmeyi yeniden başlatın.",
+  "The app keeps that session and retries the download.": "Uygulama bu oturumu saklar ve indirmeyi yeniden dener.",
+  "The session from the verification window could not be saved.": "Doğrulama penceresindeki oturum kaydedilemedi.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Site, bot olmadığınızı doğrulamanızı istedi. Doğrulama penceresini açın, doğrulamayı kendiniz tamamlayın, ardından yeniden deneyin.",
+  "The site wants to check you are a person.": "Site, gerçek bir kişi olduğunuzu doğrulamak istiyor.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Kaynak, video yerine kendi doğrulama adımıyla yanıt verdi. Bu adımı ayrı bir pencerede kendiniz tamamlarsınız; uygulama onu çözmez veya atlamaz.",
+  "The verification window could not be opened.": "Doğrulama penceresi açılamadı.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Doğrulama penceresi kaydedilecek bir oturum bırakmadı. Yeniden deneyin veya bunun yerine çerezleri içe aktarın.",
+  "This link cannot be opened for verification.": "Bu bağlantı doğrulama için açılamıyor.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Herkese açık sormayı mı tercih edersiniz? Geliştiricinin yanıt verdiği <a>r/GetVideosLocally</a> topluluğunda paylaşın.",
   "Reddit": "Reddit"
 }

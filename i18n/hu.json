@@ -205,6 +205,7 @@
   "Close settings": "Beállítások bezárása",
   "Close setup": "Beállítás bezárása",
   "Close support popup": "Támogatási ablak bezárása",
+  "Close the open verification window first.": "Előbb zárja be a megnyitott ellenőrző ablakot.",
   "Close what's new": "Újdonságok bezárása",
   "Collect logs to attach to a bug report": "Naplók gyűjtése a hibajelentéshez csatoláshoz",
   "Color scheme for the whole app": "Színséma az egész alkalmazáshoz",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "A méret szerinti rendezés a valódi fájlméretet használja, a lejátszási listák pedig megtartják a sorrendjüket.",
   "Fixes and polish": "Javítások és csiszolások",
   "Text is easier to read in every language, plus performance and quality fixes.": "A szöveg minden nyelven könnyebben olvasható, emellett javult a teljesítmény és a minőség.",
+  "{count} links added to the queue.": {
+    "one": "{count} hivatkozás hozzáadva a sorhoz.",
+    "other": "{count} hivatkozás hozzáadva a sorhoz."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} hivatkozás kész. Bekerül a sorba.",
+    "other": "{count} hivatkozás kész. Mindegyik bekerül a sorba."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{total} hivatkozásból {started} lett hozzáadva. A többit nem sikerült elindítani.",
+  "Close the window when the page shows the video normally.": "Zárja be az ablakot, amikor az oldal már rendesen megjeleníti a videót.",
+  "Complete the check in the window that opened, then close it.": "Végezze el az ellenőrzést a megnyílt ablakban, majd zárja be.",
+  "Complete the check, then close this window": "Végezze el az ellenőrzést, majd zárja be ezt az ablakot",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Nyissa meg az ellenőrző ablakot, és végezze el az ellenőrzést, vagy jelentkezzen be, ha a webhely kéri.",
+  "Open Verification Window": "Ellenőrző ablak megnyitása",
+  "Paste a link, or several at once": "Illesszen be egy hivatkozást, vagy egyszerre többet",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Munkamenet mentve. {count} letöltés újrapróbálása.",
+    "other": "Munkamenet mentve. {count} letöltés újrapróbálása."
+  },
+  "Session saved. Start the download again.": "Munkamenet mentve. Indítsa el újra a letöltést.",
+  "The app keeps that session and retries the download.": "Az alkalmazás megőrzi ezt a munkamenetet, és újrapróbálja a letöltést.",
+  "The session from the verification window could not be saved.": "Az ellenőrző ablak munkamenetét nem sikerült menteni.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "A webhely annak megerősítését kérte, hogy Ön nem robot. Nyissa meg az ellenőrző ablakot, végezze el saját maga az ellenőrzést, majd próbálja újra.",
+  "The site wants to check you are a person.": "A webhely ellenőrizni szeretné, hogy Ön valódi személy.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "A forrás a videó helyett saját ellenőrzési lépéssel válaszolt. Ezt Ön végzi el egy külön ablakban; az alkalmazás nem oldja meg és nem hagyja ki.",
+  "The verification window could not be opened.": "Az ellenőrző ablakot nem sikerült megnyitni.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Az ellenőrző ablak után nem maradt menthető munkamenet. Próbálja újra, vagy importáljon inkább sütiket.",
+  "This link cannot be opened for verification.": "Ez a hivatkozás nem nyitható meg ellenőrzésre.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Inkább nyilvánosan kérdezne? Írjon a <a>r/GetVideosLocally</a> közösségbe, ott a fejlesztő válaszol.",
   "Reddit": "Reddit"
 }

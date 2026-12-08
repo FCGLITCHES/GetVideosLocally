@@ -93,13 +93,14 @@
                     <!-- 1. Universal URL input with paste button inside (input adornment) -->
                     <div class="form-group with-paste-btn">
                         <label for="youtubeUrl" class="visually-hidden">Video URL</label>
-                        <input type="url" id="youtubeUrl" placeholder="Paste a video URL"
-                            class="input-field with-paste-btn" />
+                        <input type="text" inputmode="url" id="youtubeUrl" placeholder="Paste a link, or several at once"
+                            class="input-field with-paste-btn" spellcheck="false" autocomplete="off" autocapitalize="off" />
                         <button id="pasteYoutubeUrlBtn" class="input-adornment-btn" type="button"
                             title="Paste from clipboard">
                             <i class="fas fa-paste"></i>
                         </button>
                     </div>
+                    <p id="batchLinksHint" class="batch-links-hint" role="status" hidden></p>
 
                     <div class="options-grid">
                         <div class="form-group">
@@ -986,6 +987,7 @@
 
     <script src="/public/local-api-auth.js"></script>
     <script src="/public/download-dismissals.js"></script>
+    <script src="/public/download-links.js"></script>
     <script src="/public/support-prompt.js"></script>
     <script src="/public/content-filter-client.js"></script>
     <script src="/public/custom-select.js"></script>

@@ -205,6 +205,7 @@
   "Close settings": "Instellingen sluiten",
   "Close setup": "Installatie sluiten",
   "Close support popup": "Supportvenster sluiten",
+  "Close the open verification window first.": "Sluit eerst het geopende verificatievenster.",
   "Close what's new": "Nieuw in deze versie sluiten",
   "Collect logs to attach to a bug report": "Logboeken verzamelen om aan een bugmelding toe te voegen",
   "Color scheme for the whole app": "Kleurenschema voor de hele app",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Sorteren op grootte gebruikt de echte bestandsgrootte, en afspeellijsten blijven op volgorde.",
   "Fixes and polish": "Oplossingen en verfijningen",
   "Text is easier to read in every language, plus performance and quality fixes.": "Tekst is in elke taal beter leesbaar, plus verbeteringen in prestaties en kwaliteit.",
+  "{count} links added to the queue.": {
+    "one": "{count} link toegevoegd aan de wachtrij.",
+    "other": "{count} links toegevoegd aan de wachtrij."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} link klaar. Elke link wordt aan de wachtrij toegevoegd.",
+    "other": "{count} links klaar. Elke link wordt aan de wachtrij toegevoegd."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{started} van de {total} links zijn toegevoegd. De andere konden niet worden gestart.",
+  "Close the window when the page shows the video normally.": "Sluit het venster zodra de pagina de video normaal toont.",
+  "Complete the check in the window that opened, then close it.": "Voltooi de controle in het geopende venster en sluit het daarna.",
+  "Complete the check, then close this window": "Voltooi de controle en sluit daarna dit venster",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Open het verificatievenster en voltooi de controle, of meld je aan als de site daarom vraagt.",
+  "Open Verification Window": "Verificatievenster openen",
+  "Paste a link, or several at once": "Plak een link, of meerdere tegelijk",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Sessie opgeslagen. {count} download wordt opnieuw geprobeerd.",
+    "other": "Sessie opgeslagen. {count} downloads worden opnieuw geprobeerd."
+  },
+  "Session saved. Start the download again.": "Sessie opgeslagen. Start de download opnieuw.",
+  "The app keeps that session and retries the download.": "De app bewaart die sessie en probeert de download opnieuw.",
+  "The session from the verification window could not be saved.": "De sessie uit het verificatievenster kon niet worden opgeslagen.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "De site vroeg om te bevestigen dat je geen robot bent. Open het verificatievenster, voltooi de controle zelf en probeer het opnieuw.",
+  "The site wants to check you are a person.": "De site wil controleren of je een mens bent.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "De bron antwoordde met een eigen verificatiestap in plaats van de video. Je voltooit die zelf in een apart venster; de app lost de stap niet op en slaat hem niet over.",
+  "The verification window could not be opened.": "Het verificatievenster kon niet worden geopend.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Het verificatievenster heeft geen sessie achtergelaten om op te slaan. Probeer het opnieuw of importeer in plaats daarvan cookies.",
+  "This link cannot be opened for verification.": "Deze link kan niet worden geopend voor verificatie.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Liever openbaar vragen? Plaats een bericht in <a>r/GetVideosLocally</a>, waar de ontwikkelaar antwoordt.",
   "Reddit": "Reddit"
 }

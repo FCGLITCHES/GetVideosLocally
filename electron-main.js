@@ -108,6 +108,8 @@ const { validateDownloadPath, isDownloadsRoot } = require('./backend/utils/path-
 const { createDesktopFileActions } = require('./backend/services/desktop-file-actions');
 const desktopFileActions = createDesktopFileActions({ shell });
 const { getCookiesFilePath, isValidCookiesText } = require('./backend/utils/cookie-storage');
+const { browserUserAgent, cookieMatchesHosts, createCookieReset, mergeCookiesText, normalizeVerificationUrl } =require('./backend/utils/verification-cookies');
+const { contentFilter_isBlockedUrl } = require('./backend/shared/content-filter');
 const { matchLanguage, matchFirstLanguage } = require('./public/i18n/languages.js');
 const { tr, fillUiText } = require('./backend/utils/ui-message');
 
@@ -1069,8 +1071,16 @@ ipcMain.handle('save-cookies-txt', async (event, content) => {
       fs.mkdirSync(cookiesDir, { recursive: true });
     }
 
+    // Record that the verification cookies must be cleared before the import is
+    // written, so a crash after the write still leaves the clear pending. If the
+    // marker cannot be recorded, the import stops here.
+    getVerificationCookieReset().markPending();
     fs.writeFileSync(cookiesPath, content, 'utf8');
-    return { success: true, path: cookiesPath };
+    // The imported file is now the session to use. Forget what the verification
+    // window stored, so an older session from it cannot replace the import later.
+    // If that fails, verification stays blocked until a retry clears it.
+    const verificationCleared = await getVerificationCookieReset().reset();
+    return { success: true, path: cookiesPath, verificationCleared };
   } catch (err) {
     console.error('Failed to save cookies.txt:', err);
     return { success: false, error: err.message };
@@ -1186,6 +1196,173 @@ ipcMain.handle('close-cookie-window', async (event) => {
     return { success: true };
   }
   return { success: false, error: tr('Cookie window not found') };
+});
+
+// --- Verification window ---
+// Some sites answer a download with their own bot check or sign-in page. This
+// window shows that page so the user can complete it by hand. When the window
+// closes, its cookies are added to cookies.txt and the download can be retried
+// with that session. Nothing is solved or skipped automatically.
+const VERIFICATION_PARTITION = 'persist:site-verification';
+let verificationWindow = null;
+let verificationWindowUrl = null;
+let verificationResult = null;
+let verificationSessionReady = false;
+
+function getVerificationSession() {
+  const verificationSession = session.fromPartition(VERIFICATION_PARTITION);
+  if (!verificationSessionReady) {
+    verificationSessionReady = true;
+    // The page is only there to be looked at and clicked through.
+    verificationSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
+    verificationSession.on('will-download', (downloadEvent) => downloadEvent.preventDefault());
+  }
+  return verificationSession;
+}
+
+let verificationCookieReset = null;
+
+function getVerificationCookieReset() {
+  if (!verificationCookieReset) {
+    // A marker file keeps a failed clear pending across restarts.
+    const marker = path.join(app.getPath('userData'), 'verification-cookies-reset-pending');
+    verificationCookieReset = createCookieReset(
+      () => getVerificationSession().clearStorageData({ storages: ['cookies'] }),
+      {
+        read: () => fs.existsSync(marker),
+        write: (pending) => (pending ? fs.writeFileSync(marker, '') : fs.rmSync(marker, { force: true }))
+      }
+    );
+  }
+  return verificationCookieReset;
+}
+
+function isAllowedVerificationUrl(value) {
+  const url = normalizeVerificationUrl(value);
+  return Boolean(url) && !contentFilter_isBlockedUrl(url).blocked;
+}
+
+function verificationCookieKey(cookie) {
+  return [String(cookie?.domain || '').replace(/^\./, '').toLowerCase(), cookie?.path || '/', cookie?.name || ''].join('\t');
+}
+
+// Only the sites opened in this window, plus cookies set or changed while it
+// was open, go to cookies.txt. Sites from earlier checks are left alone.
+async function saveVerificationCookies(verificationSession, visitedHosts, changedCookies) {
+  const exportRun = getVerificationCookieReset().beginExport();
+  const storedCookies = await verificationSession.cookies.get({});
+  // An import finished during the read: what was read is older than it.
+  // Everything below is synchronous, so nothing can slip in after this check.
+  if (!exportRun.isCurrent()) {
+    throw new Error('Cookies were imported while the verification session was being read');
+  }
+  const cookies = storedCookies
+    .filter((cookie) => cookieMatchesHosts(cookie, visitedHosts) || changedCookies.has(verificationCookieKey(cookie)));
+  const cookiesPath = path.join(resourcesCookiesPath, 'cookies.txt');
+  let existing = '';
+  try { existing = fs.readFileSync(cookiesPath, 'utf8'); } catch (_) { /* No cookies imported yet. */ }
+  const { added, text } = mergeCookiesText(existing, cookies);
+  if (!added) return 0;
+  fs.mkdirSync(resourcesCookiesPath, { recursive: true });
+  fs.writeFileSync(cookiesPath, text, 'utf8');
+  return added;
+}
+
+ipcMain.handle('open-verification-window', async (event, targetUrl) => {
+  assertTrustedIpcSender(event);
+  const requestedUrl = isAllowedVerificationUrl(targetUrl) ? normalizeVerificationUrl(targetUrl) : null;
+  // Cookies left over from before the last import must be gone first, or a new
+  // window could export them over the imported session. Checked before the
+  // open-window test so nothing awaits between that test and opening a window.
+  if (!(await getVerificationCookieReset().ensureReset())) {
+    return { success: false, error: tr('The verification window could not be opened.') };
+  }
+  if (verificationWindow && !verificationWindow.isDestroyed()) {
+    verificationWindow.focus();
+    // A window opened for another link says nothing about this one.
+    if (requestedUrl !== verificationWindowUrl) {
+      return { success: false, error: tr('Close the open verification window first.') };
+    }
+    return verificationResult;
+  }
+  if (!requestedUrl) {
+    return { success: false, error: tr('This link cannot be opened for verification.') };
+  }
+  const url = requestedUrl;
+  const verificationSession = getVerificationSession();
+  const visitedHosts = new Set([new URL(url).hostname]);
+  const changedCookies = new Set();
+  const onCookieChanged = (_changeEvent, cookie, _cause, removed) => {
+    if (!removed) changedCookies.add(verificationCookieKey(cookie));
+  };
+  verificationSession.cookies.on('changed', onCookieChanged);
+  const win = new BrowserWindow({
+    width: 1040,
+    height: 780,
+    minWidth: 480,
+    minHeight: 420,
+    parent: mainWindow,
+    modal: false,
+    show: true,
+    title: mainT('Complete the check, then close this window'),
+    icon: APP_ICON_PATH,
+    webPreferences: {
+      // A remote page: no preload, no Node, and its own storage.
+      session: verificationSession,
+      nodeIntegration: false,
+      contextIsolation: true,
+      sandbox: true
+    }
+  });
+  verificationWindow = win;
+  verificationWindowUrl = url;
+  win.setMenuBarVisibility(false);
+  win.webContents.setUserAgent(browserUserAgent(win.webContents.getUserAgent(), app.getName()));
+  // Keep the instruction in the title bar instead of the page's own title.
+  win.on('page-title-updated', (titleEvent) => titleEvent.preventDefault());
+  for (const eventName of ['will-navigate', 'will-redirect']) {
+    win.webContents.on(eventName, (navigationEvent, value) => {
+      if (!isAllowedVerificationUrl(value)) navigationEvent.preventDefault();
+    });
+  }
+  for (const eventName of ['did-navigate', 'did-redirect-navigation']) {
+    win.webContents.on(eventName, (_navigationEvent, value) => {
+      try { visitedHosts.add(new URL(value).hostname); } catch (_) { /* Not a web page. */ }
+    });
+  }
+  win.webContents.on('will-attach-webview', (attachEvent) => attachEvent.preventDefault());
+  // Sign-in pages that ask for a new window continue in this one.
+  win.webContents.setWindowOpenHandler(({ url: nextUrl }) => {
+    if (isAllowedVerificationUrl(nextUrl)) win.loadURL(normalizeVerificationUrl(nextUrl)).catch(() => {});
+    return { action: 'deny' };
+  });
+
+  verificationResult = new Promise((resolve) => {
+    win.on('closed', async () => {
+      verificationWindow = null;
+      verificationWindowUrl = null;
+      verificationSession.cookies.removeListener('changed', onCookieChanged);
+      let result;
+      try {
+        // An import while this window was open may have failed to clear the old
+        // cookies. Never export from the store until that clear has gone through.
+        if (!(await getVerificationCookieReset().ensureReset())) {
+          throw new Error('Verification cookies from before the last import are still stored');
+        }
+        result = { success: true, saved: await saveVerificationCookies(verificationSession, visitedHosts, changedCookies) };
+      } catch (error) {
+        console.error('Failed to save verification cookies:', error);
+        result = { success: false, error: tr('The session from the verification window could not be saved.') };
+      }
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.show();
+        mainWindow.focus();
+      }
+      resolve(result);
+    });
+  });
+  win.loadURL(url).catch((error) => console.warn('Verification page did not load:', error.message));
+  return verificationResult;
 });
 
 // Add file upload handler for cookies

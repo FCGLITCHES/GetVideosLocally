@@ -217,6 +217,7 @@
   "Close settings": "Zatvori postavke",
   "Close setup": "Zatvori postavljanje",
   "Close support popup": "Zatvori skočni prozor za podršku",
+  "Close the open verification window first.": "Najprije zatvorite otvoreni prozor za provjeru.",
   "Close what's new": "Zatvori novosti",
   "Collect logs to attach to a bug report": "Prikupi zapisnike za prilaganje prijavi pogreške",
   "Color scheme for the whole app": "Shema boja za cijelu aplikaciju",
@@ -1031,6 +1032,37 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Razvrstavanje po veličini koristi stvarnu veličinu datoteke, a playlisti zadržavaju svoj redoslijed.",
   "Fixes and polish": "Ispravci i dorade",
   "Text is easier to read in every language, plus performance and quality fixes.": "Tekst je čitljiviji na svakom jeziku, uz poboljšanja brzine i kvalitete.",
+  "{count} links added to the queue.": {
+    "one": "{count} poveznica dodana je u red čekanja.",
+    "few": "{count} poveznice dodane su u red čekanja.",
+    "other": "{count} poveznica dodano je u red čekanja."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} poveznica je spremna. Dodaje se u red čekanja.",
+    "few": "{count} poveznice su spremne. Svaka se dodaje u red čekanja.",
+    "other": "{count} poveznica je spremno. Svaka se dodaje u red čekanja."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Dodano poveznica: {started} od {total}. Ostale nije bilo moguće pokrenuti.",
+  "Close the window when the page shows the video normally.": "Zatvorite prozor kada stranica normalno prikaže videozapis.",
+  "Complete the check in the window that opened, then close it.": "Dovršite provjeru u prozoru koji se otvorio, a zatim ga zatvorite.",
+  "Complete the check, then close this window": "Dovršite provjeru, a zatim zatvorite ovaj prozor",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Otvorite prozor za provjeru i dovršite provjeru ili se prijavite ako to web-mjesto zatraži.",
+  "Open Verification Window": "Otvori prozor za provjeru",
+  "Paste a link, or several at once": "Zalijepite poveznicu ili nekoliko njih odjednom",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Sesija je spremljena. Ponovno se pokušava {count} preuzimanje.",
+    "few": "Sesija je spremljena. Ponovno se pokušavaju {count} preuzimanja.",
+    "other": "Sesija je spremljena. Ponovno se pokušava {count} preuzimanja."
+  },
+  "Session saved. Start the download again.": "Sesija je spremljena. Ponovno pokrenite preuzimanje.",
+  "The app keeps that session and retries the download.": "Aplikacija zadržava tu sesiju i ponovno pokušava preuzimanje.",
+  "The session from the verification window could not be saved.": "Sesiju iz prozora za provjeru nije bilo moguće spremiti.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Web-mjesto je zatražilo potvrdu da niste bot. Otvorite prozor za provjeru, sami dovršite provjeru, a zatim pokušajte ponovno.",
+  "The site wants to check you are a person.": "Web-mjesto želi provjeriti jeste li osoba.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Izvor je umjesto videozapisa odgovorio vlastitim korakom provjere. Dovršavate ga sami u zasebnom prozoru; aplikacija ga ne rješava niti preskače.",
+  "The verification window could not be opened.": "Prozor za provjeru nije bilo moguće otvoriti.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Prozor za provjeru nije ostavio sesiju za spremanje. Pokušajte ponovno ili umjesto toga uvezite kolačiće.",
+  "This link cannot be opened for verification.": "Ovu poveznicu nije moguće otvoriti radi provjere.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Radije pitate javno? Objavite u <a>r/GetVideosLocally</a>, gdje odgovara programer.",
   "Reddit": "Reddit"
 }

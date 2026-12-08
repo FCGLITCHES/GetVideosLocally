@@ -229,6 +229,7 @@
   "Close settings": "Zavrieť nastavenia",
   "Close setup": "Zavrieť sprievodcu nastavením",
   "Close support popup": "Zavrieť okno podpory",
+  "Close the open verification window first.": "Najprv zatvorte otvorené overovacie okno.",
   "Close what's new": "Zavrieť novinky",
   "Collect logs to attach to a bug report": "Zozbierať protokoly na pripojenie k nahláseniu chyby",
   "Color scheme for the whole app": "Farebná schéma celej aplikácie",
@@ -1054,6 +1055,40 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "Zoradenie podľa veľkosti používa skutočnú veľkosť súboru a playlisty zostávajú v správnom poradí.",
   "Fixes and polish": "Opravy a vylepšenia",
   "Text is easier to read in every language, plus performance and quality fixes.": "Text sa lepšie číta v každom jazyku, navyše vylepšenia výkonu a kvality.",
+  "{count} links added to the queue.": {
+    "one": "{count} odkaz pridaný do fronty.",
+    "few": "{count} odkazy pridané do fronty.",
+    "many": "{count} odkazu pridaného do fronty.",
+    "other": "{count} odkazov pridaných do fronty."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} odkaz pripravený. Každý sa pridá do fronty.",
+    "few": "{count} odkazy pripravené. Každý sa pridá do fronty.",
+    "many": "{count} odkazu pripraveného. Každý sa pridá do fronty.",
+    "other": "{count} odkazov pripravených. Každý sa pridá do fronty."
+  },
+  "{started} of {total} links were added. The others could not be started.": "Pridané odkazy: {started} z {total}. Ostatné sa nepodarilo spustiť.",
+  "Close the window when the page shows the video normally.": "Okno zatvorte, keď stránka zobrazí video normálne.",
+  "Complete the check in the window that opened, then close it.": "Dokončite overenie v okne, ktoré sa otvorilo, a potom ho zatvorte.",
+  "Complete the check, then close this window": "Dokončite overenie a potom toto okno zatvorte",
+  "Open the verification window and complete the check, or sign in if the site asks.": "Otvorte overovacie okno a dokončite overenie, alebo sa prihláste, ak to web vyžaduje.",
+  "Open Verification Window": "Otvoriť overovacie okno",
+  "Paste a link, or several at once": "Vložte odkaz alebo viacero naraz",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "Relácia bola uložená. Opakuje sa {count} sťahovanie.",
+    "few": "Relácia bola uložená. Opakujú sa {count} sťahovania.",
+    "many": "Relácia bola uložená. Opakuje sa {count} sťahovania.",
+    "other": "Relácia bola uložená. Opakuje sa {count} sťahovaní."
+  },
+  "Session saved. Start the download again.": "Relácia bola uložená. Spustite sťahovanie znova.",
+  "The app keeps that session and retries the download.": "Aplikácia si túto reláciu ponechá a sťahovanie zopakuje.",
+  "The session from the verification window could not be saved.": "Reláciu z overovacieho okna sa nepodarilo uložiť.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "Web požiadal o potvrdenie, že nie ste robot. Otvorte overovacie okno, dokončite overenie sami a skúste to znova.",
+  "The site wants to check you are a person.": "Web chce overiť, že ste človek.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "Zdroj namiesto videa odpovedal vlastným krokom overenia. Dokončíte ho sami v samostatnom okne; aplikácia ho nerieši ani nepreskakuje.",
+  "The verification window could not be opened.": "Overovacie okno sa nepodarilo otvoriť.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "Overovacie okno nezanechalo žiadnu reláciu na uloženie. Skúste to znova alebo namiesto toho importujte súbory cookie.",
+  "This link cannot be opened for verification.": "Tento odkaz sa nedá otvoriť na overenie.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Radšej sa spýtate verejne? Napíšte do <a>r/GetVideosLocally</a>, kde odpovedá vývojár.",
   "Reddit": "Reddit"
 }

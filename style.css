@@ -260,7 +260,7 @@ html[data-script="korean"] body { word-break: keep-all; }
 [dir="rtl"] .setup-switch input:checked + span::after { transform: translateX(-16px); }
 [dir="rtl"] #settingsModal .setting-item.checkbox-group input[type="checkbox"]:checked::before { transform: translateX(-1rem); }
 /* Links, paths and file names stay left-to-right inside RTL text. */
-[dir="rtl"] :is(input[type="url"], input[type="email"]):not(:placeholder-shown),
+[dir="rtl"] :is(input[type="url"], input[type="email"], #youtubeUrl):not(:placeholder-shown),
 [dir="rtl"] :is(code, kbd) { direction: ltr; text-align: end; }
 
 .settings-help-text {
@@ -999,6 +999,13 @@ body[data-ui-density="compact"] .settings-actions {
     margin-bottom: 0.4rem;
     font-weight: 500;
     color: var(--text-color);
+}
+
+.batch-links-hint {
+    margin: -0.35rem 0 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
 }
 
 .form-group.with-paste-btn {

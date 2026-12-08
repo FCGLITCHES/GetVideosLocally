@@ -205,6 +205,7 @@
   "Close settings": "அமைப்புகளை மூடு",
   "Close setup": "அமைவை மூடு",
   "Close support popup": "ஆதரவுப் பாப்அப்பை மூடு",
+  "Close the open verification window first.": "முதலில் திறந்திருக்கும் சரிபார்ப்புச் சாளரத்தை மூடவும்.",
   "Close what's new": "புதியவற்றை மூடு",
   "Collect logs to attach to a bug report": "பிழை அறிக்கையுடன் இணைக்கப் பதிவுகளைச் சேகரி",
   "Color scheme for the whole app": "முழு ஆப்ஸுக்கான வண்ணத் தீம்",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "அளவின்படி வரிசைப்படுத்தும்போது உண்மையான கோப்பு அளவு பயன்படுகிறது, பிளேலிஸ்ட்கள் அவற்றின் அசல் வரிசையிலேயே இருக்கும்.",
   "Fixes and polish": "திருத்தங்களும் மேம்பாடுகளும்",
   "Text is easier to read in every language, plus performance and quality fixes.": "ஒவ்வொரு மொழியிலும் உரை படிக்க எளிதாகியுள்ளது, மேலும் செயல்திறன் மற்றும் தர மேம்பாடுகள்.",
+  "{count} links added to the queue.": {
+    "one": "{count} இணைப்பு வரிசையில் சேர்க்கப்பட்டது.",
+    "other": "{count} இணைப்புகள் வரிசையில் சேர்க்கப்பட்டன."
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count} இணைப்பு தயார். அது வரிசையில் சேர்க்கப்படும்.",
+    "other": "{count} இணைப்புகள் தயார். ஒவ்வொன்றும் வரிசையில் சேர்க்கப்படும்."
+  },
+  "{started} of {total} links were added. The others could not be started.": "{total} இணைப்புகளில் {started} சேர்க்கப்பட்டன. மற்றவற்றைத் தொடங்க முடியவில்லை.",
+  "Close the window when the page shows the video normally.": "பக்கம் வீடியோவை இயல்பாகக் காட்டும்போது சாளரத்தை மூடவும்.",
+  "Complete the check in the window that opened, then close it.": "திறந்த சாளரத்தில் சரிபார்ப்பை முடித்துவிட்டு, அதை மூடவும்.",
+  "Complete the check, then close this window": "சரிபார்ப்பை முடித்துவிட்டு, இந்தச் சாளரத்தை மூடவும்",
+  "Open the verification window and complete the check, or sign in if the site asks.": "சரிபார்ப்புச் சாளரத்தைத் திறந்து சரிபார்ப்பை முடிக்கவும், அல்லது தளம் கேட்டால் உள்நுழையவும்.",
+  "Open Verification Window": "சரிபார்ப்புச் சாளரத்தைத் திற",
+  "Paste a link, or several at once": "ஓர் இணைப்பை அல்லது பலவற்றை ஒரே நேரத்தில் ஒட்டவும்",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "அமர்வு சேமிக்கப்பட்டது. {count} பதிவிறக்கம் மீண்டும் முயலப்படுகிறது.",
+    "other": "அமர்வு சேமிக்கப்பட்டது. {count} பதிவிறக்கங்கள் மீண்டும் முயலப்படுகின்றன."
+  },
+  "Session saved. Start the download again.": "அமர்வு சேமிக்கப்பட்டது. பதிவிறக்கத்தை மீண்டும் தொடங்கவும்.",
+  "The app keeps that session and retries the download.": "ஆப்ஸ் அந்த அமர்வை வைத்துக்கொண்டு பதிவிறக்கத்தை மீண்டும் முயலும்.",
+  "The session from the verification window could not be saved.": "சரிபார்ப்புச் சாளரத்தின் அமர்வைச் சேமிக்க முடியவில்லை.",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "நீங்கள் பாட் அல்ல என்பதை உறுதிப்படுத்துமாறு தளம் கேட்டது. சரிபார்ப்புச் சாளரத்தைத் திறந்து, சரிபார்ப்பை நீங்களே முடித்துவிட்டு, மீண்டும் முயலவும்.",
+  "The site wants to check you are a person.": "நீங்கள் மனிதர்தான் என்பதைத் தளம் சரிபார்க்க விரும்புகிறது.",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "மூலம் வீடியோவுக்குப் பதிலாகத் தன் சொந்தச் சரிபார்ப்புப் படியுடன் பதிலளித்தது. அதைத் தனிச் சாளரத்தில் நீங்களே முடிக்க வேண்டும்; ஆப்ஸ் அதைத் தீர்க்கவோ தவிர்க்கவோ செய்யாது.",
+  "The verification window could not be opened.": "சரிபார்ப்புச் சாளரத்தைத் திறக்க முடியவில்லை.",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "சரிபார்ப்புச் சாளரத்திலிருந்து சேமிக்க எந்த அமர்வும் கிடைக்கவில்லை. மீண்டும் முயலவும், அல்லது அதற்குப் பதிலாகக் குக்கீகளை இறக்குமதி செய்யவும்.",
+  "This link cannot be opened for verification.": "இந்த இணைப்பைச் சரிபார்ப்புக்காகத் திறக்க முடியாது.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "பொதுவில் கேட்க விரும்புகிறீர்களா? டெவலப்பர் பதிலளிக்கும் <a>r/GetVideosLocally</a> இல் பதிவிடுங்கள்.",
   "Reddit": "Reddit"
 }

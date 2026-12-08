@@ -46,6 +46,11 @@ contextBridge.exposeInMainWorld("electronAPI", {
   openCookiesHelper: async () => {
     return await ipcRenderer.invoke("open-cookies-helper");
   },
+  // Opens the page in a separate window so the user can pass the site's own
+  // check; resolves when that window closes.
+  openVerificationWindow: async (url) => {
+    return await ipcRenderer.invoke("open-verification-window", url);
+  },
   listDownloadFolder: async (folderPath) => {
     return await ipcRenderer.invoke("list-download-folder", folderPath);
   },

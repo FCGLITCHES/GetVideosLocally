@@ -205,6 +205,7 @@
   "Close settings": "সেটিংস বন্ধ করুন",
   "Close setup": "সেটআপ বন্ধ করুন",
   "Close support popup": "সহায়তা পপআপ বন্ধ করুন",
+  "Close the open verification window first.": "প্রথমে খোলা যাচাইকরণ উইন্ডোটি বন্ধ করুন।",
   "Close what's new": "নতুন কী আছে তা বন্ধ করুন",
   "Collect logs to attach to a bug report": "বাগ রিপোর্টে সংযুক্ত করার জন্য লগ সংগ্রহ করুন",
   "Color scheme for the whole app": "পুরো অ্যাপের রঙের থিম",
@@ -1008,6 +1009,34 @@
   "Sorting by size uses the real file size, and playlists stay in order.": "আকার অনুযায়ী সাজালে ফাইলের আসল আকার ব্যবহার হয়, আর প্লেলিস্টের ক্রম ঠিক থাকে।",
   "Fixes and polish": "সংশোধন ও উন্নতি",
   "Text is easier to read in every language, plus performance and quality fixes.": "প্রতিটি ভাষায় টেক্সট পড়া আরও সহজ, সঙ্গে পারফরম্যান্স ও মানের উন্নতি।",
+  "{count} links added to the queue.": {
+    "one": "{count}টি লিংক সারিতে যোগ হয়েছে।",
+    "other": "{count}টি লিংক সারিতে যোগ হয়েছে।"
+  },
+  "{count} links ready. Each one is added to the queue.": {
+    "one": "{count}টি লিংক প্রস্তুত। এটি সারিতে যোগ হবে।",
+    "other": "{count}টি লিংক প্রস্তুত। প্রতিটি সারিতে যোগ হবে।"
+  },
+  "{started} of {total} links were added. The others could not be started.": "{total}টির মধ্যে {started}টি লিংক যোগ হয়েছে। বাকিগুলো শুরু করা যায়নি।",
+  "Close the window when the page shows the video normally.": "পেজে ভিডিওটি স্বাভাবিকভাবে দেখা গেলে উইন্ডোটি বন্ধ করুন।",
+  "Complete the check in the window that opened, then close it.": "খোলা উইন্ডোতে যাচাই সম্পন্ন করুন, তারপর সেটি বন্ধ করুন।",
+  "Complete the check, then close this window": "যাচাই সম্পন্ন করুন, তারপর এই উইন্ডো বন্ধ করুন",
+  "Open the verification window and complete the check, or sign in if the site asks.": "যাচাইকরণ উইন্ডো খুলে যাচাই সম্পন্ন করুন, অথবা সাইট চাইলে সাইন ইন করুন।",
+  "Open Verification Window": "যাচাইকরণ উইন্ডো খুলুন",
+  "Paste a link, or several at once": "একটি লিংক বা একসাথে কয়েকটি পেস্ট করুন",
+  "Session saved. Retrying {count} downloads.": {
+    "one": "সেশন সংরক্ষিত হয়েছে। {count}টি ডাউনলোড আবার চেষ্টা করা হচ্ছে।",
+    "other": "সেশন সংরক্ষিত হয়েছে। {count}টি ডাউনলোড আবার চেষ্টা করা হচ্ছে।"
+  },
+  "Session saved. Start the download again.": "সেশন সংরক্ষিত হয়েছে। ডাউনলোড আবার শুরু করুন।",
+  "The app keeps that session and retries the download.": "অ্যাপ সেই সেশন রেখে দেয় এবং ডাউনলোড আবার চেষ্টা করে।",
+  "The session from the verification window could not be saved.": "যাচাইকরণ উইন্ডোর সেশন সংরক্ষণ করা যায়নি।",
+  "The site asked to confirm you are not a bot. Open the verification window, complete the check yourself, then retry.": "সাইটটি নিশ্চিত করতে বলেছে যে আপনি বট নন। যাচাইকরণ উইন্ডো খুলুন, নিজে যাচাই সম্পন্ন করুন, তারপর আবার চেষ্টা করুন।",
+  "The site wants to check you are a person.": "সাইটটি যাচাই করতে চায় যে আপনি একজন মানুষ।",
+  "The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.": "উৎসটি ভিডিওর বদলে নিজস্ব যাচাইকরণ ধাপ দেখিয়েছে। আপনি নিজে আলাদা একটি উইন্ডোতে তা সম্পন্ন করবেন; অ্যাপ তা সমাধান করে না বা এড়িয়ে যায় না।",
+  "The verification window could not be opened.": "যাচাইকরণ উইন্ডো খোলা যায়নি।",
+  "The verification window did not leave a session to save. Try again, or import cookies instead.": "যাচাইকরণ উইন্ডো থেকে সংরক্ষণ করার মতো কোনো সেশন পাওয়া যায়নি। আবার চেষ্টা করুন, অথবা এর বদলে কুকি ইমপোর্ট করুন।",
+  "This link cannot be opened for verification.": "এই লিংকটি যাচাইয়ের জন্য খোলা যাবে না।",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "প্রকাশ্যে জিজ্ঞেস করতে চান? <a>r/GetVideosLocally</a>-এ পোস্ট করুন, যেখানে ডেভেলপার উত্তর দেন।",
   "Reddit": "Reddit"
 }
