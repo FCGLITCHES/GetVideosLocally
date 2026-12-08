@@ -76,6 +76,31 @@ test("the cookie import records its marker before it writes cookies.txt", () => 
   assert.ok(marked > 0 && written > 0 && marked < written);
 });
 
+test("an import during a verification export makes that export stale", async () => {
+  const cookieReset = createCookieReset(async () => {});
+  let releaseRead;
+  const pausedRead = new Promise((resolve) => { releaseRead = resolve; });
+  const exportRun = cookieReset.beginExport();
+  const reading = pausedRead.then((oldCookies) => ({ oldCookies, current: exportRun.isCurrent() }));
+  // An import completes while the cookie read is paused.
+  cookieReset.markPending();
+  await cookieReset.reset();
+  releaseRead([{ name: "sid", value: "old" }]);
+  const { current } = await reading;
+  assert.equal(current, false, "the old cookies are not exported over the import");
+  assert.equal(cookieReset.beginExport().isCurrent(), true, "a later export can go ahead");
+});
+
+test("the verification export checks for an import after its cookie read", () => {
+  const source = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "electron-main.js"), "utf8");
+  const fn = source.slice(source.indexOf("async function saveVerificationCookies"));
+  const begun = fn.indexOf("beginExport()");
+  const read = fn.indexOf("await verificationSession.cookies.get");
+  const checked = fn.indexOf("exportRun.isCurrent()");
+  const written = fn.indexOf("fs.writeFileSync(cookiesPath");
+  assert.ok(begun > 0 && begun < read && read < checked && checked < written);
+});
+
 test("verification stays blocked while the clear keeps failing", async () => {
   const cookieReset = createCookieReset(async () => { throw new Error("locked"); });
   assert.equal(await cookieReset.reset(), false);

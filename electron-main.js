@@ -1249,7 +1249,14 @@ function verificationCookieKey(cookie) {
 // Only the sites opened in this window, plus cookies set or changed while it
 // was open, go to cookies.txt. Sites from earlier checks are left alone.
 async function saveVerificationCookies(verificationSession, visitedHosts, changedCookies) {
-  const cookies = (await verificationSession.cookies.get({}))
+  const exportRun = getVerificationCookieReset().beginExport();
+  const storedCookies = await verificationSession.cookies.get({});
+  // An import finished during the read: what was read is older than it.
+  // Everything below is synchronous, so nothing can slip in after this check.
+  if (!exportRun.isCurrent()) {
+    throw new Error('Cookies were imported while the verification session was being read');
+  }
+  const cookies = storedCookies
     .filter((cookie) => cookieMatchesHosts(cookie, visitedHosts) || changedCookies.has(verificationCookieKey(cookie)));
   const cookiesPath = path.join(resourcesCookiesPath, 'cookies.txt');
   let existing = '';
