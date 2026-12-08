@@ -1075,7 +1075,7 @@ ipcMain.handle('save-cookies-txt', async (event, content) => {
     // The imported file is now the session to use. Forget what the verification
     // window stored, so an older session from it cannot replace the import later.
     // If that fails, verification stays blocked until a retry clears it.
-    const verificationCleared = await verificationCookieReset.reset();
+    const verificationCleared = await getVerificationCookieReset().reset();
     return { success: true, path: cookiesPath, verificationCleared };
   } catch (err) {
     console.error('Failed to save cookies.txt:', err);
@@ -1216,9 +1216,16 @@ function getVerificationSession() {
   return verificationSession;
 }
 
-const verificationCookieReset = createCookieReset(
-  () => getVerificationSession().clearStorageData({ storages: ['cookies'] })
-);
+let verificationCookieReset = null;
+
+function getVerificationCookieReset() {
+  if (!verificationCookieReset) {
+    verificationCookieReset = createCookieReset(
+      () => getVerificationSession().clearStorageData({ storages: ['cookies'] })
+    );
+  }
+  return verificationCookieReset;
+}
 
 function isAllowedVerificationUrl(value) {
   const url = normalizeVerificationUrl(value);
@@ -1250,7 +1257,7 @@ ipcMain.handle('open-verification-window', async (event, targetUrl) => {
   // Cookies left over from before the last import must be gone first, or a new
   // window could export them over the imported session. Checked before the
   // open-window test so nothing awaits between that test and opening a window.
-  if (!(await verificationCookieReset.ensureReset())) {
+  if (!(await getVerificationCookieReset().ensureReset())) {
     return { success: false, error: tr('The verification window could not be opened.') };
   }
   if (verificationWindow && !verificationWindow.isDestroyed()) {
