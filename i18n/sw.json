@@ -1007,5 +1007,7 @@
   "History sorts correctly": "Historia inapangwa ipasavyo",
   "Sorting by size uses the real file size, and playlists stay in order.": "Kupanga kwa ukubwa hutumia ukubwa halisi wa faili, na orodha za kucheza hubaki katika mpangilio wake.",
   "Fixes and polish": "Marekebisho na maboresho",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Maandishi ni rahisi zaidi kusoma katika kila lugha, pamoja na maboresho ya utendaji na ubora."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Maandishi ni rahisi zaidi kusoma katika kila lugha, pamoja na maboresho ya utendaji na ubora.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Ungependa kuuliza hadharani? Chapisha kwenye <a>r/GetVideosLocally</a>, ambapo msanidi programu hujibu.",
+  "Reddit": "Reddit"
 }

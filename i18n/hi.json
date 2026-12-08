@@ -1007,5 +1007,7 @@
   "History sorts correctly": "इतिहास अब सही क्रम में दिखता है",
   "Sorting by size uses the real file size, and playlists stay in order.": "आकार के अनुसार क्रमबद्ध करने पर फ़ाइल का असली आकार इस्तेमाल होता है, और प्लेलिस्ट अपने क्रम में रहती हैं।",
   "Fixes and polish": "सुधार और निखार",
-  "Text is easier to read in every language, plus performance and quality fixes.": "हर भाषा में टेक्स्ट पढ़ना आसान हुआ है, साथ ही प्रदर्शन और गुणवत्ता में सुधार।"
+  "Text is easier to read in every language, plus performance and quality fixes.": "हर भाषा में टेक्स्ट पढ़ना आसान हुआ है, साथ ही प्रदर्शन और गुणवत्ता में सुधार।",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "सार्वजनिक रूप से पूछना चाहते हैं? <a>r/GetVideosLocally</a> पर पोस्ट करें, जहाँ डेवलपर जवाब देते हैं।",
+  "Reddit": "Reddit"
 }

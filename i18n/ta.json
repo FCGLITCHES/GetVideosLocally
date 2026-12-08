@@ -1007,5 +1007,7 @@
   "History sorts correctly": "வரலாறு சரியாக வரிசைப்படுத்தப்படுகிறது",
   "Sorting by size uses the real file size, and playlists stay in order.": "அளவின்படி வரிசைப்படுத்தும்போது உண்மையான கோப்பு அளவு பயன்படுகிறது, பிளேலிஸ்ட்கள் அவற்றின் அசல் வரிசையிலேயே இருக்கும்.",
   "Fixes and polish": "திருத்தங்களும் மேம்பாடுகளும்",
-  "Text is easier to read in every language, plus performance and quality fixes.": "ஒவ்வொரு மொழியிலும் உரை படிக்க எளிதாகியுள்ளது, மேலும் செயல்திறன் மற்றும் தர மேம்பாடுகள்."
+  "Text is easier to read in every language, plus performance and quality fixes.": "ஒவ்வொரு மொழியிலும் உரை படிக்க எளிதாகியுள்ளது, மேலும் செயல்திறன் மற்றும் தர மேம்பாடுகள்.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "பொதுவில் கேட்க விரும்புகிறீர்களா? டெவலப்பர் பதிலளிக்கும் <a>r/GetVideosLocally</a> இல் பதிவிடுங்கள்.",
+  "Reddit": "Reddit"
 }

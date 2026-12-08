@@ -938,5 +938,7 @@
   "History sorts correctly": "历史记录排序更准确",
   "Sorting by size uses the real file size, and playlists stay in order.": "按大小排序会使用真实的文件大小，播放列表也保持原有顺序。",
   "Fixes and polish": "修复与优化",
-  "Text is easier to read in every language, plus performance and quality fixes.": "各种语言的文字都更易阅读，并改进了性能和质量。"
+  "Text is easier to read in every language, plus performance and quality fixes.": "各种语言的文字都更易阅读，并改进了性能和质量。",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "想公开提问？请在 <a>r/GetVideosLocally</a> 发帖，开发者会在那里回复。",
+  "Reddit": "Reddit"
 }

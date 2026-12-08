@@ -1053,5 +1053,7 @@
   "History sorts correctly": "Historie se řadí správně",
   "Sorting by size uses the real file size, and playlists stay in order.": "Řazení podle velikosti používá skutečnou velikost souboru a playlisty zůstávají ve správném pořadí.",
   "Fixes and polish": "Opravy a vylepšení",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Text se lépe čte v každém jazyce, navíc vylepšení výkonu a kvality."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Text se lépe čte v každém jazyce, navíc vylepšení výkonu a kvality.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Raději se zeptáte veřejně? Napište do <a>r/GetVideosLocally</a>, kde odpovídá vývojář.",
+  "Reddit": "Reddit"
 }

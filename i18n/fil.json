@@ -1007,5 +1007,7 @@
   "History sorts correctly": "Tama na ang pagkakasunod-sunod sa History",
   "Sorting by size uses the real file size, and playlists stay in order.": "Ginagamit ng pagbubukod-bukod ayon sa laki ang totoong laki ng file, at nananatili ang pagkakasunod-sunod ng mga playlist.",
   "Fixes and polish": "Mga pag-aayos at pagpapaganda",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Mas madaling basahin ang teksto sa bawat wika, at may mga pagpapahusay sa bilis at kalidad."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Mas madaling basahin ang teksto sa bawat wika, at may mga pagpapahusay sa bilis at kalidad.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Mas gusto mong magtanong sa publiko? Mag-post sa <a>r/GetVideosLocally</a>, kung saan sumasagot ang developer.",
+  "Reddit": "Reddit"
 }

@@ -1007,5 +1007,7 @@
   "History sorts correctly": "Historia järjestyy oikein",
   "Sorting by size uses the real file size, and playlists stay in order.": "Koon mukaan järjestäminen käyttää todellista tiedostokokoa, ja soittolistat pysyvät järjestyksessä.",
   "Fixes and polish": "Korjauksia ja viimeistelyä",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Teksti on helpompi lukea kaikilla kielillä, ja suorituskykyä ja laatua on parannettu."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Teksti on helpompi lukea kaikilla kielillä, ja suorituskykyä ja laatua on parannettu.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Kysytkö mieluummin julkisesti? Kirjoita <a>r/GetVideosLocally</a>-yhteisöön, jossa kehittäjä vastaa.",
+  "Reddit": "Reddit"
 }

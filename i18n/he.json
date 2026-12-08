@@ -1030,5 +1030,7 @@
   "History sorts correctly": "ההיסטוריה ממוינת נכון",
   "Sorting by size uses the real file size, and playlists stay in order.": "מיון לפי גודל משתמש בגודל הקובץ האמיתי, ורשימות השמעה נשארות לפי הסדר.",
   "Fixes and polish": "תיקונים וליטושים",
-  "Text is easier to read in every language, plus performance and quality fixes.": "הטקסט קל יותר לקריאה בכל שפה, לצד שיפורי ביצועים ואיכות."
+  "Text is easier to read in every language, plus performance and quality fixes.": "הטקסט קל יותר לקריאה בכל שפה, לצד שיפורי ביצועים ואיכות.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "מעדיפים לשאול בפומבי? פרסמו ב-<a>r/GetVideosLocally</a>, שם המפתח עונה.",
+  "Reddit": "Reddit"
 }

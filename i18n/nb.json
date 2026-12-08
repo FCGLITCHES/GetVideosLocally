@@ -1007,5 +1007,7 @@
   "History sorts correctly": "Historikken sorteres riktig",
   "Sorting by size uses the real file size, and playlists stay in order.": "Sortering etter størrelse bruker den faktiske filstørrelsen, og spillelister beholder rekkefølgen.",
   "Fixes and polish": "Rettelser og finpuss",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Teksten er lettere å lese på alle språk, pluss forbedringer i ytelse og kvalitet."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Teksten er lettere å lese på alle språk, pluss forbedringer i ytelse og kvalitet.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Vil du heller spørre offentlig? Skriv i <a>r/GetVideosLocally</a>, der utvikleren svarer.",
+  "Reddit": "Reddit"
 }

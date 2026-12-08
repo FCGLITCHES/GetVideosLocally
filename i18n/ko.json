@@ -938,5 +938,7 @@
   "History sorts correctly": "기록이 올바르게 정렬됩니다",
   "Sorting by size uses the real file size, and playlists stay in order.": "크기순 정렬에 실제 파일 크기가 사용되고, 재생목록은 순서가 유지됩니다.",
   "Fixes and polish": "버그 수정 및 개선",
-  "Text is easier to read in every language, plus performance and quality fixes.": "모든 언어에서 글자가 더 읽기 쉬워졌고, 성능과 품질도 개선되었습니다."
+  "Text is easier to read in every language, plus performance and quality fixes.": "모든 언어에서 글자가 더 읽기 쉬워졌고, 성능과 품질도 개선되었습니다.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "공개적으로 묻고 싶으신가요? 개발자가 답변하는 <a>r/GetVideosLocally</a>에 글을 올려 주세요.",
+  "Reddit": "Reddit"
 }

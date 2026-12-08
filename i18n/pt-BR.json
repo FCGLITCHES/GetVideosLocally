@@ -1030,5 +1030,7 @@
   "History sorts correctly": "O histórico ordena corretamente",
   "Sorting by size uses the real file size, and playlists stay in order.": "A ordenação por tamanho usa o tamanho real do arquivo, e as playlists mantêm a ordem.",
   "Fixes and polish": "Correções e melhorias",
-  "Text is easier to read in every language, plus performance and quality fixes.": "O texto está mais fácil de ler em todos os idiomas, além de melhorias de desempenho e qualidade."
+  "Text is easier to read in every language, plus performance and quality fixes.": "O texto está mais fácil de ler em todos os idiomas, além de melhorias de desempenho e qualidade.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Prefere perguntar em público? Poste em <a>r/GetVideosLocally</a>, onde o desenvolvedor responde.",
+  "Reddit": "Reddit"
 }

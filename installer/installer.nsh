@@ -84,7 +84,7 @@
   ; Downloaded media is user-owned. Delete it only after explicit confirmation.
   IfFileExists "$APPDATA\GetVideosLocally\downloads\*.*" 0 gvl_remove_app_data
   MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 \
-    "Also delete videos downloaded into GetVideosLocally's default downloads folder?$\r$\n$\r$\nChoose No to keep the videos while removing all other app data." \
+    "Also delete videos downloaded into GetVideosLocally's default downloads folder?$\r$\n$\r$\nChoose No to keep the videos while removing all other app data." /SD IDNO \
     IDYES gvl_remove_app_data
 
   ; Temporarily move downloads outside userData, clear app-owned state, then restore.
@@ -102,12 +102,12 @@
 
   gvl_preserve_failed:
     MessageBox MB_OK|MB_ICONEXCLAMATION \
-      "GetVideosLocally could not safely move your downloads, so it left the app data folder in place. You can remove it manually after protecting your videos."
+      "GetVideosLocally could not safely move your downloads, so it left the app data folder in place. You can remove it manually after protecting your videos." /SD IDOK
     Goto gvl_cleanup_complete
 
   gvl_restore_failed:
     MessageBox MB_OK|MB_ICONEXCLAMATION \
-      "Your downloads were preserved at:$\r$\n$0$\r$\n$\r$\nMove this folder before emptying temporary files."
+      "Your downloads were preserved at:$\r$\n$0$\r$\n$\r$\nMove this folder before emptying temporary files." /SD IDOK
     Goto gvl_cleanup_complete
 
   gvl_remove_app_data:

@@ -1053,5 +1053,7 @@
   "History sorts correctly": "Історія сортується правильно",
   "Sorting by size uses the real file size, and playlists stay in order.": "Сортування за розміром враховує справжній розмір файлу, а плейлісти зберігають порядок.",
   "Fixes and polish": "Виправлення та доопрацювання",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Текст стало легше читати будь-якою мовою, а також покращено швидкість і якість."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Текст стало легше читати будь-якою мовою, а також покращено швидкість і якість.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Хочете запитати публічно? Напишіть у <a>r/GetVideosLocally</a>, там відповідає розробник.",
+  "Reddit": "Reddit"
 }

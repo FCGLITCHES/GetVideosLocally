@@ -938,5 +938,7 @@
   "History sorts correctly": "記錄排序更準確",
   "Sorting by size uses the real file size, and playlists stay in order.": "依大小排序會使用實際的檔案大小，播放清單也維持原有順序。",
   "Fixes and polish": "修正與改善",
-  "Text is easier to read in every language, plus performance and quality fixes.": "各種語言的文字都更容易閱讀，並改善了效能與品質。"
+  "Text is easier to read in every language, plus performance and quality fixes.": "各種語言的文字都更容易閱讀，並改善了效能與品質。",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "想公開提問？請在 <a>r/GetVideosLocally</a> 發文，開發者會在那裡回覆。",
+  "Reddit": "Reddit"
 }

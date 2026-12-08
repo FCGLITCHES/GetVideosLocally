@@ -1007,5 +1007,7 @@
   "History sorts correctly": "Az előzmények helyesen rendeződnek",
   "Sorting by size uses the real file size, and playlists stay in order.": "A méret szerinti rendezés a valódi fájlméretet használja, a lejátszási listák pedig megtartják a sorrendjüket.",
   "Fixes and polish": "Javítások és csiszolások",
-  "Text is easier to read in every language, plus performance and quality fixes.": "A szöveg minden nyelven könnyebben olvasható, emellett javult a teljesítmény és a minőség."
+  "Text is easier to read in every language, plus performance and quality fixes.": "A szöveg minden nyelven könnyebben olvasható, emellett javult a teljesítmény és a minőség.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Inkább nyilvánosan kérdezne? Írjon a <a>r/GetVideosLocally</a> közösségbe, ott a fejlesztő válaszol.",
+  "Reddit": "Reddit"
 }

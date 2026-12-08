@@ -1007,5 +1007,7 @@
   "History sorts correctly": "Το ιστορικό ταξινομείται σωστά",
   "Sorting by size uses the real file size, and playlists stay in order.": "Η ταξινόμηση κατά μέγεθος χρησιμοποιεί το πραγματικό μέγεθος αρχείου και οι λίστες αναπαραγωγής μένουν στη σειρά τους.",
   "Fixes and polish": "Διορθώσεις και βελτιώσεις",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Το κείμενο διαβάζεται πιο εύκολα σε κάθε γλώσσα, μαζί με βελτιώσεις απόδοσης και ποιότητας."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Το κείμενο διαβάζεται πιο εύκολα σε κάθε γλώσσα, μαζί με βελτιώσεις απόδοσης και ποιότητας.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Προτιμάτε να ρωτήσετε δημόσια; Δημοσιεύστε στο <a>r/GetVideosLocally</a>, όπου απαντά ο προγραμματιστής.",
+  "Reddit": "Reddit"
 }

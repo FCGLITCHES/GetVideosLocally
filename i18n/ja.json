@@ -938,5 +938,7 @@
   "History sorts correctly": "履歴が正しく並べ替えられます",
   "Sorting by size uses the real file size, and playlists stay in order.": "サイズ順の並べ替えで実際のファイルサイズが使われ、プレイリストの順番も保たれます。",
   "Fixes and polish": "修正と改善",
-  "Text is easier to read in every language, plus performance and quality fixes.": "どの言語でも文字が読みやすくなり、パフォーマンスと品質も向上しました。"
+  "Text is easier to read in every language, plus performance and quality fixes.": "どの言語でも文字が読みやすくなり、パフォーマンスと品質も向上しました。",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "公開の場で質問したい場合は、開発者が回答している <a>r/GetVideosLocally</a> に投稿してください。",
+  "Reddit": "Reddit"
 }
