@@ -938,5 +938,7 @@
   "History sorts correctly": "ประวัติเรียงลำดับได้ถูกต้อง",
   "Sorting by size uses the real file size, and playlists stay in order.": "การเรียงตามขนาดใช้ขนาดไฟล์จริง และเพลย์ลิสต์ยังคงเรียงตามลำดับ",
   "Fixes and polish": "การแก้ไขและการปรับปรุง",
-  "Text is easier to read in every language, plus performance and quality fixes.": "ข้อความอ่านง่ายขึ้นในทุกภาษา พร้อมการปรับปรุงประสิทธิภาพและคุณภาพ"
+  "Text is easier to read in every language, plus performance and quality fixes.": "ข้อความอ่านง่ายขึ้นในทุกภาษา พร้อมการปรับปรุงประสิทธิภาพและคุณภาพ",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "อยากถามแบบสาธารณะไหม โพสต์ใน <a>r/GetVideosLocally</a> ซึ่งนักพัฒนาตอบเอง",
+  "Reddit": "Reddit"
 }

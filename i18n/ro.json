@@ -1030,5 +1030,7 @@
   "History sorts correctly": "Istoricul se sortează corect",
   "Sorting by size uses the real file size, and playlists stay in order.": "Sortarea după dimensiune folosește dimensiunea reală a fișierului, iar playlisturile își păstrează ordinea.",
   "Fixes and polish": "Remedieri și finisaje",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Textul se citește mai ușor în orice limbă, plus îmbunătățiri de performanță și calitate."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Textul se citește mai ușor în orice limbă, plus îmbunătățiri de performanță și calitate.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Preferi să întrebi public? Postează în <a>r/GetVideosLocally</a>, unde răspunde dezvoltatorul.",
+  "Reddit": "Reddit"
 }

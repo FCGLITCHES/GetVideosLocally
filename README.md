@@ -17,6 +17,7 @@
 [Download](https://github.com/FCGLITCHES/GetVideosLocally/releases) •
 [Donate](https://donate.stripe.com/6oU00i73R6eh2yc0oU5AQ00) •
 [Report a bug](https://github.com/FCGLITCHES/GetVideosLocally/issues) •
+[Community](https://www.reddit.com/r/GetVideosLocally/) •
 [Source](https://github.com/FCGLITCHES/GetVideosLocally)
 
 </div>
@@ -71,6 +72,13 @@ A GetVideosLocally reliability improvement was [selected for the XERJ Corpus Hub
 3. Launch GetVideosLocally.
 4. Paste a supported media URL.
 5. Select the required format and quality, then start the download.
+
+Prefer a package manager? Install the portable build with [Scoop](https://scoop.sh):
+
+```powershell
+scoop bucket add getvideoslocally https://github.com/FCGLITCHES/scoop-bucket
+scoop install getvideoslocally/getvideoslocally
+```
 
 **System requirements:** Windows 10/11 (64-bit), an internet connection, and sufficient local storage for the selected media.
 
@@ -188,6 +196,7 @@ GetVideosLocally/
 Bug reports, feature requests, documentation improvements, translations and code contributions are welcome.
 
 - [Open an issue](https://github.com/FCGLITCHES/GetVideosLocally/issues)
+- Ask questions, share ideas and follow releases in [r/GetVideosLocally](https://www.reddit.com/r/GetVideosLocally/), the official subreddit
 - Check existing issues before filing a duplicate
 - Keep changes focused and consistent with the existing project
 - Test behavioural changes before submitting them
@@ -200,6 +209,8 @@ For larger changes, opening an issue first is recommended so the approach can be
 GetVideosLocally is free and open source. The most useful ways to support the project are to report reproducible bugs, suggest improvements, contribute fixes, and share the project with people who may find it useful.
 
 GetVideosLocally is made by one independent developer. It has no ads and no paid tier, so donations are what pay for the time that goes into it. If it has saved you a subscription, you can [donate here](https://donate.stripe.com/6oU00i73R6eh2yc0oU5AQ00).
+
+Need help? Post in [r/GetVideosLocally](https://www.reddit.com/r/GetVideosLocally/), the official community, where the developer answers questions and bug reports, or use **Settings → Advanced → Report a problem** in the app to send one privately.
 
 Guides, the changelog and the latest download are at [getvideoslocally.com](https://getvideoslocally.com).
 

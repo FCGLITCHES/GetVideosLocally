@@ -1099,5 +1099,7 @@
   "History sorts correctly": "السجل يُرتَّب بشكل صحيح",
   "Sorting by size uses the real file size, and playlists stay in order.": "الترتيب حسب الحجم يعتمد على حجم الملف الفعلي، وقوائم التشغيل تبقى بترتيبها.",
   "Fixes and polish": "إصلاحات وتحسينات",
-  "Text is easier to read in every language, plus performance and quality fixes.": "النص أسهل قراءة في كل اللغات، مع تحسينات في الأداء والجودة."
+  "Text is easier to read in every language, plus performance and quality fixes.": "النص أسهل قراءة في كل اللغات، مع تحسينات في الأداء والجودة.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "تفضّل السؤال علنًا؟ انشر في <a>r/GetVideosLocally</a>، حيث يجيب المطوّر.",
+  "Reddit": "Reddit"
 }

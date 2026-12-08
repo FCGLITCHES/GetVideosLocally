@@ -938,5 +938,7 @@
   "History sorts correctly": "Lịch sử được sắp xếp đúng",
   "Sorting by size uses the real file size, and playlists stay in order.": "Sắp xếp theo dung lượng dùng dung lượng tệp thực, và danh sách phát giữ đúng thứ tự.",
   "Fixes and polish": "Sửa lỗi và hoàn thiện",
-  "Text is easier to read in every language, plus performance and quality fixes.": "Chữ dễ đọc hơn ở mọi ngôn ngữ, cùng các cải thiện về hiệu năng và chất lượng."
+  "Text is easier to read in every language, plus performance and quality fixes.": "Chữ dễ đọc hơn ở mọi ngôn ngữ, cùng các cải thiện về hiệu năng và chất lượng.",
+  "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Muốn hỏi công khai? Hãy đăng trong <a>r/GetVideosLocally</a>, nơi nhà phát triển trả lời.",
+  "Reddit": "Reddit"
 }
