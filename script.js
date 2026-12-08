@@ -535,7 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Several links pasted into the field at once are queued one by one.
-    const { extractDownloadUrls, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction } = window.downloadLinks;
+    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction } = window.downloadLinks;
     const batchLinksHint = document.getElementById('batchLinksHint');
 
     function getBatchUrls() {
@@ -795,6 +795,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return openCookiesHelperFlow();
         }
         showStatus(t('Complete the check in the window that opened, then close it.'), 'youtube', 'info');
+        // The help panel this check was opened from; a later failure may replace it.
+        const helpRevision = failureHelpRevision;
         const result = await window.electronAPI.openVerificationWindow(pageUrl);
         if (!result?.success) {
             showStatus(serverError(result, t('The verification window could not be opened.')), 'youtube', 'error');
@@ -819,7 +821,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'youtube',
             'success'
         );
-        if (retried) setElementHiddenState(failureHelpPanel, true);
+        if (retried && failureHelpRevision === helpRevision) setElementHiddenState(failureHelpPanel, true);
     }
 
     async function getSavedCookiesInfo() {
@@ -1038,6 +1040,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let failureHelpKind = null;
     // The page behind the failure the help panel is currently explaining.
     let failureHelpUrl = '';
+    // Counts every time the panel shows something new.
+    let failureHelpRevision = 0;
 
     function showFailureHelp(errorMessage, pageUrl = '') {
         if (!failureHelpPanel || !errorMessage) return;
@@ -1047,6 +1051,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderHelpPanel(config, eyebrow, kind) {
         failureHelpKind = kind;
+        failureHelpRevision += 1;
         if (failureHelpEyebrow) {
             failureHelpEyebrow.textContent = eyebrow;
         }
@@ -1434,18 +1439,20 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
+    // True when the message went out.
     function sendMessageToServer(type, payload) {
         if (ws && ws.readyState === WebSocket.OPEN) {
             const message = JSON.stringify({ type, ...payload });
             ws.send(message);
             console.log('WebSocket message sent:', message);
-        } else {
-            console.error('WebSocket is not connected.');
-            const currentStatusDiv = youtubeStatusDiv;
-            if (currentStatusDiv) {
-                showStatus(t('Not connected to server yet.'), 'youtube', 'error', t('Not connected'));
-            }
+            return true;
         }
+        console.error('WebSocket is not connected.');
+        const currentStatusDiv = youtubeStatusDiv;
+        if (currentStatusDiv) {
+            showStatus(t('Not connected to server yet.'), 'youtube', 'error', t('Not connected'));
+        }
+        return false;
     }
 
     // --- Message Handling ---
@@ -2724,34 +2731,42 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.warn('Failed to warm preview metadata before download:', error);
             });
         }
-        sendMessageToServer('download_request', payload);
-        return true;
+        return sendMessageToServer('download_request', payload);
     }
 
     // Queue every link in the field. Whole playlists and channels download in
     // full; there is no item picker when several links start together.
     async function startBatchDownload(urls, format, quality, playlistConcurrency, singleConcurrency) {
+        // Links typed while this batch is being sent are not part of it.
+        const submittedText = youtubeUrlInput.value;
+        const fieldUnchanged = () => youtubeUrlInput.value === submittedText;
         let started = 0;
         let lastError = null;
+        const notStarted = [];
         for (const link of urls) {
             const playlistAction = batchPlaylistAction(link);
             try {
                 const accepted = await startDownloadCommon(link, format, quality, 'youtube', playlistAction,
                     playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency, { batch: true, previewTitle: link });
                 if (accepted) started += 1;
+                else notStarted.push(link);
             } catch (error) {
                 lastError = error;
+                notStarted.push(link);
             }
         }
         if (started === urls.length) {
             showStatus(t.plural(started, '{count} link added to the queue.', '{count} links added to the queue.'), 'youtube', 'success');
             // The list is still on the clipboard; do not paste it back into the emptied field.
             lastClipboardUrl = (await readClipboardText()).trim();
-            setUrlFieldText('');
+            if (fieldUnchanged()) setUrlFieldText('');
         } else if (lastError && started === 0) {
             throw lastError;
         } else {
             showStatus(t('{started} of {total} links were added. The others could not be started.', { started, total: urls.length }), 'youtube', 'error');
+            // Leave only the links that did not start, so Start does not queue
+            // or schedule the others a second time.
+            if (started && fieldUnchanged()) setUrlFieldText(notStarted.join(' '));
         }
     }
 
@@ -2781,7 +2796,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            const url = youtubeUrlInput.value.trim();
+            const fieldText = youtubeUrlInput.value.trim();
+            const fieldUrls = extractDownloadUrls(fieldText);
+            // The same link entered twice is still one link.
+            const url = hasSeveralLinks(fieldText) && fieldUrls.length === 1 ? fieldUrls[0] : fieldText;
             const format = formatSelect.value;
             const qualityVal = qualitySelect.value;
             const singleConcurrencySelect = document.getElementById('singleConcurrencySelect');

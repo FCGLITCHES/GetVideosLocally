@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
   extractDownloadUrls,
+  hasSeveralLinks,
   normalizeUrlFieldText,
   mergePastedLinks,
   batchPlaylistAction,
@@ -65,4 +66,17 @@ test("a batch downloads whole playlists and channels but single videos from a pl
   assert.equal(batchPlaylistAction("https://www.youtube.com/watch?v=abc"), "single");
   assert.equal(batchPlaylistAction("https://vimeo.com/12345"), "single");
   assert.equal(batchPlaylistAction("not a link"), "single");
+});
+
+test("the same link entered twice collapses into one link", () => {
+  assert.equal(hasSeveralLinks("https://a.example/1 https://a.example/1"), true);
+  assert.equal(hasSeveralLinks("https://a.example/1"), false);
+  assert.equal(normalizeUrlFieldText("https://a.example/1\nhttps://a.example/1"), "https://a.example/1");
+  assert.equal(mergePastedLinks("https://a.example/1", "https://a.example/1", 19, 19), "https://a.example/1");
+});
+
+test("short and Shorts video links with a list= parameter download one video", () => {
+  assert.equal(batchPlaylistAction("https://youtu.be/abc?list=PL123"), "single");
+  assert.equal(batchPlaylistAction("https://www.youtube.com/shorts/abc?list=PL123"), "single");
+  assert.equal(batchPlaylistAction("https://m.youtube.com/playlist?list=PL123"), "full");
 });

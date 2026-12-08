@@ -68,6 +68,18 @@ function mergeCookiesText(existingText, cookies) {
   return { added, text: rows.size ? `${HEADER}\n\n${[...rows.values()].join("\n")}\n` : "" };
 }
 
+// True when a cookie belongs to one of the hosts the window visited, so sites
+// from an earlier verification are not written again on a later one.
+function cookieMatchesHosts(cookie, hosts) {
+  const domainName = String(cookie?.domain || "").replace(/^\./, "").toLowerCase();
+  if (!domainName) return false;
+  for (const host of hosts || []) {
+    const name = String(host || "").toLowerCase();
+    if (name === domainName || name.endsWith(`.${domainName}`)) return true;
+  }
+  return false;
+}
+
 // Chromium's own user agent without the Electron and app tokens, so the site
 // sees the browser engine the window really is.
 function browserUserAgent(userAgent, appName) {
@@ -80,6 +92,7 @@ function browserUserAgent(userAgent, appName) {
 
 module.exports = {
   browserUserAgent,
+  cookieMatchesHosts,
   mergeCookiesText,
   normalizeVerificationUrl,
   toNetscapeCookieLine,

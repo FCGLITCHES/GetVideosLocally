@@ -3,24 +3,27 @@
 (function (root) {
     const LINK_PATTERN = /^https?:\/\/.+/i;
 
+    function linkTokens(text) {
+        return String(text || '').split(/\s+/)
+            .map((part) => part.replace(/[,;]+$/, ''))
+            .filter((candidate) => LINK_PATTERN.test(candidate));
+    }
+
     // Links separated by spaces or line breaks, in the order given, without repeats.
     function extractDownloadUrls(text) {
-        const seen = new Set();
-        const urls = [];
-        for (const part of String(text || '').split(/\s+/)) {
-            const candidate = part.replace(/[,;]+$/, '');
-            if (!LINK_PATTERN.test(candidate) || seen.has(candidate)) continue;
-            seen.add(candidate);
-            urls.push(candidate);
-        }
-        return urls;
+        return [...new Set(linkTokens(text))];
+    }
+
+    // True when the text holds more than one link, even if some are repeats.
+    function hasSeveralLinks(text) {
+        return linkTokens(text).length > 1;
     }
 
     // A single-line field drops line breaks, which would glue pasted links
-    // together, so several links are kept apart with spaces.
+    // together, so several links are kept apart with spaces. Repeats collapse
+    // into one, so the same link pasted twice leaves a single link.
     function normalizeUrlFieldText(text) {
-        const urls = extractDownloadUrls(text);
-        return urls.length > 1 ? urls.join(' ') : String(text || '').trim();
+        return hasSeveralLinks(text) ? extractDownloadUrls(text).join(' ') : String(text || '').trim();
     }
 
     // What the field holds after `pasted` replaces the selection, or null when
@@ -30,7 +33,7 @@
         const start = Number.isInteger(selectionStart) ? selectionStart : value.length;
         const end = Number.isInteger(selectionEnd) ? Math.max(selectionEnd, start) : start;
         const combined = `${value.slice(0, start)} ${pasted} ${value.slice(end)}`;
-        return extractDownloadUrls(combined).length > 1 ? normalizeUrlFieldText(combined) : null;
+        return hasSeveralLinks(combined) ? normalizeUrlFieldText(combined) : null;
     }
 
     // In a batch nobody picks playlist items by hand: a link to a whole playlist
@@ -39,12 +42,15 @@
     function batchPlaylistAction(url) {
         let parsed;
         try { parsed = new URL(url); } catch (_) { return 'single'; }
-        if (parsed.searchParams.has('v')) return 'single';
+        const isVideoLink = parsed.searchParams.has('v')
+            || /(^|\.)youtu\.be$/i.test(parsed.hostname)
+            || /^\/shorts\//.test(parsed.pathname);
+        if (isVideoLink) return 'single';
         if (parsed.searchParams.has('list')) return 'full';
         return /\/playlist(?:\/|$)|\/videos\/?$|\/channel\/|\/user\//.test(parsed.pathname) ? 'full' : 'single';
     }
 
-    const api = { extractDownloadUrls, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction };
+    const api = { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.downloadLinks = api;
 })(typeof window === 'undefined' ? globalThis : window);

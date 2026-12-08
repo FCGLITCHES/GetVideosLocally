@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
   browserUserAgent,
+  cookieMatchesHosts,
   mergeCookiesText,
   normalizeVerificationUrl,
   toNetscapeCookieLine,
@@ -112,4 +113,14 @@ test("a bot check without cookies asks the user to verify, not to import cookies
 test("a captcha page is a verification step even when cookies were imported", () => {
   const result = classifyRuntimeError({ message: "Blocked by a captcha page", hasCookies: true, siteKey: "generic" });
   assert.equal(result.code, ERROR_CODES.verificationRequired);
+});
+
+test("only cookies for the sites a verification window visited are exported", () => {
+  const hosts = ["www.youtube.com", "accounts.google.com"];
+  assert.equal(cookieMatchesHosts({ domain: ".youtube.com" }, hosts), true);
+  assert.equal(cookieMatchesHosts({ domain: "www.youtube.com" }, hosts), true);
+  assert.equal(cookieMatchesHosts({ domain: ".google.com" }, hosts), true);
+  assert.equal(cookieMatchesHosts({ domain: ".example.com" }, hosts), false);
+  assert.equal(cookieMatchesHosts({ domain: "tube.com" }, hosts), false);
+  assert.equal(cookieMatchesHosts({ domain: "" }, hosts), false);
 });

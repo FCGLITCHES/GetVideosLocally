@@ -1910,6 +1910,8 @@ const env = loadEnv(process.env);
             type: "error",
             ...uiMessage("Playlist processing error: {error}", { error: error.message }),
             itemId: playlistMetaId,
+            // Lets the help panel open this playlist for a site check.
+            videoUrl,
             source,
           });
         }
