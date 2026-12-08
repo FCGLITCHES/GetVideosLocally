@@ -92,16 +92,25 @@ function browserUserAgent(userAgent, appName) {
 
 // Tracks whether the verification window's stored cookies still need to be
 // cleared. A failed clear stays pending, and the next verification retries it
-// before any cookies from that store can be exported again.
-function createCookieReset(clear) {
+// before any cookies from that store can be exported again. `store` keeps the
+// pending flag across restarts: it is marked before each clear and unmarked
+// only after the clear succeeds, so a failure or a crash leaves it marked.
+function createCookieReset(clear, store = {}) {
   let pending = false;
+  try { pending = Boolean(store.read?.()); } catch (_) { pending = false; }
+  function setPending(value) {
+    pending = value;
+    try { store.write?.(value); } catch (error) {
+      console.warn("Could not record the verification cookie state:", error?.message || error);
+    }
+  }
   async function reset() {
+    setPending(true);
     try {
       await clear();
-      pending = false;
+      setPending(false);
       return true;
     } catch (error) {
-      pending = true;
       console.warn("Could not clear verification window cookies:", error?.message || error);
       return false;
     }

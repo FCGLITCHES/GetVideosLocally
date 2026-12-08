@@ -25,6 +25,29 @@ test("a failed cookie clear blocks verification until a retry succeeds", async (
   assert.equal(cookieReset.isPending(), false);
 });
 
+test("a failed cookie clear is still pending after a restart", async () => {
+  let marked = false;
+  const store = { read: () => marked, write: (value) => { marked = value; } };
+  const beforeRestart = createCookieReset(async () => { throw new Error("busy"); }, store);
+  assert.equal(await beforeRestart.reset(), false);
+  assert.equal(marked, true, "the failed clear is recorded");
+
+  let clears = 0;
+  const afterRestart = createCookieReset(async () => { clears += 1; }, store);
+  assert.equal(afterRestart.isPending(), true, "the new session starts pending");
+  assert.equal(await afterRestart.ensureReset(), true);
+  assert.equal(clears, 1, "the clear is retried before any export");
+  assert.equal(marked, false);
+});
+
+test("a clear interrupted before it finishes stays recorded", async () => {
+  let marked = false;
+  const store = { read: () => marked, write: (value) => { marked = value; } };
+  const cookieReset = createCookieReset(() => new Promise(() => {}), store);
+  cookieReset.reset();
+  assert.equal(marked, true, "marked before the clear starts, so a crash leaves it pending");
+});
+
 test("verification stays blocked while the clear keeps failing", async () => {
   const cookieReset = createCookieReset(async () => { throw new Error("locked"); });
   assert.equal(await cookieReset.reset(), false);

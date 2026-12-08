@@ -1220,8 +1220,14 @@ let verificationCookieReset = null;
 
 function getVerificationCookieReset() {
   if (!verificationCookieReset) {
+    // A marker file keeps a failed clear pending across restarts.
+    const marker = path.join(app.getPath('userData'), 'verification-cookies-reset-pending');
     verificationCookieReset = createCookieReset(
-      () => getVerificationSession().clearStorageData({ storages: ['cookies'] })
+      () => getVerificationSession().clearStorageData({ storages: ['cookies'] }),
+      {
+        read: () => fs.existsSync(marker),
+        write: (pending) => (pending ? fs.writeFileSync(marker, '') : fs.rmSync(marker, { force: true }))
+      }
     );
   }
   return verificationCookieReset;
@@ -1327,6 +1333,11 @@ ipcMain.handle('open-verification-window', async (event, targetUrl) => {
       verificationSession.cookies.removeListener('changed', onCookieChanged);
       let result;
       try {
+        // An import while this window was open may have failed to clear the old
+        // cookies. Never export from the store until that clear has gone through.
+        if (!(await getVerificationCookieReset().ensureReset())) {
+          throw new Error('Verification cookies from before the last import are still stored');
+        }
         result = { success: true, saved: await saveVerificationCookies(verificationSession, visitedHosts, changedCookies) };
       } catch (error) {
         console.error('Failed to save verification cookies:', error);
