@@ -64,14 +64,13 @@
     // not pull the words around it out of order. FSI…PDI are invisible marks.
     const ISOLATED = new Set(['title', 'name', 'path', 'folder', 'file', 'filename']);
     const RTL_LETTER = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
-    // Every sentence that got marks (the most recent ones), with where in it the app
-    // put them, so copying can take off exactly those and leave any marks that are
-    // part of a name itself, even when the same name is shown elsewhere on its own.
-    const wrapped = new Map();
+    // Sentences the app made with marks in the last moment, with where it put each
+    // mark. A sentence counts once the app puts it on the page (see "placed" below).
+    const recent = [];
+    const RECENT_MS = 2000;
     function remember(output, added) {
-        wrapped.delete(output);
-        wrapped.set(output, added);
-        if (wrapped.size > 2000) wrapped.delete(wrapped.keys().next().value);
+        recent.push({ output, added, made: Date.now() });
+        if (recent.length > 200) recent.shift();
     }
     function fill(text, vars) {
         if (!vars) return text;
@@ -96,22 +95,64 @@
 
     // The marks only steer how a sentence is drawn: copying it (keyboard, menu or
     // right-click) gives the name back exactly as it is, without them. Only marks the
-    // app added come off. A mark counts as added when the full text it sits in (not
-    // just the selected part) holds a sentence the app made and the mark is at one of
-    // the places the app put a mark in that sentence. Marks that are part of a name
-    // itself stay, even when the selection starts or ends inside the name.
+    // app added come off, and the app's marks are tied to the text on the page where
+    // they were put, not found by looking for similar text: when the app sets a piece
+    // of text to a sentence it has just made, that text remembers where its marks are.
+    // Any other text (a raw file name, even one that looks like a sentence the app
+    // made) keeps every mark it has. Text fields never hold the app's sentences, so
+    // copying from them is left alone.
     const ISOLATE_MARK = /[\u2068\u2069]/;
     const isMark = (c) => c === '\u2068' || c === '\u2069';
-    function addedMarks(data) {
-        const found = new Set();
-        if (!ISOLATE_MARK.test(data)) return found;
-        for (const [output, added] of wrapped) {
-            for (let at = data.indexOf(output); at >= 0; at = data.indexOf(output, at + 1)) {
-                for (const i of added) found.add(at + i);
+    const placed = new WeakMap(); // text on the page -> positions of the app's marks
+    function claim(node) {
+        placed.delete(node);
+        const data = node.data;
+        if (!ISOLATE_MARK.test(data) || !recent.length) return;
+        const body = data.trim();
+        const lead = data.length - data.trimStart().length;
+        for (let i = recent.length - 1; i >= 0; i--) {
+            const { output, added } = recent[i];
+            if (output === data) { placed.set(node, new Set(added)); return; }
+            if (output === body) { placed.set(node, new Set(added.map((at) => lead + at))); return; }
+        }
+    }
+    // A sentence the app put in an attribute (alt text, a tooltip, a label for screen
+    // readers) is never copied, and it can no longer claim text either.
+    function usedUp(value) {
+        if (!value || !ISOLATE_MARK.test(value)) return;
+        const body = value.trim();
+        for (let i = recent.length - 1; i >= 0; i--) if (recent[i].output === body) recent.splice(i, 1);
+    }
+    function lookAt(element) {
+        for (const attribute of element.attributes) usedUp(attribute.value);
+    }
+    function notice(records) {
+        const cutoff = Date.now() - RECENT_MS;
+        while (recent.length && recent[0].made < cutoff) recent.shift();
+        const texts = [];
+        for (const record of records) {
+            if (record.type === 'attributes') {
+                if (recent.length) usedUp(record.target.getAttribute(record.attributeName));
+            } else if (record.type === 'characterData') {
+                texts.push([record.target, true]);
+            } else {
+                for (const node of record.addedNodes) {
+                    if (node.nodeType === Node.TEXT_NODE) { texts.push([node, false]); continue; }
+                    if (node.nodeType !== Node.ELEMENT_NODE || !recent.length) continue;
+                    lookAt(node);
+                    const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+                    for (let next = walker.nextNode(); next; next = walker.nextNode()) {
+                        if (next.nodeType === Node.TEXT_NODE) texts.push([next, false]);
+                        else lookAt(next);
+                    }
+                }
             }
         }
-        return found;
+        // Text moved from one place to another keeps what it knew; changed text starts over.
+        for (const [node, changed] of texts) if (changed || !placed.has(node)) claim(node);
     }
+    const observer = new MutationObserver(notice);
+    observer.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true });
     // For each mark in the selection, in order: was it added by the app?
     function selectedMarks(selection) {
         const flags = [];
@@ -127,8 +168,8 @@
                 const from = node === range.startContainer ? range.startOffset : 0;
                 const to = node === range.endContainer ? range.endOffset : node.data.length;
                 if (!ISOLATE_MARK.test(node.data.slice(from, to))) continue;
-                const added = addedMarks(node.data);
-                for (let i = from; i < to; i++) if (isMark(node.data[i])) flags.push(added.has(i));
+                const added = placed.get(node);
+                for (let i = from; i < to; i++) if (isMark(node.data[i])) flags.push(Boolean(added && added.has(i)));
             }
         }
         return flags;
@@ -142,27 +183,18 @@
         }
         return k === flags.length ? out : null;
     }
-    function copiedText() {
-        const field = document.activeElement;
-        if (field && /^(INPUT|TEXTAREA)$/.test(field.tagName) && typeof field.selectionStart === 'number') {
-            const { value, selectionStart: from, selectionEnd: to } = field;
-            const text = value.slice(from, to);
-            if (!ISOLATE_MARK.test(text)) return { text, plain: text };
-            const added = addedMarks(value);
-            let plain = '';
-            for (let i = from; i < to; i++) if (!added.has(i)) plain += value[i];
-            return { text, plain };
-        }
-        const selection = document.getSelection();
-        const text = String(selection || '');
-        if (!selection || !ISOLATE_MARK.test(text)) return { text, plain: text };
-        // The copied text and the text nodes should show the same marks in the same
-        // order; if they somehow do not, leave the text alone rather than guess.
-        return { text, plain: dropMarks(text, selectedMarks(selection)) ?? text };
-    }
     document.addEventListener('copy', (event) => {
         if (!event.clipboardData) return;
-        const { text, plain } = copiedText();
+        const field = document.activeElement;
+        if (field && /^(INPUT|TEXTAREA)$/.test(field.tagName)) return;
+        const selection = document.getSelection();
+        const text = String(selection || '');
+        if (!selection || !ISOLATE_MARK.test(text)) return;
+        // Text the app has just put on the page may not have been noticed yet.
+        notice(observer.takeRecords());
+        // The copied text and the text on the page should show the same marks in the
+        // same order; if they somehow do not, leave the text alone rather than guess.
+        const plain = dropMarks(text, selectedMarks(selection)) ?? text;
         if (plain === text) return;
         event.clipboardData.setData('text/plain', plain);
         event.preventDefault();

@@ -171,17 +171,32 @@ async function checkSentenceCopy(page) {
   // the app has wrapped them somewhere else, as a thumbnail's alt text does).
   const cases = [
     ...[...FILE_NAMES.slice(0, 3), marked[0]].map((name) => ({ name, alone: false })),
+    // A sentence put on the page a moment after it was made, as screen-reader announcements are.
+    { name: FILE_NAMES[0], alone: false, late: true },
     ...marked.map((name) => ({ name, alone: true })),
     // A name the app wrapped without its marks, then shown raw with a mark in front,
     // or with both marks around it, exactly as the app would have wrapped it.
     { name: "\u2068تقرير.mp4", alone: true, remember: "تقرير.mp4" },
     { name: "\u2068تقرير.mp4\u2069", alone: true, remember: "تقرير.mp4" },
+    // A download's thumbnail gets alt text with its wrapped title; then a raw name that
+    // holds that alt text, or is exactly it, is shown on its own.
+    { alt: "تقرير.mp4", suffix: ".mp4", alone: true },
+    { alt: "تقرير.mp4", suffix: "", alone: true },
   ];
   const show = (s) => JSON.stringify(s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, (c) => `<U+${c.codePointAt(0).toString(16).toUpperCase()}>`);
-  for (const { name, alone, remember } of cases) {
-    const copying = page.evaluate(({ name, alone, remember }) => {
+  for (const testCase of cases) {
+    const copying = page.evaluate(async ({ name, alone, remember, late, alt, suffix }) => {
+      let thumbnail = null;
+      if (alt !== undefined) {
+        thumbnail = document.createElement("img");
+        thumbnail.alt = window.t("{title} thumbnail", { title: alt });
+        thumbnail.style.cssText = "position:fixed;width:1px;height:1px;opacity:0";
+        document.body.appendChild(thumbnail);
+        name = thumbnail.alt + suffix;
+      }
       const holder = document.createElement("p");
       const wrappedSentence = window.t("Resuming: {title}", { title: remember ?? name });
+      if (late) await new Promise((done) => setTimeout(done, 50));
       holder.textContent = alone ? name : wrappedSentence;
       holder.style.cssText = "position:fixed;top:0;inset-inline-start:0;margin:0";
       document.body.appendChild(holder);
@@ -192,7 +207,8 @@ async function checkSentenceCopy(page) {
       const atExpected = expected.indexOf(name);
       if (!alone && (at < 0 || atExpected < 0)) {
         holder.remove();
-        return { missing: sentence };
+        thumbnail?.remove();
+        return { name, missing: sentence };
       }
       // The whole sentence, then a selection ending inside the name, then one starting inside it.
       const cuts = alone ? [[0, sentence.length, name]] : [
@@ -215,17 +231,18 @@ async function checkSentenceCopy(page) {
         return { selected, copied, want };
       });
       holder.remove();
-      return out;
-    }, { name, alone, remember });
+      thumbnail?.remove();
+      return { name, out };
+    }, testCase);
     // A copy handler stuck in a loop never returns, and the page can do nothing
     // else after that: stop the whole run for this language (see runLanguage).
     const results = await Promise.race([copying, new Promise((done) => setTimeout(done, 10000, null))]);
-    if (!results) throw Object.assign(new Error(`copying ${show(name)} never finished`), { pageStuck: true });
+    if (!results) throw Object.assign(new Error(`copying ${show(testCase.name ?? testCase.alt)} never finished`), { pageStuck: true });
     if (results.missing !== undefined) {
-      problems.push(`the sentence ${show(results.missing)} does not contain the file name ${show(name)}`);
+      problems.push(`the sentence ${show(results.missing)} does not contain the file name ${show(results.name)}`);
       continue;
     }
-    for (const { selected, copied, want } of results) {
+    for (const { selected, copied, want } of results.out) {
       if (copied !== want) problems.push(`copying ${show(selected)} gives ${show(copied)} instead of ${show(want)}`);
     }
   }
