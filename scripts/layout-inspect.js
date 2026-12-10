@@ -70,6 +70,29 @@ function inspectLayout(options = {}) {
   // Contrast of text in `color` drawn in `holder` (at `rects`) against the first
   // solid background behind it, or against what is really painted there when the
   // parent chain is not enough. null when it cannot be told (a photo or gradient).
+  // A background image that cannot paint behind the text, like the small arrow at
+  // one end of a list: a single picture that does not repeat, has a set width and
+  // sits clear of every text rectangle. Anything else might be behind the text.
+  const imageClearOf = (node, s, rects) => {
+    if (!/^url\([^)]*\)$/.test(s.backgroundImage.trim()) || !/^no-repeat( no-repeat)?$/.test(s.backgroundRepeat.trim())) return false;
+    const width = s.backgroundSize.match(/^([\d.]+)px/);
+    if (!width) return false;
+    const box = node.getBoundingClientRect();
+    const left = box.left + parseFloat(s.borderLeftWidth);
+    const room = box.width - parseFloat(s.borderLeftWidth) - parseFloat(s.borderRightWidth);
+    const w = parseFloat(width[1]);
+    const pos = s.backgroundPositionX.trim();
+    let x;
+    let m;
+    if ((m = pos.match(/^(-?[\d.]+)px$/))) x = +m[1];
+    else if ((m = pos.match(/^(-?[\d.]+)%$/))) x = ((room - w) * m[1]) / 100;
+    else if ((m = pos.match(/^right (-?[\d.]+)px$/))) x = room - w - m[1];
+    else if ((m = pos.match(/^left (-?[\d.]+)px$/))) x = +m[1];
+    else return false;
+    const from = left + x;
+    const to = from + w;
+    return rects.every((rect) => rect.right <= from - 1 || rect.left >= to + 1);
+  };
   const contrastFor = (holder, color, style, rects) => {
     const fg = parseColor(color);
     if (!fg) return null;
@@ -78,7 +101,7 @@ function inspectLayout(options = {}) {
     for (let node = holder; node; node = node.parentElement) {
       const s = getComputedStyle(node);
       opacity *= parseFloat(s.opacity);
-      if (s.backgroundImage !== "none" && node !== document.documentElement) return null;
+      if (s.backgroundImage !== "none" && node !== document.documentElement && !imageClearOf(node, s, rects)) return null;
       const bg = parseColor(s.backgroundColor);
       if (bg && bg.a > 0) {
         layers.push(bg);
@@ -191,16 +214,27 @@ function inspectLayout(options = {}) {
       const clipY = scrollY || hideY;
       const outsideX = (rect) => rect.right <= inner.left + 1 || rect.left >= inner.right - 1;
       const outsideY = (rect) => rect.bottom <= inner.top + 1 || rect.top >= inner.bottom - 1;
-      const outside = (rect) => (clipX && outsideX(rect)) || (clipY && outsideY(rect));
-      const kept = rects.filter((rect) => !outside(rect));
-      if (!kept.length) {
-        state = "hidden"; // scrolled away or folded shut, not a reading problem
+      // First the part a reader can scroll to: text scrolled away is not a problem.
+      const scrolledAway = (rect) => (scrollX && outsideX(rect)) || (scrollY && outsideY(rect));
+      const inView = rects.filter((rect) => !scrolledAway(rect));
+      if (!inView.length) {
+        state = "hidden";
+        break;
+      }
+      const cutAway = (rect) => (hideX && outsideX(rect)) || (hideY && outsideY(rect));
+      const kept = inView.filter((rect) => !cutAway(rect));
+      // A box folded shut (or the 1px box of text meant only for screen readers)
+      // hides its text on purpose. Anywhere else, text pushed fully past an edge
+      // that does not scroll is cut off, not hidden.
+      const folded = (hideX && inner.right - inner.left < 4) || (hideY && inner.bottom - inner.top < 4);
+      if (!kept.length && folded) {
+        state = "hidden";
         break;
       }
       // An axis that hides overflow cuts text off, even when the other axis scrolls
       // (a list that scrolls down but hides what runs past its sides).
-      const cutX = hideX && (rects.some((rect) => outsideX(rect)) || kept.some((rect) => rect.left < inner.left - 1 || rect.right > inner.right + 1));
-      const cutY = hideY && (rects.some((rect) => outsideY(rect)) || kept.some((rect) => rect.top < inner.top - 2 || rect.bottom > inner.bottom + 2));
+      const cutX = hideX && (inView.some((rect) => outsideX(rect)) || kept.some((rect) => rect.left < inner.left - 1 || rect.right > inner.right + 1));
+      const cutY = hideY && (inView.some((rect) => outsideY(rect)) || kept.some((rect) => rect.top < inner.top - 2 || rect.bottom > inner.bottom + 2));
       if (cutX || cutY) {
         state = "clipped";
         clipper = node;
@@ -338,6 +372,20 @@ function inspectLayout(options = {}) {
       text = control.placeholder;
       const ps = getComputedStyle(control, "::placeholder");
       if (ps && ps.color) style = ps;
+      // The placeholder's own opacity fades it on top of the field's (which the
+      // contrast check already counts through the parent chain).
+      const fade = parseFloat(ps?.opacity);
+      if (fade < 1) {
+        const c = parseColor(ps.color);
+        if (c) style = {
+            fontStyle: ps.fontStyle,
+            fontWeight: ps.fontWeight,
+            fontSize: ps.fontSize,
+            fontFamily: ps.fontFamily,
+            letterSpacing: ps.letterSpacing,
+            color: `rgba(${c.r}, ${c.g}, ${c.b}, ${c.a * fade})`,
+          };
+      }
       canClip = control.tagName === "INPUT";
       source = "placeholder";
     } else if (control.value && (control.readOnly || control.tagName === "INPUT")) {
@@ -355,7 +403,12 @@ function inspectLayout(options = {}) {
     }
     if (letters.length >= 2 && size < (COMPLEX.test(text) ? 12 : 11)) report("tiny", control, text, { ...detail, size });
     if (!control.closest(NO_CONTRAST) && /[\p{L}\p{N}]/u.test(text)) {
-      const ratio = contrastFor(control, style.color, style, [rect]);
+      // Where the text itself sits, so a picture at the far end (a list's arrow) is not taken to be behind it.
+      const padStart = parseFloat(s.direction === "rtl" ? s.paddingRight : s.paddingLeft);
+      const shownWidth = Math.min(textWidth(text, style), Math.max(room, 1));
+      const textLeft = s.direction === "rtl" ? rect.right - padStart - shownWidth : rect.left + padStart;
+      const textRect = { left: textLeft, right: textLeft + shownWidth, top: rect.top, bottom: rect.bottom, width: shownWidth, height: rect.height };
+      const ratio = contrastFor(control, style.color, style, [textRect]);
       if (ratio !== null && ratio < contrastNeed(style)) report("contrast", control, text, { ...detail, ratio: +ratio.toFixed(2) });
     }
   }

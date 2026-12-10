@@ -1278,9 +1278,10 @@ body[data-ui-density="compact"] .settings-actions {
     background: var(--card-bg);
 }
 
+/* A hint still has to be readable: the muted text colour, not faded text. */
 .input-field::placeholder {
-    color: var(--text-color);
-    opacity: 0.5;
+    color: var(--text-muted);
+    opacity: 1;
 }
 
 .input-field:focus {

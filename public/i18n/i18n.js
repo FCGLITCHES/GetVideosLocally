@@ -85,49 +85,76 @@
     }
 
     // The marks only steer how a sentence is drawn: copying it (keyboard, menu or
-    // right-click) gives the name back exactly as it is, without them.
+    // right-click) gives the name back exactly as it is, without them. Only marks the
+    // app added come off. A mark counts as added when, in the full text it sits in
+    // (not just the selected part), it is one end of a mark + remembered value + mark
+    // run. Marks that are part of a name itself stay, even when the selection starts
+    // or ends inside the name.
     const ISOLATE_MARK = /[\u2068\u2069]/;
-    function unwrap(text) {
-        let out = text;
+    const isMark = (c) => c === '\u2068' || c === '\u2069';
+    function addedMarks(data) {
+        const found = new Set();
+        if (!ISOLATE_MARK.test(data)) return found;
         for (const value of wrapped) {
             const pair = `\u2068${value}\u2069`;
-            if (out.includes(pair)) out = out.split(pair).join(value);
-        }
-        // A selection that starts or ends inside a name has only half of its pair:
-        // an opening mark followed by the start of a name right up to the end, or the
-        // end of a name from the very start followed by a closing mark.
-        // The part of the name must be non-empty, or a mark that starts or ends the
-        // selected text would always count as ours, even when it belongs to the name.
-        const values = [...wrapped];
-        for (let open = out.length - 1; open >= 0; open--) {
-            if (out[open] !== '\u2068') continue;
-            const rest = out.slice(open + 1);
-            if (rest && values.some((value) => value.startsWith(rest))) {
-                out = out.slice(0, open) + rest;
-                break;
+            for (let at = data.indexOf(pair); at >= 0; at = data.indexOf(pair, at + 1)) {
+                found.add(at);
+                found.add(at + pair.length - 1);
             }
         }
-        for (let close = 0; close < out.length; close++) {
-            if (out[close] !== '\u2069') continue;
-            const head = out.slice(0, close);
-            if (head && values.some((value) => value.endsWith(head))) {
-                out = head + out.slice(close + 1);
-                break;
+        return found;
+    }
+    // For each mark in the selection, in order: was it added by the app?
+    function selectedMarks(selection) {
+        const flags = [];
+        for (let r = 0; r < selection.rangeCount; r++) {
+            const range = selection.getRangeAt(r);
+            const root = range.commonAncestorContainer;
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            for (let node = root.nodeType === Node.TEXT_NODE ? root : walker.nextNode(); node; node = walker.nextNode()) {
+                if (!range.intersectsNode(node)) continue;
+                // Hidden text is not part of what gets copied.
+                const parent = node.parentElement;
+                if (parent && parent.checkVisibility && !parent.checkVisibility({ visibilityProperty: true })) continue;
+                const from = node === range.startContainer ? range.startOffset : 0;
+                const to = node === range.endContainer ? range.endOffset : node.data.length;
+                if (!ISOLATE_MARK.test(node.data.slice(from, to))) continue;
+                const added = addedMarks(node.data);
+                for (let i = from; i < to; i++) if (isMark(node.data[i])) flags.push(added.has(i));
             }
         }
-        return out;
+        return flags;
+    }
+    function dropMarks(text, flags) {
+        let k = 0;
+        let out = '';
+        for (const c of text) {
+            if (isMark(c) && flags[k++]) continue;
+            out += c;
+        }
+        return k === flags.length ? out : null;
     }
     function copiedText() {
         const field = document.activeElement;
         if (field && /^(INPUT|TEXTAREA)$/.test(field.tagName) && typeof field.selectionStart === 'number') {
-            return field.value.slice(field.selectionStart, field.selectionEnd);
+            const { value, selectionStart: from, selectionEnd: to } = field;
+            const text = value.slice(from, to);
+            if (!ISOLATE_MARK.test(text)) return { text, plain: text };
+            const added = addedMarks(value);
+            let plain = '';
+            for (let i = from; i < to; i++) if (!added.has(i)) plain += value[i];
+            return { text, plain };
         }
-        return String(document.getSelection() || '');
+        const selection = document.getSelection();
+        const text = String(selection || '');
+        if (!selection || !ISOLATE_MARK.test(text)) return { text, plain: text };
+        // The copied text and the text nodes should show the same marks in the same
+        // order; if they somehow do not, leave the text alone rather than guess.
+        return { text, plain: dropMarks(text, selectedMarks(selection)) ?? text };
     }
     document.addEventListener('copy', (event) => {
-        const text = copiedText();
-        if (!event.clipboardData || !ISOLATE_MARK.test(text)) return;
-        const plain = unwrap(text);
+        if (!event.clipboardData) return;
+        const { text, plain } = copiedText();
         if (plain === text) return;
         event.clipboardData.setData('text/plain', plain);
         event.preventDefault();

@@ -164,18 +164,23 @@ async function checkFileNames(page, selector) {
 // real clipboard.
 async function checkSentenceCopy(page) {
   const problems = [];
-  // The last name carries direction marks of its own: copying must keep those.
-  const marked = ["\u2067ملخص\u2069 Q4 (final).mp4", "\u2069تقرير.mp4", "\u2068تقرير.mp4"];
-  // Each name inside a sentence, and the marked names on their own (copied as they are).
+  // Names with direction marks of their own: copying must keep those. The last one
+  // repeats itself after a mark, the way a raw title can look like a wrapped one.
+  const marked = ["\u2067ملخص\u2069 Q4 (final).mp4", "\u2069تقرير.mp4", "\u2068تقرير.mp4", "تقرير.mp4\u2068تقرير.mp4"];
+  // Each name inside a sentence, and the marked names shown raw on their own (after
+  // the app has wrapped them somewhere else, as a thumbnail's alt text does).
   const cases = [
     ...[...FILE_NAMES.slice(0, 3), marked[0]].map((name) => ({ name, alone: false })),
     ...marked.map((name) => ({ name, alone: true })),
+    // A name the app wrapped without its mark, then shown raw with the mark in front.
+    { name: "\u2068تقرير.mp4", alone: true, remember: "تقرير.mp4" },
   ];
   const show = (s) => JSON.stringify(s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, (c) => `<U+${c.codePointAt(0).toString(16).toUpperCase()}>`);
-  for (const { name, alone } of cases) {
-    const copying = page.evaluate(({ name, alone }) => {
+  for (const { name, alone, remember } of cases) {
+    const copying = page.evaluate(({ name, alone, remember }) => {
       const holder = document.createElement("p");
-      holder.textContent = alone ? name : window.t("Resuming: {title}", { title: name });
+      const wrappedSentence = window.t("Resuming: {title}", { title: remember ?? name });
+      holder.textContent = alone ? name : wrappedSentence;
       holder.style.cssText = "position:fixed;top:0;inset-inline-start:0;margin:0";
       document.body.appendChild(holder);
       const text = holder.firstChild;
@@ -183,6 +188,10 @@ async function checkSentenceCopy(page) {
       const expected = sentence.replace(`\u2068${name}\u2069`, name);
       const at = sentence.indexOf(name);
       const atExpected = expected.indexOf(name);
+      if (!alone && (at < 0 || atExpected < 0)) {
+        holder.remove();
+        return { missing: sentence };
+      }
       // The whole sentence, then a selection ending inside the name, then one starting inside it.
       const cuts = alone ? [[0, sentence.length, name]] : [
         [0, sentence.length, expected],
@@ -205,12 +214,14 @@ async function checkSentenceCopy(page) {
       });
       holder.remove();
       return out;
-    }, { name, alone });
-    // A copy handler stuck in a loop never returns, so give up after a while.
+    }, { name, alone, remember });
+    // A copy handler stuck in a loop never returns, and the page can do nothing
+    // else after that: stop the whole run for this language (see runLanguage).
     const results = await Promise.race([copying, new Promise((done) => setTimeout(done, 10000, null))]);
-    if (!results) {
-      problems.push(`copying ${show(name)} never finished`);
-      break;
+    if (!results) throw Object.assign(new Error(`copying ${show(name)} never finished`), { pageStuck: true });
+    if (results.missing !== undefined) {
+      problems.push(`the sentence ${show(results.missing)} does not contain the file name ${show(name)}`);
+      continue;
     }
     for (const { selected, copied, want } of results) {
       if (copied !== want) problems.push(`copying ${show(selected)} gives ${show(copied)} instead of ${show(want)}`);
@@ -244,8 +255,13 @@ async function inspectScreen(page, options) {
       { i, top },
     );
   for (const [i, box] of boxes.entries()) {
+    // Each stop overlaps the one before, so every part of the list is seen once in
+    // full. A list too long for that is reported, not passed with a gap in it.
     const stops = [];
-    for (let top = 0; top < box.end && stops.length < 40; top += box.step) stops.push(top);
+    for (let top = 0; top < box.end && stops.length < 150; top += box.step) stops.push(top);
+    if (stops.length && stops[stops.length - 1] + box.step < box.end) {
+      found.unchecked = (found.unchecked || 0) + 1;
+    }
     stops.push(box.end);
     for (const top of stops) {
       if (Math.abs(top - box.start) < 2) continue; // already checked as it was
@@ -328,6 +344,23 @@ async function runLanguage(browser, port, token, language, width, english) {
         .waitForFunction((before) => document.querySelector("#onboardingContent").innerHTML !== before, before, { timeout: 3000 })
         .catch(() => result.failures.push(`${where(name)}: the setup wizard did not move on to this step`));
     };
+    // A settings tab, then proof its panel is the one showing; otherwise the previous
+    // panel would be checked under this one's name.
+    const settingsTab = (tab) => async () => {
+      await click(`#settingsTab-${tab}`);
+      const shown = await page
+        .waitForFunction(
+          (tab) => {
+            const button = document.getElementById(`settingsTab-${tab}`);
+            const panel = document.getElementById(`settingsPanel-${tab}`);
+            return button?.getAttribute("aria-selected") === "true" && panel?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+          },
+          tab,
+          { timeout: 3000 },
+        )
+        .then(() => true, () => false);
+      if (!shown) throw new Error(`the ${tab} settings panel did not open`);
+    };
     const screens = [
       { name: "downloads", open: async () => {}, tab: true, names: ".item-title" },
       { name: "history", open: () => click("#historyTab"), tab: true, names: ".history-title", wait: ".history-title" },
@@ -340,10 +373,7 @@ async function runLanguage(browser, port, token, language, width, english) {
         },
         tab: true,
       },
-      { name: "settings-downloads", open: () => click("#settingsTab-downloads") },
-      { name: "settings-network", open: () => click("#settingsTab-network") },
-      { name: "settings-advanced", open: () => click("#settingsTab-advanced") },
-      { name: "settings-about", open: () => click("#settingsTab-about") },
+      ...["downloads", "network", "advanced", "about"].map((tab) => ({ name: `settings-${tab}`, open: settingsTab(tab) })),
       {
         name: "setup-welcome",
         open: async () => {
@@ -355,47 +385,55 @@ async function runLanguage(browser, port, token, language, width, english) {
       ...["setup-location", "setup-format", "setup-notifications", "setup-complete"].map((name) => ({ name, open: nextSetupStep(name) })),
     ];
 
-    for (const screen of screens) {
-      current = screen.name;
-      await screen.open();
-      if (screen.wait) await page.waitForSelector(screen.wait, { timeout: 8000 }).catch(() => {});
-      await page.waitForTimeout(450);
-      const found = await inspectScreen(page, { lang: language.code, truncateOk: TRUNCATE_OK });
-      const entry = { screen: screen.name, ...found };
-      result.screens.push(entry);
-      const place = where(screen.name);
-      if (found.dir !== language.dir) result.failures.push(`${place}: page direction is ${found.dir}, expected ${language.dir}`);
-      if (found.scrollsSideways) result.failures.push(`${place}: scrolls sideways (${found.scrollWidth}px in ${width}px)`);
-      for (const el of found.positiveTabindex) result.failures.push(`${place}: positive tabindex on ${el} (breaks the natural Tab order)`);
-      for (const f of found.findings) {
-        const extra = Object.entries(f)
-          .filter(([k]) => !["kind", "element", "text", "scrolled"].includes(k))
-          .map(([k, v]) => `${k}=${v}`)
-          .join(" ");
-        result.failures.push(`${place}: ${f.kind} "${f.text}" in ${f.element}${extra ? ` (${extra})` : ""}`);
-      }
-      if (screen.names) {
-        for (const p of await checkFileNames(page, screen.names)) result.failures.push(`${place}: ${p}`);
-      }
-      if (screen.name === "downloads") {
-        for (const p of await checkSentenceCopy(page)) result.failures.push(`${place}: ${p}`);
-      }
-      if (screen.tab) {
-        const walk = await walkTabOrder(page);
-        result.tab[screen.name] = walk;
-        for (const p of compareTabOrder(walk, english?.tab[screen.name], language.dir === "rtl")) result.failures.push(`${place}: ${p}`);
-        if (screen.name === "settings-general") {
-          // Tab may have moved focus around the dialog; make sure it is still open.
-          await page.waitForSelector("#settingsModal", { state: "visible", timeout: 2000 }).catch(() => {});
+    try {
+      for (const screen of screens) {
+        current = screen.name;
+        await screen.open();
+        if (screen.wait) await page.waitForSelector(screen.wait, { timeout: 8000 }).catch(() => {});
+        await page.waitForTimeout(450);
+        const found = await inspectScreen(page, { lang: language.code, truncateOk: TRUNCATE_OK });
+        const entry = { screen: screen.name, ...found };
+        result.screens.push(entry);
+        const place = where(screen.name);
+        if (found.dir !== language.dir) result.failures.push(`${place}: page direction is ${found.dir}, expected ${language.dir}`);
+        if (found.scrollsSideways) result.failures.push(`${place}: scrolls sideways (${found.scrollWidth}px in ${width}px)`);
+        if (found.unchecked) result.failures.push(`${place}: ${found.unchecked} scrolling list(s) too long to check in full`);
+        for (const el of found.positiveTabindex) result.failures.push(`${place}: positive tabindex on ${el} (breaks the natural Tab order)`);
+        for (const f of found.findings) {
+          const extra = Object.entries(f)
+            .filter(([k]) => !["kind", "element", "text", "scrolled"].includes(k))
+            .map(([k, v]) => `${k}=${v}`)
+            .join(" ");
+          result.failures.push(`${place}: ${f.kind} "${f.text}" in ${f.element}${extra ? ` (${extra})` : ""}`);
         }
+        if (screen.names) {
+          for (const p of await checkFileNames(page, screen.names)) result.failures.push(`${place}: ${p}`);
+        }
+        if (screen.name === "downloads") {
+          for (const p of await checkSentenceCopy(page)) result.failures.push(`${place}: ${p}`);
+        }
+        if (screen.tab) {
+          const walk = await walkTabOrder(page);
+          result.tab[screen.name] = walk;
+          for (const p of compareTabOrder(walk, english?.tab[screen.name], language.dir === "rtl")) result.failures.push(`${place}: ${p}`);
+          if (screen.name === "settings-general") {
+            // Tab may have moved focus around the dialog; make sure it is still open.
+            await page.waitForSelector("#settingsModal", { state: "visible", timeout: 2000 }).catch(() => {});
+          }
+        }
+        const keepShot = ["en", "ar"].includes(language.code) || process.env.GVL_SHOTS === "all" || found.findings.length || found.scrollsSideways;
+        if (keepShot) await page.screenshot({ path: path.join(OUT_DIR, `${language.code}-${width}-${screen.name}.png`), fullPage: true });
       }
-      const keepShot = ["en", "ar"].includes(language.code) || process.env.GVL_SHOTS === "all" || found.findings.length || found.scrollsSideways;
-      if (keepShot) await page.screenshot({ path: path.join(OUT_DIR, `${language.code}-${width}-${screen.name}.png`), fullPage: true });
+    } catch (error) {
+      // What the finished screens found stays in the report, with where it stopped.
+      const reason = String(error?.message || error).split("\n")[0].slice(0, 200);
+      result.failures.push(`${where(current)}: run stopped: ${reason}`);
     }
     for (const error of pageErrors) result.failures.push(`${where("page")}: page error ${error}`);
     return result;
   } finally {
-    await context.close().catch(() => {});
+    // A page stuck in a script may not answer a polite close: do not wait on it for long.
+    await Promise.race([context.close().catch(() => {}), new Promise((done) => setTimeout(done, 10000))]);
   }
 }
 
