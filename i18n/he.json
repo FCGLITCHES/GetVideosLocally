@@ -1064,5 +1064,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "חלון האימות לא השאיר הפעלה לשמירה. נסה שוב, או ייבא קובצי Cookie במקום זאת.",
   "This link cannot be opened for verification.": "לא ניתן לפתוח קישור זה לאימות.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "מעדיפים לשאול בפומבי? פרסמו ב-<a>r/GetVideosLocally</a>, שם המפתח עונה.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "המשך"
 }

@@ -960,5 +960,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "验证窗口没有留下可保存的会话。请重试，或改为导入 Cookie。",
   "This link cannot be opened for verification.": "无法打开此链接进行验证。",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "想公开提问？请在 <a>r/GetVideosLocally</a> 发帖，开发者会在那里回复。",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "继续"
 }

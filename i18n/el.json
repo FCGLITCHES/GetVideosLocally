@@ -1038,5 +1038,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Το παράθυρο επαλήθευσης δεν άφησε συνεδρία για αποθήκευση. Δοκιμάστε ξανά ή, εναλλακτικά, εισαγάγετε cookies.",
   "This link cannot be opened for verification.": "Αυτός ο σύνδεσμος δεν μπορεί να ανοίξει για επαλήθευση.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Προτιμάτε να ρωτήσετε δημόσια; Δημοσιεύστε στο <a>r/GetVideosLocally</a>, όπου απαντά ο προγραμματιστής.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Συνέχεια"
 }

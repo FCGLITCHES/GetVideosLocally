@@ -1023,7 +1023,7 @@
   "Complete the check, then close this window": "சரிபார்ப்பை முடித்துவிட்டு, இந்தச் சாளரத்தை மூடவும்",
   "Open the verification window and complete the check, or sign in if the site asks.": "சரிபார்ப்புச் சாளரத்தைத் திறந்து சரிபார்ப்பை முடிக்கவும், அல்லது தளம் கேட்டால் உள்நுழையவும்.",
   "Open Verification Window": "சரிபார்ப்புச் சாளரத்தைத் திற",
-  "Paste a link, or several at once": "ஓர் இணைப்பை அல்லது பலவற்றை ஒரே நேரத்தில் ஒட்டவும்",
+  "Paste a link, or several at once": "ஒன்று அல்லது பல இணைப்புகளை ஒட்டவும்",
   "Session saved. Retrying {count} downloads.": {
     "one": "அமர்வு சேமிக்கப்பட்டது. {count} பதிவிறக்கம் மீண்டும் முயலப்படுகிறது.",
     "other": "அமர்வு சேமிக்கப்பட்டது. {count} பதிவிறக்கங்கள் மீண்டும் முயலப்படுகின்றன."
@@ -1038,5 +1038,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "சரிபார்ப்புச் சாளரத்திலிருந்து சேமிக்க எந்த அமர்வும் கிடைக்கவில்லை. மீண்டும் முயலவும், அல்லது அதற்குப் பதிலாகக் குக்கீகளை இறக்குமதி செய்யவும்.",
   "This link cannot be opened for verification.": "இந்த இணைப்பைச் சரிபார்ப்புக்காகத் திறக்க முடியாது.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "பொதுவில் கேட்க விரும்புகிறீர்களா? டெவலப்பர் பதிலளிக்கும் <a>r/GetVideosLocally</a> இல் பதிவிடுங்கள்.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "தொடரவும்"
 }

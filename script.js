@@ -6753,8 +6753,8 @@ function initOnboarding() {
             <div class="setup-tip"><i class="fas fa-circle-info"></i><span>${escapeOnboardingText(t("We'll create the folder for you if it doesn't exist yet."))}</span></div>
             <p class="setup-location-status" id="onboardingFolderStatus" aria-live="polite"></p>`;
         const actions = `
-            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> Back</button>
-            <button class="setup-btn setup-btn-primary" data-action="next">Continue <i class="fas fa-arrow-right"></i></button>`;
+            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> ${escapeOnboardingText(t('Back'))}</button>
+            <button class="setup-btn setup-btn-primary" data-action="next">${escapeOnboardingText(t('Continue'))} <i class="fas fa-arrow-right"></i></button>`;
         return renderSetupShell({
             index: 1,
             title: escapeOnboardingText(t('Where should we save your downloads?')),
@@ -6799,8 +6799,8 @@ function initOnboarding() {
                 </label>
             </div>`;
         const actions = `
-            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> Back</button>
-            <button class="setup-btn setup-btn-primary" data-action="next">Continue <i class="fas fa-arrow-right"></i></button>`;
+            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> ${escapeOnboardingText(t('Back'))}</button>
+            <button class="setup-btn setup-btn-primary" data-action="next">${escapeOnboardingText(t('Continue'))} <i class="fas fa-arrow-right"></i></button>`;
         return renderSetupShell({
             index: 2,
             title: escapeOnboardingText(t('What do you download most?')),
@@ -6826,8 +6826,8 @@ function initOnboarding() {
                 </label>
             </div>`;
         const actions = `
-            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> Back</button>
-            <button class="setup-btn setup-btn-primary" data-action="next">Continue <i class="fas fa-arrow-right"></i></button>`;
+            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> ${escapeOnboardingText(t('Back'))}</button>
+            <button class="setup-btn setup-btn-primary" data-action="next">${escapeOnboardingText(t('Continue'))} <i class="fas fa-arrow-right"></i></button>`;
         return renderSetupShell({
             index: 3,
             title: escapeOnboardingText(t('Stay in the loop')),
@@ -6857,7 +6857,7 @@ function initOnboarding() {
                 <div><dt>${escapeOnboardingText(t('Desktop notifications'))}</dt><dd>${desktopOn ? onLabel : offLabel}</dd></div>
             </dl>`;
         const actions = `
-            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> ${escapeOnboardingText(t('Back'))}</button>
             <button class="setup-btn setup-btn-primary" data-action="finish">${escapeOnboardingText(t('Start downloading'))} <i class="fas fa-arrow-right"></i></button>`;
         return renderSetupShell({
             index: 4,

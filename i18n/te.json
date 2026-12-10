@@ -1038,5 +1038,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "ధృవీకరణ విండో సేవ్ చేయడానికి ఏ సెషన్‌నూ మిగల్చలేదు. మళ్లీ ప్రయత్నించండి, లేదా బదులుగా కుకీలను దిగుమతి చేయండి.",
   "This link cannot be opened for verification.": "ఈ లింక్‌ను ధృవీకరణ కోసం తెరవడం సాధ్యపడదు.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "బహిరంగంగా అడగాలనుకుంటున్నారా? డెవలపర్ సమాధానమిచ్చే <a>r/GetVideosLocally</a>లో పోస్ట్ చేయండి.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "కొనసాగించు"
 }

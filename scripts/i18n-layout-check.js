@@ -15,7 +15,10 @@
 //     something hidden;
 //   - a file name reads in its own direction whatever the app's language is
 //     (an Arabic name right to left, a Latin one left to right), and
-//     selecting it and pressing Ctrl+C copies exactly the file name.
+//     selecting it and copying gives exactly the file name, alone or inside
+//     a translated sentence (never the hidden marks that keep it readable).
+// Lists and dialogs that scroll are checked at every scroll position, and the
+// setup wizard at each of its steps.
 //
 // Usage: node scripts/i18n-layout-check.js [out dir] [--lang=ar,he] [--width=580]
 // Env:   PW_CHANNEL (default "chrome") or PW_EXE (a Chrome/Chromium binary).
@@ -155,119 +158,217 @@ async function checkFileNames(page, selector) {
   return problems;
 }
 
+// A file name inside a translated sentence is wrapped in invisible direction
+// marks so it reads correctly; copying the sentence must give the name back
+// without them. Uses a copy event with its own clipboard data, never the
+// real clipboard.
+async function checkSentenceCopy(page) {
+  const problems = [];
+  for (const name of FILE_NAMES.slice(0, 3)) {
+    const { copied, sentence } = await page.evaluate((name) => {
+      const holder = document.createElement("p");
+      holder.textContent = window.t("Resuming: {title}", { title: name });
+      holder.style.cssText = "position:fixed;top:0;inset-inline-start:0;margin:0";
+      document.body.appendChild(holder);
+      const range = document.createRange();
+      range.selectNodeContents(holder);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      const sentence = selection.toString();
+      const event = new ClipboardEvent("copy", { clipboardData: new DataTransfer(), bubbles: true, cancelable: true });
+      holder.dispatchEvent(event);
+      const copied = event.defaultPrevented ? event.clipboardData.getData("text/plain") : sentence;
+      selection.removeAllRanges();
+      holder.remove();
+      return { copied, sentence };
+    }, name);
+    const marks = [...copied].filter((c) => /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/.test(c)).map((c) => `U+${c.codePointAt(0).toString(16).toUpperCase()}`);
+    if (!copied.includes(name) || marks.length) {
+      problems.push(`copying the sentence ${JSON.stringify(sentence)} gives ${JSON.stringify(copied)}${marks.length ? ` (hidden marks ${marks.join(" ")})` : ""}`);
+    }
+  }
+  return problems;
+}
+
+// inspectLayout at the current scroll positions, then again with every list or
+// dialog that scrolls stepped through its whole length (each scroll box on its
+// own), so text further down is checked too. Scroll positions are put back.
+async function inspectScreen(page, options) {
+  const found = await page.evaluate(inspectLayout, options);
+  const key = (f) => `${f.kind}|${f.element}|${f.text}`;
+  const seen = new Set(found.findings.map(key));
+  const boxes = await page.evaluate(() => {
+    const list = [...document.querySelectorAll("body *")].filter((el) => {
+      const s = getComputedStyle(el);
+      return /auto|scroll/.test(s.overflowY) && el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 1 && el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+    });
+    list.forEach((el, i) => el.setAttribute("data-qa-scroller", String(i)));
+    return list.map((el) => ({ start: el.scrollTop, step: Math.max(60, Math.floor(el.clientHeight * 0.8)), end: el.scrollHeight - el.clientHeight }));
+  });
+  const scrollTo = (i, top) =>
+    page.evaluate(
+      ({ i, top }) =>
+        new Promise((done) => {
+          document.querySelector(`[data-qa-scroller="${i}"]`)?.scrollTo({ top, behavior: "instant" });
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        }),
+      { i, top },
+    );
+  for (const [i, box] of boxes.entries()) {
+    const stops = [];
+    for (let top = 0; top < box.end && stops.length < 40; top += box.step) stops.push(top);
+    stops.push(box.end);
+    for (const top of stops) {
+      if (Math.abs(top - box.start) < 2) continue; // already checked as it was
+      await scrollTo(i, top);
+      const more = await page.evaluate(inspectLayout, options);
+      for (const f of more.findings) {
+        if (seen.has(key(f))) continue;
+        seen.add(key(f));
+        found.findings.push({ ...f, scrolled: `${Math.round(top)}px` });
+      }
+    }
+    await scrollTo(i, box.start);
+  }
+  await page.evaluate(() => document.querySelectorAll("[data-qa-scroller]").forEach((el) => el.removeAttribute("data-qa-scroller")));
+  return found;
+}
+
 async function runLanguage(browser, port, token, language, width, english) {
   // bypassCSP only so the test can switch animations off (see below).
   const context = await browser.newContext({ viewport: { width, height: HEIGHT }, deviceScaleFactor: 1, bypassCSP: true });
-  await context.addInitScript(
-    ({ language, serverToken, appVersion, history }) => {
-      if (sessionStorage.getItem("gvlQaSeeded")) return;
-      sessionStorage.setItem("gvlQaSeeded", "1");
-      const set = (key, value) => localStorage.setItem(key, value);
-      set("ytdUserSettings", JSON.stringify({ language, themePreset: "light", notificationSound: false, notificationPopup: false }));
-      for (const key of ["ytdTutorialCompleted", "hasLaunchedBefore", "simplyytd_rights_confirmed", "gvlSetupHealthHasRun", "gvl.cookieWarningDismissed"]) set(key, "true");
-      set("gvl_lastSeenVersion", appVersion);
-      set("gvl_supportPopupLastShownVersion", appVersion);
-      set("activeDownloader", "youtube");
-      set("ytdHistory", JSON.stringify(history));
-      window.electronAPI = { getServerToken: async () => serverToken };
-    },
-    { language: language.code, serverToken: token, appVersion: APP_VERSION, history: historySeed() },
-  );
-  // The download list gets cards through the server's socket: add three.
-  const sockets = [];
-  await context.routeWebSocket(/.*/, (ws) => {
-    ws.connectToServer();
-    sockets.push(ws);
-  });
-
-  const page = await context.newPage();
-  const pageErrors = [];
-  page.on("pageerror", (error) => pageErrors.push(String(error).slice(0, 300)));
-  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
-  await page.waitForSelector("#youtubeUrl", { timeout: 20000 });
-  // Animations finish at once: what is visible (and so focusable) must not depend on timing.
-  await page.addStyleTag({
-    content: "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }",
-  });
-  await page.evaluate(() => document.fonts.ready);
-  await page.keyboard.press("Escape");
-  await page.waitForTimeout(600);
-  for (let tries = 0; !sockets.length && tries < 20; tries++) await page.waitForTimeout(250);
-  FILE_NAMES.forEach((title, i) => sockets[0]?.send(JSON.stringify({ type: "queued", itemId: `qa-${i}`, title, source: "youtube" })));
-  await page.waitForTimeout(400);
-  await page.evaluate(() => document.fonts.ready);
-
-  const result = { lang: language.code, width, screens: [], failures: [], tab: {} };
-  const where = (screen) => `${language.code} ${width}px ${screen}`;
-  const click = async (selector) => {
-    try {
-      await page.click(selector, { timeout: 3000 });
-    } catch {
-      await page.$eval(selector, (el) => el.click());
-    }
-  };
-  const screens = [
-    { name: "downloads", open: async () => {}, tab: true, names: ".item-title" },
-    { name: "history", open: () => click("#historyTab"), tab: true, names: ".history-title", wait: ".history-title" },
-    {
-      name: "settings-general",
-      open: async () => {
-        await click("#youtubeTab");
-        await click("#settingsBtn");
-        await page.waitForSelector("#settingsModal", { state: "visible" });
+  try {
+    await context.addInitScript(
+      ({ language, serverToken, appVersion, history }) => {
+        if (sessionStorage.getItem("gvlQaSeeded")) return;
+        sessionStorage.setItem("gvlQaSeeded", "1");
+        const set = (key, value) => localStorage.setItem(key, value);
+        set("ytdUserSettings", JSON.stringify({ language, themePreset: "light", notificationSound: false, notificationPopup: false }));
+        for (const key of ["ytdTutorialCompleted", "hasLaunchedBefore", "simplyytd_rights_confirmed", "gvlSetupHealthHasRun", "gvl.cookieWarningDismissed"]) set(key, "true");
+        set("gvl_lastSeenVersion", appVersion);
+        set("gvl_supportPopupLastShownVersion", appVersion);
+        set("activeDownloader", "youtube");
+        set("ytdHistory", JSON.stringify(history));
+        window.electronAPI = { getServerToken: async () => serverToken };
       },
-      tab: true,
-    },
-    { name: "settings-downloads", open: () => click("#settingsTab-downloads") },
-    { name: "settings-network", open: () => click("#settingsTab-network") },
-    { name: "settings-advanced", open: () => click("#settingsTab-advanced") },
-    { name: "settings-about", open: () => click("#settingsTab-about") },
-    {
-      name: "setup-welcome",
-      open: async () => {
-        await page.keyboard.press("Escape");
-        await page.evaluate(() => window.openOnboarding());
-        await page.waitForSelector("#onboardingContent > *", { state: "visible" });
-      },
-    },
-  ];
+      { language: language.code, serverToken: token, appVersion: APP_VERSION, history: historySeed() },
+    );
+    // The download list gets cards through the server's socket: one per file name.
+    const sockets = [];
+    await context.routeWebSocket(/.*/, (ws) => {
+      ws.connectToServer();
+      sockets.push(ws);
+    });
 
-  for (const screen of screens) {
-    await screen.open();
-    if (screen.wait) await page.waitForSelector(screen.wait, { timeout: 8000 }).catch(() => {});
-    await page.waitForTimeout(450);
-    const found = await page.evaluate(inspectLayout, { lang: language.code, truncateOk: TRUNCATE_OK });
-    const entry = { screen: screen.name, ...found };
-    result.screens.push(entry);
-    const place = where(screen.name);
-    if (found.dir !== language.dir) result.failures.push(`${place}: page direction is ${found.dir}, expected ${language.dir}`);
-    if (found.scrollsSideways) result.failures.push(`${place}: scrolls sideways (${found.scrollWidth}px in ${width}px)`);
-    for (const el of found.positiveTabindex) result.failures.push(`${place}: positive tabindex on ${el} (breaks the natural Tab order)`);
-    for (const f of found.findings) {
-      const extra = Object.entries(f)
-        .filter(([k]) => !["kind", "element", "text"].includes(k))
-        .map(([k, v]) => `${k}=${v}`)
-        .join(" ");
-      result.failures.push(`${place}: ${f.kind} "${f.text}" in ${f.element}${extra ? ` (${extra})` : ""}`);
-    }
-    if (screen.names) {
-      for (const p of await checkFileNames(page, screen.names)) result.failures.push(`${place}: ${p}`);
-    }
-    if (screen.tab) {
-      const walk = await walkTabOrder(page);
-      result.tab[screen.name] = walk;
-      for (const p of compareTabOrder(walk, english?.tab[screen.name], language.dir === "rtl")) result.failures.push(`${place}: ${p}`);
-      if (screen.name === "settings-general") {
-        // Tab may have moved focus around the dialog; make sure it is still open.
-        await page.waitForSelector("#settingsModal", { state: "visible", timeout: 2000 }).catch(() => {});
+    const page = await context.newPage();
+    const pageErrors = [];
+    page.on("pageerror", (error) => pageErrors.push(String(error).slice(0, 300)));
+    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
+    await page.waitForSelector("#youtubeUrl", { timeout: 20000 });
+    // Animations finish at once: what is visible (and so focusable) must not depend on timing.
+    await page.addStyleTag({
+      content: "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }",
+    });
+    await page.evaluate(() => document.fonts.ready);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(600);
+    for (let tries = 0; !sockets.length && tries < 20; tries++) await page.waitForTimeout(250);
+    FILE_NAMES.forEach((title, i) => sockets[0]?.send(JSON.stringify({ type: "queued", itemId: `qa-${i}`, title, source: "youtube" })));
+    await page.waitForTimeout(400);
+    await page.evaluate(() => document.fonts.ready);
+
+    const result = { lang: language.code, width, screens: [], failures: [], tab: {} };
+    const where = (screen) => `${language.code} ${width}px ${screen}`;
+    let current = "downloads";
+    // A control a reader cannot click (covered, hidden or off the window) is a
+    // problem in itself; the script clicks it directly only to go on checking.
+    const click = async (selector) => {
+      try {
+        await page.click(selector, { timeout: 3000 });
+      } catch (error) {
+        const reason = String(error.message || error).split("\n").find((line) => /intercepts|not visible|outside|not stable|detached/.test(line)) || "timed out";
+        result.failures.push(`${where(current)}: could not click ${selector} like a user (${reason.trim().slice(0, 140)})`);
+        await page.$eval(selector, (el) => el.click());
       }
+    };
+    // The next step of the setup wizard, checked as a screen of its own.
+    const nextSetupStep = (name) => async () => {
+      const before = await page.$eval("#onboardingContent", (el) => el.innerHTML);
+      await click('#onboardingContent [data-action="next"]');
+      await page
+        .waitForFunction((before) => document.querySelector("#onboardingContent").innerHTML !== before, before, { timeout: 3000 })
+        .catch(() => result.failures.push(`${where(name)}: the setup wizard did not move on to this step`));
+    };
+    const screens = [
+      { name: "downloads", open: async () => {}, tab: true, names: ".item-title" },
+      { name: "history", open: () => click("#historyTab"), tab: true, names: ".history-title", wait: ".history-title" },
+      {
+        name: "settings-general",
+        open: async () => {
+          await click("#youtubeTab");
+          await click("#settingsBtn");
+          await page.waitForSelector("#settingsModal", { state: "visible" });
+        },
+        tab: true,
+      },
+      { name: "settings-downloads", open: () => click("#settingsTab-downloads") },
+      { name: "settings-network", open: () => click("#settingsTab-network") },
+      { name: "settings-advanced", open: () => click("#settingsTab-advanced") },
+      { name: "settings-about", open: () => click("#settingsTab-about") },
+      {
+        name: "setup-welcome",
+        open: async () => {
+          await page.keyboard.press("Escape");
+          await page.evaluate(() => window.openOnboarding());
+          await page.waitForSelector("#onboardingContent > *", { state: "visible" });
+        },
+      },
+      ...["setup-location", "setup-format", "setup-notifications", "setup-complete"].map((name) => ({ name, open: nextSetupStep(name) })),
+    ];
+
+    for (const screen of screens) {
+      current = screen.name;
+      await screen.open();
+      if (screen.wait) await page.waitForSelector(screen.wait, { timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(450);
+      const found = await inspectScreen(page, { lang: language.code, truncateOk: TRUNCATE_OK });
+      const entry = { screen: screen.name, ...found };
+      result.screens.push(entry);
+      const place = where(screen.name);
+      if (found.dir !== language.dir) result.failures.push(`${place}: page direction is ${found.dir}, expected ${language.dir}`);
+      if (found.scrollsSideways) result.failures.push(`${place}: scrolls sideways (${found.scrollWidth}px in ${width}px)`);
+      for (const el of found.positiveTabindex) result.failures.push(`${place}: positive tabindex on ${el} (breaks the natural Tab order)`);
+      for (const f of found.findings) {
+        const extra = Object.entries(f)
+          .filter(([k]) => !["kind", "element", "text", "scrolled"].includes(k))
+          .map(([k, v]) => `${k}=${v}`)
+          .join(" ");
+        result.failures.push(`${place}: ${f.kind} "${f.text}" in ${f.element}${extra ? ` (${extra})` : ""}`);
+      }
+      if (screen.names) {
+        for (const p of await checkFileNames(page, screen.names)) result.failures.push(`${place}: ${p}`);
+      }
+      if (screen.name === "downloads") {
+        for (const p of await checkSentenceCopy(page)) result.failures.push(`${place}: ${p}`);
+      }
+      if (screen.tab) {
+        const walk = await walkTabOrder(page);
+        result.tab[screen.name] = walk;
+        for (const p of compareTabOrder(walk, english?.tab[screen.name], language.dir === "rtl")) result.failures.push(`${place}: ${p}`);
+        if (screen.name === "settings-general") {
+          // Tab may have moved focus around the dialog; make sure it is still open.
+          await page.waitForSelector("#settingsModal", { state: "visible", timeout: 2000 }).catch(() => {});
+        }
+      }
+      const keepShot = ["en", "ar"].includes(language.code) || process.env.GVL_SHOTS === "all" || found.findings.length || found.scrollsSideways;
+      if (keepShot) await page.screenshot({ path: path.join(OUT_DIR, `${language.code}-${width}-${screen.name}.png`), fullPage: true });
     }
-    const keepShot = ["en", "ar"].includes(language.code) || process.env.GVL_SHOTS === "all" || found.findings.length || found.scrollsSideways;
-    if (keepShot) await page.screenshot({ path: path.join(OUT_DIR, `${language.code}-${width}-${screen.name}.png`), fullPage: true });
+    for (const error of pageErrors) result.failures.push(`${where("page")}: page error ${error}`);
+    return result;
+  } finally {
+    await context.close().catch(() => {});
   }
-  for (const error of pageErrors) result.failures.push(`${where("page")}: page error ${error}`);
-  await context.close();
-  return result;
 }
 
 async function main() {
@@ -283,8 +384,17 @@ async function main() {
     );
     const list = languages();
     const others = list.filter((l) => l.code !== "en");
+    // One language that crashes is a problem to report, not a reason to lose the rest.
+    const run = async (language, width, english) => {
+      try {
+        return await runLanguage(browser, port, token, language, width, english);
+      } catch (error) {
+        const reason = String(error?.message || error).split("\n")[0].slice(0, 200);
+        return { lang: language.code, width, screens: [], failures: [`${language.code} ${width}px: run failed: ${reason}`], tab: {} };
+      }
+    };
     for (const width of WIDTHS) {
-      const english = await runLanguage(browser, port, token, list.find((l) => l.code === "en"), width, null);
+      const english = await run(list.find((l) => l.code === "en"), width, null);
       results.push(english);
       console.log(`en ${width}px: ${english.failures.length} problem(s)`);
       // A few languages at a time; each has its own browser context.
@@ -292,7 +402,7 @@ async function main() {
       const workers = Array.from({ length: 4 }, async () => {
         while (queue.length) {
           const language = queue.shift();
-          const result = await runLanguage(browser, port, token, language, width, english);
+          const result = await run(language, width, english);
           results.push(result);
           console.log(`${language.code} ${width}px: ${result.failures.length} problem(s)`);
         }

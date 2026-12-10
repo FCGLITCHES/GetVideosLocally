@@ -1038,5 +1038,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Vahvistusikkunasta ei jäänyt tallennettavaa istuntoa. Yritä uudelleen tai tuo sen sijaan evästeet.",
   "This link cannot be opened for verification.": "Tätä linkkiä ei voi avata vahvistusta varten.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Kysytkö mieluummin julkisesti? Kirjoita <a>r/GetVideosLocally</a>-yhteisöön, jossa kehittäjä vastaa.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Jatka"
 }

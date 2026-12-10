@@ -13,6 +13,10 @@
 //   cramped     wrapped lines too close together for the script's marks
 //   contrast    text too faint against its background (WCAG AA)
 //
+// Form controls count too: a placeholder, a value the app fills in and the
+// chosen option of a closed list are checked for size and contrast, and a
+// placeholder, button value or chosen option for being cut off.
+//
 // Self-contained on purpose: Playwright serialises the function into the page.
 function inspectLayout(options = {}) {
   const lang = options.lang || document.documentElement.lang || "en";
@@ -52,6 +56,91 @@ function inspectLayout(options = {}) {
     return false;
   };
 
+  const NO_CONTRAST = ":disabled, [aria-disabled='true'], .disabled, .logo";
+  const parseColor = (value) => {
+    const m = String(value || "").match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    return { r, g, b, a };
+  };
+  const contrastNeed = (style) => {
+    const size = parseFloat(style.fontSize);
+    return size >= 24 || (size >= 18.66 && parseInt(style.fontWeight, 10) >= 700) ? 3 : 4.5;
+  };
+  // Contrast of text in `color` drawn in `holder` (at `rects`) against the first
+  // solid background behind it, or against what is really painted there when the
+  // parent chain is not enough. null when it cannot be told (a photo or gradient).
+  const contrastFor = (holder, color, style, rects) => {
+    const fg = parseColor(color);
+    if (!fg) return null;
+    let opacity = 1;
+    const layers = [];
+    for (let node = holder; node; node = node.parentElement) {
+      const s = getComputedStyle(node);
+      opacity *= parseFloat(s.opacity);
+      if (s.backgroundImage !== "none" && node !== document.documentElement) return null;
+      const bg = parseColor(s.backgroundColor);
+      if (bg && bg.a > 0) {
+        layers.push(bg);
+        if (bg.a >= 1) break;
+      }
+    }
+    const contrastOf = (stack) => {
+      let base = { r: 255, g: 255, b: 255 };
+      for (const layer of [...stack].reverse()) {
+        base = { r: layer.r * layer.a + base.r * (1 - layer.a), g: layer.g * layer.a + base.g * (1 - layer.a), b: layer.b * layer.a + base.b * (1 - layer.a) };
+      }
+      const alpha = fg.a * opacity;
+      const shown = { r: fg.r * alpha + base.r * (1 - alpha), g: fg.g * alpha + base.g * (1 - alpha), b: fg.b * alpha + base.b * (1 - alpha) };
+      const lum = ({ r, g, b }) =>
+        [r, g, b].map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const [hi, lo] = [lum(shown), lum(base)].sort((a, b) => b - a);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    // What is really painted under the text: a photo, video or gradient on a sibling
+    // layer does not show up in the parent chain. null when it cannot be told.
+    const paintedBehind = () => {
+      const rect = rects[0];
+      const savedY = scrollY;
+      const offView = rect.top < 0 || rect.bottom > innerHeight;
+      if (offView) window.scrollTo({ top: rect.top + scrollY - innerHeight / 2, behavior: "instant" });
+      const now = [...holder.getClientRects()][0] || rect;
+      const x = Math.min(Math.max(now.left + Math.min(now.width / 2, 12), 0), innerWidth - 1);
+      const y = Math.min(Math.max(now.top + now.height / 2, 0), innerHeight - 1);
+      const stack = document.elementsFromPoint(x, y);
+      if (offView) window.scrollTo({ top: savedY, behavior: "instant" });
+      const start = stack.findIndex((el) => el === holder || holder.contains(el));
+      if (start < 0) return null;
+      const found = [];
+      for (const el of stack.slice(start)) {
+        if (el !== holder && holder.contains(el)) continue;
+        const s = getComputedStyle(el);
+        if (/^(img|video|canvas|picture|iframe|svg)$/i.test(el.tagName) || (s.backgroundImage !== "none" && el !== document.documentElement)) return null;
+        // Layers drawn by ::before/::after (a tint or gradient over a card).
+        for (const pseudo of ["::after", "::before"]) {
+          const ps = getComputedStyle(el, pseudo);
+          if (ps.content === "none" || ps.display === "none") continue;
+          if (ps.backgroundImage !== "none") return null;
+          const pbg = parseColor(ps.backgroundColor);
+          if (pbg && pbg.a > 0) found.push({ ...pbg, a: pbg.a * parseFloat(ps.opacity) });
+        }
+        if (found.some((layer) => layer.a >= 1)) break;
+        const bg = parseColor(s.backgroundColor);
+        if (bg && bg.a > 0) {
+          found.push(bg);
+          if (bg.a >= 1) break;
+        }
+      }
+      return found;
+    };
+    let ratio = contrastOf(layers);
+    if (ratio < contrastNeed(style)) {
+      const behind = paintedBehind();
+      ratio = behind ? contrastOf(behind) : Infinity;
+    }
+    return ratio;
+  };
+
   // Every visible text node, grouped by the element that holds it.
   const holders = new Map();
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -83,9 +172,11 @@ function inspectLayout(options = {}) {
     let truncatedOnPurpose = false;
     for (let node = holder; node && node !== document.documentElement; node = node.parentElement) {
       const s = getComputedStyle(node);
-      const scrolls = /auto|scroll/.test(s.overflowX + s.overflowY);
-      const hides = /hidden|clip/.test(s.overflowX + s.overflowY);
-      if (!scrolls && !hides) {
+      const scrollX = /auto|scroll/.test(s.overflowX);
+      const scrollY = /auto|scroll/.test(s.overflowY);
+      const hideX = /hidden|clip/.test(s.overflowX);
+      const hideY = /hidden|clip/.test(s.overflowY);
+      if (!scrollX && !scrollY && !hideX && !hideY) {
         if (s.position === "fixed") break;
         continue;
       }
@@ -96,33 +187,21 @@ function inspectLayout(options = {}) {
         top: box.top + parseFloat(s.borderTopWidth),
         bottom: box.bottom - parseFloat(s.borderBottomWidth),
       };
-      const clipX = /hidden|clip|auto|scroll/.test(s.overflowX);
-      const clipY = /hidden|clip|auto|scroll/.test(s.overflowY);
-      const outside = (rect) =>
-        (clipX && (rect.right <= inner.left + 1 || rect.left >= inner.right - 1)) ||
-        (clipY && (rect.bottom <= inner.top + 1 || rect.top >= inner.bottom - 1));
-      const partial = (rect) =>
-        !outside(rect) &&
-        ((clipX && (rect.left < inner.left - 1 || rect.right > inner.right + 1)) ||
-          (clipY && (rect.top < inner.top - 2 || rect.bottom > inner.bottom + 2)));
+      const clipX = scrollX || hideX;
+      const clipY = scrollY || hideY;
+      const outsideX = (rect) => rect.right <= inner.left + 1 || rect.left >= inner.right - 1;
+      const outsideY = (rect) => rect.bottom <= inner.top + 1 || rect.top >= inner.bottom - 1;
+      const outside = (rect) => (clipX && outsideX(rect)) || (clipY && outsideY(rect));
       const kept = rects.filter((rect) => !outside(rect));
       if (!kept.length) {
         state = "hidden"; // scrolled away or folded shut, not a reading problem
         break;
       }
-      if (scrolls) {
-        // A scrolling list or swipe row: only the part in view matters.
-        rects = kept.map((rect) => {
-          const left = clipX ? Math.max(rect.left, inner.left) : rect.left;
-          const right = clipX ? Math.min(rect.right, inner.right) : rect.right;
-          const top = clipY ? Math.max(rect.top, inner.top) : rect.top;
-          const bottom = clipY ? Math.min(rect.bottom, inner.bottom) : rect.bottom;
-          return new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
-        });
-        if (s.position === "fixed") break;
-        continue;
-      }
-      if (kept.length < rects.length || kept.some(partial)) {
+      // An axis that hides overflow cuts text off, even when the other axis scrolls
+      // (a list that scrolls down but hides what runs past its sides).
+      const cutX = hideX && (rects.some((rect) => outsideX(rect)) || kept.some((rect) => rect.left < inner.left - 1 || rect.right > inner.right + 1));
+      const cutY = hideY && (rects.some((rect) => outsideY(rect)) || kept.some((rect) => rect.top < inner.top - 2 || rect.bottom > inner.bottom + 2));
+      if (cutX || cutY) {
         state = "clipped";
         clipper = node;
         for (let n = holder; n; n = n.parentElement) {
@@ -132,7 +211,14 @@ function inspectLayout(options = {}) {
         }
         break;
       }
-      rects = kept;
+      // A scrolling list or swipe row: only the part in view matters.
+      rects = kept.map((rect) => {
+        const left = scrollX ? Math.max(rect.left, inner.left) : rect.left;
+        const right = scrollX ? Math.min(rect.right, inner.right) : rect.right;
+        const top = scrollY ? Math.max(rect.top, inner.top) : rect.top;
+        const bottom = scrollY ? Math.min(rect.bottom, inner.bottom) : rect.bottom;
+        return new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
+      });
       if (s.position === "fixed") break;
     }
     if (state === "hidden") continue;
@@ -206,94 +292,73 @@ function inspectLayout(options = {}) {
       }
     }
 
-    // Contrast against the first solid background behind the text. Logotypes are exempt (WCAG 1.4.3).
-    if (!holder.closest(":disabled, [aria-disabled='true'], .disabled, .logo") && letters.length >= 1) {
-      const parse = (value) => {
-        const m = value.match(/rgba?\(([^)]+)\)/);
-        if (!m) return null;
-        const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
-        return { r, g, b, a };
-      };
-      let fg = parse(style.color);
-      let opacity = 1;
-      const layers = [];
-      let unknown = false;
-      for (let node = holder; node; node = node.parentElement) {
-        const s = getComputedStyle(node);
-        opacity *= parseFloat(s.opacity);
-        if (s.backgroundImage !== "none" && node !== document.documentElement) {
-          unknown = true;
-          break;
-        }
-        const bg = parse(s.backgroundColor);
-        if (bg && bg.a > 0) {
-          layers.push(bg);
-          if (bg.a >= 1) break;
-        }
-      }
-      const contrastOf = (stack) => {
-        let base = { r: 255, g: 255, b: 255 };
-        for (const layer of [...stack].reverse()) {
-          base = { r: layer.r * layer.a + base.r * (1 - layer.a), g: layer.g * layer.a + base.g * (1 - layer.a), b: layer.b * layer.a + base.b * (1 - layer.a) };
-        }
-        const alpha = fg.a * opacity;
-        const shown = { r: fg.r * alpha + base.r * (1 - alpha), g: fg.g * alpha + base.g * (1 - alpha), b: fg.b * alpha + base.b * (1 - alpha) };
-        const lum = ({ r, g, b }) =>
-          [r, g, b].map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-        const [hi, lo] = [lum(shown), lum(base)].sort((a, b) => b - a);
-        return (hi + 0.05) / (lo + 0.05);
-      };
-      // What is really painted under the text: a photo, video or gradient on a sibling
-      // layer does not show up in the parent chain. null when it cannot be told.
-      const paintedBehind = () => {
-        const rect = rects[0];
-        const savedY = scrollY;
-        const offView = rect.top < 0 || rect.bottom > innerHeight;
-        if (offView) window.scrollTo({ top: rect.top + scrollY - innerHeight / 2, behavior: "instant" });
-        const now = [...holder.getClientRects()][0] || rect;
-        const x = Math.min(Math.max(now.left + Math.min(now.width / 2, 12), 0), innerWidth - 1);
-        const y = Math.min(Math.max(now.top + now.height / 2, 0), innerHeight - 1);
-        const stack = document.elementsFromPoint(x, y);
-        if (offView) window.scrollTo({ top: savedY, behavior: "instant" });
-        const start = stack.findIndex((el) => el === holder || holder.contains(el));
-        if (start < 0) return null;
-        const found = [];
-        for (const el of stack.slice(start)) {
-          if (el !== holder && holder.contains(el)) continue;
-          const s = getComputedStyle(el);
-          if (/^(img|video|canvas|picture|iframe|svg)$/i.test(el.tagName) || (s.backgroundImage !== "none" && el !== document.documentElement)) return null;
-          // Layers drawn by ::before/::after (a tint or gradient over a card).
-          for (const pseudo of ["::after", "::before"]) {
-            const ps = getComputedStyle(el, pseudo);
-            if (ps.content === "none" || ps.display === "none") continue;
-            if (ps.backgroundImage !== "none") return null;
-            const pbg = parse(ps.backgroundColor);
-            if (pbg && pbg.a > 0) found.push({ ...pbg, a: pbg.a * parseFloat(ps.opacity) });
-          }
-          if (found.some((layer) => layer.a >= 1)) break;
-          const bg = parse(s.backgroundColor);
-          if (bg && bg.a > 0) {
-            found.push(bg);
-            if (bg.a >= 1) break;
-          }
-        }
-        return found;
-      };
-      if (!unknown && fg) {
-        const large = size >= 24 || (size >= 18.66 && parseInt(style.fontWeight, 10) >= 700);
-        const need = large ? 3 : 4.5;
-        let ratio = contrastOf(layers);
-        if (ratio < need) {
-          const behind = paintedBehind();
-          ratio = behind ? contrastOf(behind) : Infinity;
-        }
-        if (ratio < need) report("contrast", holder, text, { ratio: +ratio.toFixed(2) });
-      }
+    // Contrast against what is behind the text, digits included. Logotypes are exempt (WCAG 1.4.3).
+    if (!holder.closest(NO_CONTRAST) && /[\p{L}\p{N}]/u.test(text)) {
+      const ratio = contrastFor(holder, style.color, style, rects);
+      if (ratio !== null && ratio < contrastNeed(style)) report("contrast", holder, text, { ratio: +ratio.toFixed(2) });
     }
 
     for (const rect of rects) lines.push({ rect, holder, text });
   }
   range.detach();
+
+  // Text inside form controls is not a text node: placeholders, values the app
+  // fills in (a folder path) and the chosen option of a closed list.
+  const measure = document.createElement("canvas").getContext("2d");
+  const textWidth = (value, s) => {
+    measure.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    measure.letterSpacing = s.letterSpacing === "normal" ? "0px" : s.letterSpacing;
+    return measure.measureText(value).width;
+  };
+  const TEXT_INPUT = /^(text|search|url|email|tel|number|password|)$/;
+  const BUTTON_INPUT = /^(button|submit|reset)$/;
+  for (const control of document.querySelectorAll("input, textarea, select")) {
+    if (control.closest("template, [aria-hidden='true']")) continue;
+    if (!control.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) || isHiddenForReaders(control)) continue;
+    const type = control.tagName === "INPUT" ? (control.getAttribute("type") || "").toLowerCase() : "";
+    if (control.tagName === "INPUT" && !TEXT_INPUT.test(type) && !BUTTON_INPUT.test(type)) continue;
+    const rect = control.getBoundingClientRect();
+    if (rect.width < 1 || rect.height < 1) continue;
+    const s = getComputedStyle(control);
+    let text = "";
+    let style = s;
+    let canClip = false;
+    let room = control.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+    let source = "";
+    if (control.tagName === "SELECT") {
+      text = control.selectedOptions[0]?.text || "";
+      canClip = control.size <= 1 && !control.multiple;
+      if (s.appearance !== "none") room -= 20; // the list's own arrow
+      source = "chosen option";
+    } else if (BUTTON_INPUT.test(type)) {
+      text = control.value;
+      canClip = true;
+      source = "button";
+    } else if (!control.value && control.placeholder) {
+      text = control.placeholder;
+      const ps = getComputedStyle(control, "::placeholder");
+      if (ps && ps.color) style = ps;
+      canClip = control.tagName === "INPUT";
+      source = "placeholder";
+    } else if (control.value && (control.readOnly || control.tagName === "INPUT")) {
+      // A value the app filled in or the reader typed: it scrolls, so only size and contrast.
+      text = control.value;
+      source = "value";
+    }
+    if (!text.trim()) continue;
+    const size = parseFloat(style.fontSize);
+    const letters = text.replace(/[\s\d\p{P}\p{S}]/gu, "");
+    const detail = { in: source };
+    if (canClip && room > 0 && textWidth(text, style) > room + 1) {
+      const okToTruncate = truncateOk && control.closest(truncateOk);
+      if (!okToTruncate) report("clipped", control, text, { ...detail, by: describe(control) });
+    }
+    if (letters.length >= 2 && size < (COMPLEX.test(text) ? 12 : 11)) report("tiny", control, text, { ...detail, size });
+    if (!control.closest(NO_CONTRAST) && /[\p{L}\p{N}]/u.test(text)) {
+      const ratio = contrastFor(control, style.color, style, [rect]);
+      if (ratio !== null && ratio < contrastNeed(style)) report("contrast", control, text, { ...detail, ratio: +ratio.toFixed(2) });
+    }
+  }
 
   // Text drawn over other text.
   lines.sort((a, b) => a.rect.top - b.rect.top);
@@ -379,11 +444,22 @@ function focusedElement() {
       break;
     }
   }
+  // Page coordinates, so two stops compare even when focusing the second one scrolled the page.
+  // Anything pinned to the window (a sticky bar) moves with the window, so it keeps window coordinates.
+  let pinned = false;
+  for (let n = element; n && n !== document.body; n = n.parentElement) {
+    if (/fixed|sticky/.test(getComputedStyle(n).position)) {
+      pinned = true;
+      break;
+    }
+  }
+  const offsetX = pinned ? 0 : scrollX;
+  const offsetY = pinned ? 0 : scrollY;
   return {
     key: path.join(" > "),
     label: (element.getAttribute("aria-label") || element.textContent || element.value || element.placeholder || "").replace(/\s+/g, " ").trim().slice(0, 40),
-    x: rect.left + rect.width / 2,
-    y: rect.top + rect.height / 2,
+    x: offsetX + rect.left + rect.width / 2,
+    y: offsetY + rect.top + rect.height / 2,
     h: rect.height,
     visible,
     why,

@@ -1022,7 +1022,8 @@ body[data-ui-density="compact"] .settings-actions {
 
 .options-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* Format names are short codes (MP4, MP3); quality names are sentences, so quality gets the wider column. */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 1.2rem;
     /* Adjusted */
     margin: 1.5rem 0;
@@ -6505,7 +6506,7 @@ body {
 
 /* ===== LIGHT RED SETUP EXPERIENCE ===== */
 #onboardingModal {
-    --setup-red: #ed1736;
+    --setup-red: #e11d2e;
     --setup-red-dark: #cf0829;
     --setup-ink: #101522;
     --setup-muted: #626977;
@@ -6579,7 +6580,7 @@ body {
     padding: 0;
     border: 1px solid var(--setup-line);
     border-radius: 15px;
-    color: #858b96;
+    color: #6b717c;
     background: #fff;
     font: 700 0.9rem 'Manrope', 'Segoe UI Variable Text', sans-serif;
     cursor: pointer;
@@ -6739,7 +6740,7 @@ body {
     display: block;
     margin-bottom: 0.55rem;
     color: var(--setup-red);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -6855,8 +6856,8 @@ body {
 }
 
 .setup-format-option small {
-    color: #747b87;
-    font-size: 0.7rem;
+    color: #5f6672;
+    font-size: 0.76rem;
 }
 
 .setup-option-check {
@@ -8775,6 +8776,10 @@ button.history-action-btn[class]:active:not(:disabled),
     background: var(--st-muted-bg);
     border-top: 0;
     border-radius: var(--radius-sm);
+}
+
+#settingsModal .playback-tip small {
+    font-size: 0.78rem;
 }
 
 #settingsModal .playback-tip i {

@@ -960,5 +960,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "認証ウィンドウから、保存できるセッションが得られませんでした。もう一度試すか、代わりにCookieをインポートしてください。",
   "This link cannot be opened for verification.": "このリンクは認証用に開けません。",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "公開の場で質問したい場合は、開発者が回答している <a>r/GetVideosLocally</a> に投稿してください。",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "続ける"
 }

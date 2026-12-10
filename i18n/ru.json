@@ -1090,5 +1090,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Окно проверки не оставило сеанса для сохранения. Повторите попытку или импортируйте cookies.",
   "This link cannot be opened for verification.": "Эту ссылку нельзя открыть для проверки.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Хотите спросить публично? Напишите в <a>r/GetVideosLocally</a>, там отвечает разработчик.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Продолжить"
 }

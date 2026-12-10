@@ -1038,5 +1038,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Walang naiwang session na mase-save ang verification window. Subukan ulit, o mag-import na lang ng mga cookie.",
   "This link cannot be opened for verification.": "Hindi mabubuksan ang link na ito para sa verification.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Mas gusto mong magtanong sa publiko? Mag-post sa <a>r/GetVideosLocally</a>, kung saan sumasagot ang developer.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Magpatuloy"
 }

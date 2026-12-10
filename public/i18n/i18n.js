@@ -74,6 +74,24 @@
         });
     }
 
+    // The marks only steer how a sentence is drawn: copying it (keyboard, menu or
+    // right-click) gives the name back exactly as it is, without them.
+    const ISOLATE_MARK = /[\u2066-\u2069]/;
+    const ISOLATE_MARKS = /[\u2066-\u2069]/g;
+    function copiedText() {
+        const field = document.activeElement;
+        if (field && /^(INPUT|TEXTAREA)$/.test(field.tagName) && typeof field.selectionStart === 'number') {
+            return field.value.slice(field.selectionStart, field.selectionEnd);
+        }
+        return String(document.getSelection() || '');
+    }
+    document.addEventListener('copy', (event) => {
+        const text = copiedText();
+        if (!event.clipboardData || !ISOLATE_MARK.test(text)) return;
+        event.clipboardData.setData('text/plain', text.replace(ISOLATE_MARKS, ''));
+        event.preventDefault();
+    });
+
     function t(source, vars) {
         const value = messages()[source];
         const text = typeof value === 'string' && value ? value : (typeof value === 'object' && value ? value.other : source);

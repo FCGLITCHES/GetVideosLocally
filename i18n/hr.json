@@ -1064,5 +1064,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Prozor za provjeru nije ostavio sesiju za spremanje. Pokušajte ponovno ili umjesto toga uvezite kolačiće.",
   "This link cannot be opened for verification.": "Ovu poveznicu nije moguće otvoriti radi provjere.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Radije pitate javno? Objavite u <a>r/GetVideosLocally</a>, gdje odgovara programer.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Nastavi"
 }

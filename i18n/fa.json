@@ -1038,5 +1038,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "پنجرهٔ تأیید نشستی برای ذخیره باقی نگذاشت. دوباره امتحان کنید یا به‌جای آن کوکی‌ها را وارد کنید.",
   "This link cannot be opened for verification.": "این پیوند را نمی‌توان برای تأیید باز کرد.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "ترجیح می‌دهید عمومی بپرسید؟ در <a>r/GetVideosLocally</a> پست بگذارید؛ توسعه‌دهنده آنجا پاسخ می‌دهد.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "ادامه"
 }
