@@ -172,8 +172,10 @@ async function checkSentenceCopy(page) {
   const cases = [
     ...[...FILE_NAMES.slice(0, 3), marked[0]].map((name) => ({ name, alone: false })),
     ...marked.map((name) => ({ name, alone: true })),
-    // A name the app wrapped without its mark, then shown raw with the mark in front.
+    // A name the app wrapped without its marks, then shown raw with a mark in front,
+    // or with both marks around it, exactly as the app would have wrapped it.
     { name: "\u2068تقرير.mp4", alone: true, remember: "تقرير.mp4" },
+    { name: "\u2068تقرير.mp4\u2069", alone: true, remember: "تقرير.mp4" },
   ];
   const show = (s) => JSON.stringify(s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, (c) => `<U+${c.codePointAt(0).toString(16).toUpperCase()}>`);
   for (const { name, alone, remember } of cases) {

@@ -64,42 +64,50 @@
     // not pull the words around it out of order. FSI…PDI are invisible marks.
     const ISOLATED = new Set(['title', 'name', 'path', 'folder', 'file', 'filename']);
     const RTL_LETTER = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
-    // Every value wrapped so far (the most recent ones), so copying can take off
-    // exactly those wrappers and leave any marks that are part of a name itself.
-    const wrapped = new Set();
-    function remember(value) {
-        wrapped.delete(value);
-        wrapped.add(value);
-        if (wrapped.size > 2000) wrapped.delete(wrapped.values().next().value);
+    // Every sentence that got marks (the most recent ones), with where in it the app
+    // put them, so copying can take off exactly those and leave any marks that are
+    // part of a name itself, even when the same name is shown elsewhere on its own.
+    const wrapped = new Map();
+    function remember(output, added) {
+        wrapped.delete(output);
+        wrapped.set(output, added);
+        if (wrapped.size > 2000) wrapped.delete(wrapped.keys().next().value);
     }
     function fill(text, vars) {
         if (!vars) return text;
-        return text.replace(/\{(\w+)\}/g, (match, name) => {
-            if (!(name in vars)) return match;
+        const added = [];
+        let out = '';
+        let last = 0;
+        text.replace(/\{(\w+)\}/g, (match, name, at) => {
+            out += text.slice(last, at);
+            last = at + match.length;
+            if (!(name in vars)) { out += match; return match; }
             const value = String(vars[name]);
             const isolate = ISOLATED.has(name) && value && (language.dir === 'rtl' || RTL_LETTER.test(value));
-            if (!isolate) return value;
-            remember(value);
-            return `\u2068${value}\u2069`;
+            if (!isolate) { out += value; return match; }
+            added.push(out.length, out.length + 1 + value.length);
+            out += `\u2068${value}\u2069`;
+            return match;
         });
+        out += text.slice(last);
+        if (added.length) remember(out, added);
+        return out;
     }
 
     // The marks only steer how a sentence is drawn: copying it (keyboard, menu or
     // right-click) gives the name back exactly as it is, without them. Only marks the
-    // app added come off. A mark counts as added when, in the full text it sits in
-    // (not just the selected part), it is one end of a mark + remembered value + mark
-    // run. Marks that are part of a name itself stay, even when the selection starts
-    // or ends inside the name.
+    // app added come off. A mark counts as added when the full text it sits in (not
+    // just the selected part) holds a sentence the app made and the mark is at one of
+    // the places the app put a mark in that sentence. Marks that are part of a name
+    // itself stay, even when the selection starts or ends inside the name.
     const ISOLATE_MARK = /[\u2068\u2069]/;
     const isMark = (c) => c === '\u2068' || c === '\u2069';
     function addedMarks(data) {
         const found = new Set();
         if (!ISOLATE_MARK.test(data)) return found;
-        for (const value of wrapped) {
-            const pair = `\u2068${value}\u2069`;
-            for (let at = data.indexOf(pair); at >= 0; at = data.indexOf(pair, at + 1)) {
-                found.add(at);
-                found.add(at + pair.length - 1);
+        for (const [output, added] of wrapped) {
+            for (let at = data.indexOf(output); at >= 0; at = data.indexOf(output, at + 1)) {
+                for (const i of added) found.add(at + i);
             }
         }
         return found;
