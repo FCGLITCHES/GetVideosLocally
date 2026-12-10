@@ -1038,5 +1038,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Dirisha la uthibitishaji halikuacha kipindi cha kuhifadhi. Jaribu tena, au ingiza vidakuzi badala yake.",
   "This link cannot be opened for verification.": "Kiungo hiki hakiwezi kufunguliwa kwa uthibitishaji.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Ungependa kuuliza hadharani? Chapisha kwenye <a>r/GetVideosLocally</a>, ambapo msanidi programu hujibu.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Endelea"
 }

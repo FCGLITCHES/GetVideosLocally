@@ -960,5 +960,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "หน้าต่างยืนยันตัวตนไม่มีเซสชันให้บันทึก ลองอีกครั้ง หรือนำเข้าคุกกี้แทน",
   "This link cannot be opened for verification.": "เปิดลิงก์นี้เพื่อยืนยันตัวตนไม่ได้",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "อยากถามแบบสาธารณะไหม โพสต์ใน <a>r/GetVideosLocally</a> ซึ่งนักพัฒนาตอบเอง",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "ดำเนินการต่อ"
 }

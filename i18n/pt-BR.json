@@ -1064,5 +1064,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "A janela de verificação não deixou nenhuma sessão para salvar. Tente novamente ou importe cookies.",
   "This link cannot be opened for verification.": "Este link não pode ser aberto para verificação.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Prefere perguntar em público? Poste em <a>r/GetVideosLocally</a>, onde o desenvolvedor responde.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Continuar"
 }

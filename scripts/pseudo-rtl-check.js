@@ -247,7 +247,7 @@ async function main() {
   process.exitCode = report.failures.length ? 1 : 0;
 }
 
-module.exports = { buildPseudoLocale, inspectPage, pseudoText, UNTRANSLATED_OK };
+module.exports = { buildPseudoLocale, inspectPage, pseudoText, startServer, UNTRANSLATED_OK };
 
 if (require.main === module) {
   main().catch((error) => {

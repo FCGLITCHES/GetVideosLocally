@@ -960,5 +960,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Jendela verifikasi tidak meninggalkan sesi untuk disimpan. Coba lagi, atau impor cookie saja.",
   "This link cannot be opened for verification.": "Tautan ini tidak dapat dibuka untuk verifikasi.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Lebih suka bertanya secara publik? Posting di <a>r/GetVideosLocally</a>, tempat pengembang menjawab.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Lanjutkan"
 }

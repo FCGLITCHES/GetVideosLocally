@@ -32,3 +32,6 @@ remotion*/out/
 
 # Pseudo right-to-left check screenshots (npm run check:rtl)
 pseudo-rtl-shots/
+
+# Layout check screenshots in every language (npm run check:i18n-layout)
+i18n-layout-shots/

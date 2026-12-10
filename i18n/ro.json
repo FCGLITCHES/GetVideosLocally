@@ -1064,5 +1064,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Fereastra de verificare nu a lăsat nicio sesiune de salvat. Încercați din nou sau importați cookie-uri.",
   "This link cannot be opened for verification.": "Acest link nu poate fi deschis pentru verificare.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Preferi să întrebi public? Postează în <a>r/GetVideosLocally</a>, unde răspunde dezvoltatorul.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Continuă"
 }

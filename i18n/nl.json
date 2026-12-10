@@ -1038,5 +1038,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Het verificatievenster heeft geen sessie achtergelaten om op te slaan. Probeer het opnieuw of importeer in plaats daarvan cookies.",
   "This link cannot be opened for verification.": "Deze link kan niet worden geopend voor verificatie.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Liever openbaar vragen? Plaats een bericht in <a>r/GetVideosLocally</a>, waar de ontwikkelaar antwoordt.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Doorgaan"
 }

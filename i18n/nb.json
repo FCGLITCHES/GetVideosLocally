@@ -1038,5 +1038,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Verifiseringsvinduet ga ingen økt å lagre. Prøv igjen, eller importer informasjonskapsler i stedet.",
   "This link cannot be opened for verification.": "Denne lenken kan ikke åpnes for verifisering.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Vil du heller spørre offentlig? Skriv i <a>r/GetVideosLocally</a>, der utvikleren svarer.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Fortsett"
 }

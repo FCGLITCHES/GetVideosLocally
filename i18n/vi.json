@@ -960,5 +960,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Cửa sổ xác minh không để lại phiên nào để lưu. Hãy thử lại hoặc nhập cookie thay thế.",
   "This link cannot be opened for verification.": "Không thể mở liên kết này để xác minh.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Muốn hỏi công khai? Hãy đăng trong <a>r/GetVideosLocally</a>, nơi nhà phát triển trả lời.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Tiếp tục"
 }

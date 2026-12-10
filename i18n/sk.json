@@ -1090,5 +1090,6 @@
   "The verification window did not leave a session to save. Try again, or import cookies instead.": "Overovacie okno nezanechalo žiadnu reláciu na uloženie. Skúste to znova alebo namiesto toho importujte súbory cookie.",
   "This link cannot be opened for verification.": "Tento odkaz sa nedá otvoriť na overenie.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Radšej sa spýtate verejne? Napíšte do <a>r/GetVideosLocally</a>, kde odpovedá vývojár.",
-  "Reddit": "Reddit"
+  "Reddit": "Reddit",
+  "Continue": "Pokračovať"
 }
