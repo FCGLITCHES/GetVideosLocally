@@ -4653,11 +4653,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Label length differs by language, so this is measured, not a breakpoint.
     const headerStats = document.querySelector('.header .download-stats');
     const headerButtons = document.querySelector('.header .header-buttons');
+    const headerLogoText = document.querySelector('.header .logo-text');
     function fitHeaderStats() {
         if (!headerStats) return;
         headerStats.classList.remove('is-compact');
+        // Crowded when the counters overflow or squeeze the app's name into "GetVideosLoca...".
         const crowded = headerStats.scrollWidth > headerStats.clientWidth + 1 ||
-            (headerButtons && headerButtons.scrollWidth > headerButtons.clientWidth + 1);
+            (headerButtons && headerButtons.scrollWidth > headerButtons.clientWidth + 1) ||
+            (headerLogoText && headerLogoText.scrollWidth > headerLogoText.clientWidth + 1);
         headerStats.classList.toggle('is-compact', crowded);
     }
     if (headerStats && typeof ResizeObserver === 'function') {

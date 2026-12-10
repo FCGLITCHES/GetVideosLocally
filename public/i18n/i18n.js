@@ -59,9 +59,19 @@
         return (root.GVL_LOCALES && root.GVL_LOCALES[language.code]) || {};
     }
 
+    // A name or path dropped into a sentence keeps its own reading direction (an
+    // Arabic file name in English text, or a Latin one in Arabic text) and does
+    // not pull the words around it out of order. FSI…PDI are invisible marks.
+    const ISOLATED = new Set(['title', 'name', 'path', 'folder', 'file', 'filename']);
+    const RTL_LETTER = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
     function fill(text, vars) {
         if (!vars) return text;
-        return text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
+        return text.replace(/\{(\w+)\}/g, (match, name) => {
+            if (!(name in vars)) return match;
+            const value = String(vars[name]);
+            const isolate = ISOLATED.has(name) && value && (language.dir === 'rtl' || RTL_LETTER.test(value));
+            return isolate ? `\u2068${value}\u2069` : value;
+        });
     }
 
     function t(source, vars) {

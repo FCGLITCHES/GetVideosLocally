@@ -249,6 +249,37 @@ html[data-script="urdu"] :is(button, select, input, textarea, option, .btn, [cla
 }
 html:is([data-script="japanese"], [data-script="han-sc"], [data-script="han-tc"]) body { line-break: strict; }
 html[data-script="korean"] body { word-break: keep-all; }
+/* Arabic, Hebrew, Indic, Thai and CJK letters read about a size smaller than Latin
+   ones at the same font size: the smallest labels stay at 12.5px or more. */
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="hebrew"],
+    [data-script="devanagari"], [data-script="bengali"], [data-script="tamil"], [data-script="telugu"],
+    [data-script="thai"], [data-script="japanese"], [data-script="korean"], [data-script="han-sc"], [data-script="han-tc"])
+    :is(.advanced-options-title small, .setup-toggle-copy small, .status-pill-label, .footer a, .footer p, .legal-disclaimer small,
+        .setup-footer-note, #historyPanel .history-meta, #settingsModal .settings-section h3, #settingsModal .settings-subsection-heading) {
+    font-size: 0.78rem;
+}
+/* Text that wraps keeps room between lines for marks above and below the letters
+   (Arabic, Indic and Thai); several rules below set tight Latin leading. */
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"])
+    :is(#settingsModal .setting-desc, #settingsModal .setting-label, .setting-desc, .setting-label, .status-pill-title,
+        #historyPanel .history-title, .history-title, .item-title, .setup-subtitle) {
+    line-height: 1.5;
+}
+/* Kept apart: the extra "button" in this selector would out-rank the Urdu rule below. */
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"]) #settingsModal .settings-actions button {
+    line-height: 1.5;
+}
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"]) .setup-title {
+    line-height: 1.35;
+}
+/* Nastaliq (Urdu) needs the most room; its compact controls use Naskh instead. */
+html[data-script="urdu"] :is(#settingsModal .setting-desc, .setting-desc, #historyPanel .history-title, .history-title,
+    .item-title, .setup-subtitle, .setup-title) {
+    line-height: 1.8;
+}
 
 /* Right-to-left. Layout uses logical properties; mirror what CSS cannot. */
 [dir="rtl"] :is(.fa-arrow-right, .fa-arrow-left, .fa-chevron-right, .fa-chevron-left, .fa-angle-right, .fa-angle-left,
@@ -259,6 +290,12 @@ html[data-script="korean"] body { word-break: keep-all; }
 [dir="rtl"] .onboarding-toggle-switch input:checked + .onboarding-toggle-slider::before { transform: translateX(-20px); }
 [dir="rtl"] .setup-switch input:checked + span::after { transform: translateX(-16px); }
 [dir="rtl"] #settingsModal .setting-item.checkbox-group input[type="checkbox"]:checked::before { transform: translateX(-1rem); }
+/* A video or file name reads in its own direction (from its first letter) in any
+   app language, so "تقرير (2026)-v2.mp4" looks the same in English and Arabic.
+   It still lines up with the rest of its card. */
+:is(.item-title, .history-title, .playlist-selection-title) { unicode-bidi: plaintext; }
+[dir="ltr"] :is(.item-title, .history-title, .playlist-selection-title) { text-align: left; }
+[dir="rtl"] :is(.item-title, .history-title, .playlist-selection-title) { text-align: right; }
 /* Links, paths and file names stay left-to-right inside RTL text. */
 [dir="rtl"] :is(input[type="url"], input[type="email"], #youtubeUrl):not(:placeholder-shown),
 [dir="rtl"] :is(code, kbd) { direction: ltr; text-align: end; }
@@ -848,6 +885,10 @@ body[data-ui-density="compact"] .settings-actions {
     margin-top: auto;
     padding: 0.7rem;
 }
+
+/* The list scrolls; its cards and the Delete All button keep their full height
+   instead of being squeezed (buttons hide overflow, so they would cut their label). */
+.download-links-container > * { flex-shrink: 0; }
 
 .download-links-container {
     display: flex;
@@ -1972,11 +2013,13 @@ body[data-ui-density="compact"] .settings-actions {
 
 .status-pill-label {
     margin-top: 1px;
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--pill-tone);
+    /* Small caps text: blend the tone toward the body text so it stays readable
+       (pure green on the light pill is only ~2.3:1). */
+    color: color-mix(in srgb, var(--pill-tone) 60%, var(--text-color));
 }
 
 .status-pill.is-info .status-pill-label,
@@ -6600,7 +6643,7 @@ body {
     font-size: clamp(2.15rem, 4.5vw, 3.5rem);
     font-weight: 800;
     letter-spacing: -0.045em;
-    line-height: 1.04;
+    line-height: 1.12;
 }
 
 .setup-subtitle {
@@ -6987,7 +7030,7 @@ body {
 
 .setup-footer-note {
     color: #8a909a;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 
 .setup-actions {
@@ -7450,6 +7493,8 @@ body {
     color: var(--text-color);
     opacity: 0.7;
 }
+
+.legal-disclaimer small { font-size: 0.75rem; }
 
 .legal-disclaimer a {
     color: var(--primary-color);
@@ -8792,15 +8837,21 @@ button.history-action-btn[class]:active:not(:disabled),
         grid-template-rows: auto minmax(0, 1fr);
     }
 
+    /* Tabs wrap onto a second row instead of scrolling sideways, so every
+       tab stays visible however long its translated label is. */
     #settingsModal .settings-nav {
         flex-direction: row;
-        overflow-x: auto;
+        flex-wrap: wrap;
         border-inline-end: 0;
         border-bottom: 1px solid var(--border-color);
     }
 
     #settingsModal .settings-nav-item {
-        flex-shrink: 0;
+        flex: 1 1 auto;
+        justify-content: center;
+        height: auto;
+        min-height: 2.25rem;
+        padding-block: 0.35rem;
     }
 
     #settingsModal .settings-panels {
@@ -9174,6 +9225,20 @@ button.history-action-btn[class]:active:not(:disabled),
 #historyPanel .history-meta-dot {
     opacity: 0.7;
 }
+
+/* Date and size are never cut: in a narrow card the buttons move below them,
+   and the size goes under the date if even that does not fit. */
+#historyPanel .history-info > .history-meta-row {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+}
+#historyPanel .history-info > .history-meta-row > .history-meta {
+    flex: 1 0 auto;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+}
+#historyPanel .history-info > .history-meta-row > .history-actions { margin-inline-start: auto; }
 
 #historyPanel .history-missing-badge {
     padding: 0.05rem 0.4rem;
