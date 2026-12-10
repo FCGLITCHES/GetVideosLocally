@@ -165,12 +165,17 @@ async function checkFileNames(page, selector) {
 async function checkSentenceCopy(page) {
   const problems = [];
   // The last name carries direction marks of its own: copying must keep those.
-  const names = [...FILE_NAMES.slice(0, 3), "\u2067ملخص\u2069 Q4 (final).mp4"];
+  const marked = ["\u2067ملخص\u2069 Q4 (final).mp4", "\u2069تقرير.mp4", "\u2068تقرير.mp4"];
+  // Each name inside a sentence, and the marked names on their own (copied as they are).
+  const cases = [
+    ...[...FILE_NAMES.slice(0, 3), marked[0]].map((name) => ({ name, alone: false })),
+    ...marked.map((name) => ({ name, alone: true })),
+  ];
   const show = (s) => JSON.stringify(s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, (c) => `<U+${c.codePointAt(0).toString(16).toUpperCase()}>`);
-  for (const name of names) {
-    const results = await page.evaluate((name) => {
+  for (const { name, alone } of cases) {
+    const copying = page.evaluate(({ name, alone }) => {
       const holder = document.createElement("p");
-      holder.textContent = window.t("Resuming: {title}", { title: name });
+      holder.textContent = alone ? name : window.t("Resuming: {title}", { title: name });
       holder.style.cssText = "position:fixed;top:0;inset-inline-start:0;margin:0";
       document.body.appendChild(holder);
       const text = holder.firstChild;
@@ -179,7 +184,7 @@ async function checkSentenceCopy(page) {
       const at = sentence.indexOf(name);
       const atExpected = expected.indexOf(name);
       // The whole sentence, then a selection ending inside the name, then one starting inside it.
-      const cuts = [
+      const cuts = alone ? [[0, sentence.length, name]] : [
         [0, sentence.length, expected],
         [0, at + 3, expected.slice(0, atExpected + 3)],
         [at + 3, sentence.length, expected.slice(atExpected + 3)],
@@ -200,7 +205,13 @@ async function checkSentenceCopy(page) {
       });
       holder.remove();
       return out;
-    }, name);
+    }, { name, alone });
+    // A copy handler stuck in a loop never returns, so give up after a while.
+    const results = await Promise.race([copying, new Promise((done) => setTimeout(done, 10000, null))]);
+    if (!results) {
+      problems.push(`copying ${show(name)} never finished`);
+      break;
+    }
     for (const { selected, copied, want } of results) {
       if (copied !== want) problems.push(`copying ${show(selected)} gives ${show(copied)} instead of ${show(want)}`);
     }

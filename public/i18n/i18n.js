@@ -96,17 +96,21 @@
         // A selection that starts or ends inside a name has only half of its pair:
         // an opening mark followed by the start of a name right up to the end, or the
         // end of a name from the very start followed by a closing mark.
+        // The part of the name must be non-empty, or a mark that starts or ends the
+        // selected text would always count as ours, even when it belongs to the name.
         const values = [...wrapped];
-        for (let open = out.lastIndexOf('\u2068'); open >= 0; open = out.lastIndexOf('\u2068', open - 1)) {
+        for (let open = out.length - 1; open >= 0; open--) {
+            if (out[open] !== '\u2068') continue;
             const rest = out.slice(open + 1);
-            if (values.some((value) => value.startsWith(rest))) {
+            if (rest && values.some((value) => value.startsWith(rest))) {
                 out = out.slice(0, open) + rest;
                 break;
             }
         }
-        for (let close = out.indexOf('\u2069'); close >= 0; close = out.indexOf('\u2069', close + 1)) {
+        for (let close = 0; close < out.length; close++) {
+            if (out[close] !== '\u2069') continue;
             const head = out.slice(0, close);
-            if (values.some((value) => value.endsWith(head))) {
+            if (head && values.some((value) => value.endsWith(head))) {
                 out = head + out.slice(close + 1);
                 break;
             }
