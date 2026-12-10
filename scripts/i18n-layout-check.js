@@ -164,28 +164,45 @@ async function checkFileNames(page, selector) {
 // real clipboard.
 async function checkSentenceCopy(page) {
   const problems = [];
-  for (const name of FILE_NAMES.slice(0, 3)) {
-    const { copied, sentence } = await page.evaluate((name) => {
+  // The last name carries direction marks of its own: copying must keep those.
+  const names = [...FILE_NAMES.slice(0, 3), "\u2067ملخص\u2069 Q4 (final).mp4"];
+  const show = (s) => JSON.stringify(s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, (c) => `<U+${c.codePointAt(0).toString(16).toUpperCase()}>`);
+  for (const name of names) {
+    const results = await page.evaluate((name) => {
       const holder = document.createElement("p");
       holder.textContent = window.t("Resuming: {title}", { title: name });
       holder.style.cssText = "position:fixed;top:0;inset-inline-start:0;margin:0";
       document.body.appendChild(holder);
-      const range = document.createRange();
-      range.selectNodeContents(holder);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      const sentence = selection.toString();
-      const event = new ClipboardEvent("copy", { clipboardData: new DataTransfer(), bubbles: true, cancelable: true });
-      holder.dispatchEvent(event);
-      const copied = event.defaultPrevented ? event.clipboardData.getData("text/plain") : sentence;
-      selection.removeAllRanges();
+      const text = holder.firstChild;
+      const sentence = text.data;
+      const expected = sentence.replace(`\u2068${name}\u2069`, name);
+      const at = sentence.indexOf(name);
+      const atExpected = expected.indexOf(name);
+      // The whole sentence, then a selection ending inside the name, then one starting inside it.
+      const cuts = [
+        [0, sentence.length, expected],
+        [0, at + 3, expected.slice(0, atExpected + 3)],
+        [at + 3, sentence.length, expected.slice(atExpected + 3)],
+      ];
+      const out = cuts.map(([from, to, want]) => {
+        const range = document.createRange();
+        range.setStart(text, from);
+        range.setEnd(text, to);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const selected = selection.toString();
+        const event = new ClipboardEvent("copy", { clipboardData: new DataTransfer(), bubbles: true, cancelable: true });
+        holder.dispatchEvent(event);
+        const copied = event.defaultPrevented ? event.clipboardData.getData("text/plain") : selected;
+        selection.removeAllRanges();
+        return { selected, copied, want };
+      });
       holder.remove();
-      return { copied, sentence };
+      return out;
     }, name);
-    const marks = [...copied].filter((c) => /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/.test(c)).map((c) => `U+${c.codePointAt(0).toString(16).toUpperCase()}`);
-    if (!copied.includes(name) || marks.length) {
-      problems.push(`copying the sentence ${JSON.stringify(sentence)} gives ${JSON.stringify(copied)}${marks.length ? ` (hidden marks ${marks.join(" ")})` : ""}`);
+    for (const { selected, copied, want } of results) {
+      if (copied !== want) problems.push(`copying ${show(selected)} gives ${show(copied)} instead of ${show(want)}`);
     }
   }
   return problems;

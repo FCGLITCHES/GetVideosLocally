@@ -64,20 +64,55 @@
     // not pull the words around it out of order. FSI…PDI are invisible marks.
     const ISOLATED = new Set(['title', 'name', 'path', 'folder', 'file', 'filename']);
     const RTL_LETTER = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+    // Every value wrapped so far (the most recent ones), so copying can take off
+    // exactly those wrappers and leave any marks that are part of a name itself.
+    const wrapped = new Set();
+    function remember(value) {
+        wrapped.delete(value);
+        wrapped.add(value);
+        if (wrapped.size > 2000) wrapped.delete(wrapped.values().next().value);
+    }
     function fill(text, vars) {
         if (!vars) return text;
         return text.replace(/\{(\w+)\}/g, (match, name) => {
             if (!(name in vars)) return match;
             const value = String(vars[name]);
             const isolate = ISOLATED.has(name) && value && (language.dir === 'rtl' || RTL_LETTER.test(value));
-            return isolate ? `\u2068${value}\u2069` : value;
+            if (!isolate) return value;
+            remember(value);
+            return `\u2068${value}\u2069`;
         });
     }
 
     // The marks only steer how a sentence is drawn: copying it (keyboard, menu or
     // right-click) gives the name back exactly as it is, without them.
-    const ISOLATE_MARK = /[\u2066-\u2069]/;
-    const ISOLATE_MARKS = /[\u2066-\u2069]/g;
+    const ISOLATE_MARK = /[\u2068\u2069]/;
+    function unwrap(text) {
+        let out = text;
+        for (const value of wrapped) {
+            const pair = `\u2068${value}\u2069`;
+            if (out.includes(pair)) out = out.split(pair).join(value);
+        }
+        // A selection that starts or ends inside a name has only half of its pair:
+        // an opening mark followed by the start of a name right up to the end, or the
+        // end of a name from the very start followed by a closing mark.
+        const values = [...wrapped];
+        for (let open = out.lastIndexOf('\u2068'); open >= 0; open = out.lastIndexOf('\u2068', open - 1)) {
+            const rest = out.slice(open + 1);
+            if (values.some((value) => value.startsWith(rest))) {
+                out = out.slice(0, open) + rest;
+                break;
+            }
+        }
+        for (let close = out.indexOf('\u2069'); close >= 0; close = out.indexOf('\u2069', close + 1)) {
+            const head = out.slice(0, close);
+            if (values.some((value) => value.endsWith(head))) {
+                out = head + out.slice(close + 1);
+                break;
+            }
+        }
+        return out;
+    }
     function copiedText() {
         const field = document.activeElement;
         if (field && /^(INPUT|TEXTAREA)$/.test(field.tagName) && typeof field.selectionStart === 'number') {
@@ -88,7 +123,9 @@
     document.addEventListener('copy', (event) => {
         const text = copiedText();
         if (!event.clipboardData || !ISOLATE_MARK.test(text)) return;
-        event.clipboardData.setData('text/plain', text.replace(ISOLATE_MARKS, ''));
+        const plain = unwrap(text);
+        if (plain === text) return;
+        event.clipboardData.setData('text/plain', plain);
         event.preventDefault();
     });
 
