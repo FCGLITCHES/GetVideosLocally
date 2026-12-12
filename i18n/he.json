@@ -1065,5 +1065,62 @@
   "This link cannot be opened for verification.": "לא ניתן לפתוח קישור זה לאימות.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "מעדיפים לשאול בפומבי? פרסמו ב-<a>r/GetVideosLocally</a>, שם המפתח עונה.",
   "Reddit": "Reddit",
-  "Continue": "המשך"
+  "Continue": "המשך",
+  "{count} cookies saved": {
+    "one": "נשמר {count} קובץ Cookie",
+    "two": "נשמרו {count} קובצי Cookie",
+    "other": "נשמרו {count} קובצי Cookie"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "ההתחברות ל-{site} תסתיים כשהדפדפן ההוא ייסגר. ייבא שוב אם הורדות מבקשות ממך להתחבר",
+  "{site} sign-in expired on {date}. Import fresh cookies": "ההתחברות ל-{site} פגה בתאריך {date}. ייבא קובצי Cookie חדשים",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "ההתחברות ל-{site} תפוג בעוד {count} יום. ייבא קובצי Cookie חדשים כדי שהורדות עם התחברות ימשיכו לעבוד",
+    "two": "ההתחברות ל-{site} תפוג בעוד {count} ימים. ייבא קובצי Cookie חדשים כדי שהורדות עם התחברות ימשיכו לעבוד",
+    "other": "ההתחברות ל-{site} תפוג בעוד {count} ימים. ייבא קובצי Cookie חדשים כדי שהורדות עם התחברות ימשיכו לעבוד"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "ההתחברות ל-{site} תפוג בעוד {count} שעה. ייבא קובצי Cookie חדשים כדי שהורדות עם התחברות ימשיכו לעבוד",
+    "two": "ההתחברות ל-{site} תפוג בעוד {count} שעות. ייבא קובצי Cookie חדשים כדי שהורדות עם התחברות ימשיכו לעבוד",
+    "other": "ההתחברות ל-{site} תפוג בעוד {count} שעות. ייבא קובצי Cookie חדשים כדי שהורדות עם התחברות ימשיכו לעבוד"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "ההתחברות ל-{site} תפוג תוך שעה. ייבא קובצי Cookie חדשים כדי שהורדות עם התחברות ימשיכו לעבוד",
+  "{site} sign-in saved. It lasts until {date}": "ההתחברות ל-{site} נשמרה. היא בתוקף עד {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>הוסף כאן את הקובץ שייצאת</strong>. חזור על כך לכל אתר: YouTube, Reddit וכל השאר נשמרים.",
+  "🍪 Using your saved {site} sign-in": "🍪 נעשה שימוש בהתחברות השמורה שלך ל-{site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "הוסף קובץ אחד לכל אתר שאתה מתחבר אליו. כל קובץ חדש מתווסף לאתרים השמורים ומחליף רק את האתר שהוא מכיל.",
+  "Choose a site to remove": "בחר אתר להסרה",
+  "Click to add cookies.txt files": "לחץ כדי להוסיף קובצי cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "קובצי ה-Cookie של {site} נשמרו, אבל לא נמצאה בהם התחברות. ייצא שוב כשאתה מחובר",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "הורדות מהאתרים האלה משתמשות בהתחברות השמורה שלך. כל שאר האתרים מורידים בלי התחברות.",
+  "Expired on {date}. Import fresh cookies": "פג בתאריך {date}. ייבא קובצי Cookie חדשים",
+  "Expired. Import fresh cookies": "פג תוקף. ייבא קובצי Cookie חדשים",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "ייצא את קובצי ה-Cookie של {site} וייבא אותם לכאן. שאר האתרים שלך נשארים שמורים.",
+  "Manage": "ניהול",
+  "No sign-in found. Export again while signed in": "לא נמצאה התחברות. ייצא שוב כשאתה מחובר",
+  "No sites saved yet. Add a cookies.txt file below.": "עדיין אין אתרים שמורים. הוסף קובץ cookies.txt למטה.",
+  "Open {site} in your browser and make sure you are signed in.": "פתח את {site} בדפדפן וודא שאתה מחובר.",
+  "or drag and drop them here. You can add several at once.": "או גרור ושחרר אותם לכאן. אפשר להוסיף כמה בבת אחת.",
+  "Remove {site}": "הסר את {site}",
+  "Remove all": "הסר הכול",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "להסיר את קובצי ה-Cookie השמורים של {site}? שאר האתרים שלך נשארים שמורים.",
+  "Remove the saved cookies for every site?": "להסיר את קובצי ה-Cookie השמורים של כל האתרים?",
+  "Removed {site}.": "{site} הוסר.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "נשמר: {sites}. נסה להוריד שוב כדי לבדוק אם האתר מקבל את ההפעלה הזו.",
+  "Saved sites": "אתרים שמורים",
+  "Sign-ins saved for {sites}": "התחברויות שמורות עבור {sites}",
+  "Signed in until that browser closes": "מחובר עד שהדפדפן ההוא ייסגר",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "מחובר. פג בתאריך {date}, לכן ייבא בקרוב קובצי Cookie חדשים",
+  "Signed in. Lasts until {date}": "מחובר. בתוקף עד {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "ההתחברות שלך ל-{site} תפוג בעוד {count} יום.",
+    "two": "ההתחברות שלך ל-{site} תפוג בעוד {count} ימים.",
+    "other": "ההתחברות שלך ל-{site} תפוג בעוד {count} ימים."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "ההתחברות שלך ל-{site} תפוג בעוד {count} שעה.",
+    "two": "ההתחברות שלך ל-{site} תפוג בעוד {count} שעות.",
+    "other": "ההתחברות שלך ל-{site} תפוג בעוד {count} שעות."
+  },
+  "Your {site} sign-in expires within the hour.": "ההתחברות שלך ל-{site} תפוג תוך שעה.",
+  "Your {site} sign-in has expired.": "ההתחברות שלך ל-{site} פגה."
 }

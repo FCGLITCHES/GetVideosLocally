@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Ez a hivatkozás nem nyitható meg ellenőrzésre.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Inkább nyilvánosan kérdezne? Írjon a <a>r/GetVideosLocally</a> közösségbe, ott a fejlesztő válaszol.",
   "Reddit": "Reddit",
-  "Continue": "Tovább"
+  "Continue": "Tovább",
+  "{count} cookies saved": {
+    "one": "{count} süti mentve",
+    "other": "{count} süti mentve"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "A(z) {site} bejelentkezés a böngésző bezárásakor megszűnik. Importáljon újra, ha a letöltések bejelentkezést kérnek",
+  "{site} sign-in expired on {date}. Import fresh cookies": "A(z) {site} bejelentkezés lejárt ekkor: {date}. Importáljon friss sütiket",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "A(z) {site} bejelentkezés {count} nap múlva lejár. Importáljon friss sütiket, hogy a bejelentkezést igénylő letöltések továbbra is működjenek",
+    "other": "A(z) {site} bejelentkezés {count} nap múlva lejár. Importáljon friss sütiket, hogy a bejelentkezést igénylő letöltések továbbra is működjenek"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "A(z) {site} bejelentkezés {count} óra múlva lejár. Importáljon friss sütiket, hogy a bejelentkezést igénylő letöltések továbbra is működjenek",
+    "other": "A(z) {site} bejelentkezés {count} óra múlva lejár. Importáljon friss sütiket, hogy a bejelentkezést igénylő letöltések továbbra is működjenek"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "A(z) {site} bejelentkezés egy órán belül lejár. Importáljon friss sütiket, hogy a bejelentkezést igénylő letöltések továbbra is működjenek",
+  "{site} sign-in saved. It lasts until {date}": "A(z) {site} bejelentkezés mentve. Eddig érvényes: {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Adja hozzá itt az exportált fájlt</strong>. Ismételje meg minden webhelyhez: a YouTube, a Reddit és a többi mind megmarad.",
+  "🍪 Using your saved {site} sign-in": "🍪 A mentett {site} bejelentkezés használatban",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Adjon hozzá egy fájlt minden webhelyhez, ahová bejelentkezik. Minden új fájl a mentett webhelyekhez kerül, és csak az általa tartalmazott webhelyet cseréli le.",
+  "Choose a site to remove": "Válassza ki az eltávolítandó webhelyet",
+  "Click to add cookies.txt files": "Kattintson cookies.txt fájlok hozzáadásához",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "A(z) {site} sütijei mentve, de nincs bennük bejelentkezés. Exportálja újra bejelentkezve",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Az ezekről a webhelyekről történő letöltések a mentett bejelentkezést használják. Minden más webhely bejelentkezés nélkül tölt le.",
+  "Expired on {date}. Import fresh cookies": "Lejárt ekkor: {date}. Importáljon friss sütiket",
+  "Expired. Import fresh cookies": "Lejárt. Importáljon friss sütiket",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Exportálja a(z) {site} sütijeit, és importálja őket ide. A többi webhely mentve marad.",
+  "Manage": "Kezelés",
+  "No sign-in found. Export again while signed in": "Nem található bejelentkezés. Exportálja újra bejelentkezve",
+  "No sites saved yet. Add a cookies.txt file below.": "Még nincs mentett webhely. Adjon hozzá alább egy cookies.txt fájlt.",
+  "Open {site} in your browser and make sure you are signed in.": "Nyissa meg a(z) {site} webhelyet a böngészőben, és ellenőrizze, hogy be van-e jelentkezve.",
+  "or drag and drop them here. You can add several at once.": "vagy húzza ide őket. Egyszerre többet is hozzáadhat.",
+  "Remove {site}": "{site} eltávolítása",
+  "Remove all": "Összes eltávolítása",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Eltávolítja a(z) {site} mentett sütijeit? A többi webhely mentve marad.",
+  "Remove the saved cookies for every site?": "Eltávolítja az összes webhely mentett sütijeit?",
+  "Removed {site}.": "{site} eltávolítva.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Mentve: {sites}. Próbálja újra a letöltést, hogy kiderüljön, elfogadja-e a webhely ezt a munkamenetet.",
+  "Saved sites": "Mentett webhelyek",
+  "Sign-ins saved for {sites}": "Mentett bejelentkezések: {sites}",
+  "Signed in until that browser closes": "Bejelentkezve a böngésző bezárásáig",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Bejelentkezve. Lejár ekkor: {date}, ezért hamarosan importáljon friss sütiket",
+  "Signed in. Lasts until {date}": "Bejelentkezve. Eddig érvényes: {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "A(z) {site} bejelentkezése {count} nap múlva lejár.",
+    "other": "A(z) {site} bejelentkezése {count} nap múlva lejár."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "A(z) {site} bejelentkezése {count} óra múlva lejár.",
+    "other": "A(z) {site} bejelentkezése {count} óra múlva lejár."
+  },
+  "Your {site} sign-in expires within the hour.": "A(z) {site} bejelentkezése egy órán belül lejár.",
+  "Your {site} sign-in has expired.": "A(z) {site} bejelentkezése lejárt."
 }

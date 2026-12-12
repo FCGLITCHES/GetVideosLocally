@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "این پیوند را نمی‌توان برای تأیید باز کرد.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "ترجیح می‌دهید عمومی بپرسید؟ در <a>r/GetVideosLocally</a> پست بگذارید؛ توسعه‌دهنده آنجا پاسخ می‌دهد.",
   "Reddit": "Reddit",
-  "Continue": "ادامه"
+  "Continue": "ادامه",
+  "{count} cookies saved": {
+    "one": "{count} کوکی ذخیره شد",
+    "other": "{count} کوکی ذخیره شد"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "ورود به {site} با بسته شدن آن مرورگر تمام می‌شود. اگر دانلودها خواستند وارد حساب شوید، دوباره وارد کنید",
+  "{site} sign-in expired on {date}. Import fresh cookies": "ورود به {site} در {date} منقضی شد. کوکی‌های تازه وارد کنید",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "ورود به {site} تا {count} روز دیگر منقضی می‌شود. کوکی‌های تازه وارد کنید تا دانلودهایی که ورود لازم دارند همچنان کار کنند",
+    "other": "ورود به {site} تا {count} روز دیگر منقضی می‌شود. کوکی‌های تازه وارد کنید تا دانلودهایی که ورود لازم دارند همچنان کار کنند"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "ورود به {site} تا {count} ساعت دیگر منقضی می‌شود. کوکی‌های تازه وارد کنید تا دانلودهایی که ورود لازم دارند همچنان کار کنند",
+    "other": "ورود به {site} تا {count} ساعت دیگر منقضی می‌شود. کوکی‌های تازه وارد کنید تا دانلودهایی که ورود لازم دارند همچنان کار کنند"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "ورود به {site} تا کمتر از یک ساعت دیگر منقضی می‌شود. کوکی‌های تازه وارد کنید تا دانلودهایی که ورود لازم دارند همچنان کار کنند",
+  "{site} sign-in saved. It lasts until {date}": "ورود به {site} ذخیره شد. تا {date} معتبر است",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>فایل صادرشده را</strong> اینجا اضافه کنید. برای هر سایت تکرار کنید: YouTube، Reddit و بقیه همه نگه داشته می‌شوند.",
+  "🍪 Using your saved {site} sign-in": "🍪 ورود ذخیره‌شدهٔ شما به {site} استفاده می‌شود",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "برای هر سایتی که واردش می‌شوید یک فایل اضافه کنید. هر فایل تازه به سایت‌های ذخیره‌شده اضافه می‌شود و فقط جای سایتی را می‌گیرد که در خودش دارد.",
+  "Choose a site to remove": "سایتی را برای حذف انتخاب کنید",
+  "Click to add cookies.txt files": "برای افزودن فایل‌های cookies.txt کلیک کنید",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "کوکی‌های {site} ذخیره شدند، اما ورودی در آن‌ها پیدا نشد. وقتی وارد حساب هستید دوباره صادر کنید",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "دانلود از این سایت‌ها با ورود ذخیره‌شدهٔ شما انجام می‌شود. بقیهٔ سایت‌ها بدون ورود دانلود می‌شوند.",
+  "Expired on {date}. Import fresh cookies": "در {date} منقضی شد. کوکی‌های تازه وارد کنید",
+  "Expired. Import fresh cookies": "منقضی شده. کوکی‌های تازه وارد کنید",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "کوکی‌های {site} را صادر کنید و اینجا وارد کنید. سایت‌های دیگرتان ذخیره‌شده می‌مانند.",
+  "Manage": "مدیریت",
+  "No sign-in found. Export again while signed in": "ورودی پیدا نشد. وقتی وارد حساب هستید دوباره صادر کنید",
+  "No sites saved yet. Add a cookies.txt file below.": "هنوز سایتی ذخیره نشده است. یک فایل cookies.txt در پایین اضافه کنید.",
+  "Open {site} in your browser and make sure you are signed in.": "{site} را در مرورگرتان باز کنید و مطمئن شوید که وارد حساب شده‌اید.",
+  "or drag and drop them here. You can add several at once.": "یا آن‌ها را اینجا بکشید و رها کنید. می‌توانید چند فایل را با هم اضافه کنید.",
+  "Remove {site}": "حذف {site}",
+  "Remove all": "حذف همه",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "کوکی‌های ذخیره‌شدهٔ {site} حذف شوند؟ سایت‌های دیگرتان ذخیره‌شده می‌مانند.",
+  "Remove the saved cookies for every site?": "کوکی‌های ذخیره‌شدهٔ همهٔ سایت‌ها حذف شوند؟",
+  "Removed {site}.": "{site} حذف شد.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} ذخیره شد. دانلود را دوباره امتحان کنید تا ببینید سایت این نشست را می‌پذیرد یا نه.",
+  "Saved sites": "سایت‌های ذخیره‌شده",
+  "Sign-ins saved for {sites}": "ورود برای {sites} ذخیره شد",
+  "Signed in until that browser closes": "وارد شده تا زمانی که آن مرورگر بسته شود",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "وارد شده. در {date} منقضی می‌شود، پس به‌زودی کوکی‌های تازه وارد کنید",
+  "Signed in. Lasts until {date}": "وارد شده. تا {date} معتبر است",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "ورود شما به {site} تا {count} روز دیگر منقضی می‌شود.",
+    "other": "ورود شما به {site} تا {count} روز دیگر منقضی می‌شود."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "ورود شما به {site} تا {count} ساعت دیگر منقضی می‌شود.",
+    "other": "ورود شما به {site} تا {count} ساعت دیگر منقضی می‌شود."
+  },
+  "Your {site} sign-in expires within the hour.": "ورود شما به {site} تا کمتر از یک ساعت دیگر منقضی می‌شود.",
+  "Your {site} sign-in has expired.": "ورود شما به {site} منقضی شده است."
 }

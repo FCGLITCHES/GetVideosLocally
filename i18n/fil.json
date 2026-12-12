@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Hindi mabubuksan ang link na ito para sa verification.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Mas gusto mong magtanong sa publiko? Mag-post sa <a>r/GetVideosLocally</a>, kung saan sumasagot ang developer.",
   "Reddit": "Reddit",
-  "Continue": "Magpatuloy"
+  "Continue": "Magpatuloy",
+  "{count} cookies saved": {
+    "one": "Nai-save ang {count} cookie",
+    "other": "Nai-save ang {count} na cookie"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Matatapos ang pag-sign in sa {site} kapag isinara ang browser na iyon. Mag-import ulit kung hihilingin ng mga download na mag-sign in ka",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Nag-expire ang pag-sign in sa {site} noong {date}. Mag-import ng bagong mga cookie",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Mag-e-expire ang pag-sign in sa {site} sa loob ng {count} araw. Mag-import ng bagong mga cookie para patuloy na gumana ang mga download na kailangang naka-sign in",
+    "other": "Mag-e-expire ang pag-sign in sa {site} sa loob ng {count} na araw. Mag-import ng bagong mga cookie para patuloy na gumana ang mga download na kailangang naka-sign in"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Mag-e-expire ang pag-sign in sa {site} sa loob ng {count} oras. Mag-import ng bagong mga cookie para patuloy na gumana ang mga download na kailangang naka-sign in",
+    "other": "Mag-e-expire ang pag-sign in sa {site} sa loob ng {count} na oras. Mag-import ng bagong mga cookie para patuloy na gumana ang mga download na kailangang naka-sign in"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Mag-e-expire ang pag-sign in sa {site} sa loob ng isang oras. Mag-import ng bagong mga cookie para patuloy na gumana ang mga download na kailangang naka-sign in",
+  "{site} sign-in saved. It lasts until {date}": "Nai-save ang pag-sign in sa {site}. Tatagal ito hanggang {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Idagdag dito ang na-export na file</strong>. Ulitin para sa bawat site: mananatiling naka-save ang YouTube, Reddit at ang iba pa.",
+  "🍪 Using your saved {site} sign-in": "🍪 Ginagamit ang naka-save mong pag-sign in sa {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Magdagdag ng isang file para sa bawat site na sina-sign in-an mo. Idinadagdag ang bawat bagong file sa mga naka-save mong site at pinapalitan lang nito ang site na laman nito.",
+  "Choose a site to remove": "Pumili ng site na aalisin",
+  "Click to add cookies.txt files": "I-click para magdagdag ng mga cookies.txt file",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Nai-save ang mga cookie para sa {site}, pero walang nakitang pag-sign in sa mga ito. Mag-export ulit habang naka-sign in",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Ginagamit ng mga download mula sa mga site na ito ang naka-save mong pag-sign in. Nagda-download ang lahat ng iba pang site nang walang pag-sign in.",
+  "Expired on {date}. Import fresh cookies": "Nag-expire noong {date}. Mag-import ng bagong mga cookie",
+  "Expired. Import fresh cookies": "Expired na. Mag-import ng bagong mga cookie",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "I-export ang mga cookie para sa {site} at i-import dito. Mananatiling naka-save ang iba mong site.",
+  "Manage": "Pamahalaan",
+  "No sign-in found. Export again while signed in": "Walang nakitang pag-sign in. Mag-export ulit habang naka-sign in",
+  "No sites saved yet. Add a cookies.txt file below.": "Wala pang naka-save na site. Magdagdag ng cookies.txt file sa ibaba.",
+  "Open {site} in your browser and make sure you are signed in.": "Buksan ang {site} sa browser mo at tiyaking naka-sign in ka.",
+  "or drag and drop them here. You can add several at once.": "o i-drag at i-drop dito. Puwede kang magdagdag ng ilan nang sabay-sabay.",
+  "Remove {site}": "Alisin ang {site}",
+  "Remove all": "Alisin lahat",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Alisin ang mga naka-save na cookie para sa {site}? Mananatiling naka-save ang iba mong site.",
+  "Remove the saved cookies for every site?": "Alisin ang mga naka-save na cookie para sa lahat ng site?",
+  "Removed {site}.": "Inalis ang {site}.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Nai-save ang {sites}. Subukan ulit ang download para makita kung tinatanggap ng site ang session na ito.",
+  "Saved sites": "Mga naka-save na site",
+  "Sign-ins saved for {sites}": "Naka-save ang pag-sign in para sa {sites}",
+  "Signed in until that browser closes": "Naka-sign in hanggang isara ang browser na iyon",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Naka-sign in. Mag-e-expire sa {date}, kaya mag-import ng bagong mga cookie sa lalong madaling panahon",
+  "Signed in. Lasts until {date}": "Naka-sign in. Tatagal hanggang {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Mag-e-expire ang pag-sign in mo sa {site} sa loob ng {count} araw.",
+    "other": "Mag-e-expire ang pag-sign in mo sa {site} sa loob ng {count} na araw."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Mag-e-expire ang pag-sign in mo sa {site} sa loob ng {count} oras.",
+    "other": "Mag-e-expire ang pag-sign in mo sa {site} sa loob ng {count} na oras."
+  },
+  "Your {site} sign-in expires within the hour.": "Mag-e-expire ang pag-sign in mo sa {site} sa loob ng isang oras.",
+  "Your {site} sign-in has expired.": "Nag-expire na ang pag-sign in mo sa {site}."
 }

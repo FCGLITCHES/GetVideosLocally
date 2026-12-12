@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Den här länken kan inte öppnas för verifiering.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Vill du hellre fråga öppet? Skriv i <a>r/GetVideosLocally</a>, där utvecklaren svarar.",
   "Reddit": "Reddit",
-  "Continue": "Fortsätt"
+  "Continue": "Fortsätt",
+  "{count} cookies saved": {
+    "one": "{count} cookie sparad",
+    "other": "{count} cookies sparade"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Inloggningen på {site} upphör när den webbläsaren stängs. Importera igen om nedladdningar ber dig logga in",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Inloggningen på {site} gick ut den {date}. Importera nya cookies",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Inloggningen på {site} går ut om {count} dag. Importera nya cookies så att nedladdningar med inloggning fortsätter att fungera",
+    "other": "Inloggningen på {site} går ut om {count} dagar. Importera nya cookies så att nedladdningar med inloggning fortsätter att fungera"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Inloggningen på {site} går ut om {count} timme. Importera nya cookies så att nedladdningar med inloggning fortsätter att fungera",
+    "other": "Inloggningen på {site} går ut om {count} timmar. Importera nya cookies så att nedladdningar med inloggning fortsätter att fungera"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Inloggningen på {site} går ut inom en timme. Importera nya cookies så att nedladdningar med inloggning fortsätter att fungera",
+  "{site} sign-in saved. It lasts until {date}": "Inloggningen på {site} är sparad. Den gäller till {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Lägg till den exporterade filen</strong> här. Upprepa för varje webbplats: YouTube, Reddit och de andra sparas alla.",
+  "🍪 Using your saved {site} sign-in": "🍪 Använder din sparade inloggning på {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Lägg till en fil för varje webbplats du loggar in på. Varje ny fil läggs till bland dina sparade webbplatser och ersätter bara webbplatsen den innehåller.",
+  "Choose a site to remove": "Välj en webbplats att ta bort",
+  "Click to add cookies.txt files": "Klicka för att lägga till cookies.txt-filer",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookies för {site} sparades, men ingen inloggning hittades i dem. Exportera igen medan du är inloggad",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Nedladdningar från de här webbplatserna använder din sparade inloggning. Alla andra webbplatser laddas ner utan inloggning.",
+  "Expired on {date}. Import fresh cookies": "Gick ut den {date}. Importera nya cookies",
+  "Expired. Import fresh cookies": "Har gått ut. Importera nya cookies",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Exportera cookies för {site} och importera dem här. Dina andra webbplatser förblir sparade.",
+  "Manage": "Hantera",
+  "No sign-in found. Export again while signed in": "Ingen inloggning hittades. Exportera igen medan du är inloggad",
+  "No sites saved yet. Add a cookies.txt file below.": "Inga webbplatser sparade än. Lägg till en cookies.txt-fil nedan.",
+  "Open {site} in your browser and make sure you are signed in.": "Öppna {site} i din webbläsare och se till att du är inloggad.",
+  "or drag and drop them here. You can add several at once.": "eller dra och släpp dem här. Du kan lägga till flera på en gång.",
+  "Remove {site}": "Ta bort {site}",
+  "Remove all": "Ta bort alla",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Ta bort de sparade cookies för {site}? Dina andra webbplatser förblir sparade.",
+  "Remove the saved cookies for every site?": "Ta bort de sparade cookies för alla webbplatser?",
+  "Removed {site}.": "{site} har tagits bort.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} sparades. Försök ladda ner igen för att se om webbplatsen accepterar den här sessionen.",
+  "Saved sites": "Sparade webbplatser",
+  "Sign-ins saved for {sites}": "Inloggningar sparade för {sites}",
+  "Signed in until that browser closes": "Inloggad tills den webbläsaren stängs",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Inloggad. Går ut den {date}, så importera nya cookies snart",
+  "Signed in. Lasts until {date}": "Inloggad. Gäller till {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Din inloggning på {site} går ut om {count} dag.",
+    "other": "Din inloggning på {site} går ut om {count} dagar."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Din inloggning på {site} går ut om {count} timme.",
+    "other": "Din inloggning på {site} går ut om {count} timmar."
+  },
+  "Your {site} sign-in expires within the hour.": "Din inloggning på {site} går ut inom en timme.",
+  "Your {site} sign-in has expired.": "Din inloggning på {site} har gått ut."
 }

@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Тази връзка не може да бъде отворена за проверка.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Предпочитате да попитате публично? Публикувайте в <a>r/GetVideosLocally</a>, където отговаря разработчикът.",
   "Reddit": "Reddit",
-  "Continue": "Продължи"
+  "Continue": "Продължи",
+  "{count} cookies saved": {
+    "one": "Запазена е {count} бисквитка",
+    "other": "Запазени са {count} бисквитки"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Входът в {site} приключва, когато онзи браузър се затвори. Импортирайте отново, ако изтеглянията поискат вход",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Входът в {site} е изтекъл на {date}. Импортирайте нови бисквитки",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Входът в {site} изтича след {count} ден. Импортирайте нови бисквитки, за да продължат да работят изтеглянията с вход",
+    "other": "Входът в {site} изтича след {count} дни. Импортирайте нови бисквитки, за да продължат да работят изтеглянията с вход"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Входът в {site} изтича след {count} час. Импортирайте нови бисквитки, за да продължат да работят изтеглянията с вход",
+    "other": "Входът в {site} изтича след {count} часа. Импортирайте нови бисквитки, за да продължат да работят изтеглянията с вход"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Входът в {site} изтича до един час. Импортирайте нови бисквитки, за да продължат да работят изтеглянията с вход",
+  "{site} sign-in saved. It lasts until {date}": "Входът в {site} е запазен. Важи до {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Добавете експортирания файл</strong> тук. Повторете за всеки сайт: YouTube, Reddit и останалите се запазват всички.",
+  "🍪 Using your saved {site} sign-in": "🍪 Използва се запазеният ви вход в {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Добавете по един файл за всеки сайт, в който влизате. Всеки нов файл се добавя към запазените сайтове и заменя само сайта, който съдържа.",
+  "Choose a site to remove": "Изберете сайт за премахване",
+  "Click to add cookies.txt files": "Щракнете, за да добавите файлове cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Бисквитките за {site} са запазени, но в тях няма вход. Експортирайте отново, докато сте влезли в акаунта си",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Изтеглянията от тези сайтове използват запазения ви вход. Всички други сайтове се изтеглят без вход.",
+  "Expired on {date}. Import fresh cookies": "Изтекъл на {date}. Импортирайте нови бисквитки",
+  "Expired. Import fresh cookies": "Изтекъл. Импортирайте нови бисквитки",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Експортирайте бисквитките за {site} и ги импортирайте тук. Другите ви сайтове остават запазени.",
+  "Manage": "Управление",
+  "No sign-in found. Export again while signed in": "Не е намерен вход. Експортирайте отново, докато сте влезли в акаунта си",
+  "No sites saved yet. Add a cookies.txt file below.": "Все още няма запазени сайтове. Добавете файл cookies.txt по-долу.",
+  "Open {site} in your browser and make sure you are signed in.": "Отворете {site} в браузъра си и се уверете, че сте влезли в акаунта си.",
+  "or drag and drop them here. You can add several at once.": "или ги плъзнете и пуснете тук. Можете да добавите няколко наведнъж.",
+  "Remove {site}": "Премахване на {site}",
+  "Remove all": "Премахване на всички",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Да се премахнат ли запазените бисквитки за {site}? Другите ви сайтове остават запазени.",
+  "Remove the saved cookies for every site?": "Да се премахнат ли запазените бисквитки за всички сайтове?",
+  "Removed {site}.": "{site} е премахнат.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Запазено: {sites}. Опитайте изтеглянето отново, за да проверите дали сайтът приема тази сесия.",
+  "Saved sites": "Запазени сайтове",
+  "Sign-ins saved for {sites}": "Запазен вход за {sites}",
+  "Signed in until that browser closes": "С вход, докато онзи браузър не се затвори",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "С вход. Изтича на {date}, затова скоро импортирайте нови бисквитки",
+  "Signed in. Lasts until {date}": "С вход. Важи до {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Входът ви в {site} изтича след {count} ден.",
+    "other": "Входът ви в {site} изтича след {count} дни."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Входът ви в {site} изтича след {count} час.",
+    "other": "Входът ви в {site} изтича след {count} часа."
+  },
+  "Your {site} sign-in expires within the hour.": "Входът ви в {site} изтича до един час.",
+  "Your {site} sign-in has expired.": "Входът ви в {site} е изтекъл."
 }

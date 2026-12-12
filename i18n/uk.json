@@ -1091,5 +1091,67 @@
   "This link cannot be opened for verification.": "Це посилання не можна відкрити для перевірки.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Хочете запитати публічно? Напишіть у <a>r/GetVideosLocally</a>, там відповідає розробник.",
   "Reddit": "Reddit",
-  "Continue": "Продовжити"
+  "Continue": "Продовжити",
+  "{count} cookies saved": {
+    "one": "Cookies збережено: {count}",
+    "few": "Cookies збережено: {count}",
+    "many": "Cookies збережено: {count}",
+    "other": "Cookies збережено: {count}"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Вхід у {site} завершиться, коли той браузер закриється. Імпортуйте знову, якщо завантаження попросять увійти",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Вхід у {site} сплив {date}. Імпортуйте свіжі cookies",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Вхід у {site} спливе через {count} день. Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали",
+    "few": "Вхід у {site} спливе через {count} дні. Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали",
+    "many": "Вхід у {site} спливе через {count} днів. Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали",
+    "other": "Вхід у {site} спливе через {count} дня. Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Вхід у {site} спливе через {count} годину. Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали",
+    "few": "Вхід у {site} спливе через {count} години. Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали",
+    "many": "Вхід у {site} спливе через {count} годин. Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали",
+    "other": "Вхід у {site} спливе через {count} години. Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Вхід у {site} спливе протягом години. Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали",
+  "{site} sign-in saved. It lasts until {date}": "Вхід у {site} збережено. Він діє до {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Додайте експортований файл</strong> сюди. Повторіть для кожного сайту: YouTube, Reddit та інші зберігаються всі.",
+  "🍪 Using your saved {site} sign-in": "🍪 Використовується збережений вхід у {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Додайте по одному файлу для кожного сайту, на який ви входите. Кожен новий файл додається до збережених сайтів і замінює лише той сайт, який у ньому є.",
+  "Choose a site to remove": "Виберіть сайт, який треба прибрати",
+  "Click to add cookies.txt files": "Натисніть, щоб додати файли cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookies для {site} збережено, але входу в них немає. Експортуйте знову, коли ввійдете в обліковий запис",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Завантаження з цих сайтів використовують збережений вхід. Усі інші сайти завантажуються без входу.",
+  "Expired on {date}. Import fresh cookies": "Сплив {date}. Імпортуйте свіжі cookies",
+  "Expired. Import fresh cookies": "Сплив. Імпортуйте свіжі cookies",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Експортуйте cookies для {site} та імпортуйте їх сюди. Інші сайти залишаться збереженими.",
+  "Manage": "Керувати",
+  "No sign-in found. Export again while signed in": "Вхід не знайдено. Експортуйте знову, коли ввійдете в обліковий запис",
+  "No sites saved yet. Add a cookies.txt file below.": "Ще немає збережених сайтів. Додайте файл cookies.txt нижче.",
+  "Open {site} in your browser and make sure you are signed in.": "Відкрийте {site} у браузері й переконайтеся, що ви ввійшли в обліковий запис.",
+  "or drag and drop them here. You can add several at once.": "або перетягніть їх сюди. Можна додати кілька одразу.",
+  "Remove {site}": "Прибрати {site}",
+  "Remove all": "Прибрати всі",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Прибрати збережені cookies для {site}? Інші сайти залишаться збереженими.",
+  "Remove the saved cookies for every site?": "Прибрати збережені cookies для всіх сайтів?",
+  "Removed {site}.": "{site} прибрано.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Збережено: {sites}. Повторіть завантаження, щоб перевірити, чи приймає сайт цей сеанс.",
+  "Saved sites": "Збережені сайти",
+  "Sign-ins saved for {sites}": "Вхід збережено для: {sites}",
+  "Signed in until that browser closes": "Вхід діє, доки відкритий той браузер",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Ви ввійшли. Спливає {date}, тож незабаром імпортуйте свіжі cookies",
+  "Signed in. Lasts until {date}": "Ви ввійшли. Діє до {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Ваш вхід у {site} спливе через {count} день.",
+    "few": "Ваш вхід у {site} спливе через {count} дні.",
+    "many": "Ваш вхід у {site} спливе через {count} днів.",
+    "other": "Ваш вхід у {site} спливе через {count} дня."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Ваш вхід у {site} спливе через {count} годину.",
+    "few": "Ваш вхід у {site} спливе через {count} години.",
+    "many": "Ваш вхід у {site} спливе через {count} годин.",
+    "other": "Ваш вхід у {site} спливе через {count} години."
+  },
+  "Your {site} sign-in expires within the hour.": "Ваш вхід у {site} спливе протягом години.",
+  "Your {site} sign-in has expired.": "Ваш вхід у {site} сплив."
 }

@@ -1065,5 +1065,62 @@
   "This link cannot be opened for verification.": "Ce lien ne peut pas être ouvert pour la vérification.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Vous préférez demander en public ? Publiez sur <a>r/GetVideosLocally</a>, où le développeur répond.",
   "Reddit": "Reddit",
-  "Continue": "Continuer"
+  "Continue": "Continuer",
+  "{count} cookies saved": {
+    "one": "{count} cookie enregistré",
+    "many": "{count} cookies enregistrés",
+    "other": "{count} cookies enregistrés"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "La connexion à {site} prend fin à la fermeture de ce navigateur. Importez à nouveau si les téléchargements vous demandent de vous connecter",
+  "{site} sign-in expired on {date}. Import fresh cookies": "La connexion à {site} a expiré le {date}. Importez des cookies récents",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "La connexion à {site} expire dans {count} jour. Importez des cookies récents pour que les téléchargements connectés continuent de fonctionner",
+    "many": "La connexion à {site} expire dans {count} jours. Importez des cookies récents pour que les téléchargements connectés continuent de fonctionner",
+    "other": "La connexion à {site} expire dans {count} jours. Importez des cookies récents pour que les téléchargements connectés continuent de fonctionner"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "La connexion à {site} expire dans {count} heure. Importez des cookies récents pour que les téléchargements connectés continuent de fonctionner",
+    "many": "La connexion à {site} expire dans {count} heures. Importez des cookies récents pour que les téléchargements connectés continuent de fonctionner",
+    "other": "La connexion à {site} expire dans {count} heures. Importez des cookies récents pour que les téléchargements connectés continuent de fonctionner"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "La connexion à {site} expire dans moins d’une heure. Importez des cookies récents pour que les téléchargements connectés continuent de fonctionner",
+  "{site} sign-in saved. It lasts until {date}": "Connexion à {site} enregistrée. Elle est valable jusqu’au {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Ajoutez le fichier exporté</strong> ici. Recommencez pour chaque site : YouTube, Reddit et les autres sont tous conservés.",
+  "🍪 Using your saved {site} sign-in": "🍪 Utilisation de votre connexion à {site} enregistrée",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Ajoutez un fichier pour chaque site auquel vous vous connectez. Chaque nouveau fichier s’ajoute à vos sites enregistrés et ne remplace que le site qu’il contient.",
+  "Choose a site to remove": "Choisissez un site à retirer",
+  "Click to add cookies.txt files": "Cliquez pour ajouter des fichiers cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookies enregistrés pour {site}, mais aucune connexion n’y a été trouvée. Exportez-les à nouveau en étant connecté",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Les téléchargements depuis ces sites utilisent votre connexion enregistrée. Tous les autres sites sont téléchargés sans connexion.",
+  "Expired on {date}. Import fresh cookies": "Expiré le {date}. Importez des cookies récents",
+  "Expired. Import fresh cookies": "Expiré. Importez des cookies récents",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Exportez les cookies de {site} et importez-les ici. Vos autres sites restent enregistrés.",
+  "Manage": "Gérer",
+  "No sign-in found. Export again while signed in": "Aucune connexion trouvée. Exportez à nouveau en étant connecté",
+  "No sites saved yet. Add a cookies.txt file below.": "Aucun site enregistré pour l’instant. Ajoutez un fichier cookies.txt ci-dessous.",
+  "Open {site} in your browser and make sure you are signed in.": "Ouvrez {site} dans votre navigateur et vérifiez que vous êtes connecté.",
+  "or drag and drop them here. You can add several at once.": "ou glissez-déposez-les ici. Vous pouvez en ajouter plusieurs à la fois.",
+  "Remove {site}": "Retirer {site}",
+  "Remove all": "Tout retirer",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Retirer les cookies enregistrés pour {site} ? Vos autres sites restent enregistrés.",
+  "Remove the saved cookies for every site?": "Retirer les cookies enregistrés pour tous les sites ?",
+  "Removed {site}.": "{site} retiré.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} enregistré. Relancez votre téléchargement pour vérifier si le site accepte cette session.",
+  "Saved sites": "Sites enregistrés",
+  "Sign-ins saved for {sites}": "Connexions enregistrées pour {sites}",
+  "Signed in until that browser closes": "Connecté jusqu’à la fermeture de ce navigateur",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Connecté. Expire le {date}, importez donc bientôt des cookies récents",
+  "Signed in. Lasts until {date}": "Connecté. Valable jusqu’au {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Votre connexion à {site} expire dans {count} jour.",
+    "many": "Votre connexion à {site} expire dans {count} jours.",
+    "other": "Votre connexion à {site} expire dans {count} jours."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Votre connexion à {site} expire dans {count} heure.",
+    "many": "Votre connexion à {site} expire dans {count} heures.",
+    "other": "Votre connexion à {site} expire dans {count} heures."
+  },
+  "Your {site} sign-in expires within the hour.": "Votre connexion à {site} expire dans moins d’une heure.",
+  "Your {site} sign-in has expired.": "Votre connexion à {site} a expiré."
 }

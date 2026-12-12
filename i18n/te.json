@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "ఈ లింక్‌ను ధృవీకరణ కోసం తెరవడం సాధ్యపడదు.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "బహిరంగంగా అడగాలనుకుంటున్నారా? డెవలపర్ సమాధానమిచ్చే <a>r/GetVideosLocally</a>లో పోస్ట్ చేయండి.",
   "Reddit": "Reddit",
-  "Continue": "కొనసాగించు"
+  "Continue": "కొనసాగించు",
+  "{count} cookies saved": {
+    "one": "{count} కుకీ సేవ్ అయింది",
+    "other": "{count} కుకీలు సేవ్ అయ్యాయి"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "ఆ బ్రౌజర్‌ను మూసివేసినప్పుడు {site} సైన్-ఇన్ ముగుస్తుంది. డౌన్‌లోడ్‌లు సైన్ ఇన్ చేయమని అడిగితే మళ్లీ దిగుమతి చేయండి",
+  "{site} sign-in expired on {date}. Import fresh cookies": "{site} సైన్-ఇన్ గడువు {date}న ముగిసింది. కొత్త కుకీలను దిగుమతి చేయండి",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} సైన్-ఇన్ గడువు {count} రోజులో ముగుస్తుంది. సైన్-ఇన్ అవసరమైన డౌన్‌లోడ్‌లు పని చేస్తూ ఉండేందుకు కొత్త కుకీలను దిగుమతి చేయండి",
+    "other": "{site} సైన్-ఇన్ గడువు {count} రోజుల్లో ముగుస్తుంది. సైన్-ఇన్ అవసరమైన డౌన్‌లోడ్‌లు పని చేస్తూ ఉండేందుకు కొత్త కుకీలను దిగుమతి చేయండి"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} సైన్-ఇన్ గడువు {count} గంటలో ముగుస్తుంది. సైన్-ఇన్ అవసరమైన డౌన్‌లోడ్‌లు పని చేస్తూ ఉండేందుకు కొత్త కుకీలను దిగుమతి చేయండి",
+    "other": "{site} సైన్-ఇన్ గడువు {count} గంటల్లో ముగుస్తుంది. సైన్-ఇన్ అవసరమైన డౌన్‌లోడ్‌లు పని చేస్తూ ఉండేందుకు కొత్త కుకీలను దిగుమతి చేయండి"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "{site} సైన్-ఇన్ గడువు గంటలోపు ముగుస్తుంది. సైన్-ఇన్ అవసరమైన డౌన్‌లోడ్‌లు పని చేస్తూ ఉండేందుకు కొత్త కుకీలను దిగుమతి చేయండి",
+  "{site} sign-in saved. It lasts until {date}": "{site} సైన్-ఇన్ సేవ్ అయింది. ఇది {date} వరకు పని చేస్తుంది",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>ఎగుమతి చేసిన ఫైల్‌ను</strong> ఇక్కడ జోడించండి. ప్రతి సైట్ కోసం ఇలాగే చేయండి: YouTube, Reddit, ఇతరవన్నీ సేవ్ అయి ఉంటాయి.",
+  "🍪 Using your saved {site} sign-in": "🍪 మీరు సేవ్ చేసిన {site} సైన్-ఇన్ ఉపయోగించబడుతోంది",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "మీరు సైన్ ఇన్ చేసే ప్రతి సైట్ కోసం ఒక ఫైల్ జోడించండి. ప్రతి కొత్త ఫైల్ మీ సేవ్ చేసిన సైట్‌లకు జోడించబడుతుంది, అందులో ఉన్న సైట్‌ను మాత్రమే భర్తీ చేస్తుంది.",
+  "Choose a site to remove": "తీసివేయడానికి ఒక సైట్‌ను ఎంచుకోండి",
+  "Click to add cookies.txt files": "cookies.txt ఫైల్‌లను జోడించడానికి క్లిక్ చేయండి",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "{site} కుకీలు సేవ్ అయ్యాయి, కానీ వాటిలో సైన్-ఇన్ ఏదీ కనిపించలేదు. సైన్ ఇన్ చేసి ఉన్నప్పుడు మళ్లీ ఎగుమతి చేయండి",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "ఈ సైట్‌ల నుండి డౌన్‌లోడ్‌లు మీరు సేవ్ చేసిన సైన్-ఇన్‌ను ఉపయోగిస్తాయి. మిగతా అన్ని సైట్‌లు సైన్-ఇన్ లేకుండా డౌన్‌లోడ్ అవుతాయి.",
+  "Expired on {date}. Import fresh cookies": "{date}న గడువు ముగిసింది. కొత్త కుకీలను దిగుమతి చేయండి",
+  "Expired. Import fresh cookies": "గడువు ముగిసింది. కొత్త కుకీలను దిగుమతి చేయండి",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "{site} కుకీలను ఎగుమతి చేసి ఇక్కడ దిగుమతి చేయండి. మీ ఇతర సైట్‌లు సేవ్ అయి ఉంటాయి.",
+  "Manage": "నిర్వహించు",
+  "No sign-in found. Export again while signed in": "సైన్-ఇన్ ఏదీ కనిపించలేదు. సైన్ ఇన్ చేసి ఉన్నప్పుడు మళ్లీ ఎగుమతి చేయండి",
+  "No sites saved yet. Add a cookies.txt file below.": "ఇంకా సైట్‌లు ఏవీ సేవ్ కాలేదు. కింద ఒక cookies.txt ఫైల్ జోడించండి.",
+  "Open {site} in your browser and make sure you are signed in.": "మీ బ్రౌజర్‌లో {site}ను తెరిచి, మీరు సైన్ ఇన్ చేసి ఉన్నారని నిర్ధారించుకోండి.",
+  "or drag and drop them here. You can add several at once.": "లేదా వాటిని ఇక్కడకు లాగి వదలండి. ఒకేసారి చాలా జోడించవచ్చు.",
+  "Remove {site}": "{site}ను తీసివేయి",
+  "Remove all": "అన్నీ తీసివేయి",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "{site} కోసం సేవ్ చేసిన కుకీలను తీసివేయాలా? మీ ఇతర సైట్‌లు సేవ్ అయి ఉంటాయి.",
+  "Remove the saved cookies for every site?": "అన్ని సైట్‌ల కోసం సేవ్ చేసిన కుకీలను తీసివేయాలా?",
+  "Removed {site}.": "{site} తీసివేయబడింది.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} సేవ్ అయింది. ఈ సెషన్‌ను సైట్ అంగీకరిస్తుందో లేదో చూడటానికి మీ డౌన్‌లోడ్‌ను మళ్లీ ప్రయత్నించండి.",
+  "Saved sites": "సేవ్ చేసిన సైట్‌లు",
+  "Sign-ins saved for {sites}": "{sites} కోసం సైన్-ఇన్‌లు సేవ్ అయ్యాయి",
+  "Signed in until that browser closes": "ఆ బ్రౌజర్ మూసే వరకు సైన్ ఇన్ అయి ఉంటుంది",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "సైన్ ఇన్ అయి ఉంది. గడువు {date}న ముగుస్తుంది, కాబట్టి త్వరలో కొత్త కుకీలను దిగుమతి చేయండి",
+  "Signed in. Lasts until {date}": "సైన్ ఇన్ అయి ఉంది. {date} వరకు పని చేస్తుంది",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "మీ {site} సైన్-ఇన్ గడువు {count} రోజులో ముగుస్తుంది.",
+    "other": "మీ {site} సైన్-ఇన్ గడువు {count} రోజుల్లో ముగుస్తుంది."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "మీ {site} సైన్-ఇన్ గడువు {count} గంటలో ముగుస్తుంది.",
+    "other": "మీ {site} సైన్-ఇన్ గడువు {count} గంటల్లో ముగుస్తుంది."
+  },
+  "Your {site} sign-in expires within the hour.": "మీ {site} సైన్-ఇన్ గడువు గంటలోపు ముగుస్తుంది.",
+  "Your {site} sign-in has expired.": "మీ {site} సైన్-ఇన్ గడువు ముగిసింది."
 }

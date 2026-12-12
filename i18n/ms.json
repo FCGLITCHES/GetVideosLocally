@@ -1013,5 +1013,52 @@
   "This link cannot be opened for verification.": "Pautan ini tidak boleh dibuka untuk pengesahan.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Lebih suka bertanya secara terbuka? Hantar di <a>r/GetVideosLocally</a>, tempat pembangun menjawab.",
   "Reddit": "Reddit",
-  "Continue": "Teruskan"
+  "Continue": "Teruskan",
+  "{count} cookies saved": {
+    "other": "{count} kuki disimpan"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Log masuk {site} tamat apabila pelayar itu ditutup. Import semula jika muat turun meminta anda log masuk",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Log masuk {site} tamat tempoh pada {date}. Import kuki baharu",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "other": "Log masuk {site} tamat tempoh dalam {count} hari. Import kuki baharu supaya muat turun yang memerlukan log masuk terus berfungsi"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "other": "Log masuk {site} tamat tempoh dalam {count} jam. Import kuki baharu supaya muat turun yang memerlukan log masuk terus berfungsi"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Log masuk {site} tamat tempoh dalam masa sejam. Import kuki baharu supaya muat turun yang memerlukan log masuk terus berfungsi",
+  "{site} sign-in saved. It lasts until {date}": "Log masuk {site} disimpan. Sah sehingga {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Tambah fail yang dieksport</strong> di sini. Ulang untuk setiap tapak: YouTube, Reddit dan yang lain semuanya disimpan.",
+  "🍪 Using your saved {site} sign-in": "🍪 Menggunakan log masuk {site} anda yang disimpan",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Tambah satu fail untuk setiap tapak yang anda log masuk. Setiap fail baharu ditambah pada tapak yang disimpan dan hanya menggantikan tapak yang terkandung di dalamnya.",
+  "Choose a site to remove": "Pilih tapak untuk dialih keluar",
+  "Click to add cookies.txt files": "Klik untuk menambah fail cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Kuki untuk {site} disimpan, tetapi tiada log masuk ditemui di dalamnya. Eksport semula semasa anda log masuk",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Muat turun daripada tapak ini menggunakan log masuk anda yang disimpan. Semua tapak lain dimuat turun tanpa log masuk.",
+  "Expired on {date}. Import fresh cookies": "Tamat tempoh pada {date}. Import kuki baharu",
+  "Expired. Import fresh cookies": "Tamat tempoh. Import kuki baharu",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Eksport kuki untuk {site} dan import di sini. Tapak anda yang lain kekal disimpan.",
+  "Manage": "Urus",
+  "No sign-in found. Export again while signed in": "Tiada log masuk ditemui. Eksport semula semasa anda log masuk",
+  "No sites saved yet. Add a cookies.txt file below.": "Belum ada tapak yang disimpan. Tambah fail cookies.txt di bawah.",
+  "Open {site} in your browser and make sure you are signed in.": "Buka {site} dalam pelayar anda dan pastikan anda sudah log masuk.",
+  "or drag and drop them here. You can add several at once.": "atau seret dan lepaskan di sini. Anda boleh menambah beberapa sekali gus.",
+  "Remove {site}": "Alih keluar {site}",
+  "Remove all": "Alih keluar semua",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Alih keluar kuki yang disimpan untuk {site}? Tapak anda yang lain kekal disimpan.",
+  "Remove the saved cookies for every site?": "Alih keluar kuki yang disimpan untuk semua tapak?",
+  "Removed {site}.": "{site} dialih keluar.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} disimpan. Cuba muat turun semula untuk menyemak sama ada tapak menerima sesi ini.",
+  "Saved sites": "Tapak yang disimpan",
+  "Sign-ins saved for {sites}": "Log masuk disimpan untuk {sites}",
+  "Signed in until that browser closes": "Log masuk sehingga pelayar itu ditutup",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Sudah log masuk. Tamat tempoh pada {date}, jadi import kuki baharu tidak lama lagi",
+  "Signed in. Lasts until {date}": "Sudah log masuk. Sah sehingga {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "other": "Log masuk {site} anda tamat tempoh dalam {count} hari."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "other": "Log masuk {site} anda tamat tempoh dalam {count} jam."
+  },
+  "Your {site} sign-in expires within the hour.": "Log masuk {site} anda tamat tempoh dalam masa sejam.",
+  "Your {site} sign-in has expired.": "Log masuk {site} anda sudah tamat tempoh."
 }

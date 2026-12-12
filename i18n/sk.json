@@ -1091,5 +1091,67 @@
   "This link cannot be opened for verification.": "Tento odkaz sa nedá otvoriť na overenie.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Radšej sa spýtate verejne? Napíšte do <a>r/GetVideosLocally</a>, kde odpovedá vývojár.",
   "Reddit": "Reddit",
-  "Continue": "Pokračovať"
+  "Continue": "Pokračovať",
+  "{count} cookies saved": {
+    "one": "Uložený {count} súbor cookie",
+    "few": "Uložené {count} súbory cookie",
+    "many": "Uložené {count} súboru cookie",
+    "other": "Uložených {count} súborov cookie"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Prihlásenie do {site} skončí zatvorením toho prehliadača. Ak vás sťahovanie požiada o prihlásenie, importujte znova",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Prihlásenie do {site} vypršalo {date}. Importujte aktuálne súbory cookie",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Prihlásenie do {site} vyprší o {count} deň. Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo",
+    "few": "Prihlásenie do {site} vyprší o {count} dni. Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo",
+    "many": "Prihlásenie do {site} vyprší o {count} dňa. Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo",
+    "other": "Prihlásenie do {site} vyprší o {count} dní. Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Prihlásenie do {site} vyprší o {count} hodinu. Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo",
+    "few": "Prihlásenie do {site} vyprší o {count} hodiny. Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo",
+    "many": "Prihlásenie do {site} vyprší o {count} hodiny. Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo",
+    "other": "Prihlásenie do {site} vyprší o {count} hodín. Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Prihlásenie do {site} vyprší do hodiny. Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo",
+  "{site} sign-in saved. It lasts until {date}": "Prihlásenie do {site} je uložené. Platí do {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Pridajte sem exportovaný súbor</strong>. Zopakujte to pre každý web: YouTube, Reddit aj ostatné zostanú uložené.",
+  "🍪 Using your saved {site} sign-in": "🍪 Používa sa vaše uložené prihlásenie do {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Pridajte jeden súbor pre každý web, do ktorého sa prihlasujete. Každý nový súbor sa pridá k uloženým webom a nahradí iba web, ktorý obsahuje.",
+  "Choose a site to remove": "Vyberte web, ktorý chcete odstrániť",
+  "Click to add cookies.txt files": "Kliknutím pridáte súbory cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Súbory cookie pre {site} sú uložené, ale nie je v nich žiadne prihlásenie. Exportujte ich znova, keď budete prihlásení",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Sťahovanie z týchto webov používa vaše uložené prihlásenie. Všetky ostatné weby sa sťahujú bez prihlásenia.",
+  "Expired on {date}. Import fresh cookies": "Vypršalo {date}. Importujte aktuálne súbory cookie",
+  "Expired. Import fresh cookies": "Vypršalo. Importujte aktuálne súbory cookie",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Exportujte súbory cookie pre {site} a importujte ich sem. Vaše ostatné weby zostanú uložené.",
+  "Manage": "Spravovať",
+  "No sign-in found. Export again while signed in": "Prihlásenie sa nenašlo. Exportujte znova, keď budete prihlásení",
+  "No sites saved yet. Add a cookies.txt file below.": "Zatiaľ nie sú uložené žiadne weby. Nižšie pridajte súbor cookies.txt.",
+  "Open {site} in your browser and make sure you are signed in.": "Otvorte {site} v prehliadači a overte, že ste prihlásení.",
+  "or drag and drop them here. You can add several at once.": "alebo ich sem presuňte myšou. Môžete ich pridať viac naraz.",
+  "Remove {site}": "Odstrániť {site}",
+  "Remove all": "Odstrániť všetko",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Odstrániť uložené súbory cookie pre {site}? Vaše ostatné weby zostanú uložené.",
+  "Remove the saved cookies for every site?": "Odstrániť uložené súbory cookie pre všetky weby?",
+  "Removed {site}.": "{site} bol odstránený.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Uložené: {sites}. Skúste sťahovanie znova, aby sa overilo, či web túto reláciu prijme.",
+  "Saved sites": "Uložené weby",
+  "Sign-ins saved for {sites}": "Prihlásenia uložené pre {sites}",
+  "Signed in until that browser closes": "Prihlásené, kým sa ten prehliadač nezatvorí",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Prihlásené. Vyprší {date}, preto čoskoro importujte aktuálne súbory cookie",
+  "Signed in. Lasts until {date}": "Prihlásené. Platí do {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Vaše prihlásenie do {site} vyprší o {count} deň.",
+    "few": "Vaše prihlásenie do {site} vyprší o {count} dni.",
+    "many": "Vaše prihlásenie do {site} vyprší o {count} dňa.",
+    "other": "Vaše prihlásenie do {site} vyprší o {count} dní."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Vaše prihlásenie do {site} vyprší o {count} hodinu.",
+    "few": "Vaše prihlásenie do {site} vyprší o {count} hodiny.",
+    "many": "Vaše prihlásenie do {site} vyprší o {count} hodiny.",
+    "other": "Vaše prihlásenie do {site} vyprší o {count} hodín."
+  },
+  "Your {site} sign-in expires within the hour.": "Vaše prihlásenie do {site} vyprší do hodiny.",
+  "Your {site} sign-in has expired.": "Vaše prihlásenie do {site} vypršalo."
 }

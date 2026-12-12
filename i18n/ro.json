@@ -1065,5 +1065,62 @@
   "This link cannot be opened for verification.": "Acest link nu poate fi deschis pentru verificare.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Preferi să întrebi public? Postează în <a>r/GetVideosLocally</a>, unde răspunde dezvoltatorul.",
   "Reddit": "Reddit",
-  "Continue": "Continuă"
+  "Continue": "Continuă",
+  "{count} cookies saved": {
+    "one": "{count} cookie salvat",
+    "few": "{count} cookie-uri salvate",
+    "other": "{count} de cookie-uri salvate"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Autentificarea pe {site} se încheie când se închide acel browser. Importați din nou dacă descărcările vă cer să vă autentificați",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Autentificarea pe {site} a expirat pe {date}. Importați cookie-uri noi",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Autentificarea pe {site} expiră în {count} zi. Importați cookie-uri noi ca descărcările cu autentificare să funcționeze în continuare",
+    "few": "Autentificarea pe {site} expiră în {count} zile. Importați cookie-uri noi ca descărcările cu autentificare să funcționeze în continuare",
+    "other": "Autentificarea pe {site} expiră în {count} de zile. Importați cookie-uri noi ca descărcările cu autentificare să funcționeze în continuare"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Autentificarea pe {site} expiră în {count} oră. Importați cookie-uri noi ca descărcările cu autentificare să funcționeze în continuare",
+    "few": "Autentificarea pe {site} expiră în {count} ore. Importați cookie-uri noi ca descărcările cu autentificare să funcționeze în continuare",
+    "other": "Autentificarea pe {site} expiră în {count} de ore. Importați cookie-uri noi ca descărcările cu autentificare să funcționeze în continuare"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Autentificarea pe {site} expiră în mai puțin de o oră. Importați cookie-uri noi ca descărcările cu autentificare să funcționeze în continuare",
+  "{site} sign-in saved. It lasts until {date}": "Autentificarea pe {site} a fost salvată. Este valabilă până pe {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Adăugați aici fișierul exportat</strong>. Repetați pentru fiecare site: YouTube, Reddit și celelalte sunt păstrate toate.",
+  "🍪 Using your saved {site} sign-in": "🍪 Se folosește autentificarea salvată pe {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Adăugați câte un fișier pentru fiecare site pe care vă autentificați. Fiecare fișier nou se adaugă la site-urile salvate și înlocuiește doar site-ul pe care îl conține.",
+  "Choose a site to remove": "Alegeți un site de eliminat",
+  "Click to add cookies.txt files": "Faceți clic pentru a adăuga fișiere cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookie-urile pentru {site} au fost salvate, dar nu conțin nicio autentificare. Exportați din nou în timp ce sunteți autentificat",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Descărcările de pe aceste site-uri folosesc autentificarea salvată. Toate celelalte site-uri se descarcă fără autentificare.",
+  "Expired on {date}. Import fresh cookies": "A expirat pe {date}. Importați cookie-uri noi",
+  "Expired. Import fresh cookies": "Expirat. Importați cookie-uri noi",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Exportați cookie-urile pentru {site} și importați-le aici. Celelalte site-uri rămân salvate.",
+  "Manage": "Gestionează",
+  "No sign-in found. Export again while signed in": "Nu s-a găsit nicio autentificare. Exportați din nou în timp ce sunteți autentificat",
+  "No sites saved yet. Add a cookies.txt file below.": "Niciun site salvat încă. Adăugați mai jos un fișier cookies.txt.",
+  "Open {site} in your browser and make sure you are signed in.": "Deschideți {site} în browser și asigurați-vă că sunteți autentificat.",
+  "or drag and drop them here. You can add several at once.": "sau trageți-le și plasați-le aici. Puteți adăuga mai multe deodată.",
+  "Remove {site}": "Elimină {site}",
+  "Remove all": "Elimină tot",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Eliminați cookie-urile salvate pentru {site}? Celelalte site-uri rămân salvate.",
+  "Remove the saved cookies for every site?": "Eliminați cookie-urile salvate pentru toate site-urile?",
+  "Removed {site}.": "{site} a fost eliminat.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "S-a salvat {sites}. Încercați din nou descărcarea pentru a vedea dacă site-ul acceptă această sesiune.",
+  "Saved sites": "Site-uri salvate",
+  "Sign-ins saved for {sites}": "Autentificări salvate pentru {sites}",
+  "Signed in until that browser closes": "Autentificat până la închiderea acelui browser",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Autentificat. Expiră pe {date}, așa că importați curând cookie-uri noi",
+  "Signed in. Lasts until {date}": "Autentificat. Valabil până pe {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Autentificarea dvs. pe {site} expiră în {count} zi.",
+    "few": "Autentificarea dvs. pe {site} expiră în {count} zile.",
+    "other": "Autentificarea dvs. pe {site} expiră în {count} de zile."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Autentificarea dvs. pe {site} expiră în {count} oră.",
+    "few": "Autentificarea dvs. pe {site} expiră în {count} ore.",
+    "other": "Autentificarea dvs. pe {site} expiră în {count} de ore."
+  },
+  "Your {site} sign-in expires within the hour.": "Autentificarea dvs. pe {site} expiră în mai puțin de o oră.",
+  "Your {site} sign-in has expired.": "Autentificarea dvs. pe {site} a expirat."
 }

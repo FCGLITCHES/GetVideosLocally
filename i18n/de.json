@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Dieser Link kann nicht zur Verifizierung geöffnet werden.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Lieber öffentlich fragen? Schreiben Sie in <a>r/GetVideosLocally</a>, dort antwortet der Entwickler.",
   "Reddit": "Reddit",
-  "Continue": "Weiter"
+  "Continue": "Weiter",
+  "{count} cookies saved": {
+    "one": "{count} Cookie gespeichert",
+    "other": "{count} Cookies gespeichert"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Die {site}-Anmeldung endet, wenn dieser Browser geschlossen wird. Importieren Sie erneut, wenn Downloads eine Anmeldung verlangen",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Die {site}-Anmeldung ist am {date} abgelaufen. Importieren Sie frische Cookies",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Die {site}-Anmeldung läuft in {count} Tag ab. Importieren Sie frische Cookies, damit Downloads mit Anmeldung weiter funktionieren",
+    "other": "Die {site}-Anmeldung läuft in {count} Tagen ab. Importieren Sie frische Cookies, damit Downloads mit Anmeldung weiter funktionieren"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Die {site}-Anmeldung läuft in {count} Stunde ab. Importieren Sie frische Cookies, damit Downloads mit Anmeldung weiter funktionieren",
+    "other": "Die {site}-Anmeldung läuft in {count} Stunden ab. Importieren Sie frische Cookies, damit Downloads mit Anmeldung weiter funktionieren"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Die {site}-Anmeldung läuft innerhalb der nächsten Stunde ab. Importieren Sie frische Cookies, damit Downloads mit Anmeldung weiter funktionieren",
+  "{site} sign-in saved. It lasts until {date}": "{site}-Anmeldung gespeichert. Sie gilt bis {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Fügen Sie die exportierte Datei</strong> hier hinzu. Wiederholen Sie das für jede Website: YouTube, Reddit und alle anderen bleiben gespeichert.",
+  "🍪 Using your saved {site} sign-in": "🍪 Ihre gespeicherte {site}-Anmeldung wird verwendet",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Fügen Sie für jede Website, bei der Sie sich anmelden, eine Datei hinzu. Jede neue Datei kommt zu Ihren gespeicherten Websites hinzu und ersetzt nur die Website, die sie enthält.",
+  "Choose a site to remove": "Website zum Entfernen auswählen",
+  "Click to add cookies.txt files": "Klicken, um cookies.txt-Dateien hinzuzufügen",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookies für {site} gespeichert, aber darin wurde keine Anmeldung gefunden. Exportieren Sie erneut, während Sie angemeldet sind",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Downloads von diesen Websites verwenden Ihre gespeicherte Anmeldung. Alle anderen Websites werden ohne Anmeldung heruntergeladen.",
+  "Expired on {date}. Import fresh cookies": "Am {date} abgelaufen. Importieren Sie frische Cookies",
+  "Expired. Import fresh cookies": "Abgelaufen. Importieren Sie frische Cookies",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Exportieren Sie die Cookies für {site} und importieren Sie sie hier. Ihre anderen Websites bleiben gespeichert.",
+  "Manage": "Verwalten",
+  "No sign-in found. Export again while signed in": "Keine Anmeldung gefunden. Exportieren Sie erneut, während Sie angemeldet sind",
+  "No sites saved yet. Add a cookies.txt file below.": "Noch keine Websites gespeichert. Fügen Sie unten eine cookies.txt-Datei hinzu.",
+  "Open {site} in your browser and make sure you are signed in.": "Öffnen Sie {site} in Ihrem Browser und vergewissern Sie sich, dass Sie angemeldet sind.",
+  "or drag and drop them here. You can add several at once.": "oder ziehen Sie sie hierher. Sie können mehrere auf einmal hinzufügen.",
+  "Remove {site}": "{site} entfernen",
+  "Remove all": "Alle entfernen",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Gespeicherte Cookies für {site} entfernen? Ihre anderen Websites bleiben gespeichert.",
+  "Remove the saved cookies for every site?": "Gespeicherte Cookies für alle Websites entfernen?",
+  "Removed {site}.": "{site} entfernt.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} gespeichert. Wiederholen Sie den Download, um zu prüfen, ob die Website diese Sitzung akzeptiert.",
+  "Saved sites": "Gespeicherte Websites",
+  "Sign-ins saved for {sites}": "Anmeldungen gespeichert für {sites}",
+  "Signed in until that browser closes": "Angemeldet, bis dieser Browser geschlossen wird",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Angemeldet. Läuft am {date} ab, importieren Sie also bald frische Cookies",
+  "Signed in. Lasts until {date}": "Angemeldet. Gültig bis {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Ihre {site}-Anmeldung läuft in {count} Tag ab.",
+    "other": "Ihre {site}-Anmeldung läuft in {count} Tagen ab."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Ihre {site}-Anmeldung läuft in {count} Stunde ab.",
+    "other": "Ihre {site}-Anmeldung läuft in {count} Stunden ab."
+  },
+  "Your {site} sign-in expires within the hour.": "Ihre {site}-Anmeldung läuft innerhalb der nächsten Stunde ab.",
+  "Your {site} sign-in has expired.": "Ihre {site}-Anmeldung ist abgelaufen."
 }

@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Dette link kan ikke åbnes til verificering.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Vil du hellere spørge offentligt? Skriv i <a>r/GetVideosLocally</a>, hvor udvikleren svarer.",
   "Reddit": "Reddit",
-  "Continue": "Fortsæt"
+  "Continue": "Fortsæt",
+  "{count} cookies saved": {
+    "one": "{count} cookie gemt",
+    "other": "{count} cookies gemt"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Login på {site} slutter, når den browser lukkes. Importér igen, hvis downloads beder dig logge ind",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Login på {site} udløb den {date}. Importér nye cookies",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Login på {site} udløber om {count} dag. Importér nye cookies, så downloads med login bliver ved med at virke",
+    "other": "Login på {site} udløber om {count} dage. Importér nye cookies, så downloads med login bliver ved med at virke"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Login på {site} udløber om {count} time. Importér nye cookies, så downloads med login bliver ved med at virke",
+    "other": "Login på {site} udløber om {count} timer. Importér nye cookies, så downloads med login bliver ved med at virke"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Login på {site} udløber inden for en time. Importér nye cookies, så downloads med login bliver ved med at virke",
+  "{site} sign-in saved. It lasts until {date}": "Login på {site} er gemt. Det gælder indtil {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Tilføj den eksporterede fil</strong> her. Gentag for hver hjemmeside: YouTube, Reddit og de andre bliver alle gemt.",
+  "🍪 Using your saved {site} sign-in": "🍪 Bruger dit gemte login på {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Tilføj én fil for hver hjemmeside, du logger ind på. Hver ny fil føjes til dine gemte hjemmesider og erstatter kun den hjemmeside, den indeholder.",
+  "Choose a site to remove": "Vælg en hjemmeside, der skal fjernes",
+  "Click to add cookies.txt files": "Klik for at tilføje cookies.txt-filer",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookies til {site} er gemt, men der var intet login i dem. Eksportér igen, mens du er logget ind",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Downloads fra disse hjemmesider bruger dit gemte login. Alle andre hjemmesider downloader uden login.",
+  "Expired on {date}. Import fresh cookies": "Udløb den {date}. Importér nye cookies",
+  "Expired. Import fresh cookies": "Udløbet. Importér nye cookies",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Eksportér cookies til {site}, og importér dem her. Dine andre hjemmesider forbliver gemt.",
+  "Manage": "Administrer",
+  "No sign-in found. Export again while signed in": "Intet login fundet. Eksportér igen, mens du er logget ind",
+  "No sites saved yet. Add a cookies.txt file below.": "Ingen hjemmesider gemt endnu. Tilføj en cookies.txt-fil nedenfor.",
+  "Open {site} in your browser and make sure you are signed in.": "Åbn {site} i din browser, og sørg for, at du er logget ind.",
+  "or drag and drop them here. You can add several at once.": "eller træk og slip dem her. Du kan tilføje flere på én gang.",
+  "Remove {site}": "Fjern {site}",
+  "Remove all": "Fjern alle",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Fjern de gemte cookies til {site}? Dine andre hjemmesider forbliver gemt.",
+  "Remove the saved cookies for every site?": "Fjern de gemte cookies til alle hjemmesider?",
+  "Removed {site}.": "{site} er fjernet.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} er gemt. Prøv at downloade igen for at se, om hjemmesiden accepterer denne session.",
+  "Saved sites": "Gemte hjemmesider",
+  "Sign-ins saved for {sites}": "Login gemt for {sites}",
+  "Signed in until that browser closes": "Logget ind, indtil den browser lukkes",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Logget ind. Udløber den {date}, så importér snart nye cookies",
+  "Signed in. Lasts until {date}": "Logget ind. Gælder indtil {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Dit login på {site} udløber om {count} dag.",
+    "other": "Dit login på {site} udløber om {count} dage."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Dit login på {site} udløber om {count} time.",
+    "other": "Dit login på {site} udløber om {count} timer."
+  },
+  "Your {site} sign-in expires within the hour.": "Dit login på {site} udløber inden for en time.",
+  "Your {site} sign-in has expired.": "Dit login på {site} er udløbet."
 }

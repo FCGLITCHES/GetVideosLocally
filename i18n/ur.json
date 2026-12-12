@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "یہ لنک تصدیق کے لیے نہیں کھولا جا سکتا۔",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "عوامی طور پر پوچھنا چاہتے ہیں؟ <a>r/GetVideosLocally</a> پر پوسٹ کریں، جہاں ڈویلپر جواب دیتا ہے۔",
   "Reddit": "Reddit",
-  "Continue": "جاری رکھیں"
+  "Continue": "جاری رکھیں",
+  "{count} cookies saved": {
+    "one": "{count} کوکی محفوظ ہو گئی",
+    "other": "{count} کوکیز محفوظ ہو گئیں"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "{site} کا سائن اِن اُس براؤزر کے بند ہوتے ہی ختم ہو جاتا ہے۔ اگر ڈاؤن لوڈز سائن اِن مانگیں تو دوبارہ امپورٹ کریں",
+  "{site} sign-in expired on {date}. Import fresh cookies": "{site} کا سائن اِن {date} کو ختم ہو گیا۔ نئی کوکیز امپورٹ کریں",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} کا سائن اِن {count} دن میں ختم ہو جائے گا۔ سائن اِن والے ڈاؤن لوڈز چلتے رہیں، اس کے لیے نئی کوکیز امپورٹ کریں",
+    "other": "{site} کا سائن اِن {count} دن میں ختم ہو جائے گا۔ سائن اِن والے ڈاؤن لوڈز چلتے رہیں، اس کے لیے نئی کوکیز امپورٹ کریں"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} کا سائن اِن {count} گھنٹے میں ختم ہو جائے گا۔ سائن اِن والے ڈاؤن لوڈز چلتے رہیں، اس کے لیے نئی کوکیز امپورٹ کریں",
+    "other": "{site} کا سائن اِن {count} گھنٹوں میں ختم ہو جائے گا۔ سائن اِن والے ڈاؤن لوڈز چلتے رہیں، اس کے لیے نئی کوکیز امپورٹ کریں"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "{site} کا سائن اِن ایک گھنٹے کے اندر ختم ہو جائے گا۔ سائن اِن والے ڈاؤن لوڈز چلتے رہیں، اس کے لیے نئی کوکیز امپورٹ کریں",
+  "{site} sign-in saved. It lasts until {date}": "{site} کا سائن اِن محفوظ ہو گیا۔ یہ {date} تک چلے گا",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>ایکسپورٹ کی گئی فائل</strong> یہاں شامل کریں۔ ہر سائٹ کے لیے یہی کریں: YouTube، Reddit اور باقی سب محفوظ رہتی ہیں۔",
+  "🍪 Using your saved {site} sign-in": "🍪 آپ کا محفوظ کیا گیا {site} سائن اِن استعمال ہو رہا ہے",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "ہر اس سائٹ کے لیے ایک فائل شامل کریں جس میں آپ سائن اِن کرتے ہیں۔ ہر نئی فائل آپ کی محفوظ سائٹس میں شامل ہوتی ہے اور صرف اسی سائٹ کی جگہ لیتی ہے جو اس میں ہے۔",
+  "Choose a site to remove": "ہٹانے کے لیے سائٹ منتخب کریں",
+  "Click to add cookies.txt files": "cookies.txt فائلیں شامل کرنے کے لیے کلک کریں",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "{site} کی کوکیز محفوظ ہو گئیں، لیکن ان میں کوئی سائن اِن نہیں ملا۔ سائن اِن رہتے ہوئے دوبارہ ایکسپورٹ کریں",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "ان سائٹس سے ڈاؤن لوڈز آپ کا محفوظ سائن اِن استعمال کرتے ہیں۔ باقی تمام سائٹس سائن اِن کے بغیر ڈاؤن لوڈ ہوتی ہیں۔",
+  "Expired on {date}. Import fresh cookies": "{date} کو ختم ہو گیا۔ نئی کوکیز امپورٹ کریں",
+  "Expired. Import fresh cookies": "ختم ہو گیا۔ نئی کوکیز امپورٹ کریں",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "{site} کی کوکیز ایکسپورٹ کریں اور یہاں امپورٹ کریں۔ آپ کی باقی سائٹس محفوظ رہیں گی۔",
+  "Manage": "منظم کریں",
+  "No sign-in found. Export again while signed in": "کوئی سائن اِن نہیں ملا۔ سائن اِن رہتے ہوئے دوبارہ ایکسپورٹ کریں",
+  "No sites saved yet. Add a cookies.txt file below.": "ابھی کوئی سائٹ محفوظ نہیں۔ نیچے cookies.txt فائل شامل کریں۔",
+  "Open {site} in your browser and make sure you are signed in.": "اپنے براؤزر میں {site} کھولیں اور یقینی بنائیں کہ آپ سائن اِن ہیں۔",
+  "or drag and drop them here. You can add several at once.": "یا انہیں یہاں گھسیٹ کر چھوڑ دیں۔ آپ ایک ساتھ کئی شامل کر سکتے ہیں۔",
+  "Remove {site}": "{site} ہٹائیں",
+  "Remove all": "سب ہٹائیں",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "{site} کی محفوظ کوکیز ہٹائیں؟ آپ کی باقی سائٹس محفوظ رہیں گی۔",
+  "Remove the saved cookies for every site?": "تمام سائٹس کی محفوظ کوکیز ہٹائیں؟",
+  "Removed {site}.": "{site} ہٹا دی گئی۔",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} محفوظ ہو گئیں۔ یہ دیکھنے کے لیے کہ سائٹ اس سیشن کو قبول کرتی ہے یا نہیں، اپنا ڈاؤن لوڈ دوبارہ آزمائیں۔",
+  "Saved sites": "محفوظ سائٹس",
+  "Sign-ins saved for {sites}": "{sites} کے سائن اِن محفوظ ہیں",
+  "Signed in until that browser closes": "اُس براؤزر کے بند ہونے تک سائن اِن",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "سائن اِن ہے۔ {date} کو ختم ہوگا، اس لیے جلد نئی کوکیز امپورٹ کریں",
+  "Signed in. Lasts until {date}": "سائن اِن ہے۔ {date} تک چلے گا",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "آپ کا {site} سائن اِن {count} دن میں ختم ہو جائے گا۔",
+    "other": "آپ کا {site} سائن اِن {count} دن میں ختم ہو جائے گا۔"
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "آپ کا {site} سائن اِن {count} گھنٹے میں ختم ہو جائے گا۔",
+    "other": "آپ کا {site} سائن اِن {count} گھنٹوں میں ختم ہو جائے گا۔"
+  },
+  "Your {site} sign-in expires within the hour.": "آپ کا {site} سائن اِن ایک گھنٹے کے اندر ختم ہو جائے گا۔",
+  "Your {site} sign-in has expired.": "آپ کا {site} سائن اِن ختم ہو گیا ہے۔"
 }

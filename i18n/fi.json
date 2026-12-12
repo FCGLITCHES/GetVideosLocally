@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Tätä linkkiä ei voi avata vahvistusta varten.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Kysytkö mieluummin julkisesti? Kirjoita <a>r/GetVideosLocally</a>-yhteisöön, jossa kehittäjä vastaa.",
   "Reddit": "Reddit",
-  "Continue": "Jatka"
+  "Continue": "Jatka",
+  "{count} cookies saved": {
+    "one": "{count} eväste tallennettu",
+    "other": "{count} evästettä tallennettu"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Kirjautuminen sivustolle {site} päättyy, kun selain suljetaan. Tuo uudelleen, jos lataukset pyytävät kirjautumaan",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Kirjautuminen sivustolle {site} vanheni {date}. Tuo tuoreet evästeet",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Kirjautuminen sivustolle {site} vanhenee {count} päivän kuluttua. Tuo tuoreet evästeet, jotta kirjautumista vaativat lataukset toimivat jatkossakin",
+    "other": "Kirjautuminen sivustolle {site} vanhenee {count} päivän kuluttua. Tuo tuoreet evästeet, jotta kirjautumista vaativat lataukset toimivat jatkossakin"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Kirjautuminen sivustolle {site} vanhenee {count} tunnin kuluttua. Tuo tuoreet evästeet, jotta kirjautumista vaativat lataukset toimivat jatkossakin",
+    "other": "Kirjautuminen sivustolle {site} vanhenee {count} tunnin kuluttua. Tuo tuoreet evästeet, jotta kirjautumista vaativat lataukset toimivat jatkossakin"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Kirjautuminen sivustolle {site} vanhenee tunnin sisällä. Tuo tuoreet evästeet, jotta kirjautumista vaativat lataukset toimivat jatkossakin",
+  "{site} sign-in saved. It lasts until {date}": "Kirjautuminen sivustolle {site} tallennettu. Se on voimassa {date} asti",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Lisää viety tiedosto</strong> tähän. Toista jokaiselle sivustolle: YouTube, Reddit ja muut säilyvät kaikki.",
+  "🍪 Using your saved {site} sign-in": "🍪 Käytetään tallennettua kirjautumista sivustolle {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Lisää yksi tiedosto jokaista sivustoa kohden, jolle kirjaudut. Jokainen uusi tiedosto lisätään tallennettuihin sivustoihin, ja se korvaa vain sen sisältämän sivuston.",
+  "Choose a site to remove": "Valitse poistettava sivusto",
+  "Click to add cookies.txt files": "Lisää cookies.txt-tiedostoja napsauttamalla",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Sivuston {site} evästeet tallennettiin, mutta niistä ei löytynyt kirjautumista. Vie ne uudelleen kirjautuneena",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Näiden sivustojen lataukset käyttävät tallennettua kirjautumistasi. Kaikki muut sivustot ladataan ilman kirjautumista.",
+  "Expired on {date}. Import fresh cookies": "Vanheni {date}. Tuo tuoreet evästeet",
+  "Expired. Import fresh cookies": "Vanhentunut. Tuo tuoreet evästeet",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Vie sivuston {site} evästeet ja tuo ne tänne. Muut sivustosi pysyvät tallennettuina.",
+  "Manage": "Hallitse",
+  "No sign-in found. Export again while signed in": "Kirjautumista ei löytynyt. Vie uudelleen kirjautuneena",
+  "No sites saved yet. Add a cookies.txt file below.": "Ei vielä tallennettuja sivustoja. Lisää cookies.txt-tiedosto alla.",
+  "Open {site} in your browser and make sure you are signed in.": "Avaa {site} selaimessa ja varmista, että olet kirjautunut sisään.",
+  "or drag and drop them here. You can add several at once.": "tai vedä ja pudota ne tähän. Voit lisätä useita kerralla.",
+  "Remove {site}": "Poista {site}",
+  "Remove all": "Poista kaikki",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Poistetaanko sivuston {site} tallennetut evästeet? Muut sivustosi pysyvät tallennettuina.",
+  "Remove the saved cookies for every site?": "Poistetaanko kaikkien sivustojen tallennetut evästeet?",
+  "Removed {site}.": "{site} poistettu.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Tallennettu: {sites}. Yritä latausta uudelleen nähdäksesi, hyväksyykö sivusto tämän istunnon.",
+  "Saved sites": "Tallennetut sivustot",
+  "Sign-ins saved for {sites}": "Kirjautumiset tallennettu: {sites}",
+  "Signed in until that browser closes": "Kirjautuneena, kunnes selain suljetaan",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Kirjautuneena. Vanhenee {date}, joten tuo pian tuoreet evästeet",
+  "Signed in. Lasts until {date}": "Kirjautuneena. Voimassa {date} asti",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Kirjautumisesi sivustolle {site} vanhenee {count} päivän kuluttua.",
+    "other": "Kirjautumisesi sivustolle {site} vanhenee {count} päivän kuluttua."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Kirjautumisesi sivustolle {site} vanhenee {count} tunnin kuluttua.",
+    "other": "Kirjautumisesi sivustolle {site} vanhenee {count} tunnin kuluttua."
+  },
+  "Your {site} sign-in expires within the hour.": "Kirjautumisesi sivustolle {site} vanhenee tunnin sisällä.",
+  "Your {site} sign-in has expired.": "Kirjautumisesi sivustolle {site} on vanhentunut."
 }

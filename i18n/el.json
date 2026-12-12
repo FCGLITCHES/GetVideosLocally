@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Αυτός ο σύνδεσμος δεν μπορεί να ανοίξει για επαλήθευση.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Προτιμάτε να ρωτήσετε δημόσια; Δημοσιεύστε στο <a>r/GetVideosLocally</a>, όπου απαντά ο προγραμματιστής.",
   "Reddit": "Reddit",
-  "Continue": "Συνέχεια"
+  "Continue": "Συνέχεια",
+  "{count} cookies saved": {
+    "one": "Αποθηκεύτηκε {count} cookie",
+    "other": "Αποθηκεύτηκαν {count} cookies"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Η σύνδεση στο {site} λήγει όταν κλείσει εκείνο το πρόγραμμα περιήγησης. Κάντε ξανά εισαγωγή αν οι λήψεις σάς ζητήσουν να συνδεθείτε",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Η σύνδεση στο {site} έληξε στις {date}. Εισαγάγετε νέα cookies",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Η σύνδεση στο {site} λήγει σε {count} ημέρα. Εισαγάγετε νέα cookies για να συνεχίσουν να λειτουργούν οι λήψεις με σύνδεση",
+    "other": "Η σύνδεση στο {site} λήγει σε {count} ημέρες. Εισαγάγετε νέα cookies για να συνεχίσουν να λειτουργούν οι λήψεις με σύνδεση"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Η σύνδεση στο {site} λήγει σε {count} ώρα. Εισαγάγετε νέα cookies για να συνεχίσουν να λειτουργούν οι λήψεις με σύνδεση",
+    "other": "Η σύνδεση στο {site} λήγει σε {count} ώρες. Εισαγάγετε νέα cookies για να συνεχίσουν να λειτουργούν οι λήψεις με σύνδεση"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Η σύνδεση στο {site} λήγει μέσα στην επόμενη ώρα. Εισαγάγετε νέα cookies για να συνεχίσουν να λειτουργούν οι λήψεις με σύνδεση",
+  "{site} sign-in saved. It lasts until {date}": "Η σύνδεση στο {site} αποθηκεύτηκε. Ισχύει έως {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Προσθέστε εδώ το εξαγόμενο αρχείο</strong>. Επαναλάβετε για κάθε ιστότοπο: το YouTube, το Reddit και οι υπόλοιποι διατηρούνται όλοι.",
+  "🍪 Using your saved {site} sign-in": "🍪 Χρησιμοποιείται η αποθηκευμένη σύνδεσή σας στο {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Προσθέστε ένα αρχείο για κάθε ιστότοπο στον οποίο συνδέεστε. Κάθε νέο αρχείο προστίθεται στους αποθηκευμένους ιστότοπους και αντικαθιστά μόνο τον ιστότοπο που περιέχει.",
+  "Choose a site to remove": "Επιλέξτε ιστότοπο για αφαίρεση",
+  "Click to add cookies.txt files": "Κάντε κλικ για να προσθέσετε αρχεία cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Τα cookies για το {site} αποθηκεύτηκαν, αλλά δεν βρέθηκε σύνδεση σε αυτά. Κάντε ξανά εξαγωγή ενώ είστε συνδεδεμένοι",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Οι λήψεις από αυτούς τους ιστότοπους χρησιμοποιούν την αποθηκευμένη σύνδεσή σας. Όλοι οι άλλοι ιστότοποι κατεβαίνουν χωρίς σύνδεση.",
+  "Expired on {date}. Import fresh cookies": "Έληξε στις {date}. Εισαγάγετε νέα cookies",
+  "Expired. Import fresh cookies": "Έληξε. Εισαγάγετε νέα cookies",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Εξαγάγετε τα cookies για το {site} και εισαγάγετέ τα εδώ. Οι άλλοι ιστότοποί σας παραμένουν αποθηκευμένοι.",
+  "Manage": "Διαχείριση",
+  "No sign-in found. Export again while signed in": "Δεν βρέθηκε σύνδεση. Κάντε ξανά εξαγωγή ενώ είστε συνδεδεμένοι",
+  "No sites saved yet. Add a cookies.txt file below.": "Δεν υπάρχουν ακόμη αποθηκευμένοι ιστότοποι. Προσθέστε ένα αρχείο cookies.txt παρακάτω.",
+  "Open {site} in your browser and make sure you are signed in.": "Ανοίξτε το {site} στο πρόγραμμα περιήγησης και βεβαιωθείτε ότι είστε συνδεδεμένοι.",
+  "or drag and drop them here. You can add several at once.": "ή σύρετε και αποθέστε τα εδώ. Μπορείτε να προσθέσετε πολλά μαζί.",
+  "Remove {site}": "Αφαίρεση {site}",
+  "Remove all": "Αφαίρεση όλων",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Να αφαιρεθούν τα αποθηκευμένα cookies για το {site}; Οι άλλοι ιστότοποί σας παραμένουν αποθηκευμένοι.",
+  "Remove the saved cookies for every site?": "Να αφαιρεθούν τα αποθηκευμένα cookies για όλους τους ιστότοπους;",
+  "Removed {site}.": "Το {site} αφαιρέθηκε.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Αποθηκεύτηκε: {sites}. Δοκιμάστε ξανά τη λήψη για να δείτε αν ο ιστότοπος αποδέχεται αυτή τη συνεδρία.",
+  "Saved sites": "Αποθηκευμένοι ιστότοποι",
+  "Sign-ins saved for {sites}": "Αποθηκευμένες συνδέσεις για {sites}",
+  "Signed in until that browser closes": "Συνδεδεμένοι μέχρι να κλείσει εκείνο το πρόγραμμα περιήγησης",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Συνδεδεμένοι. Λήγει στις {date}, οπότε εισαγάγετε σύντομα νέα cookies",
+  "Signed in. Lasts until {date}": "Συνδεδεμένοι. Ισχύει έως {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Η σύνδεσή σας στο {site} λήγει σε {count} ημέρα.",
+    "other": "Η σύνδεσή σας στο {site} λήγει σε {count} ημέρες."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Η σύνδεσή σας στο {site} λήγει σε {count} ώρα.",
+    "other": "Η σύνδεσή σας στο {site} λήγει σε {count} ώρες."
+  },
+  "Your {site} sign-in expires within the hour.": "Η σύνδεσή σας στο {site} λήγει μέσα στην επόμενη ώρα.",
+  "Your {site} sign-in has expired.": "Η σύνδεσή σας στο {site} έληξε."
 }

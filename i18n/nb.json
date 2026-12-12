@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Denne lenken kan ikke åpnes for verifisering.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Vil du heller spørre offentlig? Skriv i <a>r/GetVideosLocally</a>, der utvikleren svarer.",
   "Reddit": "Reddit",
-  "Continue": "Fortsett"
+  "Continue": "Fortsett",
+  "{count} cookies saved": {
+    "one": "{count} informasjonskapsel lagret",
+    "other": "{count} informasjonskapsler lagret"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Påloggingen på {site} avsluttes når den nettleseren lukkes. Importer på nytt hvis nedlastinger ber deg logge inn",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Påloggingen på {site} utløp {date}. Importer nye informasjonskapsler",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Påloggingen på {site} utløper om {count} dag. Importer nye informasjonskapsler så nedlastinger med pålogging fortsetter å virke",
+    "other": "Påloggingen på {site} utløper om {count} dager. Importer nye informasjonskapsler så nedlastinger med pålogging fortsetter å virke"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Påloggingen på {site} utløper om {count} time. Importer nye informasjonskapsler så nedlastinger med pålogging fortsetter å virke",
+    "other": "Påloggingen på {site} utløper om {count} timer. Importer nye informasjonskapsler så nedlastinger med pålogging fortsetter å virke"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Påloggingen på {site} utløper innen en time. Importer nye informasjonskapsler så nedlastinger med pålogging fortsetter å virke",
+  "{site} sign-in saved. It lasts until {date}": "Påloggingen på {site} er lagret. Den varer til {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Legg til den eksporterte filen</strong> her. Gjenta for hvert nettsted: YouTube, Reddit og de andre blir alle beholdt.",
+  "🍪 Using your saved {site} sign-in": "🍪 Bruker den lagrede påloggingen din på {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Legg til én fil for hvert nettsted du logger inn på. Hver nye fil legges til de lagrede nettstedene dine og erstatter bare nettstedet den inneholder.",
+  "Choose a site to remove": "Velg et nettsted du vil fjerne",
+  "Click to add cookies.txt files": "Klikk for å legge til cookies.txt-filer",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Informasjonskapsler for {site} er lagret, men det var ingen pålogging i dem. Eksporter på nytt mens du er logget inn",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Nedlastinger fra disse nettstedene bruker den lagrede påloggingen din. Alle andre nettsteder lastes ned uten pålogging.",
+  "Expired on {date}. Import fresh cookies": "Utløp {date}. Importer nye informasjonskapsler",
+  "Expired. Import fresh cookies": "Utløpt. Importer nye informasjonskapsler",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Eksporter informasjonskapsler for {site} og importer dem her. De andre nettstedene dine forblir lagret.",
+  "Manage": "Administrer",
+  "No sign-in found. Export again while signed in": "Fant ingen pålogging. Eksporter på nytt mens du er logget inn",
+  "No sites saved yet. Add a cookies.txt file below.": "Ingen nettsteder er lagret ennå. Legg til en cookies.txt-fil nedenfor.",
+  "Open {site} in your browser and make sure you are signed in.": "Åpne {site} i nettleseren og sørg for at du er logget inn.",
+  "or drag and drop them here. You can add several at once.": "eller dra og slipp dem her. Du kan legge til flere samtidig.",
+  "Remove {site}": "Fjern {site}",
+  "Remove all": "Fjern alle",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Fjerne de lagrede informasjonskapslene for {site}? De andre nettstedene dine forblir lagret.",
+  "Remove the saved cookies for every site?": "Fjerne de lagrede informasjonskapslene for alle nettsteder?",
+  "Removed {site}.": "{site} er fjernet.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} er lagret. Prøv nedlastingen på nytt for å se om nettstedet godtar denne økten.",
+  "Saved sites": "Lagrede nettsteder",
+  "Sign-ins saved for {sites}": "Pålogginger lagret for {sites}",
+  "Signed in until that browser closes": "Logget inn til den nettleseren lukkes",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Logget inn. Utløper {date}, så importer nye informasjonskapsler snart",
+  "Signed in. Lasts until {date}": "Logget inn. Varer til {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Påloggingen din på {site} utløper om {count} dag.",
+    "other": "Påloggingen din på {site} utløper om {count} dager."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Påloggingen din på {site} utløper om {count} time.",
+    "other": "Påloggingen din på {site} utløper om {count} timer."
+  },
+  "Your {site} sign-in expires within the hour.": "Påloggingen din på {site} utløper innen en time.",
+  "Your {site} sign-in has expired.": "Påloggingen din på {site} har utløpt."
 }

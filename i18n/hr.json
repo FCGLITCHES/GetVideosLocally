@@ -1065,5 +1065,62 @@
   "This link cannot be opened for verification.": "Ovu poveznicu nije moguće otvoriti radi provjere.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Radije pitate javno? Objavite u <a>r/GetVideosLocally</a>, gdje odgovara programer.",
   "Reddit": "Reddit",
-  "Continue": "Nastavi"
+  "Continue": "Nastavi",
+  "{count} cookies saved": {
+    "one": "Spremljen je {count} kolačić",
+    "few": "Spremljena su {count} kolačića",
+    "other": "Spremljeno je {count} kolačića"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Prijava na {site} završava kad se taj preglednik zatvori. Ponovno uvezite ako preuzimanja zatraže prijavu",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Prijava na {site} istekla je {date}. Uvezite svježe kolačiće",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Prijava na {site} istječe za {count} dan. Uvezite svježe kolačiće kako bi preuzimanja uz prijavu i dalje radila",
+    "few": "Prijava na {site} istječe za {count} dana. Uvezite svježe kolačiće kako bi preuzimanja uz prijavu i dalje radila",
+    "other": "Prijava na {site} istječe za {count} dana. Uvezite svježe kolačiće kako bi preuzimanja uz prijavu i dalje radila"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Prijava na {site} istječe za {count} sat. Uvezite svježe kolačiće kako bi preuzimanja uz prijavu i dalje radila",
+    "few": "Prijava na {site} istječe za {count} sata. Uvezite svježe kolačiće kako bi preuzimanja uz prijavu i dalje radila",
+    "other": "Prijava na {site} istječe za {count} sati. Uvezite svježe kolačiće kako bi preuzimanja uz prijavu i dalje radila"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Prijava na {site} istječe unutar sat vremena. Uvezite svježe kolačiće kako bi preuzimanja uz prijavu i dalje radila",
+  "{site} sign-in saved. It lasts until {date}": "Prijava na {site} je spremljena. Vrijedi do {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Ovdje dodajte izvezenu datoteku</strong>. Ponovite za svako web-mjesto: YouTube, Reddit i ostala ostaju spremljena.",
+  "🍪 Using your saved {site} sign-in": "🍪 Koristi se vaša spremljena prijava na {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Dodajte po jednu datoteku za svako web-mjesto na koje se prijavljujete. Svaka nova datoteka dodaje se spremljenim web-mjestima i zamjenjuje samo web-mjesto koje sadrži.",
+  "Choose a site to remove": "Odaberite web-mjesto za uklanjanje",
+  "Click to add cookies.txt files": "Kliknite za dodavanje datoteka cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Kolačići za {site} su spremljeni, ali u njima nema prijave. Ponovno ih izvezite dok ste prijavljeni",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Preuzimanja s ovih web-mjesta koriste vašu spremljenu prijavu. Sva ostala web-mjesta preuzimaju se bez prijave.",
+  "Expired on {date}. Import fresh cookies": "Isteklo {date}. Uvezite svježe kolačiće",
+  "Expired. Import fresh cookies": "Isteklo. Uvezite svježe kolačiće",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Izvezite kolačiće za {site} i uvezite ih ovdje. Vaša ostala web-mjesta ostaju spremljena.",
+  "Manage": "Upravljaj",
+  "No sign-in found. Export again while signed in": "Prijava nije pronađena. Ponovno izvezite dok ste prijavljeni",
+  "No sites saved yet. Add a cookies.txt file below.": "Još nema spremljenih web-mjesta. Dodajte datoteku cookies.txt u nastavku.",
+  "Open {site} in your browser and make sure you are signed in.": "Otvorite {site} u pregledniku i provjerite jeste li prijavljeni.",
+  "or drag and drop them here. You can add several at once.": "ili ih povucite i ispustite ovdje. Možete dodati više njih odjednom.",
+  "Remove {site}": "Ukloni {site}",
+  "Remove all": "Ukloni sve",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Ukloniti spremljene kolačiće za {site}? Vaša ostala web-mjesta ostaju spremljena.",
+  "Remove the saved cookies for every site?": "Ukloniti spremljene kolačiće za sva web-mjesta?",
+  "Removed {site}.": "{site} je uklonjen.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Spremljeno: {sites}. Ponovno pokušajte preuzimanje da biste provjerili prihvaća li web-mjesto ovu sesiju.",
+  "Saved sites": "Spremljena web-mjesta",
+  "Sign-ins saved for {sites}": "Prijave spremljene za {sites}",
+  "Signed in until that browser closes": "Prijavljeni ste dok se taj preglednik ne zatvori",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Prijavljeni ste. Istječe {date}, pa uskoro uvezite svježe kolačiće",
+  "Signed in. Lasts until {date}": "Prijavljeni ste. Vrijedi do {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Vaša prijava na {site} istječe za {count} dan.",
+    "few": "Vaša prijava na {site} istječe za {count} dana.",
+    "other": "Vaša prijava na {site} istječe za {count} dana."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Vaša prijava na {site} istječe za {count} sat.",
+    "few": "Vaša prijava na {site} istječe za {count} sata.",
+    "other": "Vaša prijava na {site} istječe za {count} sati."
+  },
+  "Your {site} sign-in expires within the hour.": "Vaša prijava na {site} istječe unutar sat vremena.",
+  "Your {site} sign-in has expired.": "Vaša prijava na {site} je istekla."
 }

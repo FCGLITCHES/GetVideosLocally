@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "ही लिंक पडताळणीसाठी उघडता येत नाही.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "सार्वजनिकपणे विचारायचे आहे? <a>r/GetVideosLocally</a> वर पोस्ट करा, जिथे डेव्हलपर उत्तर देतात.",
   "Reddit": "Reddit",
-  "Continue": "पुढे चला"
+  "Continue": "पुढे चला",
+  "{count} cookies saved": {
+    "one": "{count} कुकी जतन केली",
+    "other": "{count} कुकीज जतन केल्या"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "{site} साइन-इन तो ब्राउझर बंद होताच संपते. डाउनलोडने साइन इन करायला सांगितल्यास पुन्हा इंपोर्ट करा",
+  "{site} sign-in expired on {date}. Import fresh cookies": "{site} साइन-इन {date} रोजी संपले. नवीन कुकीज इंपोर्ट करा",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} साइन-इन {count} दिवसात संपेल. साइन-इन लागणारे डाउनलोड चालू राहावेत म्हणून नवीन कुकीज इंपोर्ट करा",
+    "other": "{site} साइन-इन {count} दिवसांत संपेल. साइन-इन लागणारे डाउनलोड चालू राहावेत म्हणून नवीन कुकीज इंपोर्ट करा"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} साइन-इन {count} तासात संपेल. साइन-इन लागणारे डाउनलोड चालू राहावेत म्हणून नवीन कुकीज इंपोर्ट करा",
+    "other": "{site} साइन-इन {count} तासांत संपेल. साइन-इन लागणारे डाउनलोड चालू राहावेत म्हणून नवीन कुकीज इंपोर्ट करा"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "{site} साइन-इन एका तासाच्या आत संपेल. साइन-इन लागणारे डाउनलोड चालू राहावेत म्हणून नवीन कुकीज इंपोर्ट करा",
+  "{site} sign-in saved. It lasts until {date}": "{site} साइन-इन जतन केले. ते {date} पर्यंत चालेल",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>एक्सपोर्ट केलेली फाइल</strong> इथे जोडा. प्रत्येक साइटसाठी हेच पुन्हा करा: YouTube, Reddit आणि इतर सर्व जतन राहतात.",
+  "🍪 Using your saved {site} sign-in": "🍪 तुमचे जतन केलेले {site} साइन-इन वापरले जात आहे",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "तुम्ही ज्या ज्या साइटवर साइन इन करता, त्या प्रत्येकासाठी एक फाइल जोडा. प्रत्येक नवीन फाइल तुमच्या जतन केलेल्या साइट्समध्ये जोडली जाते आणि फक्त तिच्यात असलेली साइट बदलते.",
+  "Choose a site to remove": "काढण्यासाठी साइट निवडा",
+  "Click to add cookies.txt files": "cookies.txt फाइल्स जोडण्यासाठी क्लिक करा",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "{site} साठी कुकीज जतन झाल्या, पण त्यांच्यात साइन-इन सापडले नाही. साइन इन असताना पुन्हा एक्सपोर्ट करा",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "या साइट्सवरील डाउनलोड तुमचे जतन केलेले साइन-इन वापरतात. इतर सर्व साइट्स साइन-इनशिवाय डाउनलोड होतात.",
+  "Expired on {date}. Import fresh cookies": "{date} रोजी संपले. नवीन कुकीज इंपोर्ट करा",
+  "Expired. Import fresh cookies": "संपले. नवीन कुकीज इंपोर्ट करा",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "{site} साठी कुकीज एक्सपोर्ट करा आणि इथे इंपोर्ट करा. तुमच्या इतर साइट्स जतन राहतील.",
+  "Manage": "व्यवस्थापित करा",
+  "No sign-in found. Export again while signed in": "साइन-इन सापडले नाही. साइन इन असताना पुन्हा एक्सपोर्ट करा",
+  "No sites saved yet. Add a cookies.txt file below.": "अजून एकही साइट जतन केलेली नाही. खाली cookies.txt फाइल जोडा.",
+  "Open {site} in your browser and make sure you are signed in.": "तुमच्या ब्राउझरमध्ये {site} उघडा आणि तुम्ही साइन इन असल्याची खात्री करा.",
+  "or drag and drop them here. You can add several at once.": "किंवा त्या इथे ओढून सोडा. तुम्ही एकाच वेळी अनेक जोडू शकता.",
+  "Remove {site}": "{site} काढा",
+  "Remove all": "सर्व काढा",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "{site} साठी जतन केलेल्या कुकीज काढायच्या? तुमच्या इतर साइट्स जतन राहतील.",
+  "Remove the saved cookies for every site?": "सर्व साइट्ससाठी जतन केलेल्या कुकीज काढायच्या?",
+  "Removed {site}.": "{site} काढली.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} जतन केले. साइट हे सेशन स्वीकारते का ते तपासण्यासाठी तुमचे डाउनलोड पुन्हा करून पहा.",
+  "Saved sites": "जतन केलेल्या साइट्स",
+  "Sign-ins saved for {sites}": "{sites} साठी साइन-इन जतन केले",
+  "Signed in until that browser closes": "तो ब्राउझर बंद होईपर्यंत साइन इन",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "साइन इन आहे. {date} रोजी संपेल, म्हणून लवकरच नवीन कुकीज इंपोर्ट करा",
+  "Signed in. Lasts until {date}": "साइन इन आहे. {date} पर्यंत चालेल",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "तुमचे {site} साइन-इन {count} दिवसात संपेल.",
+    "other": "तुमचे {site} साइन-इन {count} दिवसांत संपेल."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "तुमचे {site} साइन-इन {count} तासात संपेल.",
+    "other": "तुमचे {site} साइन-इन {count} तासांत संपेल."
+  },
+  "Your {site} sign-in expires within the hour.": "तुमचे {site} साइन-इन एका तासाच्या आत संपेल.",
+  "Your {site} sign-in has expired.": "तुमचे {site} साइन-इन संपले आहे."
 }

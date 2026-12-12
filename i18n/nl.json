@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Deze link kan niet worden geopend voor verificatie.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Liever openbaar vragen? Plaats een bericht in <a>r/GetVideosLocally</a>, waar de ontwikkelaar antwoordt.",
   "Reddit": "Reddit",
-  "Continue": "Doorgaan"
+  "Continue": "Doorgaan",
+  "{count} cookies saved": {
+    "one": "{count} cookie opgeslagen",
+    "other": "{count} cookies opgeslagen"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Je aanmelding bij {site} stopt als die browser sluit. Importeer opnieuw als downloads vragen om je aan te melden",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Je aanmelding bij {site} is verlopen op {date}. Importeer verse cookies",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Je aanmelding bij {site} verloopt over {count} dag. Importeer verse cookies zodat downloads met aanmelding blijven werken",
+    "other": "Je aanmelding bij {site} verloopt over {count} dagen. Importeer verse cookies zodat downloads met aanmelding blijven werken"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Je aanmelding bij {site} verloopt over {count} uur. Importeer verse cookies zodat downloads met aanmelding blijven werken",
+    "other": "Je aanmelding bij {site} verloopt over {count} uur. Importeer verse cookies zodat downloads met aanmelding blijven werken"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Je aanmelding bij {site} verloopt binnen het uur. Importeer verse cookies zodat downloads met aanmelding blijven werken",
+  "{site} sign-in saved. It lasts until {date}": "Aanmelding bij {site} opgeslagen. Geldig tot {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Voeg het geëxporteerde bestand</strong> hier toe. Herhaal dit voor elke site: YouTube, Reddit en de andere blijven allemaal bewaard.",
+  "🍪 Using your saved {site} sign-in": "🍪 Je opgeslagen aanmelding bij {site} wordt gebruikt",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Voeg één bestand toe voor elke site waar je je aanmeldt. Elk nieuw bestand komt bij je opgeslagen sites en vervangt alleen de site die erin staat.",
+  "Choose a site to remove": "Kies een site om te verwijderen",
+  "Click to add cookies.txt files": "Klik om cookies.txt-bestanden toe te voegen",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookies voor {site} opgeslagen, maar er zat geen aanmelding in. Exporteer opnieuw terwijl je bent aangemeld",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Downloads van deze sites gebruiken je opgeslagen aanmelding. Alle andere sites downloaden zonder aanmelding.",
+  "Expired on {date}. Import fresh cookies": "Verlopen op {date}. Importeer verse cookies",
+  "Expired. Import fresh cookies": "Verlopen. Importeer verse cookies",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Exporteer de cookies voor {site} en importeer ze hier. Je andere sites blijven opgeslagen.",
+  "Manage": "Beheren",
+  "No sign-in found. Export again while signed in": "Geen aanmelding gevonden. Exporteer opnieuw terwijl je bent aangemeld",
+  "No sites saved yet. Add a cookies.txt file below.": "Nog geen sites opgeslagen. Voeg hieronder een cookies.txt-bestand toe.",
+  "Open {site} in your browser and make sure you are signed in.": "Open {site} in je browser en controleer of je bent aangemeld.",
+  "or drag and drop them here. You can add several at once.": "of sleep ze hierheen. Je kunt er meerdere tegelijk toevoegen.",
+  "Remove {site}": "{site} verwijderen",
+  "Remove all": "Alles verwijderen",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "De opgeslagen cookies voor {site} verwijderen? Je andere sites blijven opgeslagen.",
+  "Remove the saved cookies for every site?": "De opgeslagen cookies voor alle sites verwijderen?",
+  "Removed {site}.": "{site} verwijderd.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} opgeslagen. Probeer je download opnieuw om te controleren of de site deze sessie accepteert.",
+  "Saved sites": "Opgeslagen sites",
+  "Sign-ins saved for {sites}": "Aanmeldingen opgeslagen voor {sites}",
+  "Signed in until that browser closes": "Aangemeld tot die browser sluit",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Aangemeld. Verloopt op {date}, dus importeer binnenkort verse cookies",
+  "Signed in. Lasts until {date}": "Aangemeld. Geldig tot {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Je aanmelding bij {site} verloopt over {count} dag.",
+    "other": "Je aanmelding bij {site} verloopt over {count} dagen."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Je aanmelding bij {site} verloopt over {count} uur.",
+    "other": "Je aanmelding bij {site} verloopt over {count} uur."
+  },
+  "Your {site} sign-in expires within the hour.": "Je aanmelding bij {site} verloopt binnen het uur.",
+  "Your {site} sign-in has expired.": "Je aanmelding bij {site} is verlopen."
 }

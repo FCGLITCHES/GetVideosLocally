@@ -1091,5 +1091,67 @@
   "This link cannot be opened for verification.": "Эту ссылку нельзя открыть для проверки.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Хотите спросить публично? Напишите в <a>r/GetVideosLocally</a>, там отвечает разработчик.",
   "Reddit": "Reddit",
-  "Continue": "Продолжить"
+  "Continue": "Продолжить",
+  "{count} cookies saved": {
+    "one": "Cookies сохранены: {count}",
+    "few": "Cookies сохранены: {count}",
+    "many": "Cookies сохранены: {count}",
+    "other": "Cookies сохранены: {count}"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Вход в {site} закончится, когда тот браузер закроется. Импортируйте заново, если загрузки попросят войти",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Вход в {site} истёк {date}. Импортируйте свежие cookies",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Вход в {site} истечёт через {count} день. Импортируйте свежие cookies, чтобы загрузки со входом продолжали работать",
+    "few": "Вход в {site} истечёт через {count} дня. Импортируйте свежие cookies, чтобы загрузки со входом продолжали работать",
+    "many": "Вход в {site} истечёт через {count} дней. Импортируйте свежие cookies, чтобы загрузки со входом продолжали работать",
+    "other": "Вход в {site} истечёт через {count} дня. Импортируйте свежие cookies, чтобы загрузки со входом продолжали работать"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Вход в {site} истечёт через {count} час. Импортируйте свежие cookies, чтобы загрузки со входом продолжали работать",
+    "few": "Вход в {site} истечёт через {count} часа. Импортируйте свежие cookies, чтобы загрузки со входом продолжали работать",
+    "many": "Вход в {site} истечёт через {count} часов. Импортируйте свежие cookies, чтобы загрузки со входом продолжали работать",
+    "other": "Вход в {site} истечёт через {count} часа. Импортируйте свежие cookies, чтобы загрузки со входом продолжали работать"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Вход в {site} истечёт в течение часа. Импортируйте свежие cookies, чтобы загрузки со входом продолжали работать",
+  "{site} sign-in saved. It lasts until {date}": "Вход в {site} сохранён. Он действует до {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Добавьте экспортированный файл</strong> сюда. Повторите для каждого сайта: YouTube, Reddit и остальные сохранятся все.",
+  "🍪 Using your saved {site} sign-in": "🍪 Используется сохранённый вход в {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Добавьте по одному файлу для каждого сайта, на который вы входите. Каждый новый файл добавляется к сохранённым сайтам и заменяет только тот сайт, который в нём есть.",
+  "Choose a site to remove": "Выберите сайт, который нужно убрать",
+  "Click to add cookies.txt files": "Нажмите, чтобы добавить файлы cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookies для {site} сохранены, но входа в них нет. Экспортируйте заново, когда войдёте в аккаунт",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Загрузки с этих сайтов используют сохранённый вход. Все остальные сайты загружаются без входа.",
+  "Expired on {date}. Import fresh cookies": "Истёк {date}. Импортируйте свежие cookies",
+  "Expired. Import fresh cookies": "Истёк. Импортируйте свежие cookies",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Экспортируйте cookies для {site} и импортируйте их сюда. Остальные сайты останутся сохранёнными.",
+  "Manage": "Управлять",
+  "No sign-in found. Export again while signed in": "Вход не найден. Экспортируйте заново, когда войдёте в аккаунт",
+  "No sites saved yet. Add a cookies.txt file below.": "Пока нет сохранённых сайтов. Добавьте файл cookies.txt ниже.",
+  "Open {site} in your browser and make sure you are signed in.": "Откройте {site} в браузере и убедитесь, что вы вошли в аккаунт.",
+  "or drag and drop them here. You can add several at once.": "или перетащите их сюда. Можно добавить несколько сразу.",
+  "Remove {site}": "Убрать {site}",
+  "Remove all": "Убрать все",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Убрать сохранённые cookies для {site}? Остальные сайты останутся сохранёнными.",
+  "Remove the saved cookies for every site?": "Убрать сохранённые cookies для всех сайтов?",
+  "Removed {site}.": "{site} убран.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Сохранено: {sites}. Повторите загрузку, чтобы проверить, принимает ли сайт этот сеанс.",
+  "Saved sites": "Сохранённые сайты",
+  "Sign-ins saved for {sites}": "Вход сохранён для: {sites}",
+  "Signed in until that browser closes": "Вход действует, пока открыт тот браузер",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Вход выполнен. Истекает {date}, поэтому скоро импортируйте свежие cookies",
+  "Signed in. Lasts until {date}": "Вход выполнен. Действует до {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Ваш вход в {site} истечёт через {count} день.",
+    "few": "Ваш вход в {site} истечёт через {count} дня.",
+    "many": "Ваш вход в {site} истечёт через {count} дней.",
+    "other": "Ваш вход в {site} истечёт через {count} дня."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Ваш вход в {site} истечёт через {count} час.",
+    "few": "Ваш вход в {site} истечёт через {count} часа.",
+    "many": "Ваш вход в {site} истечёт через {count} часов.",
+    "other": "Ваш вход в {site} истечёт через {count} часа."
+  },
+  "Your {site} sign-in expires within the hour.": "Ваш вход в {site} истечёт в течение часа.",
+  "Your {site} sign-in has expired.": "Ваш вход в {site} истёк."
 }

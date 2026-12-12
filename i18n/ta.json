@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "இந்த இணைப்பைச் சரிபார்ப்புக்காகத் திறக்க முடியாது.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "பொதுவில் கேட்க விரும்புகிறீர்களா? டெவலப்பர் பதிலளிக்கும் <a>r/GetVideosLocally</a> இல் பதிவிடுங்கள்.",
   "Reddit": "Reddit",
-  "Continue": "தொடரவும்"
+  "Continue": "தொடரவும்",
+  "{count} cookies saved": {
+    "one": "{count} குக்கீ சேமிக்கப்பட்டது",
+    "other": "{count} குக்கீகள் சேமிக்கப்பட்டன"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "அந்த உலாவியை மூடியதும் {site} உள்நுழைவு முடிந்துவிடும். பதிவிறக்கங்கள் உள்நுழையக் கேட்டால் மீண்டும் இறக்குமதி செய்யவும்",
+  "{site} sign-in expired on {date}. Import fresh cookies": "{site} உள்நுழைவு {date} அன்று காலாவதியானது. புதிய குக்கீகளை இறக்குமதி செய்யவும்",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} உள்நுழைவு {count} நாளில் காலாவதியாகும். உள்நுழைவு தேவைப்படும் பதிவிறக்கங்கள் தொடர்ந்து வேலை செய்ய புதிய குக்கீகளை இறக்குமதி செய்யவும்",
+    "other": "{site} உள்நுழைவு {count} நாட்களில் காலாவதியாகும். உள்நுழைவு தேவைப்படும் பதிவிறக்கங்கள் தொடர்ந்து வேலை செய்ய புதிய குக்கீகளை இறக்குமதி செய்யவும்"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} உள்நுழைவு {count} மணிநேரத்தில் காலாவதியாகும். உள்நுழைவு தேவைப்படும் பதிவிறக்கங்கள் தொடர்ந்து வேலை செய்ய புதிய குக்கீகளை இறக்குமதி செய்யவும்",
+    "other": "{site} உள்நுழைவு {count} மணிநேரத்தில் காலாவதியாகும். உள்நுழைவு தேவைப்படும் பதிவிறக்கங்கள் தொடர்ந்து வேலை செய்ய புதிய குக்கீகளை இறக்குமதி செய்யவும்"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "{site} உள்நுழைவு ஒரு மணிநேரத்துக்குள் காலாவதியாகும். உள்நுழைவு தேவைப்படும் பதிவிறக்கங்கள் தொடர்ந்து வேலை செய்ய புதிய குக்கீகளை இறக்குமதி செய்யவும்",
+  "{site} sign-in saved. It lasts until {date}": "{site} உள்நுழைவு சேமிக்கப்பட்டது. இது {date} வரை செல்லும்",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>ஏற்றுமதி செய்த கோப்பை</strong> இங்கே சேர்க்கவும். ஒவ்வொரு தளத்துக்கும் இதையே செய்யவும்: YouTube, Reddit மற்றும் பிற அனைத்தும் சேமிக்கப்பட்டிருக்கும்.",
+  "🍪 Using your saved {site} sign-in": "🍪 நீங்கள் சேமித்த {site} உள்நுழைவு பயன்படுத்தப்படுகிறது",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "நீங்கள் உள்நுழையும் ஒவ்வொரு தளத்துக்கும் ஒரு கோப்பைச் சேர்க்கவும். ஒவ்வொரு புதிய கோப்பும் நீங்கள் சேமித்த தளங்களுடன் சேர்க்கப்படும், அதில் உள்ள தளத்தை மட்டுமே மாற்றும்.",
+  "Choose a site to remove": "அகற்ற வேண்டிய தளத்தைத் தேர்வுசெய்யவும்",
+  "Click to add cookies.txt files": "cookies.txt கோப்புகளைச் சேர்க்கக் கிளிக் செய்யவும்",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "{site} குக்கீகள் சேமிக்கப்பட்டன, ஆனால் அவற்றில் உள்நுழைவு எதுவும் இல்லை. உள்நுழைந்திருக்கும்போது மீண்டும் ஏற்றுமதி செய்யவும்",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "இந்தத் தளங்களிலிருந்து பதிவிறக்கங்கள் நீங்கள் சேமித்த உள்நுழைவைப் பயன்படுத்தும். மற்ற எல்லாத் தளங்களும் உள்நுழைவு இல்லாமல் பதிவிறக்கப்படும்.",
+  "Expired on {date}. Import fresh cookies": "{date} அன்று காலாவதியானது. புதிய குக்கீகளை இறக்குமதி செய்யவும்",
+  "Expired. Import fresh cookies": "காலாவதியானது. புதிய குக்கீகளை இறக்குமதி செய்யவும்",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "{site} குக்கீகளை ஏற்றுமதி செய்து இங்கே இறக்குமதி செய்யவும். உங்கள் மற்ற தளங்கள் சேமிக்கப்பட்டே இருக்கும்.",
+  "Manage": "நிர்வகி",
+  "No sign-in found. Export again while signed in": "உள்நுழைவு எதுவும் இல்லை. உள்நுழைந்திருக்கும்போது மீண்டும் ஏற்றுமதி செய்யவும்",
+  "No sites saved yet. Add a cookies.txt file below.": "இன்னும் தளங்கள் எதுவும் சேமிக்கப்படவில்லை. கீழே ஒரு cookies.txt கோப்பைச் சேர்க்கவும்.",
+  "Open {site} in your browser and make sure you are signed in.": "உங்கள் உலாவியில் {site} ஐத் திறந்து நீங்கள் உள்நுழைந்திருப்பதை உறுதிசெய்யவும்.",
+  "or drag and drop them here. You can add several at once.": "அல்லது அவற்றை இங்கே இழுத்து விடவும். ஒரே நேரத்தில் பலவற்றைச் சேர்க்கலாம்.",
+  "Remove {site}": "{site} ஐ அகற்று",
+  "Remove all": "அனைத்தையும் அகற்று",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "{site} க்காகச் சேமித்த குக்கீகளை அகற்றவா? உங்கள் மற்ற தளங்கள் சேமிக்கப்பட்டே இருக்கும்.",
+  "Remove the saved cookies for every site?": "எல்லாத் தளங்களுக்கும் சேமித்த குக்கீகளை அகற்றவா?",
+  "Removed {site}.": "{site} அகற்றப்பட்டது.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} சேமிக்கப்பட்டது. தளம் இந்த அமர்வை ஏற்கிறதா எனச் சரிபார்க்க உங்கள் பதிவிறக்கத்தை மீண்டும் முயலவும்.",
+  "Saved sites": "சேமித்த தளங்கள்",
+  "Sign-ins saved for {sites}": "{sites} க்கான உள்நுழைவுகள் சேமிக்கப்பட்டன",
+  "Signed in until that browser closes": "அந்த உலாவியை மூடும் வரை உள்நுழைந்துள்ளது",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "உள்நுழைந்துள்ளது. {date} அன்று காலாவதியாகும், எனவே விரைவில் புதிய குக்கீகளை இறக்குமதி செய்யவும்",
+  "Signed in. Lasts until {date}": "உள்நுழைந்துள்ளது. {date} வரை செல்லும்",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "உங்கள் {site} உள்நுழைவு {count} நாளில் காலாவதியாகும்.",
+    "other": "உங்கள் {site} உள்நுழைவு {count} நாட்களில் காலாவதியாகும்."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "உங்கள் {site} உள்நுழைவு {count} மணிநேரத்தில் காலாவதியாகும்.",
+    "other": "உங்கள் {site} உள்நுழைவு {count} மணிநேரத்தில் காலாவதியாகும்."
+  },
+  "Your {site} sign-in expires within the hour.": "உங்கள் {site} உள்நுழைவு ஒரு மணிநேரத்துக்குள் காலாவதியாகும்.",
+  "Your {site} sign-in has expired.": "உங்கள் {site} உள்நுழைவு காலாவதியாகிவிட்டது."
 }

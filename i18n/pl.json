@@ -1091,5 +1091,67 @@
   "This link cannot be opened for verification.": "Tego linku nie można otworzyć do weryfikacji.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Wolisz zapytać publicznie? Napisz na <a>r/GetVideosLocally</a>, gdzie odpowiada twórca.",
   "Reddit": "Reddit",
-  "Continue": "Dalej"
+  "Continue": "Dalej",
+  "{count} cookies saved": {
+    "one": "Zapisano {count} plik cookie",
+    "few": "Zapisano {count} pliki cookie",
+    "many": "Zapisano {count} plików cookie",
+    "other": "Zapisano {count} pliku cookie"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Logowanie do {site} kończy się po zamknięciu tej przeglądarki. Zaimportuj ponownie, jeśli pobieranie poprosi o zalogowanie",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Logowanie do {site} wygasło {date}. Zaimportuj nowe pliki cookie",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Logowanie do {site} wygaśnie za {count} dzień. Zaimportuj nowe pliki cookie, aby pobieranie z logowaniem dalej działało",
+    "few": "Logowanie do {site} wygaśnie za {count} dni. Zaimportuj nowe pliki cookie, aby pobieranie z logowaniem dalej działało",
+    "many": "Logowanie do {site} wygaśnie za {count} dni. Zaimportuj nowe pliki cookie, aby pobieranie z logowaniem dalej działało",
+    "other": "Logowanie do {site} wygaśnie za {count} dnia. Zaimportuj nowe pliki cookie, aby pobieranie z logowaniem dalej działało"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Logowanie do {site} wygaśnie za {count} godzinę. Zaimportuj nowe pliki cookie, aby pobieranie z logowaniem dalej działało",
+    "few": "Logowanie do {site} wygaśnie za {count} godziny. Zaimportuj nowe pliki cookie, aby pobieranie z logowaniem dalej działało",
+    "many": "Logowanie do {site} wygaśnie za {count} godzin. Zaimportuj nowe pliki cookie, aby pobieranie z logowaniem dalej działało",
+    "other": "Logowanie do {site} wygaśnie za {count} godziny. Zaimportuj nowe pliki cookie, aby pobieranie z logowaniem dalej działało"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Logowanie do {site} wygaśnie w ciągu godziny. Zaimportuj nowe pliki cookie, aby pobieranie z logowaniem dalej działało",
+  "{site} sign-in saved. It lasts until {date}": "Zapisano logowanie do {site}. Działa do {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Dodaj tutaj wyeksportowany plik</strong>. Powtórz dla każdej witryny: YouTube, Reddit i pozostałe zostaną zachowane.",
+  "🍪 Using your saved {site} sign-in": "🍪 Używane jest zapisane logowanie do {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Dodaj jeden plik dla każdej witryny, na której się logujesz. Każdy nowy plik trafia do zapisanych witryn i zastępuje tylko witrynę, którą zawiera.",
+  "Choose a site to remove": "Wybierz witrynę do usunięcia",
+  "Click to add cookies.txt files": "Kliknij, aby dodać pliki cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Zapisano pliki cookie dla {site}, ale nie ma w nich logowania. Wyeksportuj je ponownie, gdy będziesz zalogowany",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Pobieranie z tych witryn korzysta z zapisanego logowania. Wszystkie inne witryny są pobierane bez logowania.",
+  "Expired on {date}. Import fresh cookies": "Wygasło {date}. Zaimportuj nowe pliki cookie",
+  "Expired. Import fresh cookies": "Wygasło. Zaimportuj nowe pliki cookie",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Wyeksportuj pliki cookie dla {site} i zaimportuj je tutaj. Pozostałe witryny zostaną zapisane.",
+  "Manage": "Zarządzaj",
+  "No sign-in found. Export again while signed in": "Nie znaleziono logowania. Wyeksportuj ponownie, gdy będziesz zalogowany",
+  "No sites saved yet. Add a cookies.txt file below.": "Brak zapisanych witryn. Dodaj plik cookies.txt poniżej.",
+  "Open {site} in your browser and make sure you are signed in.": "Otwórz {site} w przeglądarce i upewnij się, że jesteś zalogowany.",
+  "or drag and drop them here. You can add several at once.": "lub przeciągnij i upuść je tutaj. Możesz dodać kilka naraz.",
+  "Remove {site}": "Usuń {site}",
+  "Remove all": "Usuń wszystkie",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Usunąć zapisane pliki cookie dla {site}? Pozostałe witryny zostaną zapisane.",
+  "Remove the saved cookies for every site?": "Usunąć zapisane pliki cookie dla wszystkich witryn?",
+  "Removed {site}.": "Usunięto {site}.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Zapisano: {sites}. Ponów pobieranie, aby sprawdzić, czy witryna akceptuje tę sesję.",
+  "Saved sites": "Zapisane witryny",
+  "Sign-ins saved for {sites}": "Zapisane logowania: {sites}",
+  "Signed in until that browser closes": "Zalogowano do zamknięcia tej przeglądarki",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Zalogowano. Wygasa {date}, więc wkrótce zaimportuj nowe pliki cookie",
+  "Signed in. Lasts until {date}": "Zalogowano. Działa do {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Twoje logowanie do {site} wygaśnie za {count} dzień.",
+    "few": "Twoje logowanie do {site} wygaśnie za {count} dni.",
+    "many": "Twoje logowanie do {site} wygaśnie za {count} dni.",
+    "other": "Twoje logowanie do {site} wygaśnie za {count} dnia."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Twoje logowanie do {site} wygaśnie za {count} godzinę.",
+    "few": "Twoje logowanie do {site} wygaśnie za {count} godziny.",
+    "many": "Twoje logowanie do {site} wygaśnie za {count} godzin.",
+    "other": "Twoje logowanie do {site} wygaśnie za {count} godziny."
+  },
+  "Your {site} sign-in expires within the hour.": "Twoje logowanie do {site} wygaśnie w ciągu godziny.",
+  "Your {site} sign-in has expired.": "Twoje logowanie do {site} wygasło."
 }

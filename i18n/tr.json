@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Bu bağlantı doğrulama için açılamıyor.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Herkese açık sormayı mı tercih edersiniz? Geliştiricinin yanıt verdiği <a>r/GetVideosLocally</a> topluluğunda paylaşın.",
   "Reddit": "Reddit",
-  "Continue": "Devam"
+  "Continue": "Devam",
+  "{count} cookies saved": {
+    "one": "{count} çerez kaydedildi",
+    "other": "{count} çerez kaydedildi"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "{site} oturumu o tarayıcı kapandığında sona erer. İndirmeler oturum açmanızı isterse yeniden içe aktarın",
+  "{site} sign-in expired on {date}. Import fresh cookies": "{site} oturumunun süresi {date} tarihinde doldu. Yeni çerezleri içe aktarın",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} oturumunun süresi {count} gün içinde doluyor. Oturum gerektiren indirmeler çalışmaya devam etsin diye yeni çerezleri içe aktarın",
+    "other": "{site} oturumunun süresi {count} gün içinde doluyor. Oturum gerektiren indirmeler çalışmaya devam etsin diye yeni çerezleri içe aktarın"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} oturumunun süresi {count} saat içinde doluyor. Oturum gerektiren indirmeler çalışmaya devam etsin diye yeni çerezleri içe aktarın",
+    "other": "{site} oturumunun süresi {count} saat içinde doluyor. Oturum gerektiren indirmeler çalışmaya devam etsin diye yeni çerezleri içe aktarın"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "{site} oturumunun süresi bir saat içinde doluyor. Oturum gerektiren indirmeler çalışmaya devam etsin diye yeni çerezleri içe aktarın",
+  "{site} sign-in saved. It lasts until {date}": "{site} oturumu kaydedildi. {date} tarihine kadar geçerli",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Dışa aktarılan dosyayı</strong> buraya ekleyin. Her site için tekrarlayın: YouTube, Reddit ve diğerlerinin hepsi saklanır.",
+  "🍪 Using your saved {site} sign-in": "🍪 Kayıtlı {site} oturumunuz kullanılıyor",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Oturum açtığınız her site için bir dosya ekleyin. Her yeni dosya kayıtlı sitelerinize eklenir ve yalnızca içerdiği sitenin yerini alır.",
+  "Choose a site to remove": "Kaldırılacak siteyi seçin",
+  "Click to add cookies.txt files": "cookies.txt dosyaları eklemek için tıklayın",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "{site} çerezleri kaydedildi ancak içlerinde oturum bulunamadı. Oturum açıkken yeniden dışa aktarın",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Bu sitelerden yapılan indirmeler kayıtlı oturumunuzu kullanır. Diğer tüm siteler oturumsuz indirilir.",
+  "Expired on {date}. Import fresh cookies": "Süresi {date} tarihinde doldu. Yeni çerezleri içe aktarın",
+  "Expired. Import fresh cookies": "Süresi doldu. Yeni çerezleri içe aktarın",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "{site} çerezlerini dışa aktarın ve buraya içe aktarın. Diğer siteleriniz kayıtlı kalır.",
+  "Manage": "Yönet",
+  "No sign-in found. Export again while signed in": "Oturum bulunamadı. Oturum açıkken yeniden dışa aktarın",
+  "No sites saved yet. Add a cookies.txt file below.": "Henüz kayıtlı site yok. Aşağıya bir cookies.txt dosyası ekleyin.",
+  "Open {site} in your browser and make sure you are signed in.": "Tarayıcınızda {site} sitesini açın ve oturum açtığınızdan emin olun.",
+  "or drag and drop them here. You can add several at once.": "veya sürükleyip buraya bırakın. Aynı anda birkaç tane ekleyebilirsiniz.",
+  "Remove {site}": "{site} sitesini kaldır",
+  "Remove all": "Tümünü kaldır",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "{site} için kayıtlı çerezler kaldırılsın mı? Diğer siteleriniz kayıtlı kalır.",
+  "Remove the saved cookies for every site?": "Tüm sitelerin kayıtlı çerezleri kaldırılsın mı?",
+  "Removed {site}.": "{site} kaldırıldı.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Kaydedildi: {sites}. Sitenin bu oturumu kabul edip etmediğini görmek için indirmeyi yeniden deneyin.",
+  "Saved sites": "Kayıtlı siteler",
+  "Sign-ins saved for {sites}": "Kayıtlı oturumlar: {sites}",
+  "Signed in until that browser closes": "O tarayıcı kapanana kadar oturum açık",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Oturum açık. Süresi {date} tarihinde doluyor, bu yüzden yakında yeni çerezleri içe aktarın",
+  "Signed in. Lasts until {date}": "Oturum açık. {date} tarihine kadar geçerli",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "{site} oturumunuzun süresi {count} gün içinde doluyor.",
+    "other": "{site} oturumunuzun süresi {count} gün içinde doluyor."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "{site} oturumunuzun süresi {count} saat içinde doluyor.",
+    "other": "{site} oturumunuzun süresi {count} saat içinde doluyor."
+  },
+  "Your {site} sign-in expires within the hour.": "{site} oturumunuzun süresi bir saat içinde doluyor.",
+  "Your {site} sign-in has expired.": "{site} oturumunuzun süresi doldu."
 }

@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "Kiungo hiki hakiwezi kufunguliwa kwa uthibitishaji.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Ungependa kuuliza hadharani? Chapisha kwenye <a>r/GetVideosLocally</a>, ambapo msanidi programu hujibu.",
   "Reddit": "Reddit",
-  "Continue": "Endelea"
+  "Continue": "Endelea",
+  "{count} cookies saved": {
+    "one": "Kidakuzi {count} kimehifadhiwa",
+    "other": "Vidakuzi {count} vimehifadhiwa"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "Kuingia kwenye {site} kunaisha kivinjari hicho kinapofungwa. Ingiza tena ikiwa upakuaji utakuomba uingie",
+  "{site} sign-in expired on {date}. Import fresh cookies": "Kuingia kwenye {site} kuliisha muda tarehe {date}. Ingiza vidakuzi vipya",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Kuingia kwenye {site} kutaisha muda baada ya siku {count}. Ingiza vidakuzi vipya ili upakuaji unaohitaji kuingia uendelee kufanya kazi",
+    "other": "Kuingia kwenye {site} kutaisha muda baada ya siku {count}. Ingiza vidakuzi vipya ili upakuaji unaohitaji kuingia uendelee kufanya kazi"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "Kuingia kwenye {site} kutaisha muda baada ya saa {count}. Ingiza vidakuzi vipya ili upakuaji unaohitaji kuingia uendelee kufanya kazi",
+    "other": "Kuingia kwenye {site} kutaisha muda baada ya saa {count}. Ingiza vidakuzi vipya ili upakuaji unaohitaji kuingia uendelee kufanya kazi"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "Kuingia kwenye {site} kutaisha muda ndani ya saa moja. Ingiza vidakuzi vipya ili upakuaji unaohitaji kuingia uendelee kufanya kazi",
+  "{site} sign-in saved. It lasts until {date}": "Kuingia kwenye {site} kumehifadhiwa. Kunadumu hadi {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Ongeza faili uliyohamisha</strong> hapa. Rudia kwa kila tovuti: YouTube, Reddit na nyingine zote zinahifadhiwa.",
+  "🍪 Using your saved {site} sign-in": "🍪 Inatumia kuingia kwako kwenye {site} kulikohifadhiwa",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Ongeza faili moja kwa kila tovuti unayoingia. Kila faili jipya linaongezwa kwenye tovuti zako zilizohifadhiwa na linabadilisha tovuti iliyomo tu.",
+  "Choose a site to remove": "Chagua tovuti ya kuondoa",
+  "Click to add cookies.txt files": "Bofya ili kuongeza faili za cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Vidakuzi vya {site} vimehifadhiwa, lakini hakuna kuingia kulikopatikana ndani yake. Hamisha tena ukiwa umeingia",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Upakuaji kutoka tovuti hizi unatumia kuingia kwako kulikohifadhiwa. Tovuti nyingine zote zinapakua bila kuingia.",
+  "Expired on {date}. Import fresh cookies": "Muda uliisha tarehe {date}. Ingiza vidakuzi vipya",
+  "Expired. Import fresh cookies": "Muda umeisha. Ingiza vidakuzi vipya",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Hamisha vidakuzi vya {site} kisha uviingize hapa. Tovuti zako nyingine zinabaki zimehifadhiwa.",
+  "Manage": "Dhibiti",
+  "No sign-in found. Export again while signed in": "Hakuna kuingia kulikopatikana. Hamisha tena ukiwa umeingia",
+  "No sites saved yet. Add a cookies.txt file below.": "Bado hakuna tovuti zilizohifadhiwa. Ongeza faili la cookies.txt hapa chini.",
+  "Open {site} in your browser and make sure you are signed in.": "Fungua {site} kwenye kivinjari chako na uhakikishe umeingia.",
+  "or drag and drop them here. You can add several at once.": "au ziburute na uziachie hapa. Unaweza kuongeza kadhaa kwa pamoja.",
+  "Remove {site}": "Ondoa {site}",
+  "Remove all": "Ondoa zote",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Ungependa kuondoa vidakuzi vilivyohifadhiwa vya {site}? Tovuti zako nyingine zinabaki zimehifadhiwa.",
+  "Remove the saved cookies for every site?": "Ungependa kuondoa vidakuzi vilivyohifadhiwa vya tovuti zote?",
+  "Removed {site}.": "{site} imeondolewa.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} imehifadhiwa. Jaribu tena kupakua ili ujue kama tovuti inakubali kipindi hiki.",
+  "Saved sites": "Tovuti zilizohifadhiwa",
+  "Sign-ins saved for {sites}": "Kuingia kumehifadhiwa kwa {sites}",
+  "Signed in until that browser closes": "Umeingia hadi kivinjari hicho kifungwe",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Umeingia. Muda unaisha tarehe {date}, kwa hivyo ingiza vidakuzi vipya hivi karibuni",
+  "Signed in. Lasts until {date}": "Umeingia. Kunadumu hadi {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Kuingia kwako kwenye {site} kutaisha muda baada ya siku {count}.",
+    "other": "Kuingia kwako kwenye {site} kutaisha muda baada ya siku {count}."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Kuingia kwako kwenye {site} kutaisha muda baada ya saa {count}.",
+    "other": "Kuingia kwako kwenye {site} kutaisha muda baada ya saa {count}."
+  },
+  "Your {site} sign-in expires within the hour.": "Kuingia kwako kwenye {site} kutaisha muda ndani ya saa moja.",
+  "Your {site} sign-in has expired.": "Kuingia kwako kwenye {site} kumeisha muda."
 }

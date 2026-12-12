@@ -1065,5 +1065,62 @@
   "This link cannot be opened for verification.": "Este enlace no se puede abrir para la verificación.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "¿Prefieres preguntar en público? Publica en <a>r/GetVideosLocally</a>, donde responde el desarrollador.",
   "Reddit": "Reddit",
-  "Continue": "Continuar"
+  "Continue": "Continuar",
+  "{count} cookies saved": {
+    "one": "{count} cookie guardada",
+    "many": "{count} de cookies guardadas",
+    "other": "{count} cookies guardadas"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "La sesión de {site} termina cuando se cierra ese navegador. Vuelve a importar si las descargas te piden iniciar sesión",
+  "{site} sign-in expired on {date}. Import fresh cookies": "La sesión de {site} caducó el {date}. Importa cookies nuevas",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "La sesión de {site} caduca en {count} día. Importa cookies nuevas para que las descargas con sesión sigan funcionando",
+    "many": "La sesión de {site} caduca en {count} de días. Importa cookies nuevas para que las descargas con sesión sigan funcionando",
+    "other": "La sesión de {site} caduca en {count} días. Importa cookies nuevas para que las descargas con sesión sigan funcionando"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "La sesión de {site} caduca en {count} hora. Importa cookies nuevas para que las descargas con sesión sigan funcionando",
+    "many": "La sesión de {site} caduca en {count} de horas. Importa cookies nuevas para que las descargas con sesión sigan funcionando",
+    "other": "La sesión de {site} caduca en {count} horas. Importa cookies nuevas para que las descargas con sesión sigan funcionando"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "La sesión de {site} caduca en menos de una hora. Importa cookies nuevas para que las descargas con sesión sigan funcionando",
+  "{site} sign-in saved. It lasts until {date}": "Sesión de {site} guardada. Dura hasta el {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Añade el archivo exportado</strong> aquí. Repite para cada sitio: YouTube, Reddit y los demás se conservan todos.",
+  "🍪 Using your saved {site} sign-in": "🍪 Usando tu sesión guardada de {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Añade un archivo por cada sitio en el que inicias sesión. Cada archivo nuevo se suma a tus sitios guardados y solo reemplaza el sitio que contiene.",
+  "Choose a site to remove": "Elige un sitio para quitar",
+  "Click to add cookies.txt files": "Haz clic para añadir archivos cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookies de {site} guardadas, pero no contienen ninguna sesión iniciada. Vuelve a exportarlas con la sesión iniciada",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "Las descargas de estos sitios usan tu sesión guardada. Los demás sitios se descargan sin sesión.",
+  "Expired on {date}. Import fresh cookies": "Caducó el {date}. Importa cookies nuevas",
+  "Expired. Import fresh cookies": "Caducada. Importa cookies nuevas",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Exporta las cookies de {site} e impórtalas aquí. Tus otros sitios siguen guardados.",
+  "Manage": "Gestionar",
+  "No sign-in found. Export again while signed in": "No se encontró ninguna sesión. Vuelve a exportar con la sesión iniciada",
+  "No sites saved yet. Add a cookies.txt file below.": "Aún no hay sitios guardados. Añade un archivo cookies.txt abajo.",
+  "Open {site} in your browser and make sure you are signed in.": "Abre {site} en tu navegador y asegúrate de haber iniciado sesión.",
+  "or drag and drop them here. You can add several at once.": "o arrástralos y suéltalos aquí. Puedes añadir varios a la vez.",
+  "Remove {site}": "Quitar {site}",
+  "Remove all": "Quitar todo",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "¿Quitar las cookies guardadas de {site}? Tus otros sitios siguen guardados.",
+  "Remove the saved cookies for every site?": "¿Quitar las cookies guardadas de todos los sitios?",
+  "Removed {site}.": "Se quitó {site}.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Se guardó {sites}. Vuelve a intentar la descarga para comprobar si el sitio acepta esta sesión.",
+  "Saved sites": "Sitios guardados",
+  "Sign-ins saved for {sites}": "Sesiones guardadas para {sites}",
+  "Signed in until that browser closes": "Sesión iniciada hasta que se cierre ese navegador",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Sesión iniciada. Caduca el {date}, así que importa cookies nuevas pronto",
+  "Signed in. Lasts until {date}": "Sesión iniciada. Dura hasta el {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Tu sesión de {site} caduca en {count} día.",
+    "many": "Tu sesión de {site} caduca en {count} de días.",
+    "other": "Tu sesión de {site} caduca en {count} días."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Tu sesión de {site} caduca en {count} hora.",
+    "many": "Tu sesión de {site} caduca en {count} de horas.",
+    "other": "Tu sesión de {site} caduca en {count} horas."
+  },
+  "Your {site} sign-in expires within the hour.": "Tu sesión de {site} caduca en menos de una hora.",
+  "Your {site} sign-in has expired.": "Tu sesión de {site} ha caducado."
 }

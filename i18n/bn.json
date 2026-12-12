@@ -1039,5 +1039,57 @@
   "This link cannot be opened for verification.": "এই লিংকটি যাচাইয়ের জন্য খোলা যাবে না।",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "প্রকাশ্যে জিজ্ঞেস করতে চান? <a>r/GetVideosLocally</a>-এ পোস্ট করুন, যেখানে ডেভেলপার উত্তর দেন।",
   "Reddit": "Reddit",
-  "Continue": "চালিয়ে যান"
+  "Continue": "চালিয়ে যান",
+  "{count} cookies saved": {
+    "one": "{count}টি কুকি সংরক্ষিত হয়েছে",
+    "other": "{count}টি কুকি সংরক্ষিত হয়েছে"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "ওই ব্রাউজার বন্ধ হলেই {site} সাইন-ইন শেষ হয়ে যায়। ডাউনলোড সাইন ইন করতে বললে আবার ইমপোর্ট করুন",
+  "{site} sign-in expired on {date}. Import fresh cookies": "{site} সাইন-ইনের মেয়াদ {date} তারিখে শেষ হয়েছে। নতুন কুকি ইমপোর্ট করুন",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} সাইন-ইনের মেয়াদ {count} দিনের মধ্যে শেষ হবে। সাইন-ইন লাগে এমন ডাউনলোড চালু রাখতে নতুন কুকি ইমপোর্ট করুন",
+    "other": "{site} সাইন-ইনের মেয়াদ {count} দিনের মধ্যে শেষ হবে। সাইন-ইন লাগে এমন ডাউনলোড চালু রাখতে নতুন কুকি ইমপোর্ট করুন"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "{site} সাইন-ইনের মেয়াদ {count} ঘণ্টার মধ্যে শেষ হবে। সাইন-ইন লাগে এমন ডাউনলোড চালু রাখতে নতুন কুকি ইমপোর্ট করুন",
+    "other": "{site} সাইন-ইনের মেয়াদ {count} ঘণ্টার মধ্যে শেষ হবে। সাইন-ইন লাগে এমন ডাউনলোড চালু রাখতে নতুন কুকি ইমপোর্ট করুন"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "{site} সাইন-ইনের মেয়াদ এক ঘণ্টার মধ্যে শেষ হবে। সাইন-ইন লাগে এমন ডাউনলোড চালু রাখতে নতুন কুকি ইমপোর্ট করুন",
+  "{site} sign-in saved. It lasts until {date}": "{site} সাইন-ইন সংরক্ষিত হয়েছে। এটি {date} পর্যন্ত থাকবে",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>এক্সপোর্ট করা ফাইলটি</strong> এখানে যোগ করুন। প্রতিটি সাইটের জন্য একই কাজ করুন: YouTube, Reddit এবং অন্যগুলো সবই রাখা থাকে।",
+  "🍪 Using your saved {site} sign-in": "🍪 আপনার সংরক্ষিত {site} সাইন-ইন ব্যবহার করা হচ্ছে",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "যে সাইটগুলোতে সাইন ইন করেন, তার প্রতিটির জন্য একটি করে ফাইল যোগ করুন। প্রতিটি নতুন ফাইল আপনার সংরক্ষিত সাইটগুলোর সাথে যোগ হয় এবং শুধু ফাইলে থাকা সাইটটিকেই বদলায়।",
+  "Choose a site to remove": "সরানোর জন্য একটি সাইট বেছে নিন",
+  "Click to add cookies.txt files": "cookies.txt ফাইল যোগ করতে ক্লিক করুন",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "{site}-এর কুকি সংরক্ষিত হয়েছে, কিন্তু তাতে কোনো সাইন-ইন পাওয়া যায়নি। সাইন ইন থাকা অবস্থায় আবার এক্সপোর্ট করুন",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "এই সাইটগুলো থেকে ডাউনলোড আপনার সংরক্ষিত সাইন-ইন ব্যবহার করে। বাকি সব সাইট সাইন-ইন ছাড়াই ডাউনলোড হয়।",
+  "Expired on {date}. Import fresh cookies": "{date} তারিখে মেয়াদ শেষ। নতুন কুকি ইমপোর্ট করুন",
+  "Expired. Import fresh cookies": "মেয়াদ শেষ। নতুন কুকি ইমপোর্ট করুন",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "{site}-এর কুকি এক্সপোর্ট করে এখানে ইমপোর্ট করুন। আপনার অন্য সাইটগুলো সংরক্ষিত থাকবে।",
+  "Manage": "পরিচালনা করুন",
+  "No sign-in found. Export again while signed in": "কোনো সাইন-ইন পাওয়া যায়নি। সাইন ইন থাকা অবস্থায় আবার এক্সপোর্ট করুন",
+  "No sites saved yet. Add a cookies.txt file below.": "এখনো কোনো সাইট সংরক্ষিত নেই। নিচে একটি cookies.txt ফাইল যোগ করুন।",
+  "Open {site} in your browser and make sure you are signed in.": "আপনার ব্রাউজারে {site} খুলুন এবং নিশ্চিত করুন যে আপনি সাইন ইন করে আছেন।",
+  "or drag and drop them here. You can add several at once.": "অথবা এখানে টেনে এনে ছাড়ুন। একসাথে কয়েকটি যোগ করতে পারেন।",
+  "Remove {site}": "{site} সরান",
+  "Remove all": "সব সরান",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "{site}-এর সংরক্ষিত কুকি সরাবেন? আপনার অন্য সাইটগুলো সংরক্ষিত থাকবে।",
+  "Remove the saved cookies for every site?": "সব সাইটের সংরক্ষিত কুকি সরাবেন?",
+  "Removed {site}.": "{site} সরানো হয়েছে।",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "{sites} সংরক্ষিত হয়েছে। সাইটটি এই সেশন গ্রহণ করে কি না তা দেখতে আপনার ডাউনলোড আবার চেষ্টা করুন।",
+  "Saved sites": "সংরক্ষিত সাইট",
+  "Sign-ins saved for {sites}": "{sites}-এর সাইন-ইন সংরক্ষিত হয়েছে",
+  "Signed in until that browser closes": "ওই ব্রাউজার বন্ধ না হওয়া পর্যন্ত সাইন ইন করা আছে",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "সাইন ইন করা আছে। মেয়াদ {date} তারিখে শেষ হবে, তাই শিগগির নতুন কুকি ইমপোর্ট করুন",
+  "Signed in. Lasts until {date}": "সাইন ইন করা আছে। {date} পর্যন্ত থাকবে",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "আপনার {site} সাইন-ইনের মেয়াদ {count} দিনের মধ্যে শেষ হবে।",
+    "other": "আপনার {site} সাইন-ইনের মেয়াদ {count} দিনের মধ্যে শেষ হবে।"
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "আপনার {site} সাইন-ইনের মেয়াদ {count} ঘণ্টার মধ্যে শেষ হবে।",
+    "other": "আপনার {site} সাইন-ইনের মেয়াদ {count} ঘণ্টার মধ্যে শেষ হবে।"
+  },
+  "Your {site} sign-in expires within the hour.": "আপনার {site} সাইন-ইনের মেয়াদ এক ঘণ্টার মধ্যে শেষ হবে।",
+  "Your {site} sign-in has expired.": "আপনার {site} সাইন-ইনের মেয়াদ শেষ হয়ে গেছে।"
 }

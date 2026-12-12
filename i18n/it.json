@@ -1065,5 +1065,62 @@
   "This link cannot be opened for verification.": "Questo link non può essere aperto per la verifica.",
   "Prefer to ask in public? Post in <a>r/GetVideosLocally</a>, where the developer answers.": "Preferisci chiedere in pubblico? Scrivi su <a>r/GetVideosLocally</a>, dove risponde lo sviluppatore.",
   "Reddit": "Reddit",
-  "Continue": "Continua"
+  "Continue": "Continua",
+  "{count} cookies saved": {
+    "one": "{count} cookie salvato",
+    "many": "{count} cookie salvati",
+    "other": "{count} cookie salvati"
+  },
+  "{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in": "L’accesso a {site} termina quando chiudi quel browser. Importa di nuovo se i download ti chiedono di accedere",
+  "{site} sign-in expired on {date}. Import fresh cookies": "L’accesso a {site} è scaduto il {date}. Importa cookie aggiornati",
+  "{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working": {
+    "one": "L’accesso a {site} scade tra {count} giorno. Importa cookie aggiornati per continuare a scaricare con l’accesso",
+    "many": "L’accesso a {site} scade tra {count} giorni. Importa cookie aggiornati per continuare a scaricare con l’accesso",
+    "other": "L’accesso a {site} scade tra {count} giorni. Importa cookie aggiornati per continuare a scaricare con l’accesso"
+  },
+  "{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working": {
+    "one": "L’accesso a {site} scade tra {count} ora. Importa cookie aggiornati per continuare a scaricare con l’accesso",
+    "many": "L’accesso a {site} scade tra {count} ore. Importa cookie aggiornati per continuare a scaricare con l’accesso",
+    "other": "L’accesso a {site} scade tra {count} ore. Importa cookie aggiornati per continuare a scaricare con l’accesso"
+  },
+  "{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working": "L’accesso a {site} scade entro un’ora. Importa cookie aggiornati per continuare a scaricare con l’accesso",
+  "{site} sign-in saved. It lasts until {date}": "Accesso a {site} salvato. Vale fino al {date}",
+  "<strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.": "<strong>Aggiungi qui il file esportato</strong>. Ripeti per ogni sito: YouTube, Reddit e gli altri vengono tutti conservati.",
+  "🍪 Using your saved {site} sign-in": "🍪 Uso del tuo accesso salvato a {site}",
+  "Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.": "Aggiungi un file per ogni sito a cui accedi. Ogni nuovo file si aggiunge ai siti salvati e sostituisce solo il sito che contiene.",
+  "Choose a site to remove": "Scegli un sito da rimuovere",
+  "Click to add cookies.txt files": "Fai clic per aggiungere file cookies.txt",
+  "Cookies saved for {site}, but no sign-in was found in them. Export again while signed in": "Cookie salvati per {site}, ma non contengono alcun accesso. Esportali di nuovo dopo aver effettuato l’accesso",
+  "Downloads from these sites use your saved sign-in. Every other site downloads without one.": "I download da questi siti usano il tuo accesso salvato. Tutti gli altri siti scaricano senza accesso.",
+  "Expired on {date}. Import fresh cookies": "Scaduto il {date}. Importa cookie aggiornati",
+  "Expired. Import fresh cookies": "Scaduto. Importa cookie aggiornati",
+  "Export cookies for {site} and import them here. Your other sites stay saved.": "Esporta i cookie di {site} e importali qui. Gli altri siti restano salvati.",
+  "Manage": "Gestisci",
+  "No sign-in found. Export again while signed in": "Nessun accesso trovato. Esporta di nuovo dopo aver effettuato l’accesso",
+  "No sites saved yet. Add a cookies.txt file below.": "Nessun sito salvato. Aggiungi un file cookies.txt qui sotto.",
+  "Open {site} in your browser and make sure you are signed in.": "Apri {site} nel browser e assicurati di aver effettuato l’accesso.",
+  "or drag and drop them here. You can add several at once.": "oppure trascinali qui. Puoi aggiungerne diversi insieme.",
+  "Remove {site}": "Rimuovi {site}",
+  "Remove all": "Rimuovi tutto",
+  "Remove the saved cookies for {site}? Your other sites stay saved.": "Rimuovere i cookie salvati per {site}? Gli altri siti restano salvati.",
+  "Remove the saved cookies for every site?": "Rimuovere i cookie salvati per tutti i siti?",
+  "Removed {site}.": "{site} rimosso.",
+  "Saved {sites}. Retry your download to check whether the site accepts this session.": "Salvato: {sites}. Riprova il download per verificare se il sito accetta questa sessione.",
+  "Saved sites": "Siti salvati",
+  "Sign-ins saved for {sites}": "Accessi salvati per {sites}",
+  "Signed in until that browser closes": "Accesso valido finché quel browser resta aperto",
+  "Signed in. Expires on {date}, so import fresh cookies soon": "Accesso effettuato. Scade il {date}, quindi importa presto cookie aggiornati",
+  "Signed in. Lasts until {date}": "Accesso effettuato. Vale fino al {date}",
+  "Your {site} sign-in expires in {count} days.": {
+    "one": "Il tuo accesso a {site} scade tra {count} giorno.",
+    "many": "Il tuo accesso a {site} scade tra {count} giorni.",
+    "other": "Il tuo accesso a {site} scade tra {count} giorni."
+  },
+  "Your {site} sign-in expires in {count} hours.": {
+    "one": "Il tuo accesso a {site} scade tra {count} ora.",
+    "many": "Il tuo accesso a {site} scade tra {count} ore.",
+    "other": "Il tuo accesso a {site} scade tra {count} ore."
+  },
+  "Your {site} sign-in expires within the hour.": "Il tuo accesso a {site} scade entro un’ora.",
+  "Your {site} sign-in has expired.": "Il tuo accesso a {site} è scaduto."
 }
