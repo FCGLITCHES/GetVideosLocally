@@ -36,6 +36,10 @@ const {
   summarizeCookieHealth,
 } = require("./backend/services/diagnostics-report");
 const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cookie-storage");
+const { createExtensionRouter } = require("./backend/routes/extension-routes");
+// Ports the browser extension tries, in order. Keep in step with
+// browser-extension/background.js.
+const EXTENSION_PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
 const {
   hasCookiesForUrl,
   mergeRunCookies,
@@ -132,8 +136,10 @@ const env = loadEnv(process.env);
   const getPort = (await import("get-port")).default;
 
   const preferredPort = env.PORT;
+  // A short, fixed list so the browser extension can find the app even when
+  // the first port is taken.
   const PORT = await getPort({
-    port: preferredPort,
+    port: [preferredPort, ...EXTENSION_PORTS.filter((port) => port !== preferredPort)],
     host: "127.0.0.1",
   });
   const fallbackUserDataRoot =
@@ -1372,6 +1378,30 @@ const env = loadEnv(process.env);
   const wss = new WebSocket.Server({ noServer: true, maxPayload: 1024 * 1024 });
 
   // ==================== MIDDLEWARE ====================
+  // The browser extension's routes check their own origin and key, so they
+  // come before the guard that accepts only the app's own pages.
+  app.use(
+    "/extension",
+    createExtensionRouter({
+      port: PORT,
+      userDataPath: env.USER_DATA_PATH || fallbackUserDataRoot,
+      cookiesPath: getCookiesFilePath(env.USER_DATA_PATH || fallbackUserDataRoot),
+      appVersion: readAppVersion(),
+      isBlockedUrl: (url) => contentFilter_isBlockedUrl(url).blocked,
+      limiter: createRateLimiter({ windowMs: 60000, maxRequests: 120 }),
+      logger,
+      // The newest open app window starts it, with that window's settings.
+      deliverLink: (link) => {
+        const clientId = [...downloadState.clients.entries()]
+          .filter(([, socket]) => socket.readyState === WebSocket.OPEN)
+          .map(([id]) => id)
+          .pop();
+        if (!clientId) return false;
+        wsHub.sendMessageToClient(clientId, { type: "external_link", ...link, autoStart: true });
+        return true;
+      },
+    }),
+  );
   app.use(createLocalRequestGuard(PORT));
   app.use(express.json({ limit: "5mb" }));
   app.use(express.urlencoded({ extended: true, limit: "5mb" }));

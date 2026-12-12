@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Send videos from your browser to the GetVideosLocally app in one click, and keep your sign-ins up to date." },
+  "actionTitle": { "message": "Download with GetVideosLocally" },
+  "menuDownloadLink": { "message": "Download link with GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Download this video with GetVideosLocally" },
+  "menuDownloadPage": { "message": "Download this page with GetVideosLocally" },
+  "downloadVideo": { "message": "Download video" },
+  "downloadAudio": { "message": "Audio only" },
+  "notAPage": { "message": "Open a page with a video to download it." },
+  "sent": { "message": "Sent to GetVideosLocally." },
+  "openedApp": { "message": "Opening GetVideosLocally with this link…" },
+  "blocked": { "message": "This site is blocked in the app." },
+  "failed": { "message": "Could not reach GetVideosLocally. Make sure the app is installed and open." },
+  "syncLabel": {
+    "message": "Keep my $SITE$ sign-in up to date in the app",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "For private, members-only or age-restricted videos. Only $SITE$ cookies are sent, and only to the app on this computer.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Your $SITE$ sign-in is now in the app and stays up to date.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Connect to the app first. Your choice is saved and applies once connected." },
+  "syncNoCookies": {
+    "message": "No $SITE$ sign-in found in this browser. Sign in to the site, then try again.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Connected to the app" },
+  "connectedNow": { "message": "Connected. Links and sign-ins now go straight to the app." },
+  "notConnected": { "message": "App open, not connected" },
+  "appClosed": { "message": "App not running" },
+  "connecting": { "message": "Confirm in the GetVideosLocally window…" },
+  "connect": { "message": "Connect" }
+}

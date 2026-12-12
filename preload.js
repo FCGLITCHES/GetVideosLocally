@@ -123,6 +123,17 @@ contextBridge.exposeInMainWorld("electronAPI", {
   getDownloadCount: async () => {
     return await ipcRenderer.invoke("get-download-count");
   },
+  // Links sent from the browser extension or a getvideoslocally:// link.
+  // Returns the links that arrived before the listener was set.
+  onExternalLink: (callback) => {
+    ipcRenderer.on("external-link", (_, link) => callback(link));
+    return ipcRenderer.invoke("take-external-links");
+  },
+  showMainWindow: () => ipcRenderer.invoke("show-main-window"),
+  listExtensionPairings: () => ipcRenderer.invoke("list-extension-pairings"),
+  removeExtensionPairing: (id) => ipcRenderer.invoke("remove-extension-pairing", id),
+  onExtensionPairingsChanged: (callback) =>
+    ipcRenderer.on("extension-pairings-changed", () => callback()),
   // Close confirmation UI
   onShowCloseConfirmation: (callback) =>
     ipcRenderer.on("show-close-confirmation", (_, count) => callback(count)),

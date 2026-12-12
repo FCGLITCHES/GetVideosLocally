@@ -25,7 +25,8 @@
     "icon:verify-exe": "node verify-icon.js",
     "demo-videos:sync": "node scripts/sync-demo-videos.js",
     "check:rtl": "node scripts/pseudo-rtl-check.js",
-    "check:i18n-layout": "node scripts/i18n-layout-check.js"
+    "check:i18n-layout": "node scripts/i18n-layout-check.js",
+    "extension:build": "node scripts/build-extension.js"
   },
   "keywords": [
     "getvideoslocally",

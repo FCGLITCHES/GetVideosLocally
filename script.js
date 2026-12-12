@@ -807,6 +807,90 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     window.setInterval(() => void refreshCookieHealth({ warn: true }), 6 * 60 * 60 * 1000);
 
+    // ===== BROWSER EXTENSION =====
+    // The extension sends links here and, for sites the person turns on,
+    // keeps their sign-in cookies current (backend/routes/extension-routes.js).
+    const EXTENSION_INSTALL_URL = 'https://github.com/FCGLITCHES/GetVideosLocally/tree/main/browser-extension#readme';
+    const extensionStatusDesc = document.getElementById('extensionStatusDesc');
+    const extensionActionBtn = document.getElementById('extensionActionBtn');
+    let extensionPairings = [];
+
+    async function refreshExtensionStatus() {
+        if (!extensionActionBtn || !window.electronAPI?.listExtensionPairings) return;
+        try {
+            extensionPairings = (await window.electronAPI.listExtensionPairings()) || [];
+        } catch (_) {
+            extensionPairings = [];
+        }
+        const browsers = [...new Set(extensionPairings.map((pairing) => pairing.browser))];
+        if (browsers.length) {
+            extensionStatusDesc.textContent = t('Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here', { browsers: formatSiteList(browsers) });
+            extensionStatusDesc.dataset.tone = 'ok';
+            extensionActionBtn.innerHTML = '<i class="fas fa-link-slash"></i> ' + escapeHtml(t('Disconnect'));
+        } else {
+            extensionStatusDesc.textContent = t('Send videos from your browser in one click, and keep sign-ins up to date without exporting files');
+            delete extensionStatusDesc.dataset.tone;
+            extensionActionBtn.innerHTML = '<i class="fas fa-puzzle-piece"></i> ' + escapeHtml(t('Get the extension'));
+        }
+    }
+
+    extensionActionBtn?.addEventListener('click', async () => {
+        if (!extensionPairings.length) {
+            window.open(EXTENSION_INSTALL_URL, '_blank', 'noopener');
+            return;
+        }
+        if (!confirm(t('Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.'))) return;
+        for (const pairing of extensionPairings) await window.electronAPI.removeExtensionPairing(pairing.id);
+        await refreshExtensionStatus();
+    });
+
+    window.electronAPI?.onExtensionPairingsChanged?.(async () => {
+        await refreshExtensionStatus();
+        showStatus(t('Browser extension connected.'), 'youtube', 'success');
+    });
+    void refreshExtensionStatus();
+
+    const EXTERNAL_AUDIO_FORMATS = ['mp3', 'wav', 'm4a', 'opus', 'flac'];
+
+    // A link from the browser extension (autoStart) or a getvideoslocally://
+    // link (filled in for the person to start). Downloads use the formats and
+    // quality currently chosen in the app; "audio" picks an audio format.
+    async function handleExternalLink(link) {
+        const url = typeof link?.url === 'string' ? link.url : '';
+        if (!url || !formatSelect || !qualitySelect) return;
+        const wantsAudio = link.kind === 'audio';
+        const keepsFormat = EXTERNAL_AUDIO_FORMATS.includes(formatSelect.value) === wantsAudio;
+        const format = keepsFormat ? formatSelect.value : (wantsAudio ? 'mp3' : 'mp4');
+        const quality = keepsFormat ? qualitySelect.value : 'highest';
+        const rightsConfirmed = localStorage.getItem('simplyytd_rights_confirmed') === 'true';
+
+        if (!link.autoStart || !rightsConfirmed) {
+            if (!keepsFormat) {
+                formatSelect.value = format;
+                formatSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            setUrlFieldText(url);
+            window.electronAPI?.showMainWindow?.();
+            showStatus(t('Link from your browser is ready. Press Start to download it.'), 'youtube', 'info');
+            return;
+        }
+
+        const playlistAction = batchPlaylistAction(url);
+        const singleConcurrency = parseInt(document.getElementById('singleConcurrencySelect')?.value || '1', 10) || 1;
+        const playlistConcurrency = parseInt(playlistConcurrencySelect?.value || '1', 10) || 1;
+        try {
+            const accepted = await startDownloadCommon(url, format, quality, 'youtube', playlistAction,
+                playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency, { batch: true, previewTitle: url });
+            if (accepted) showStatus(t('Added a download from your browser.'), 'youtube', 'success');
+        } catch (error) {
+            showStatus(t('Could not start download: {error}', { error: error.displayMessage || error.message }), 'youtube', 'error');
+        }
+    }
+
+    window.electronAPI?.onExternalLink?.(handleExternalLink)
+        ?.then((links) => (links || []).forEach((link) => void handleExternalLink(link)))
+        .catch((error) => console.warn('Could not read links from the browser:', error));
+
     async function openCookiesHelperFlow() {
         if (window.electronAPI && window.electronAPI.openCookiesHelper) {
             await window.electronAPI.openCookiesHelper();
@@ -1490,6 +1574,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentItemState = downloadItemsState.get(itemId);
         // `message` stays English for the checks below; `shownMessage` is what the user reads.
         const shownMessage = serverText(data);
+
+        if (type === 'external_link') {
+            void handleExternalLink(data);
+            return;
+        }
 
         // Hide playlist meta items (e.g., 'Fetching playlist: ...')
         if (type === 'queued' && title && title.startsWith('Fetching playlist:')) {

@@ -110,6 +110,7 @@ const desktopFileActions = createDesktopFileActions({ shell });
 const { getCookiesFilePath, isValidCookiesText } = require('./backend/utils/cookie-storage');
 const { browserUserAgent, cookieMatchesHosts, createCookieReset, mergeCookiesText, normalizeVerificationUrl } =require('./backend/utils/verification-cookies');
 const { mergeCookieImport, removeCookieSite, summarizeCookieSites } = require('./backend/utils/cookie-jar');
+const { addPairing, isValidKey: isValidExtensionKey, listPairings, removePairing } = require('./backend/routes/extension-routes');
 const { contentFilter_isBlockedUrl } = require('./backend/shared/content-filter');
 const { matchLanguage, matchFirstLanguage } = require('./public/i18n/languages.js');
 const { tr, fillUiText } = require('./backend/utils/ui-message');
@@ -802,7 +803,11 @@ function startServer() {
 app.on('ready', async () => {
   try {
     migrateLegacyChromiumCookiesDirectory();
+    registerAppProtocol();
     await createWindow();
+    // Started by a getvideoslocally:// link (the browser extension).
+    const launchLink = findProtocolUrl(process.argv);
+    if (launchLink) void handleProtocolUrl(launchLink);
   } catch (error) {
     console.error('Failed to start application:', error);
     app.quit();
@@ -979,13 +984,129 @@ app.on('activate', () => {
   }
 });
 
-app.on('second-instance', () => {
-  if (!mainWindow) return;
-  if (mainWindow.isMinimized()) {
-    mainWindow.restore();
+app.on('second-instance', (_event, argv) => {
+  const link = findProtocolUrl(argv);
+  if (link) {
+    void handleProtocolUrl(link);
+    return;
   }
+  showMainWindow();
+});
+
+app.on('open-url', (event, link) => {
+  event.preventDefault();
+  if (app.isReady() && mainWindow) void handleProtocolUrl(link);
+  else app.once('browser-window-created', () => setTimeout(() => void handleProtocolUrl(link), 500));
+});
+
+function showMainWindow() {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  if (mainWindow.isMinimized()) mainWindow.restore();
   mainWindow.show();
   mainWindow.focus();
+}
+
+// --- Browser extension and getvideoslocally:// links ---
+// getvideoslocally://download?url=...&kind=audio opens the app with a link
+// filled in (the extension uses it when the app is closed or not connected).
+// getvideoslocally://connect?key=...&browser=Chrome connects the extension
+// after the person confirms. See backend/routes/extension-routes.js.
+const APP_PROTOCOL = 'getvideoslocally';
+const pendingExternalLinks = [];
+let externalLinkListenerReady = false;
+
+function registerAppProtocol() {
+  try {
+    if (process.defaultApp && process.argv.length >= 2) {
+      app.setAsDefaultProtocolClient(APP_PROTOCOL, process.execPath, [path.resolve(process.argv[1])]);
+    } else {
+      app.setAsDefaultProtocolClient(APP_PROTOCOL);
+    }
+  } catch (error) {
+    console.warn('Could not register getvideoslocally:// links:', error.message);
+  }
+}
+
+function findProtocolUrl(argv) {
+  return (argv || []).find((arg) => typeof arg === 'string' && arg.toLowerCase().startsWith(`${APP_PROTOCOL}://`)) || null;
+}
+
+function deliverExternalLink(link) {
+  if (externalLinkListenerReady && mainWindow && !mainWindow.isDestroyed() && !mainWindow.webContents.isLoading()) {
+    mainWindow.webContents.send('external-link', link);
+  } else if (pendingExternalLinks.length < 20) {
+    pendingExternalLinks.push(link);
+  }
+}
+
+let connectPromptOpen = false;
+async function handleProtocolUrl(raw) {
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch (_) {
+    return;
+  }
+  if (parsed.protocol !== `${APP_PROTOCOL}:`) return;
+  const action = (parsed.hostname || parsed.pathname.replace(/^\/+/, '')).toLowerCase();
+
+  if (action === 'download') {
+    const url = normalizeVerificationUrl(parsed.searchParams.get('url') || '');
+    showMainWindow();
+    if (!url || contentFilter_isBlockedUrl(url).blocked) return;
+    deliverExternalLink({ url, kind: parsed.searchParams.get('kind') === 'audio' ? 'audio' : 'video', autoStart: false });
+    return;
+  }
+
+  if (action === 'connect') {
+    const key = parsed.searchParams.get('key');
+    if (!isValidExtensionKey(key) || connectPromptOpen) return;
+    showMainWindow();
+    connectPromptOpen = true;
+    try {
+      const browser = parsed.searchParams.get('browser') || 'Browser';
+      const { response } = await dialog.showMessageBox(mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined, {
+        type: 'question',
+        buttons: [mainT('Connect'), mainT('Cancel')],
+        defaultId: 0,
+        cancelId: 1,
+        noLink: true,
+        title: mainT('Connect browser extension'),
+        message: mainT('Connect the GetVideosLocally extension in {browser}?', { browser: browser.slice(0, 40) }),
+        detail: mainT('It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.')
+      });
+      if (response !== 0) return;
+      addPairing(app.getPath('userData'), key, browser);
+      if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('extension-pairings-changed');
+    } catch (error) {
+      console.error('Could not connect the browser extension:', error);
+    } finally {
+      connectPromptOpen = false;
+    }
+  }
+}
+
+// The renderer is listening: hand over links that arrived before it was.
+ipcMain.handle('take-external-links', (event) => {
+  assertTrustedIpcSender(event);
+  externalLinkListenerReady = true;
+  return pendingExternalLinks.splice(0);
+});
+
+ipcMain.handle('show-main-window', (event) => {
+  assertTrustedIpcSender(event);
+  showMainWindow();
+});
+
+ipcMain.handle('list-extension-pairings', (event) => {
+  assertTrustedIpcSender(event);
+  return listPairings(app.getPath('userData'));
+});
+
+ipcMain.handle('remove-extension-pairing', (event, id) => {
+  assertTrustedIpcSender(event);
+  if (typeof id !== 'string' || !/^[0-9a-f]{16}$/.test(id)) return { success: false };
+  return { success: removePairing(app.getPath('userData'), id) > 0 };
 });
 
 function assertTrustedIpcSender(event) {

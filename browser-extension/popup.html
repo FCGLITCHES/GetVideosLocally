@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/32.png" alt="" width="24" height="24">
+    <span data-i18n="extName"></span>
+  </header>
+
+  <main>
+    <p id="pageHost" class="page-host"></p>
+    <div class="actions">
+      <button id="downloadVideo" class="primary" type="button" data-i18n="downloadVideo"></button>
+      <button id="downloadAudio" class="secondary" type="button" data-i18n="downloadAudio"></button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="signIn" class="sign-in" hidden>
+      <label class="toggle">
+        <input type="checkbox" id="syncToggle">
+        <span id="syncLabel"></span>
+      </label>
+      <p id="syncHint" class="hint"></p>
+    </section>
+  </main>
+
+  <footer>
+    <span class="connection"><span id="connectionDot" class="dot"></span><span id="connectionText"></span></span>
+    <button id="connectBtn" class="link" type="button" data-i18n="connect" hidden></button>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
