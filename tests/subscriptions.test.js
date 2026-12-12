@@ -1,0 +1,502 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+const { followTarget, canFollow, followStatusText, followSiteName } = require("../public/subscription-links");
+const { parseRecentEntries } = require("../backend/services/playlist-service");
+const {
+  createSubscriptionService,
+  readyEntries,
+  unseenEntries,
+  mergeSeenIds,
+  isDue,
+  nextCheckAt,
+  dueSubscriptions,
+  msUntilNextDue,
+  listingUrls,
+  STARTUP_DELAY_MS,
+} = require("../backend/services/subscription-service");
+
+const HOUR = 60 * 60 * 1000;
+const CHANNEL = "https://www.youtube.com/@example";
+const CHANNEL_VIDEOS = "https://www.youtube.com/@example/videos";
+
+const silentLogger = { info() {}, warn() {}, error() {}, log() {} };
+
+function tempFile() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gvl-subscriptions-"));
+  test.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  return path.join(dir, "subscriptions.json");
+}
+
+function video(id, extra = {}) {
+  return { id, url: `https://www.youtube.com/watch?v=${id}`, liveStatus: "not_live", title: `Video ${id}`, ...extra };
+}
+
+// A clock whose timers run only when the test moves time on.
+function fakeClock(start = Date.UTC(2026, 11, 1, 12)) {
+  let current = start;
+  const timers = [];
+  return {
+    timers,
+    now: () => current,
+    setTimer(fn, ms) {
+      const timer = { fn, at: current + ms, ms };
+      timers.push(timer);
+      return timer;
+    },
+    clearTimer(timer) {
+      const index = timers.indexOf(timer);
+      if (index >= 0) timers.splice(index, 1);
+    },
+    advance(ms) {
+      current += ms;
+      for (const timer of timers.filter((t) => t.at <= current).sort((a, b) => a.at - b.at)) {
+        this.clearTimer(timer);
+        timer.fn();
+      }
+    },
+  };
+}
+
+// A yt-dlp stand-in: what each listing URL shows, changed by the test.
+function fakeLister(listings = {}) {
+  const calls = [];
+  let active = 0;
+  let maxActive = 0;
+  return {
+    listings,
+    calls,
+    get maxActive() {
+      return maxActive;
+    },
+    fail: null,
+    async list({ url, limit }) {
+      calls.push({ url, limit });
+      active += 1;
+      maxActive = Math.max(maxActive, active);
+      await new Promise((resolve) => setImmediate(resolve));
+      active -= 1;
+      if (this.fail) throw this.fail;
+      return { entries: (this.listings[url] || []).slice(0, limit), title: "Example Channel", isCollection: true };
+    },
+  };
+}
+
+function makeService({ filePath = tempFile(), lister = fakeLister(), clock = fakeClock(), queue = [], failQueue = null, sleeps = [] } = {}) {
+  const service = createSubscriptionService({
+    filePath,
+    listEntries: (request) => lister.list(request),
+    queueDownload: async (subscription, entry) => {
+      if (failQueue && failQueue(entry)) throw new Error("queue is not ready");
+      queue.push({ subscriptionId: subscription.id, id: entry.id, url: entry.url, format: subscription.format, quality: subscription.quality, folder: subscription.downloadFolder });
+      return `item_${entry.id}`;
+    },
+    now: clock.now,
+    setTimer: (fn, ms) => clock.setTimer(fn, ms),
+    clearTimer: (timer) => clock.clearTimer(timer),
+    sleep: async (ms) => {
+      sleeps.push(ms);
+    },
+    logger: silentLogger,
+  });
+  return { service, lister, clock, queue, filePath, sleeps };
+}
+
+const followRequest = (extra = {}) => ({
+  url: CHANNEL,
+  format: "mp4",
+  quality: "1080",
+  downloadFolder: "D:\\Videos",
+  clientId: "client_1",
+  settings: { embedThumbnail: true },
+  ...extra,
+});
+
+// ---------- Links ----------
+
+test("a YouTube channel root, handle, ID or custom name follows its Videos tab", () => {
+  const cases = [
+    ["https://www.youtube.com/@example", "https://www.youtube.com/@example/videos"],
+    ["https://youtube.com/@example/featured", "https://www.youtube.com/@example/videos"],
+    ["https://m.youtube.com/@example/videos?view=0", "https://www.youtube.com/@example/videos"],
+    ["https://www.youtube.com/channel/UC1234567890abcdefghijkl", "https://www.youtube.com/channel/UC1234567890abcdefghijkl/videos"],
+    ["https://www.youtube.com/channel/UC1234567890abcdefghijkl/playlists", "https://www.youtube.com/channel/UC1234567890abcdefghijkl/videos"],
+    ["https://www.youtube.com/c/SomeName", "https://www.youtube.com/c/SomeName/videos"],
+    ["https://www.youtube.com/user/oldname/", "https://www.youtube.com/user/oldname/videos"],
+  ];
+  for (const [input, expected] of cases) {
+    const target = followTarget(input);
+    assert.equal(target?.url, expected, input);
+    assert.equal(target.kind, "channel");
+    assert.equal(target.site, "youtube");
+  }
+  assert.equal(followTarget("https://www.youtube.com/@example/shorts").url, "https://www.youtube.com/@example/shorts");
+});
+
+test("a playlist link, alone or next to a video, follows the playlist", () => {
+  assert.deepEqual(followTarget("https://www.youtube.com/playlist?list=PLabc_123"), {
+    url: "https://www.youtube.com/playlist?list=PLabc_123", kind: "playlist", site: "youtube", tab: null,
+  });
+  assert.equal(followTarget("https://www.youtube.com/watch?v=abcdefghijk&list=PLabc_123&index=4").url,
+    "https://www.youtube.com/playlist?list=PLabc_123");
+  assert.equal(followTarget("https://youtu.be/abcdefghijk?list=PLabc_123").url, "https://www.youtube.com/playlist?list=PLabc_123");
+});
+
+test("single videos, mixes and non-web links cannot be followed", () => {
+  for (const link of [
+    "https://www.youtube.com/watch?v=abcdefghijk",
+    "https://youtu.be/abcdefghijk",
+    "https://www.youtube.com/shorts/abcdefghijk",
+    "https://www.youtube.com/watch?v=abcdefghijk&list=RDabcdefghijk",
+    "https://www.youtube.com/",
+    "ftp://example.com/list",
+    "not a link",
+    "",
+  ]) {
+    assert.equal(followTarget(link), null, link);
+    assert.equal(canFollow(link), false, link);
+  }
+});
+
+test("other sites are offered Follow only for links that look like a collection", () => {
+  assert.equal(canFollow("https://vimeo.com/channels/staffpicks/videos"), true);
+  assert.equal(canFollow("https://example.com/playlist/42"), true);
+  assert.equal(canFollow("https://vimeo.com/123456"), false);
+  assert.equal(followTarget("https://example.com/playlist/42#top").url, "https://example.com/playlist/42");
+});
+
+test("listing lines give entries, a channel name and whether the link is a collection", () => {
+  const stdout = [
+    "aaaaaaaaaaa\tNA\tnot_live\tUCx\tExample\tExample - Videos\tFirst",
+    "bbbbbbbbbbb\thttps://www.youtube.com/watch?v=bbbbbbbbbbb\tis_upcoming\tUCx\tExample\tExample - Videos\tPremiere",
+    "WARNING: something unrelated",
+    "",
+  ].join("\n");
+  const parsed = parseRecentEntries(stdout, CHANNEL_VIDEOS);
+  assert.equal(parsed.title, "Example");
+  assert.equal(parsed.isCollection, true);
+  assert.deepEqual(parsed.entries.map((entry) => [entry.id, entry.url, entry.liveStatus]), [
+    ["aaaaaaaaaaa", "https://www.youtube.com/watch?v=aaaaaaaaaaa", "not_live"],
+    ["bbbbbbbbbbb", "https://www.youtube.com/watch?v=bbbbbbbbbbb", "is_upcoming"],
+  ]);
+  const single = parseRecentEntries("v1\thttps://example.com/v/1\tNA\tNA\tSomeone\tNA\tA clip", "https://example.com/v/1");
+  assert.equal(single.isCollection, false);
+});
+
+// ---------- Seen IDs ----------
+
+test("live streams, premieres and (by default) Shorts are left out, and repeats count once", () => {
+  const entries = [
+    video("a"),
+    video("live", { liveStatus: "is_live" }),
+    video("soon", { liveStatus: "is_upcoming" }),
+    video("processing", { liveStatus: "post_live" }),
+    video("past", { liveStatus: "was_live" }),
+    video("short", { url: "https://www.youtube.com/shorts/short" }),
+    video("a"),
+    { id: "", url: "x" },
+  ];
+  assert.deepEqual(readyEntries(entries).map((entry) => entry.id), ["a", "past"]);
+  assert.deepEqual(readyEntries(entries, { includeShorts: true }).map((entry) => entry.id), ["a", "past", "short"]);
+});
+
+test("only unseen entries are new, and the seen list keeps everything still listed", () => {
+  const entries = ["e", "d", "c", "b"].map((id) => video(id));
+  assert.deepEqual(unseenEntries(entries, ["c", "b", "a"]).map((entry) => entry.id), ["e", "d"]);
+  assert.deepEqual(mergeSeenIds(["c", "b", "a"], ["e", "d", "c", "b"]), ["e", "d", "c", "b", "a"]);
+  // Past the limit the oldest go first, but never one the listing still shows.
+  assert.deepEqual(mergeSeenIds(["x", "y", "z"], ["a", "b"], 3), ["a", "b", "x"]);
+  assert.deepEqual(mergeSeenIds(["x"], ["a", "b", "c", "d"], 2), ["a", "b", "c", "d"]);
+});
+
+// ---------- Scheduling ----------
+
+test("a subscription is due once its interval has passed, never while paused", () => {
+  const now = Date.UTC(2026, 11, 1, 12);
+  const checked = { checkEveryHours: 6, lastCheckedAt: new Date(now - 5 * HOUR).toISOString(), createdAt: new Date(now - 9 * HOUR).toISOString(), paused: false };
+  assert.equal(isDue(checked, now), false);
+  assert.equal(nextCheckAt(checked), now + HOUR);
+  assert.equal(isDue(checked, now + HOUR), true);
+  assert.equal(isDue({ ...checked, paused: true }, now + 10 * HOUR), false);
+  assert.equal(nextCheckAt({ ...checked, paused: true }), null);
+  assert.equal(isDue({ ...checked, lastCheckedAt: null }, now), true);
+
+  const later = { ...checked, lastCheckedAt: new Date(now - 7 * HOUR).toISOString() };
+  const earliest = { ...checked, lastCheckedAt: new Date(now - 30 * HOUR).toISOString() };
+  assert.deepEqual(dueSubscriptions([checked, later, earliest], now), [earliest, later]);
+  assert.equal(msUntilNextDue([checked], now), HOUR);
+  assert.equal(msUntilNextDue([{ ...checked, paused: true }], now), null);
+  assert.equal(msUntilNextDue([earliest], now), 0);
+});
+
+test("Shorts add the channel's Shorts tab to the listing", () => {
+  assert.deepEqual(listingUrls({ url: CHANNEL_VIDEOS, kind: "channel", site: "youtube", includeShorts: false }), [CHANNEL_VIDEOS]);
+  assert.deepEqual(listingUrls({ url: CHANNEL_VIDEOS, kind: "channel", site: "youtube", includeShorts: true }),
+    [CHANNEL_VIDEOS, "https://www.youtube.com/@example/shorts"]);
+});
+
+// ---------- Following and checking ----------
+
+test("following marks every current upload as seen and downloads nothing by default", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: ["c", "b", "a"].map((id) => video(id)) });
+  const { service, queue } = makeService({ lister });
+  const subscription = await service.follow(followRequest());
+  assert.equal(subscription.url, CHANNEL_VIDEOS);
+  assert.equal(subscription.title, "Example Channel");
+  assert.equal(subscription.checkEveryHours, 6);
+  assert.deepEqual(subscription.lastResult.newCount, 0);
+  assert.equal(queue.length, 0);
+  assert.deepEqual(lister.calls, [{ url: CHANNEL_VIDEOS, limit: 30 }]);
+  assert.equal("seenIds" in subscription, false);
+});
+
+test("'also download the latest 3' queues the newest three, oldest first, with the chosen settings", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: ["e", "d", "c", "b", "a"].map((id) => video(id)) });
+  const { service, queue } = makeService({ lister });
+  await service.follow(followRequest({ downloadLatest: 3 }));
+  assert.deepEqual(queue.map((item) => item.id), ["c", "d", "e"]);
+  assert.deepEqual(queue[0], { subscriptionId: queue[0].subscriptionId, id: "c", url: "https://www.youtube.com/watch?v=c", format: "mp4", quality: "1080", folder: "D:\\Videos" });
+  // An unexpected count falls back to none.
+  const other = makeService({ lister: fakeLister({ "https://www.youtube.com/@other/videos": [video("z")] }) });
+  await other.service.follow(followRequest({ url: "https://www.youtube.com/@other", downloadLatest: 7 }));
+  assert.equal(other.queue.length, 0);
+});
+
+test("a check queues each new upload once and never again", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: ["b", "a"].map((id) => video(id)) });
+  const { service, queue } = makeService({ lister });
+  const { id } = await service.follow(followRequest());
+
+  lister.listings[CHANNEL_VIDEOS] = ["d", "c", "b", "a"].map((x) => video(x));
+  const first = await service.checkNow(id);
+  assert.deepEqual(queue.map((item) => item.id), ["c", "d"]);
+  assert.equal(first.lastResult.ok, true);
+  assert.equal(first.lastResult.newCount, 2);
+
+  const second = await service.checkNow(id);
+  assert.equal(queue.length, 2);
+  assert.equal(second.lastResult.newCount, 0);
+});
+
+test("a premiere is skipped while upcoming and downloaded once it is out", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("p", { liveStatus: "is_upcoming" }), video("a")] });
+  const { service, queue } = makeService({ lister });
+  const { id } = await service.follow(followRequest());
+  await service.checkNow(id);
+  assert.equal(queue.length, 0);
+  lister.listings[CHANNEL_VIDEOS] = [video("p", { liveStatus: "was_live" }), video("a")];
+  await service.checkNow(id);
+  assert.deepEqual(queue.map((item) => item.id), ["p"]);
+});
+
+test("a failed check is recorded, never thrown, and the next check still works", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  const { service, queue } = makeService({ lister });
+  const { id } = await service.follow(followRequest());
+  lister.fail = new Error("HTTP Error 429: Too Many Requests\nmore detail");
+  const failed = await service.checkNow(id);
+  assert.equal(failed.lastResult.ok, false);
+  assert.equal(failed.lastResult.error, "HTTP Error 429: Too Many Requests");
+  assert.ok(failed.lastCheckedAt);
+
+  lister.fail = null;
+  lister.listings[CHANNEL_VIDEOS] = [video("b"), video("a")];
+  const recovered = await service.checkNow(id);
+  assert.equal(recovered.lastResult.ok, true);
+  assert.deepEqual(queue.map((item) => item.id), ["b"]);
+});
+
+test("an upload that could not be queued stays new for the next check", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  let refuse = true;
+  const { service, queue } = makeService({ lister, failQueue: (entry) => refuse && entry.id === "b" });
+  const { id } = await service.follow(followRequest());
+  lister.listings[CHANNEL_VIDEOS] = [video("b"), video("a")];
+  const failed = await service.checkNow(id);
+  assert.equal(failed.lastResult.ok, false);
+  assert.equal(queue.length, 0);
+  refuse = false;
+  await service.checkNow(id);
+  assert.deepEqual(queue.map((item) => item.id), ["b"]);
+});
+
+test("the same channel cannot be followed twice, and a single video cannot be followed", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  const { service } = makeService({ lister });
+  await service.follow(followRequest());
+  await assert.rejects(service.follow(followRequest({ url: "https://www.youtube.com/@example/featured" })), {
+    messageKey: "You already follow this.",
+  });
+  await assert.rejects(service.follow(followRequest({ url: "https://www.youtube.com/watch?v=abcdefghijk" })), {
+    messageKey: "Paste a link to a channel or playlist to follow it.",
+  });
+  await assert.rejects(service.follow(followRequest({ format: "exe" })), TypeError);
+
+  const single = createSubscriptionService({
+    filePath: tempFile(),
+    listEntries: async () => ({ entries: [video("v1")], title: "A clip", isCollection: false }),
+    queueDownload: async () => "x",
+    logger: silentLogger,
+  });
+  await assert.rejects(single.follow(followRequest({ url: "https://example.com/videos/1" })), {
+    messageKey: "This link is a single video. Paste a channel or playlist link to follow it.",
+  });
+  assert.equal(single.list().length, 0);
+});
+
+test("a listing that fails while following does not create a subscription", async () => {
+  const lister = fakeLister();
+  lister.fail = new Error("Unable to download webpage");
+  const { service, filePath } = makeService({ lister });
+  await assert.rejects(service.follow(followRequest()), /Unable to download webpage/);
+  assert.equal(service.list().length, 0);
+  assert.equal(fs.existsSync(filePath), false);
+});
+
+test("pause, resume and unfollow update the list; unfollowing never queues or lists anything", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  const { service, queue } = makeService({ lister });
+  const { id } = await service.follow(followRequest());
+  assert.equal((await service.update(id, { paused: true })).paused, true);
+  assert.equal(service.list()[0].nextCheckAt, null);
+  assert.equal((await service.update(id, { paused: false, checkEveryHours: 24 })).checkEveryHours, 24);
+  assert.equal((await service.update(id, { checkEveryHours: 5 })).checkEveryHours, 24);
+  const calls = lister.calls.length;
+  await service.unfollow(id);
+  assert.equal(service.list().length, 0);
+  assert.equal(lister.calls.length, calls);
+  assert.equal(queue.length, 0);
+  await assert.rejects(service.unfollow(id), { messageKey: "You no longer follow this." });
+});
+
+// ---------- Storage ----------
+
+test("subscriptions and their seen uploads survive a restart", async () => {
+  const filePath = tempFile();
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: ["b", "a"].map((id) => video(id)) });
+  const first = makeService({ filePath, lister });
+  const followed = await first.service.follow(followRequest({ checkEveryHours: 12 }));
+  await first.service.update(followed.id, { paused: true });
+
+  const stored = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  assert.equal(stored.version, 1);
+  assert.deepEqual(stored.subscriptions[0].seenIds, ["b", "a"]);
+  assert.deepEqual(stored.subscriptions[0].settings, { embedThumbnail: true });
+
+  const queue = [];
+  const second = makeService({ filePath, lister, queue });
+  await second.service.ready;
+  const [reloaded] = second.service.list();
+  assert.equal(reloaded.id, followed.id);
+  assert.equal(reloaded.title, "Example Channel");
+  assert.equal(reloaded.checkEveryHours, 12);
+  assert.equal(reloaded.paused, true);
+  assert.equal(reloaded.downloadFolder, "D:\\Videos");
+  await second.service.update(followed.id, { paused: false });
+  lister.listings[CHANNEL_VIDEOS] = ["c", "b", "a"].map((id) => video(id));
+  await second.service.checkNow(followed.id);
+  assert.deepEqual(queue.map((item) => item.id), ["c"]);
+});
+
+test("an unreadable file starts an empty list and is kept aside, not overwritten", async () => {
+  const filePath = tempFile();
+  fs.writeFileSync(filePath, "{ not json");
+  const { service } = makeService({ filePath });
+  await service.ready;
+  assert.deepEqual(service.list(), []);
+  const kept = fs.readdirSync(path.dirname(filePath)).find((name) => name.startsWith("subscriptions.json.unreadable-"));
+  assert.ok(kept);
+  assert.equal(fs.readFileSync(path.join(path.dirname(filePath), kept), "utf8"), "{ not json");
+});
+
+// ---------- The Following list's status line ----------
+
+test("the status line says when the last check ran and what it found", () => {
+  const fill = (text, vars = {}) => text.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m));
+  const t = (text, vars) => fill(text, vars);
+  t.plural = (count, one, other, vars) => fill(count === 1 ? one : other, { count, ...vars });
+  t.lang = "en";
+  const now = Date.UTC(2026, 11, 1, 12);
+  const at = (hours) => new Date(now - hours * HOUR).toISOString();
+  assert.equal(followStatusText({ lastCheckedAt: at(2), lastResult: { ok: true, newCount: 3 } }, now, t), "Checked 2 hours ago · 3 new");
+  assert.equal(followStatusText({ lastCheckedAt: at(0), lastResult: { ok: true, newCount: 0 } }, now, t), "Checked just now · Nothing new");
+  assert.equal(followStatusText({ lastCheckedAt: at(30), lastResult: { ok: false, error: "429" } }, now, t), "Could not check yesterday. Trying again later.");
+  assert.equal(followStatusText({ paused: true, lastCheckedAt: at(1) }, now, t), "Paused");
+  assert.equal(followStatusText({ checking: true }, now, t), "Checking for new videos…");
+  assert.equal(followStatusText({ lastCheckedAt: null }, now, t), "Not checked yet");
+  assert.equal(followSiteName({ site: "youtube", url: CHANNEL_VIDEOS }), "YouTube");
+  assert.equal(followSiteName({ site: null, url: "https://www.vimeo.com/channels/x/videos" }), "vimeo.com");
+});
+
+// ---------- The checker ----------
+
+test("the checker starts a minute after startup, checks due subscriptions one at a time, then waits for the next interval", async () => {
+  const filePath = tempFile();
+  const clock = fakeClock();
+  const listings = {};
+  for (const name of ["one", "two", "three"]) listings[`https://www.youtube.com/@${name}/videos`] = [video(`${name}-a`)];
+  const lister = fakeLister(listings);
+  const sleeps = [];
+  const { service, queue } = makeService({ filePath, lister, clock, sleeps });
+  for (const name of ["one", "two", "three"]) await service.follow(followRequest({ url: `https://www.youtube.com/@${name}` }));
+  lister.calls.length = 0;
+
+  // Seven hours later the app starts: all three are due.
+  clock.advance(7 * HOUR);
+  for (const name of ["one", "two", "three"]) listings[`https://www.youtube.com/@${name}/videos`].unshift(video(`${name}-b`));
+  await service.start();
+  assert.equal(clock.timers.length, 1);
+  assert.equal(clock.timers[0].ms, STARTUP_DELAY_MS);
+  assert.equal(lister.calls.length, 0);
+
+  clock.advance(STARTUP_DELAY_MS);
+  await service.whenIdle();
+  assert.equal(lister.calls.length, 3);
+  assert.equal(lister.maxActive, 1, "checks never overlap");
+  assert.equal(sleeps.length, 2, "a pause between checks");
+  assert.deepEqual(queue.map((item) => item.id).sort(), ["one-b", "three-b", "two-b"]);
+
+  // The next check is six hours away; the timer looks again within the hour.
+  assert.equal(clock.timers.length, 1);
+  assert.equal(clock.timers[0].ms, HOUR);
+  assert.equal(service.list()[0].nextCheckAt, new Date(clock.now() + 6 * HOUR).toISOString());
+
+  // Nothing is due an hour later; the timer only looks again.
+  clock.advance(HOUR);
+  await service.whenIdle();
+  assert.equal(lister.calls.length, 3);
+
+  clock.advance(5 * HOUR);
+  await service.whenIdle();
+  assert.equal(lister.calls.length, 6);
+  service.stop();
+  assert.equal(clock.timers.length, 0);
+});
+
+test("a paused subscription is skipped by the checker", async () => {
+  const clock = fakeClock();
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  const { service } = makeService({ lister, clock });
+  const { id } = await service.follow(followRequest());
+  await service.update(id, { paused: true });
+  lister.calls.length = 0;
+  await service.start();
+  clock.advance(48 * HOUR);
+  await service.whenIdle();
+  assert.equal(lister.calls.length, 0);
+  service.stop();
+});
+
+test("asking to check while a check of the same subscription waits does not list twice", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  const { service } = makeService({ lister });
+  const { id } = await service.follow(followRequest());
+  lister.calls.length = 0;
+  await Promise.all([service.checkNow(id), service.checkNow(id)]);
+  assert.equal(lister.calls.length, 1);
+});
