@@ -22,6 +22,7 @@ const ERROR_CODES = Object.freeze({
   downloadMissing: "DOWNLOAD_MISSING",
   network: "NETWORK",
   rateLimited: "RATE_LIMITED",
+  sponsorBlockUnavailable: "SPONSORBLOCK_UNAVAILABLE",
   stateCorrupt: "STATE_CORRUPT",
   streamForbidden: "STREAM_FORBIDDEN",
   tooling: "TOOLING",
@@ -36,6 +37,35 @@ function normalizeMessage(value) {
 
 function includesAny(message, patterns) {
   return patterns.some((pattern) => message.includes(pattern));
+}
+
+// yt-dlp prints [SponsorBlock] / [ModifyChapters] lines, and warnings and
+// errors about the SponsorBlock API, when a download asks for SponsorBlock.
+// They describe SponsorBlock's own server, never the video site, so an
+// "HTTP Error 429" or "403" in them must not read as YouTube rate limiting or
+// a cookie problem.
+function isSponsorBlockOutputLine(line) {
+  return /sponsorblock|\[modifychapters\]/i.test(String(line || ""));
+}
+
+function withoutSponsorBlockLines(text) {
+  return String(text || "")
+    .split(/\r?\n/)
+    .filter((line) => !isSponsorBlockOutputLine(line))
+    .join("\n");
+}
+
+// When the SponsorBlock API cannot be reached, yt-dlp still saves the file
+// but exits with "ERROR: Preprocessing: Unable to communicate with SponsorBlock
+// API". Running it again without SponsorBlock reuses that file and succeeds.
+function isSponsorBlockApiFailure(text) {
+  return String(text || "")
+    .split(/\r?\n|; /)
+    .some(
+      (line) =>
+        /error:/i.test(line) &&
+        /unable to communicate with sponsorblock api/i.test(line),
+    );
 }
 
 // messageKey/messageVars: the English source and {placeholder} values of
@@ -53,7 +83,14 @@ function classifyRuntimeError({
 } = {}) {
   const normalizedMessage = normalizeMessage(message);
   const normalizedStderr = normalizeMessage(stderr);
-  const combined = `${normalizedMessage}\n${normalizedStderr}`.toLowerCase();
+  const sponsorBlockFailed = isSponsorBlockApiFailure(
+    `${normalizedMessage}\n${normalizedStderr}`,
+  );
+  const combined = withoutSponsorBlockLines(
+    `${normalizedMessage}\n${normalizedStderr}`,
+  )
+    .trim()
+    .toLowerCase();
 
   const baseResult = {
     category: ERROR_CATEGORIES.unknown,
@@ -64,6 +101,17 @@ function classifyRuntimeError({
     userMessage:
       normalizedMessage || tr("The request failed for an unknown reason."),
   };
+
+  if (sponsorBlockFailed) {
+    return {
+      ...baseResult,
+      category: ERROR_CATEGORIES.network,
+      code: ERROR_CODES.sponsorBlockUnavailable,
+      retryable: true,
+      userMessage:
+        tr("Couldn't reach SponsorBlock. Try again later, or set Sponsor segments to Keep in Settings."),
+    };
+  }
 
   if (!combined) {
     return baseResult;
@@ -330,4 +378,6 @@ module.exports = {
   ERROR_CODES,
   classifyRuntimeError,
   createClassifiedError,
+  isSponsorBlockApiFailure,
+  withoutSponsorBlockLines,
 };

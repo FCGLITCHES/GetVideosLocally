@@ -136,9 +136,114 @@ function resolveSiteConcurrency({
   };
 }
 
+// ==================== SPONSORBLOCK ====================
+// What happens to sponsor segments in YouTube downloads. yt-dlp asks the
+// SponsorBlock API itself (with a hashed prefix of the video ID), so no extra
+// service is involved.
+//   keep   - no SponsorBlock args; downloads behave exactly as before.
+//   mark   - every SponsorBlock category becomes a chapter.
+//   remove - sponsor reads, self-promotion and "like and subscribe" reminders
+//            are cut out of the file.
+const SPONSORBLOCK_MODES = Object.freeze(["keep", "mark", "remove"]);
+const SPONSORBLOCK_REMOVE_CATEGORIES = "sponsor,selfpromo,interaction";
+
+// yt-dlp options that only read information. SponsorBlock never applies to
+// these calls: it would add a request to every metadata probe for nothing.
+const INFO_ONLY_YTDLP_FLAGS = new Set([
+  "--print",
+  "--print-json",
+  "--flat-playlist",
+  "--dump-json",
+  "--dump-single-json",
+  "-j",
+  "-J",
+  "--skip-download",
+  "--simulate",
+  "--list-formats",
+  "-F",
+]);
+
+// SponsorBlock options and whether each takes a value, for stripping them.
+const SPONSORBLOCK_FLAGS = Object.freeze({
+  "--sponsorblock-mark": true,
+  "--sponsorblock-remove": true,
+  "--sponsorblock-chapter-title": true,
+  "--sponsorblock-api": true,
+  "--no-sponsorblock": false,
+});
+
+function normalizeSponsorBlockMode(value) {
+  const mode = String(value || "").trim().toLowerCase();
+  return SPONSORBLOCK_MODES.includes(mode) ? mode : "keep";
+}
+
+function isYouTubeUrl(videoUrl = "") {
+  let hostname;
+  try {
+    hostname = new URL(String(videoUrl || "")).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  return ["youtube.com", "youtu.be", "youtube-nocookie.com"].some(
+    (domain) => hostname === domain || hostname.endsWith(`.${domain}`),
+  );
+}
+
+function isInfoOnlyYtDlpArgs(args = []) {
+  return (Array.isArray(args) ? args : []).some((arg) => {
+    const value = String(arg);
+    return (
+      INFO_ONLY_YTDLP_FLAGS.has(value) ||
+      value.startsWith("--print=") ||
+      value.startsWith("--print-to-file")
+    );
+  });
+}
+
+// yt-dlp args for the user's "Sponsor segments" choice. Only YouTube video and
+// audio downloads get them; any other site, or an info-only call, gets none.
+function buildSponsorBlockArgs({ settings = {}, videoUrl = "", baseArgs = [] } = {}) {
+  const mode = normalizeSponsorBlockMode(settings && settings.sponsorBlockMode);
+  if (mode === "keep") return [];
+  if (!isYouTubeUrl(videoUrl)) return [];
+  if (isInfoOnlyYtDlpArgs(baseArgs)) return [];
+  return mode === "mark"
+    ? ["--sponsorblock-mark", "all"]
+    : ["--sponsorblock-remove", SPONSORBLOCK_REMOVE_CATEGORIES];
+}
+
+function hasSponsorBlockArgs(args = []) {
+  return (Array.isArray(args) ? args : []).some((arg) =>
+    Object.prototype.hasOwnProperty.call(SPONSORBLOCK_FLAGS, String(arg)),
+  );
+}
+
+// The same args with every SponsorBlock option (and its value) taken out.
+function stripSponsorBlockArgs(args = []) {
+  const source = Array.isArray(args) ? args : [];
+  const result = [];
+  for (let index = 0; index < source.length; index += 1) {
+    const arg = String(source[index]);
+    if (Object.prototype.hasOwnProperty.call(SPONSORBLOCK_FLAGS, arg)) {
+      if (SPONSORBLOCK_FLAGS[arg]) index += 1;
+      continue;
+    }
+    result.push(source[index]);
+  }
+  return result;
+}
+
 module.exports = {
   DEFAULT_DOWNLOAD_CONCURRENCY,
   SITE_DOWNLOAD_PROFILES,
+  SPONSORBLOCK_MODES,
+  SPONSORBLOCK_REMOVE_CATEGORIES,
+  buildSponsorBlockArgs,
+  hasSponsorBlockArgs,
+  isInfoOnlyYtDlpArgs,
+  isYouTubeUrl,
+  normalizeSponsorBlockMode,
+  stripSponsorBlockArgs,
   detectSiteKeyFromUrl,
   getSiteDownloadProfile,
   resolveDownloadConcurrency,

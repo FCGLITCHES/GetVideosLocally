@@ -36,8 +36,11 @@ const {
 } = require("./backend/services/diagnostics-report");
 const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cookie-storage");
 const {
+  buildSponsorBlockArgs,
   detectSiteKeyFromUrl,
   getSiteDownloadProfile,
+  hasSponsorBlockArgs,
+  stripSponsorBlockArgs,
   resolveDownloadConcurrency,
   resolveSiteConcurrency,
 } = require("./backend/config/download-config");
@@ -55,8 +58,10 @@ const {
   sanitizeFilename,
 } = require("./backend/services/download-runner");
 const {
+  ERROR_CODES,
   classifyRuntimeError,
   createClassifiedError,
+  withoutSponsorBlockLines,
 } = require("./backend/services/error-classifier");
 const {
   createUsageTelemetry,
@@ -2915,6 +2920,9 @@ const env = loadEnv(process.env);
         audioArgs.push("--embed-metadata");
         audioArgs.push("--add-metadata"); // Comprehensive tagging for Windows Explorer
         audioArgs.push("--embed-thumbnail"); // Embed thumbnail into audio file (MP3, M4A support this)
+        audioArgs.push(
+          ...buildSponsorBlockArgs({ settings, videoUrl, baseArgs: audioArgs }),
+        );
 
         if (settings.maxSpeed && parseInt(settings.maxSpeed) > 0) {
           audioArgs.unshift("--limit-rate", `${settings.maxSpeed}K`);
@@ -3073,6 +3081,10 @@ const env = loadEnv(process.env);
         if (subtitleArgs.length > 0) {
           videoArgs.push(...subtitleArgs);
         }
+
+        videoArgs.push(
+          ...buildSponsorBlockArgs({ settings, videoUrl, baseArgs: videoArgs }),
+        );
 
         videoArgs.push(
           // Keep a final safeguard if concurrent jobs select the same name.
@@ -3757,6 +3769,14 @@ const env = loadEnv(process.env);
         );
       }
 
+      ytdlpArgs.push(
+        ...buildSponsorBlockArgs({
+          settings: settings || {},
+          videoUrl,
+          baseArgs: ytdlpArgs,
+        }),
+      );
+
       // Add speed limit if set
       if (settings?.maxSpeed && parseInt(settings.maxSpeed) > 0) {
         ytdlpArgs.unshift("--limit-rate", `${settings.maxSpeed}K`);
@@ -3929,13 +3949,53 @@ const env = loadEnv(process.env);
       }
     }
 
+    // SponsorBlock's server could not be reached. yt-dlp saved the file but
+    // exited with an error, so run once more without SponsorBlock: it reuses
+    // what was downloaded ("has already been downloaded") and finishes the
+    // file with its sponsor segments kept.
+    let argsAfterSponsorBlock = baseArgs;
+    if (
+      lastError?.classification?.code === ERROR_CODES.sponsorBlockUnavailable &&
+      hasSponsorBlockArgs(baseArgs) &&
+      !itemProcInfoRef?.cancelled &&
+      !itemProcInfoRef?.paused
+    ) {
+      argsAfterSponsorBlock = stripSponsorBlockArgs(baseArgs);
+      logger.warn(
+        `[${itemId}] SponsorBlock API unreachable. Finishing the download without SponsorBlock.`,
+      );
+      if (!suppressProgress) {
+        sendMessageToClient(clientId, {
+          type: "status",
+          itemId,
+          message: tr("Couldn't reach SponsorBlock, so this video keeps its sponsor segments."),
+        });
+      }
+      try {
+        const result = await runSingleYtDlpCommand(
+          clientId,
+          argsAfterSponsorBlock,
+          itemId,
+          suppressProgress,
+          itemProcInfoRef,
+        );
+        siteRequestGuard.recordSuccess(siteKey);
+        return result;
+      } catch (retryError) {
+        retryError.classification =
+          retryError.classification ||
+          classifyRuntimeError({ message: retryError.message, siteKey });
+        lastError = retryError;
+      }
+    }
+
     const fallbackArgs =
       siteKey === "youtube" &&
       !isInfoOnly &&
       lastError?.classification?.code === "STREAM_FORBIDDEN" &&
       !itemProcInfoRef?.cancelled &&
       !itemProcInfoRef?.paused
-        ? buildYouTubeHlsFallbackArgs(baseArgs)
+        ? buildYouTubeHlsFallbackArgs(argsAfterSponsorBlock)
         : null;
     if (fallbackArgs) {
       logger.warn(
@@ -4321,7 +4381,8 @@ const env = loadEnv(process.env);
               line.includes("[Merger]") ||
               line.includes("[ExtractAudio]") ||
               line.includes("[VideoConvertor]") ||
-              line.includes("[EmbedSubtitle]")
+              line.includes("[EmbedSubtitle]") ||
+              line.includes("[ModifyChapters]")
             ) {
               downloadEndTime = Date.now();
               logger.info(
@@ -4516,6 +4577,36 @@ const env = loadEnv(process.env);
             }
           }
 
+          // SponsorBlock stages are normal status, never an error.
+          if (line.includes("[SponsorBlock]") || line.includes("[ModifyChapters]")) {
+            logger.info(`[${itemId}] 📋 YTDLP: ${line.trim()}`);
+            if (!suppressProgress) {
+              if (line.includes("[SponsorBlock] Fetching SponsorBlock segments")) {
+                sendMessageToClient(clientId, {
+                  type: "status",
+                  itemId,
+                  message: tr("Checking SponsorBlock for sponsor segments..."),
+                });
+              } else if (line.includes("[ModifyChapters] Removing chapters from")) {
+                // Cutting can take a while after the download reached 100%.
+                // A progress message without a percent replaces the item's
+                // "100%" with this text, so it does not look stuck.
+                const stageMessage = tr("Removing sponsor segments...");
+                sendMessageToClient(clientId, {
+                  type: "status",
+                  itemId,
+                  message: stageMessage,
+                });
+                sendMessageToClient(clientId, {
+                  type: "progress",
+                  itemId,
+                  message: stageMessage,
+                  speedBytesPerSec: null,
+                });
+              }
+            }
+          }
+
           // Log format selection info
           if (
             line.includes("[info]") ||
@@ -4528,8 +4619,11 @@ const env = loadEnv(process.env);
         });
       });
 
-      ytdlpProc.stderr.on("data", (data) => {
-        stderrData += data;
+      ytdlpProc.stderr.on("data", (chunk) => {
+        stderrData += chunk;
+        // Warnings about SponsorBlock's own server are not about the site.
+        const data = withoutSponsorBlockLines(chunk);
+        if (!data.trim()) return;
 
         // Enhanced error detection
         if (data.includes("403") || data.includes("Forbidden")) {
@@ -4761,10 +4855,17 @@ const env = loadEnv(process.env);
             errorMsg = errorText.message;
           }
 
-          if (/unable to download video data: HTTP Error 403/i.test(errorMsg)) {
+          // Lines about SponsorBlock's own server say nothing about the site,
+          // so they must not turn into cookie or rate-limit advice.
+          const siteErrorMsg = withoutSponsorBlockLines(
+            errorMsg.split("; ").join("\n"),
+          ).trim();
+          if (!siteErrorMsg) {
+            // Only SponsorBlock failed: the classifier marks it for a rerun.
+          } else if (/unable to download video data: HTTP Error 403/i.test(siteErrorMsg)) {
             // Extraction already succeeded, so the cookies were accepted.
             errorMsg = `The media stream was refused by the site (HTTP 403). Original error: ${errorMsg}`;
-          } else if (errorMsg.includes("403") || errorMsg.includes("Forbidden")) {
+          } else if (siteErrorMsg.includes("403") || siteErrorMsg.includes("Forbidden")) {
             errorText = cookieFilePath
               ? uiMessage(
                   "Authentication failed despite cookies. Your cookies may be expired or invalid. Original error: {error}",
@@ -4776,9 +4877,9 @@ const env = loadEnv(process.env);
                 );
             errorMsg = errorText.message;
           } else if (
-            errorMsg.includes("429") ||
-            errorMsg.includes("Too Many Requests") ||
-            errorMsg.includes("rate limit") ||
+            siteErrorMsg.includes("429") ||
+            siteErrorMsg.includes("Too Many Requests") ||
+            siteErrorMsg.includes("rate limit") ||
             rateLimitDetected
           ) {
             errorText = uiMessage(
@@ -4786,7 +4887,7 @@ const env = loadEnv(process.env);
               { error: errorMsg },
             );
             errorMsg = errorText.message;
-          } else if (errorMsg.includes("Did not get any data blocks")) {
+          } else if (siteErrorMsg.includes("Did not get any data blocks")) {
             errorText = null;
             errorMsg = tr("There was a network error. Please check your internet connection and try again.");
           }

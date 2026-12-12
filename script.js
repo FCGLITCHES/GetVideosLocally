@@ -60,6 +60,11 @@ function serverText(data, fallback) {
     return fallback ?? '';
 }
 
+// "Sponsor segments" setting: keep (default), mark as chapters, or cut out.
+function normalizeSponsorBlockMode(value) {
+    return ['keep', 'mark', 'remove'].includes(value) ? value : 'keep';
+}
+
 function serverError(data, fallback) {
     if (data && data.errorKey) return t(data.errorKey, data.errorVars);
     if (data && data.error) return t(String(data.error));
@@ -342,6 +347,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const keepPcAwakeCheckbox = document.getElementById('keepPcAwake');
     const preferHdrCheckbox = document.getElementById('preferHdr');
     const subtitleModeSelect = document.getElementById('subtitleMode');
+    const sponsorBlockModeSelect = document.getElementById('sponsorBlockMode');
     const subtitleLanguagesInput = document.getElementById('subtitleLanguages');
     const includeAutoCaptionsCheckbox = document.getElementById('includeAutoCaptions');
     const speedUnitDisplaySelect = document.getElementById('speedUnitDisplay');
@@ -1948,6 +1954,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 100); // Update max every 100ms
 
     function updateDownloadItemProgress(itemId, message, percent, rawSpeed, source, speedBytesPerSec) {
+        // A stage message without a percent ("Removing sponsor segments...") is
+        // sent once, so it skips the throttle that would drop it.
+        if (typeof percent !== 'number' && message) {
+            requestAnimationFrame(() => {
+                updateDownloadItemProgressInternal(itemId, { message, percent, rawSpeed, speedBytesPerSec });
+            });
+            return;
+        }
         throttledProgressUpdate(itemId, { message, percent, rawSpeed, speedBytesPerSec });
     }
 
@@ -3157,6 +3171,7 @@ document.addEventListener('DOMContentLoaded', () => {
             subtitleMode: 'none',
             subtitleLanguages: 'en.*,en',
             includeAutoCaptions: false,
+            sponsorBlockMode: 'keep',
             smartRetry: true,
             smartRetryAttempts: 3,
             lanAccess: false,
@@ -3219,6 +3234,7 @@ document.addEventListener('DOMContentLoaded', () => {
             subtitleMode: subtitleModeSelect ? subtitleModeSelect.value : 'none',
             subtitleLanguages: subtitleLanguagesInput ? subtitleLanguagesInput.value.trim() || 'en.*,en' : 'en.*,en',
             includeAutoCaptions: includeAutoCaptionsCheckbox ? includeAutoCaptionsCheckbox.checked : false,
+            sponsorBlockMode: normalizeSponsorBlockMode(sponsorBlockModeSelect ? sponsorBlockModeSelect.value : userSettings.sponsorBlockMode),
             smartRetry: true,
             smartRetryAttempts: 3,
             lanAccess: userSettings.lanAccess === true,
@@ -3433,6 +3449,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (subtitleLanguagesInput) subtitleLanguagesInput.value = userSettings.subtitleLanguages || 'en.*,en';
         if (includeAutoCaptionsCheckbox) includeAutoCaptionsCheckbox.checked = userSettings.includeAutoCaptions === true;
         updateSubtitleVisibility();
+        if (sponsorBlockModeSelect) sponsorBlockModeSelect.value = normalizeSponsorBlockMode(userSettings.sponsorBlockMode);
 
         // Handle Windows startup checkbox - fetch actual state from system
         const startWithWindowsCheckbox = document.getElementById('startWithWindows');
