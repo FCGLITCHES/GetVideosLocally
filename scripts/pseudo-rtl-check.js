@@ -89,6 +89,15 @@ async function openFollowChoices(page) {
     select.dispatchEvent(new Event("change", { bubbles: true }));
   });
   await page.waitForSelector("#followOptionsGroup", { state: "visible", timeout: 3000 });
+  // Filling the field may scroll the window; the screen is checked from the top like the others.
+  await page.evaluate(
+    () =>
+      new Promise((done) => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        window.dispatchEvent(new Event("scroll"));
+        requestAnimationFrame(() => requestAnimationFrame(done));
+      }),
+  );
 }
 
 function startServer() {
