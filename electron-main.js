@@ -109,6 +109,7 @@ const { createDesktopFileActions } = require('./backend/services/desktop-file-ac
 const desktopFileActions = createDesktopFileActions({ shell });
 const { getCookiesFilePath, isValidCookiesText } = require('./backend/utils/cookie-storage');
 const { browserUserAgent, cookieMatchesHosts, createCookieReset, mergeCookiesText, normalizeVerificationUrl } =require('./backend/utils/verification-cookies');
+const { mergeCookieImport, removeCookieSite, summarizeCookieSites } = require('./backend/utils/cookie-jar');
 const { contentFilter_isBlockedUrl } = require('./backend/shared/content-filter');
 const { matchLanguage, matchFirstLanguage } = require('./public/i18n/languages.js');
 const { tr, fillUiText } = require('./backend/utils/ui-message');
@@ -1071,18 +1072,74 @@ ipcMain.handle('save-cookies-txt', async (event, content) => {
       fs.mkdirSync(cookiesDir, { recursive: true });
     }
 
+    // An import adds its sites to the saved ones and replaces only those sites,
+    // so Reddit cookies imported after YouTube ones keep both. Empty text
+    // clears every site.
+    let text = '';
+    let importedSites = [];
+    if (content.trim()) {
+      let existing = '';
+      try { existing = fs.readFileSync(cookiesPath, 'utf8'); } catch (_) { /* first import */ }
+      ({ text, sites: importedSites } = mergeCookieImport(existing, content));
+    }
+
     // Record that the verification cookies must be cleared before the import is
     // written, so a crash after the write still leaves the clear pending. If the
     // marker cannot be recorded, the import stops here.
     getVerificationCookieReset().markPending();
-    fs.writeFileSync(cookiesPath, content, 'utf8');
+    writeCookiesFile(cookiesPath, text);
     // The imported file is now the session to use. Forget what the verification
     // window stored, so an older session from it cannot replace the import later.
     // If that fails, verification stays blocked until a retry clears it.
     const verificationCleared = await getVerificationCookieReset().reset();
-    return { success: true, path: cookiesPath, verificationCleared };
+    const sites = summarizeCookieSites(text);
+    return {
+      success: true,
+      path: cookiesPath,
+      verificationCleared,
+      sites,
+      importedSites: sites.filter((site) => importedSites.includes(site.id)).map((site) => site.label),
+    };
   } catch (err) {
     console.error('Failed to save cookies.txt:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+// Written to a temporary file and renamed into place, so a download starting
+// at the same moment never reads half a file.
+function writeCookiesFile(cookiesPath, text) {
+  fs.mkdirSync(path.dirname(cookiesPath), { recursive: true });
+  const tempPath = `${cookiesPath}.${process.pid}.tmp`;
+  fs.writeFileSync(tempPath, text, { encoding: 'utf8', mode: 0o600 });
+  fs.renameSync(tempPath, cookiesPath);
+}
+
+function readSavedCookies() {
+  try {
+    return fs.readFileSync(path.join(resourcesCookiesPath, 'cookies.txt'), 'utf8');
+  } catch (_) {
+    return '';
+  }
+}
+
+// The saved sites with their sign-in state. Never cookie names or values.
+ipcMain.handle('list-cookie-sites', async (event) => {
+  assertTrustedIpcSender(event);
+  return { success: true, sites: summarizeCookieSites(readSavedCookies()) };
+});
+
+// Forget one site's cookies and keep the rest.
+ipcMain.handle('remove-cookie-site', async (event, siteId) => {
+  assertTrustedIpcSender(event);
+  try {
+    if (typeof siteId !== 'string' || !siteId || siteId.length > 253) {
+      throw new TypeError(tr('Choose a site to remove'));
+    }
+    const { text, removed } = removeCookieSite(readSavedCookies(), siteId);
+    if (removed) writeCookiesFile(path.join(resourcesCookiesPath, 'cookies.txt'), text);
+    return { success: true, removed, sites: summarizeCookieSites(text) };
+  } catch (err) {
     return { success: false, error: err.message };
   }
 });

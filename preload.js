@@ -43,6 +43,12 @@ contextBridge.exposeInMainWorld("electronAPI", {
   getCookiesTxt: async () => {
     return await ipcRenderer.invoke("get-cookies-txt");
   },
+  listCookieSites: async () => {
+    return await ipcRenderer.invoke("list-cookie-sites");
+  },
+  removeCookieSite: async (siteId) => {
+    return await ipcRenderer.invoke("remove-cookie-site", siteId);
+  },
   openCookiesHelper: async () => {
     return await ipcRenderer.invoke("open-cookies-helper");
   },

@@ -681,50 +681,76 @@ document.addEventListener('DOMContentLoaded', () => {
         return { unit: 'days', count: Math.round(hours / 24) };
     }
 
+    // The saved site that most needs attention, or null when all are fine.
+    const COOKIE_URGENCY = { expired: 0, expiring: 1, session: 2, 'no-login': 3 };
+    function mostUrgentCookieSite(health) {
+        const sites = (health?.sites || []).filter((site) => site.status in COOKIE_URGENCY);
+        sites.sort((a, b) => COOKIE_URGENCY[a.status] - COOKIE_URGENCY[b.status] || (a.expiresAt || 0) - (b.expiresAt || 0));
+        return sites[0] || null;
+    }
+
+    function formatSiteList(labels) {
+        try {
+            return new Intl.ListFormat(t.lang, { style: 'short', type: 'conjunction' }).format(labels);
+        } catch (_) {
+            return labels.join(', ');
+        }
+    }
+
     function describeCookieHealth(health) {
-        switch (health?.status) {
-            case 'valid':
-                return { text: t('Signed in to YouTube. Login lasts until {date}', { date: formatCookieDate(health.expiresAt) }), tone: 'ok' };
+        const sites = health?.sites || [];
+        if (!sites.length) {
+            return health?.status === 'invalid'
+                ? { text: t("The imported cookies file can't be read. Import it again"), tone: 'bad' }
+                : { text: COOKIE_DEFAULT_DESC, tone: 'none' };
+        }
+        const urgent = mostUrgentCookieSite(health);
+        const site = urgent?.label;
+        switch (urgent?.status) {
             case 'expiring': {
-                const left = getCookieCountdown(health.expiresAt);
+                const left = getCookieCountdown(urgent.expiresAt);
                 const text = left.unit === 'soon'
-                    ? t('YouTube login expires within the hour. Import fresh cookies to keep signed-in downloads working')
+                    ? t('{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working', { site })
                     : left.unit === 'hours'
-                        ? t.plural(left.count, 'YouTube login expires in {count} hour. Import fresh cookies to keep signed-in downloads working', 'YouTube login expires in {count} hours. Import fresh cookies to keep signed-in downloads working')
-                        : t.plural(left.count, 'YouTube login expires in {count} day. Import fresh cookies to keep signed-in downloads working', 'YouTube login expires in {count} days. Import fresh cookies to keep signed-in downloads working');
+                        ? t.plural(left.count, '{site} sign-in expires in {count} hour. Import fresh cookies to keep signed-in downloads working', '{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working', { site })
+                        : t.plural(left.count, '{site} sign-in expires in {count} day. Import fresh cookies to keep signed-in downloads working', '{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working', { site });
                 return { text, tone: 'warn' };
             }
             case 'expired':
-                return { text: t('YouTube login expired on {date}. Import fresh cookies', { date: formatCookieDate(health.expiresAt) }), tone: 'bad' };
+                return { text: t('{site} sign-in expired on {date}. Import fresh cookies', { site, date: formatCookieDate(urgent.expiresAt) }), tone: 'bad' };
             case 'session':
-                return { text: t('Imported a browser-session login, which YouTube ends when that browser closes. Import again if downloads ask you to sign in'), tone: 'warn' };
+                return { text: t('{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in', { site }), tone: 'warn' };
             case 'no-login':
-                return { text: t('Cookies imported, but no YouTube sign-in was found in them. Export again while signed in'), tone: 'warn' };
-            case 'invalid':
-                return { text: t("The imported cookies file can't be read. Import it again"), tone: 'bad' };
-            default:
-                return { text: COOKIE_DEFAULT_DESC, tone: 'none' };
+                return { text: t('Cookies saved for {site}, but no sign-in was found in them. Export again while signed in', { site }), tone: 'warn' };
+            default: {
+                const only = sites.length === 1 ? sites[0] : null;
+                return only?.expiresAt
+                    ? { text: t('{site} sign-in saved. It lasts until {date}', { site: only.label, date: formatCookieDate(only.expiresAt) }), tone: 'ok' }
+                    : { text: t('Sign-ins saved for {sites}', { sites: formatSiteList(sites.map((entry) => entry.label)) }), tone: 'ok' };
+            }
         }
     }
 
     function cookieWarningKey(health) {
-        return `${health.status}:${health.expiresAt || ''}`;
+        const site = mostUrgentCookieSite(health);
+        return site ? site.id + ':' + site.status + ':' + (site.expiresAt || '') : '';
     }
 
     function rememberCookieWarningDismissed() {
         if (cookieHealth) localStorage.setItem(COOKIE_WARNING_DISMISSED_KEY, cookieWarningKey(cookieHealth));
     }
 
-    function showCookieExpiryHelp(health) {
-        const expired = health.status === 'expired';
-        let title = t('Your YouTube login has expired.');
+    function showCookieExpiryHelp(site) {
+        const expired = site.status === 'expired';
+        const name = site.label;
+        let title = t('Your {site} sign-in has expired.', { site: name });
         if (!expired) {
-            const left = getCookieCountdown(health.expiresAt);
+            const left = getCookieCountdown(site.expiresAt);
             title = left.unit === 'soon'
-                ? t('Your YouTube login expires within the hour.')
+                ? t('Your {site} sign-in expires within the hour.', { site: name })
                 : left.unit === 'hours'
-                    ? t.plural(left.count, 'Your YouTube login expires in {count} hour.', 'Your YouTube login expires in {count} hours.')
-                    : t.plural(left.count, 'Your YouTube login expires in {count} day.', 'Your YouTube login expires in {count} days.');
+                    ? t.plural(left.count, 'Your {site} sign-in expires in {count} hour.', 'Your {site} sign-in expires in {count} hours.', { site: name })
+                    : t.plural(left.count, 'Your {site} sign-in expires in {count} day.', 'Your {site} sign-in expires in {count} days.', { site: name });
         }
         renderHelpPanel({
             title,
@@ -732,8 +758,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? t('Downloads that need a signed-in account (age-restricted, members-only, private) will fail until you import fresh cookies.')
                 : t('Import fresh cookies now so age-restricted and members-only downloads keep working.'),
             steps: [
-                t('Open YouTube in your browser and make sure you are signed in.'),
-                t('Export cookies with the helper and import them here.')
+                t('Open {site} in your browser and make sure you are signed in.', { site: name }),
+                t('Export cookies for {site} and import them here. Your other sites stay saved.', { site: name })
             ],
             actionLabel: t('Import fresh cookies'),
             action: () => openCookiesHelperFlow()
@@ -759,12 +785,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (importCookiesBtn) {
             const needsFresh = tone === 'warn' || tone === 'bad';
-            importCookiesBtn.innerHTML = `<i class="fas fa-cookie-bite"></i> ${escapeHtml(needsFresh ? t('Import fresh') : t('Import'))}`;
+            const label = needsFresh ? t('Import fresh') : cookieHealth.sites?.length ? t('Manage') : t('Import');
+            importCookiesBtn.innerHTML = `<i class="fas fa-cookie-bite"></i> ${escapeHtml(label)}`;
         }
 
-        const needsWarning = cookieHealth.status === 'expiring' || cookieHealth.status === 'expired';
+        const urgentSite = mostUrgentCookieSite(cookieHealth);
+        const needsWarning = urgentSite?.status === 'expiring' || urgentSite?.status === 'expired';
         if (needsWarning && warn && localStorage.getItem(COOKIE_WARNING_DISMISSED_KEY) !== cookieWarningKey(cookieHealth)) {
-            showCookieExpiryHelp(cookieHealth);
+            showCookieExpiryHelp(urgentSite);
         } else if (!needsWarning && failureHelpKind === 'cookies') {
             // Fresh cookies were imported; the warning has done its job.
             failureHelpKind = null;

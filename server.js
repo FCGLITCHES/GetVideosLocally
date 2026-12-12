@@ -11,6 +11,7 @@ const express = require("express");
 const { spawn, exec } = require("child_process");
 const path = require("path");
 const fs = require("fs");
+const crypto = require("crypto");
 const cors = require("cors");
 const http = require("http");
 const https = require("https");
@@ -35,6 +36,12 @@ const {
   summarizeCookieHealth,
 } = require("./backend/services/diagnostics-report");
 const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cookie-storage");
+const {
+  hasCookiesForUrl,
+  mergeRunCookies,
+  siteForUrl,
+  summarizeCookieSites,
+} = require("./backend/utils/cookie-jar");
 const {
   detectSiteKeyFromUrl,
   getSiteDownloadProfile,
@@ -3487,6 +3494,60 @@ const env = loadEnv(process.env);
     }
   }
 
+  // Each yt-dlp run reads and rewrites its own copy of cookies.txt. When it
+  // exits, only the cookies it changed are carried back, and only where the
+  // saved file still holds what the run started with, so an import, a removed
+  // site or another download finishing meanwhile is never overwritten.
+  const COOKIE_RUN_PREFIX = "run-";
+  function startCookieRun(savedPath, itemId) {
+    try {
+      const baseText = fs.readFileSync(savedPath, "utf8");
+      const runPath = path.join(
+        path.dirname(savedPath),
+        `${COOKIE_RUN_PREFIX}${crypto.randomBytes(8).toString("hex")}.txt`,
+      );
+      fs.writeFileSync(runPath, baseText, { encoding: "utf8", mode: 0o600 });
+      let finished = false;
+      return {
+        path: runPath,
+        finish() {
+          if (finished) return;
+          finished = true;
+          try {
+            const runText = fs.readFileSync(runPath, "utf8");
+            let currentText = "";
+            try { currentText = fs.readFileSync(savedPath, "utf8"); } catch (_) { /* cleared */ }
+            const merged = mergeRunCookies(baseText, runText, currentText);
+            if (merged) {
+              const tempPath = `${savedPath}.${process.pid}.tmp`;
+              fs.writeFileSync(tempPath, merged, { encoding: "utf8", mode: 0o600 });
+              fs.renameSync(tempPath, savedPath);
+            }
+          } catch (error) {
+            logger.warn(`[${itemId}] Could not keep cookies updated by yt-dlp: ${error.message}`);
+          }
+          fs.rm(runPath, { force: true }, () => {});
+        },
+      };
+    } catch (error) {
+      logger.warn(`[${itemId}] Using saved cookies directly: ${error.message}`);
+      return null;
+    }
+  }
+
+  // Copies left by a run that never finished (a crash or a forced quit).
+  function sweepCookieRuns() {
+    const dir = path.dirname(getCookiesFilePath(env.USER_DATA_PATH || fallbackUserDataRoot));
+    let names = [];
+    try { names = fs.readdirSync(dir); } catch (_) { return; }
+    for (const name of names) {
+      if (name.startsWith(COOKIE_RUN_PREFIX) && name.endsWith(".txt")) {
+        fs.rm(path.join(dir, name), { force: true }, () => {});
+      }
+    }
+  }
+  sweepCookieRuns();
+
   async function validateCookiesFile(filePath, fileStats = null) {
     try {
       const stats = fileStats || fs.statSync(filePath);
@@ -4027,16 +4088,26 @@ const env = loadEnv(process.env);
         const isValid = await validateCookiesFile(cookieFilePath, stats);
 
         if (isValid) {
-          logger.info(`[${itemId}] ✅ Using cookies for enhanced access`);
           cookieArgs = ["--cookies", cookieFilePath];
+          // The file holds every site's sign-in; yt-dlp only sends each site
+          // its own cookies. Say so only when this site has one saved.
+          const site = siteForUrl(requestUrl);
+          const hasSiteSignIn =
+            Boolean(requestUrl) &&
+            hasCookiesForUrl(fs.readFileSync(cookieFilePath, "utf8"), requestUrl);
+          logger.info(
+            `[${itemId}] ✅ Using saved cookies${hasSiteSignIn ? ` (includes ${site.label})` : ""}`,
+          );
 
           if (!isInfoOnly) {
             cookieArgs.push("--extractor-retries", "3");
-            sendMessageToClient(clientId, {
-              type: "status",
-              message: tr("🍪 Using cookies (optimized mode)"),
-              itemId,
-            });
+            if (hasSiteSignIn) {
+              sendMessageToClient(clientId, {
+                type: "status",
+                ...uiMessage("🍪 Using your saved {site} sign-in", { site: site.label }),
+                itemId,
+              });
+            }
           }
         } else {
           logger.info(
@@ -4214,10 +4285,14 @@ const env = loadEnv(process.env);
     const releaseToolSlot = tools.release;
     const ffmpegFlag = finalArgs.indexOf("--ffmpeg-location");
     if (ffmpegFlag !== -1) finalArgs[ffmpegFlag + 1] = tools.ffmpeg;
+    // yt-dlp rewrites its cookies file on exit, so it gets its own copy.
+    const cookieRun = cookieArgs.length ? startCookieRun(cookieFilePath, itemId) : null;
+    if (cookieRun) finalArgs[finalArgs.indexOf("--cookies") + 1] = cookieRun.path;
 
     return new Promise((resolve, reject) => {
       const currentProcInfo = itemProcInfoRef || activeProcesses.get(itemId);
       if (currentProcInfo?.cancelled) {
+        cookieRun?.finish();
         releaseToolSlot();
         return reject(
           new Error(
@@ -4272,6 +4347,7 @@ const env = loadEnv(process.env);
         env: { ...process.env, PYTHONIOENCODING: "utf-8", LANG: "en_US.UTF-8" },
       });
       releaseOnExit(ytdlpProc, releaseToolSlot);
+      if (cookieRun) releaseOnExit(ytdlpProc, cookieRun.finish);
 
       if (currentProcInfo) currentProcInfo.ytdlpProc = ytdlpProc;
       else if (itemProcInfoRef && typeof itemProcInfoRef === "object")
@@ -4960,10 +5036,14 @@ const env = loadEnv(process.env);
     dismissDownloadItem,
     previewPlaylist,
     collectDiagnostics: (options) => collectDiagnostics(diagnosticsContext, options),
-    getCookieHealth: async () =>
-      summarizeCookieHealth(
-        await inspectCookies(diagnosticsContext.paths.cookiesPath, Date.now()),
-      ),
+    getCookieHealth: async () => {
+      const now = Date.now();
+      const cookiesPath = diagnosticsContext.paths.cookiesPath;
+      const health = summarizeCookieHealth(await inspectCookies(cookiesPath, now), now);
+      let text = "";
+      try { text = await fs.promises.readFile(cookiesPath, "utf8"); } catch (_) { /* none saved */ }
+      return { ...health, sites: summarizeCookieSites(text, now) };
+    },
     sendProblemReport: (report) =>
       sendProblemReport({
         ...report,

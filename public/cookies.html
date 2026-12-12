@@ -388,6 +388,127 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        .cookie-sites {
+            margin-bottom: 1.75rem;
+            padding: 1.1rem 1.25rem;
+            border: 1px solid var(--cookies-line);
+            border-radius: 14px;
+            background: var(--cookies-surface);
+        }
+
+        .cookie-sites-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .cookie-sites-head h2 {
+            margin: 0;
+            color: var(--cookies-text);
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .cookie-sites-intro {
+            margin: 0 0 0.75rem;
+            color: var(--cookies-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .cookie-link-btn {
+            padding: 0.35rem 0.6rem;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--cookies-muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cookie-link-btn:hover {
+            color: var(--cookies-accent);
+        }
+
+        .cookie-site-list {
+            display: grid;
+            gap: 0.5rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .cookie-site {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            gap: 0.85rem;
+            align-items: center;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid var(--cookies-line);
+            border-radius: 10px;
+            background: var(--cookies-muted-surface);
+        }
+
+        .cookie-site-dot {
+            width: 0.7rem;
+            height: 0.7rem;
+            border-radius: 999px;
+            background: var(--cookies-muted);
+        }
+
+        .cookie-site-dot[data-tone="ok"] { background: #1f9d55; }
+        .cookie-site-dot[data-tone="warn"] { background: var(--cookies-warning); }
+        .cookie-site-dot[data-tone="bad"] { background: var(--cookies-accent); }
+
+        .cookie-site-name {
+            display: block;
+            overflow: hidden;
+            color: var(--cookies-text);
+            font-weight: 800;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cookie-site-state {
+            display: block;
+            color: var(--cookies-muted);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .cookie-site-remove {
+            padding: 0.4rem 0.7rem;
+            border: 1px solid var(--cookies-line);
+            border-radius: 8px;
+            background: var(--cookies-surface);
+            color: var(--cookies-text);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cookie-site-remove:hover {
+            border-color: var(--cookies-accent);
+            color: var(--cookies-accent);
+        }
+
+        .cookie-sites-empty {
+            margin: 0;
+            padding: 0.85rem;
+            border: 1px dashed var(--cookies-line);
+            border-radius: 10px;
+            color: var(--cookies-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .cookie-actions.single {
+            grid-template-columns: 1fr;
+        }
     </style>
 </head>
 <body>
@@ -402,20 +523,30 @@
                     <div class="cookies-header-copy">
                         <h1>Import Cookies</h1>
                         <p>Upload or paste your cookies.txt file for content you have permission to access.</p>
-                        <p data-i18n-key="Uploaded files are saved automatically to your local app profile. &lt;strong&gt;Use Save only for pasted or edited personal cookies.&lt;/strong&gt;">Uploaded files are saved automatically to your local app profile. <strong>Use Save only for pasted or edited personal cookies.</strong></p>
+                        <p>Add one file for each site you sign in to. Each new file is added to your saved sites and only replaces the site it contains.</p>
                     </div>
                 </div>
 
                 <!-- Content -->
                 <div class="cookies-content">
-                    <p data-i18n-key="&lt;strong&gt;A saved file can still be rejected.&lt;/strong&gt; Cookies from your account can expire or change when the website refreshes your browser session. Saving checks the file format; it does not confirm that the website will accept the session." class="cookie-note" id="cookieSessionNotice"><strong>A saved file can still be rejected.</strong> Cookies from your account can expire or change when the website refreshes your browser session. Saving checks the file format; it does not confirm that the website will accept the session.</p>
+                    <!-- Saved sites -->
+                    <section class="cookie-sites" aria-labelledby="cookieSitesTitle">
+                        <div class="cookie-sites-head">
+                            <h2 id="cookieSitesTitle">Saved sites</h2>
+                            <button id="clearCookiesBtn" class="cookie-link-btn" type="button" hidden>Remove all</button>
+                        </div>
+                        <p class="cookie-sites-intro">Downloads from these sites use your saved sign-in. Every other site downloads without one.</p>
+                        <ul id="cookieSiteList" class="cookie-site-list"></ul>
+                        <p id="cookieSitesEmpty" class="cookie-sites-empty">No sites saved yet. Add a cookies.txt file below.</p>
+                    </section>
+
                     <!-- Upload/Drop Zone -->
                     <div class="cookie-upload-zone" id="uploadZone">
-                        <input type="file" id="fileInput" accept=".txt" />
+                        <input type="file" id="fileInput" accept=".txt" multiple />
                         <div class="upload-zone-content">
                             <i class="fas fa-folder-open upload-icon" aria-hidden="true"></i>
-                            <div class="upload-text">Click to upload cookies.txt file</div>
-                            <div class="upload-hint">or drag and drop it here</div>
+                            <div class="upload-text">Click to add cookies.txt files</div>
+                            <div class="upload-hint">or drag and drop them here. You can add several at once.</div>
                             <div class="upload-hint upload-format-hint">
                                 <i class="far fa-file-lines" aria-hidden="true"></i>
                                 Supports .txt files exported from browser extensions
@@ -434,9 +565,9 @@
                             <i class="fas fa-file-alt"></i>
                             Paste Cookies Content
                         </h2>
-                        <textarea 
-                            id="cookieInput" 
-                            class="cookie-textarea" 
+                        <textarea
+                            id="cookieInput"
+                            class="cookie-textarea"
                             placeholder="# Netscape HTTP Cookie File&#10;# Export from browser extension&#10;.example.com	TRUE	/	TRUE	1234567890	cookie_name	cookie_value"
                         ></textarea>
                     </div>
@@ -451,7 +582,7 @@
                             <li><span data-i18n-key="Install a browser extension like &lt;strong&gt;&lt;a&gt;cookies.txt&lt;/a&gt;&lt;/strong&gt; for Chrome/Firefox">Install a browser extension like <strong><a href="https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc" target="_blank" rel="noopener noreferrer">cookies.txt</a></strong> for Chrome/Firefox</span></li>
                             <li><span>Go to the website where you have permission to access content</span></li>
                             <li><span data-i18n-key="&lt;strong&gt;Click the extension&lt;/strong&gt; and export cookies for the relevant domain"><strong>Click the extension</strong> and export cookies for the relevant domain</span></li>
-                            <li><span data-i18n-key="&lt;strong&gt;Upload the exported file&lt;/strong&gt; here to save it automatically, or paste its contents and select &lt;strong&gt;Save Cookies&lt;/strong&gt;"><strong>Upload the exported file</strong> here to save it automatically, or paste its contents and select <strong>Save Cookies</strong></span></li>
+                            <li><span data-i18n-key="&lt;strong&gt;Add the exported file&lt;/strong&gt; here. Repeat for each site: YouTube, Reddit and the others are all kept."><strong>Add the exported file</strong> here. Repeat for each site: YouTube, Reddit and the others are all kept.</span></li>
                         </ol>
                         <details id="youtubeCookieExportGuide">
                             <summary><strong>YouTube: export a session that stays usable</strong></summary>
@@ -463,6 +594,7 @@
                             </ol>
                             <p>Keeping the exported session open in the browser can cause YouTube to replace its cookies. A new export may be needed if the site still rejects the session.</p>
                         </details>
+                        <p data-i18n-key="&lt;strong&gt;A saved file can still be rejected.&lt;/strong&gt; Cookies from your account can expire or change when the website refreshes your browser session. Saving checks the file format; it does not confirm that the website will accept the session." class="cookie-note" id="cookieSessionNotice"><strong>A saved file can still be rejected.</strong> Cookies from your account can expire or change when the website refreshes your browser session. Saving checks the file format; it does not confirm that the website will accept the session.</p>
                         <p data-i18n-key="&lt;strong&gt;Note:&lt;/strong&gt; Only use this feature for content you have proper authorization and permission to access." class="cookie-note"><strong>Note:</strong> Only use this feature for content you have proper authorization and permission to access.</p>
                     </div>
 
@@ -470,12 +602,8 @@
                     <div id="cookieStatus" class="cookie-status" role="status" aria-live="polite"></div>
 
                     <!-- Action Buttons -->
-                    <div class="cookie-actions">
-                        <button id="clearCookiesBtn" class="cookie-btn cookie-btn-clear">
-                            <i class="fas fa-trash"></i>
-                            <span>Clear Cookies</span>
-                        </button>
-                        <button id="saveCookiesBtn" class="cookie-btn cookie-btn-save">
+                    <div class="cookie-actions single">
+                        <button id="saveCookiesBtn" class="cookie-btn cookie-btn-save" type="button">
                             <i class="fas fa-save"></i>
                             <span>Save Cookies</span>
                         </button>
@@ -501,110 +629,176 @@
             }
         })();
 
+        const api = window.electronAPI || null;
         const cookieInput = document.getElementById('cookieInput');
         const saveCookiesBtn = document.getElementById('saveCookiesBtn');
         const clearCookiesBtn = document.getElementById('clearCookiesBtn');
         const cookieStatus = document.getElementById('cookieStatus');
         const fileInput = document.getElementById('fileInput');
         const uploadZone = document.getElementById('uploadZone');
+        const siteList = document.getElementById('cookieSiteList');
+        const sitesEmpty = document.getElementById('cookieSitesEmpty');
+        let statusTimer = null;
 
         function showStatus(message, type) {
+            clearTimeout(statusTimer);
             cookieStatus.textContent = message;
             cookieStatus.className = 'cookie-status ' + (type || '');
             cookieStatus.style.display = 'block';
-            
-            setTimeout(() => {
-                if (type === 'success') {
+            if (type === 'success') {
+                statusTimer = setTimeout(() => {
                     cookieStatus.style.display = 'none';
                     cookieStatus.className = 'cookie-status';
-                }
-            }, 3000);
+                }, 6000);
+            }
         }
 
-        function setSaveButtonState(isSaving, label = t('Save Cookies')) {
+        function setSaveButtonState(isSaving) {
             saveCookiesBtn.disabled = isSaving;
             saveCookiesBtn.innerHTML = isSaving
                 ? '<i class="fas fa-spinner fa-spin"></i> <span>' + t('Saving...') + '</span>'
-                : `<i class="fas fa-save"></i> <span>${label}</span>`;
+                : '<i class="fas fa-save"></i> <span>' + t('Save Cookies') + '</span>';
         }
 
-        cookieInput.addEventListener('input', () => {
-            if (!saveCookiesBtn.disabled) {
-                setSaveButtonState(false);
+        function formatDate(timestamp) {
+            return t.formatDate(new Date(timestamp), { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function formatSites(labels) {
+            try {
+                return new Intl.ListFormat(t.lang, { style: 'short', type: 'conjunction' }).format(labels);
+            } catch (_) {
+                return labels.join(', ');
             }
-        });
+        }
 
-        async function persistCookies(cookies, options = {}) {
-            const {
-                successMessage = t('Cookies saved. Retry your download to check whether the site accepts this session.'),
-                closeAfterSave = false,
-                clearFormAfterSave = false
-            } = options;
+        // What the list says about one site: its state and how sure it is.
+        function describeSite(site) {
+            switch (site.status) {
+                case 'valid':
+                    return { text: t('Signed in. Lasts until {date}', { date: formatDate(site.expiresAt) }), tone: 'ok' };
+                case 'expiring':
+                    return { text: t('Signed in. Expires on {date}, so import fresh cookies soon', { date: formatDate(site.expiresAt) }), tone: 'warn' };
+                case 'expired':
+                    return {
+                        text: site.expiresAt
+                            ? t('Expired on {date}. Import fresh cookies', { date: formatDate(site.expiresAt) })
+                            : t('Expired. Import fresh cookies'),
+                        tone: 'bad'
+                    };
+                case 'session':
+                    return { text: t('Signed in until that browser closes'), tone: 'warn' };
+                case 'no-login':
+                    return { text: t('No sign-in found. Export again while signed in'), tone: 'warn' };
+                default:
+                    return { text: t.plural(site.count, '{count} cookie saved', '{count} cookies saved'), tone: 'ok' };
+            }
+        }
 
-            if (!window.electronAPI || !window.electronAPI.saveCookiesTxt) {
+        function renderSites(sites) {
+            siteList.replaceChildren();
+            for (const site of sites || []) {
+                const { text, tone } = describeSite(site);
+                const item = document.createElement('li');
+                item.className = 'cookie-site';
+                const dot = document.createElement('span');
+                dot.className = 'cookie-site-dot';
+                dot.dataset.tone = tone;
+                dot.setAttribute('aria-hidden', 'true');
+                const copy = document.createElement('div');
+                const name = document.createElement('bdi');
+                name.className = 'cookie-site-name';
+                name.textContent = site.label;
+                const state = document.createElement('span');
+                state.className = 'cookie-site-state';
+                state.textContent = text;
+                copy.append(name, state);
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'cookie-site-remove';
+                remove.textContent = t('Remove');
+                remove.setAttribute('aria-label', t('Remove {site}', { site: site.label }));
+                remove.addEventListener('click', () => removeSite(site));
+                item.append(dot, copy, remove);
+                siteList.append(item);
+            }
+            const empty = !sites || !sites.length;
+            sitesEmpty.hidden = !empty;
+            clearCookiesBtn.hidden = empty;
+        }
+
+        async function loadSites() {
+            if (!api?.listCookieSites) return;
+            try {
+                const result = await api.listCookieSites();
+                if (result?.success) renderSites(result.sites);
+            } catch (error) {
+                console.warn('Could not list saved sites:', error);
+            }
+        }
+
+        async function removeSite(site) {
+            if (!confirm(t('Remove the saved cookies for {site}? Your other sites stay saved.', { site: site.label }))) return;
+            const result = await api.removeCookieSite(site.id);
+            if (!result?.success) {
+                showStatus(t('Error saving cookies: {error}', { error: result?.error || '' }), 'error');
+                return;
+            }
+            renderSites(result.sites);
+            showStatus(t('Removed {site}.', { site: site.label }), 'success');
+        }
+
+        // Adds one cookies.txt to the saved sites. Returns the site names it
+        // added, or null when it could not be saved.
+        async function importCookies(text) {
+            if (!api?.saveCookiesTxt) {
                 showStatus(t('Cookie saving requires Electron. Please use the desktop app.'), 'error');
-                return false;
+                return null;
             }
-
-            const result = await window.electronAPI.saveCookiesTxt(cookies);
+            const result = await api.saveCookiesTxt(text);
             if (!result.success) {
                 showStatus(t('Error saving cookies: {error}', { error: result.error }), 'error');
-                return false;
+                return null;
             }
-
-            showStatus(successMessage, 'success');
-
-            if (clearFormAfterSave) {
-                cookieInput.value = '';
-                fileInput.value = '';
-            }
-
-            if (closeAfterSave) {
-                setTimeout(() => {
-                    if (window.electronAPI && window.electronAPI.closeWindow) {
-                        window.electronAPI.closeWindow();
-                    } else if (window.close) {
-                        window.close();
-                    }
-                }, 1000);
-            }
-
-            return true;
+            renderSites(result.sites);
+            return result.importedSites || [];
         }
 
-        async function handleUploadedFile(file, invalidMessage) {
-            if (!file) return;
+        function reportImported(labels) {
+            showStatus(
+                labels.length
+                    ? t('Saved {sites}. Retry your download to check whether the site accepts this session.', { sites: formatSites(labels) })
+                    : t('Cookies saved. Retry your download to check whether the site accepts this session.'),
+                'success'
+            );
+        }
 
-            if (!/\.txt$/i.test(file.name)) {
+        async function handleUploadedFiles(files, invalidMessage) {
+            const list = [...(files || [])];
+            if (!list.length) return;
+            if (list.some((file) => !/\.txt$/i.test(file.name))) {
                 showStatus(invalidMessage, 'error');
                 return;
             }
-
+            setSaveButtonState(true);
+            const added = [];
             try {
-                const text = await file.text();
-                cookieInput.value = text;
-                setSaveButtonState(true);
-                const saved = await persistCookies(text.trim(), {
-                    successMessage: t('File imported. Retry your download to check whether the site accepts this session.')
-                });
-                if (!saved) {
-                    setSaveButtonState(false);
-                    return;
+                for (const file of list) {
+                    const labels = await importCookies((await file.text()).trim());
+                    if (!labels) return;
+                    added.push(...labels.filter((label) => !added.includes(label)));
                 }
-                setSaveButtonState(false, t('Saved'));
+                reportImported(added);
             } catch (error) {
                 showStatus(t('Error reading file: {error}', { error: error.message }), 'error');
+            } finally {
+                fileInput.value = '';
                 setSaveButtonState(false);
             }
         }
 
-        // File upload handling
-        fileInput.addEventListener('change', async (e) => {
-            const file = e.target.files[0];
-            await handleUploadedFile(file, t('Please select a .txt file'));
-        });
+        fileInput.addEventListener('change', (e) => handleUploadedFiles(e.target.files, t('Please select a .txt file')));
 
-        // Drag and drop handling
         uploadZone.addEventListener('dragover', (e) => {
             e.preventDefault();
             uploadZone.classList.add('drag-over');
@@ -615,69 +809,48 @@
             uploadZone.classList.remove('drag-over');
         });
 
-        uploadZone.addEventListener('drop', async (e) => {
+        uploadZone.addEventListener('drop', (e) => {
             e.preventDefault();
             uploadZone.classList.remove('drag-over');
-
-            const file = e.dataTransfer.files[0];
-            await handleUploadedFile(file, t('Please drop a .txt file'));
+            handleUploadedFiles(e.dataTransfer.files, t('Please drop a .txt file'));
         });
 
-        // Save cookies
         saveCookiesBtn.addEventListener('click', async () => {
             const cookies = cookieInput.value.trim();
-            
             if (!cookies) {
                 showStatus(t('Please upload or paste your cookies.'), 'error');
                 return;
             }
-
             setSaveButtonState(true);
-
             try {
-                const saved = await persistCookies(cookies, {
-                    successMessage: t('Cookies saved. Retry your download to check whether the site accepts this session.'),
-                    clearFormAfterSave: true,
-                    closeAfterSave: true
-                });
-                if (!saved) {
-                    setSaveButtonState(false);
+                const labels = await importCookies(cookies);
+                if (labels) {
+                    cookieInput.value = '';
+                    reportImported(labels);
                 }
             } catch (error) {
                 showStatus(t('Error saving cookies: {error}', { error: error.message }), 'error');
+            } finally {
                 setSaveButtonState(false);
             }
         });
 
-        // Clear cookies
         clearCookiesBtn.addEventListener('click', async () => {
-            if (!cookieInput.value.trim()) {
-                showStatus(t('No cookies to clear.'), 'error');
-                return;
-            }
-
-            if (confirm(t('Are you sure you want to clear the cookies?'))) {
-                try {
-                    if (window.electronAPI && window.electronAPI.saveCookiesTxt) {
-                        const cleared = await persistCookies('', {
-                            successMessage: t('Saved cookies cleared from disk.')
-                        });
-                        if (!cleared) {
-                            return;
-                        }
-                    } else {
-                        showStatus(t('Cookie clearing requires Electron. Please use the desktop app.'), 'error');
-                        return;
-                    }
-
-                    cookieInput.value = '';
-                    fileInput.value = '';
-                    setSaveButtonState(false);
-                } catch (error) {
-                    showStatus(t('Error clearing cookies: {error}', { error: error.message }), 'error');
+            if (!confirm(t('Remove the saved cookies for every site?'))) return;
+            try {
+                const result = await api.saveCookiesTxt('');
+                if (!result.success) {
+                    showStatus(t('Error clearing cookies: {error}', { error: result.error }), 'error');
+                    return;
                 }
+                renderSites(result.sites);
+                showStatus(t('Saved cookies cleared from disk.'), 'success');
+            } catch (error) {
+                showStatus(t('Error clearing cookies: {error}', { error: error.message }), 'error');
             }
         });
+
+        loadSites();
     </script>
 </body>
 </html>
