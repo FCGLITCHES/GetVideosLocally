@@ -308,12 +308,18 @@ async function runLanguage(browser, port, token, language, width, english) {
         sessionStorage.setItem("gvlQaSeeded", "1");
         const set = (key, value) => localStorage.setItem(key, value);
         set("ytdUserSettings", JSON.stringify({ language, themePreset: "light", notificationSound: false, notificationPopup: false }));
-        for (const key of ["ytdTutorialCompleted", "hasLaunchedBefore", "simplyytd_rights_confirmed", "gvlSetupHealthHasRun", "gvl.cookieWarningDismissed"]) set(key, "true");
+        for (const key of ["ytdTutorialCompleted", "hasLaunchedBefore", "simplyytd_rights_confirmed", "gvlSetupHealthHasRun", "gvl.cookieWarningDismissed", "gvl.extensionIntroSeen"]) set(key, "true");
         set("gvl_lastSeenVersion", appVersion);
         set("gvl_supportPopupLastShownVersion", appVersion);
         set("activeDownloader", "youtube");
         set("ytdHistory", JSON.stringify(history));
-        window.electronAPI = { getServerToken: async () => serverToken };
+        window.electronAPI = {
+          getServerToken: async () => serverToken,
+          // The browser extension's guide and connect prompt are checked too.
+          getExtensionInstallInfo: async () => ({ browsers: [{ id: "chrome", name: "Chrome", page: "chrome://extensions/" }, { id: "edge", name: "Edge", page: "edge://extensions/" }], folder: "C:\\Users\\you\\AppData\\Roaming\\GetVideosLocally\\browser-extension", storeUrl: null }),
+          onExtensionConnectRequest: (callback) => { window.gvlQaConnectRequest = callback; },
+          answerExtensionConnect: async () => true,
+        };
       },
       { language: language.code, serverToken: token, appVersion: APP_VERSION, history: historySeed() },
     );
@@ -402,6 +408,29 @@ async function runLanguage(browser, port, token, language, width, english) {
         },
       },
       ...["setup-location", "setup-format", "setup-notifications", "setup-complete"].map((name) => ({ name, open: nextSetupStep(name) })),
+      {
+        name: "extension-intro",
+        open: async () => {
+          await page.keyboard.press("Escape");
+          await page.evaluate(() => window.gvlOpenExtensionGuide({ intro: true }));
+          await page.waitForSelector("#extensionIntroView", { state: "visible" });
+        },
+      },
+      {
+        name: "extension-steps",
+        open: async () => {
+          await click("#extensionIntroStartBtn");
+          await page.waitForSelector("#extensionStepsView", { state: "visible" });
+        },
+      },
+      {
+        name: "extension-connect",
+        open: async () => {
+          await page.keyboard.press("Escape");
+          await page.evaluate(() => window.gvlQaConnectRequest({ requestId: "qa", browser: "Chrome" }));
+          await page.waitForSelector("#extensionConnectModal", { state: "visible" });
+        },
+      },
     ];
 
     try {

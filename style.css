@@ -275,6 +275,18 @@ html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [
     [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"]) .setup-title {
     line-height: 1.35;
 }
+/* The browser extension dialogs. */
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"])
+    :is(.ext-benefits li > span, .ext-step-body p, .ext-lede) {
+    line-height: 1.7;
+}
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"]) .ext-modal h2 {
+    line-height: 1.4;
+}
+html[data-script="urdu"] :is(.ext-benefits li > span, .ext-step-body p, .ext-lede) { line-height: 1.9; }
+html[data-script="urdu"] .ext-modal h2 { line-height: 1.7; }
 /* Nastaliq (Urdu) needs the most room; its compact controls use Naskh instead. */
 html[data-script="urdu"] :is(#settingsModal .setting-desc, .setting-desc, #historyPanel .history-title, .history-title,
     .item-title, .setup-subtitle, .setup-title) {
@@ -10273,3 +10285,244 @@ html[data-script="urdu"] .gvl-select-option {
     overflow-x: clip;
     overflow-y: visible;
 }
+
+/* ===== Browser extension: setup guide and connect prompt ===== */
+.modal.ext-layer { z-index: 1003; }
+.modal.ext-connect-layer { z-index: 1004; }
+
+.modal-content.ext-modal {
+    width: min(92vw, 30rem);
+    padding: 1.6rem 1.7rem 1.5rem;
+    text-align: start;
+    border: 1px solid color-mix(in srgb, var(--primary-color) 25%, var(--border-color));
+    border-radius: 18px;
+    box-shadow: none;
+}
+
+.modal-content.ext-modal::before { display: none; }
+.modal-content.ext-guide-modal { width: min(94vw, 34rem); }
+
+.ext-modal h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    text-align: start;
+    text-wrap: balance;
+}
+
+.ext-eyebrow {
+    margin: 0 0 0.3rem;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.ext-lede { margin: 0 0 1rem; color: var(--text-muted); line-height: 1.5; }
+
+/* Solid accent band across the top, edge to edge. */
+.ext-band {
+    position: relative;
+    margin: -1.6rem -1.7rem 1.3rem;
+    padding: 1.3rem 1.7rem;
+    background: var(--primary-color);
+    color: #ffffff;
+    border-radius: 17px 17px 0 0;
+}
+
+.ext-guide-modal .modal-close-btn { z-index: 2; color: #ffffff; opacity: 0.85; }
+.ext-guide-modal.is-steps .modal-close-btn { color: var(--text-color); }
+
+.ext-pill {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* A small drawing of the extension in a browser toolbar. */
+.ext-browser-mock { display: grid; justify-items: end; gap: 0.45rem; margin-top: 0.9rem; }
+.ext-mock-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 0.4rem 0.5rem 0.4rem 0.6rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+}
+.ext-mock-url { flex: 1; height: 0.9rem; border-radius: 999px; background: rgba(255, 255, 255, 0.22); }
+.ext-mock-bar img { border-radius: 5px; box-shadow: 0 0 0 2px #ffffff; }
+.ext-mock-popup {
+    display: grid;
+    gap: 0.35rem;
+    width: 12.5rem;
+    padding: 0.6rem;
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+.ext-mock-host { color: var(--text-muted); font-weight: 700; }
+.ext-mock-btn {
+    padding: 0.35rem 0.5rem;
+    border-radius: 7px;
+    background: var(--primary-color);
+    color: #ffffff;
+    text-align: center;
+}
+
+.ext-benefits { display: grid; gap: 0.7rem; margin: 0.4rem 0 1.3rem; padding: 0; list-style: none; }
+.ext-benefits li { display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.75rem; align-items: center; line-height: 1.45; }
+.ext-benefits li > i {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    color: var(--primary-color);
+    font-size: 0.95rem;
+}
+.ext-benefits-compact { gap: 0.55rem; margin-bottom: 1.2rem; font-size: 0.93rem; }
+.ext-benefits-compact li { grid-template-columns: 1.9rem 1fr; }
+.ext-benefits-compact li > i { width: 1.9rem; height: 1.9rem; border-radius: 9px; font-size: 0.85rem; }
+
+.ext-actions { display: grid; justify-items: center; gap: 0.75rem; }
+.ext-actions .action-btn.primary {
+    width: 100%;
+    min-height: 2.9rem;
+    margin: 0;
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    background: var(--primary-color);
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+    font-weight: 700;
+}
+.ext-actions .action-btn.primary:hover:not(:disabled) { box-shadow: none; transform: none; background: var(--btn-primary-hover); }
+.ext-actions-end { justify-items: end; margin-top: 1rem; }
+.ext-actions-end .action-btn { margin: 0; }
+
+.ext-later {
+    padding: 0.25rem 0.5rem;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ext-later:hover { color: var(--text-color); text-decoration: underline; }
+
+.ext-fineprint { margin: 0.9rem 0 0; color: var(--text-muted); font-size: 0.78rem; text-align: center; }
+
+/* Connect prompt: browser and app, linked. */
+.ext-connect-band { display: flex; align-items: center; justify-content: center; gap: 0.8rem; padding-block: 1.5rem; }
+.ext-tile {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 16px;
+    background: #ffffff;
+    color: var(--primary-color);
+    font-size: 1.9rem;
+}
+.ext-tile img { border-radius: 9px; }
+.ext-link-line { display: flex; align-items: center; gap: 0.45rem; color: rgba(255, 255, 255, 0.9); }
+.ext-link-line::before, .ext-link-line::after { content: ''; width: 1.6rem; border-top: 2px dashed rgba(255, 255, 255, 0.6); }
+
+/* Setup steps */
+.ext-browser-picker { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.3rem 0 1rem; }
+.ext-browser-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ext-browser-chip[aria-checked="true"] {
+    border-color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 12%, var(--card-bg));
+    color: var(--primary-color);
+}
+.ext-browser-chip:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.ext-note { margin: 0 0 1rem; color: var(--text-muted); font-size: 0.88rem; }
+
+.ext-steps { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.ext-step {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--card-bg);
+}
+.ext-step.is-current {
+    border-color: color-mix(in srgb, var(--primary-color) 45%, var(--border-color));
+    background: color-mix(in srgb, var(--primary-color) 6%, var(--card-bg));
+    opacity: 1;
+}
+.ext-step.is-done { border-color: color-mix(in srgb, var(--success-color) 35%, var(--border-color)); }
+.ext-steps[hidden] { display: none; }
+.ext-step-num {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-color) 10%, transparent);
+    font-weight: 800;
+}
+.ext-step.is-current .ext-step-num { background: var(--primary-color); color: #ffffff; }
+.ext-step.is-done .ext-step-num { background: var(--success-color); color: #ffffff; }
+.ext-step-num i { display: none; font-size: 0.85rem; }
+.ext-step.is-done .ext-step-num span { display: none; }
+.ext-step.is-done .ext-step-num i { display: inline-block; }
+.ext-step-body strong { display: block; margin-top: 0.2rem; font-size: 1rem; }
+.ext-step-body p { margin: 0.25rem 0 0; color: var(--text-muted); font-size: 0.88rem; line-height: 1.45; }
+.ext-step-body .action-btn { margin: 0.65rem 0 0; }
+.ext-step-body .ext-hint { padding: 0.45rem 0.6rem; border-radius: 8px; background: color-mix(in srgb, var(--text-color) 6%, transparent); font-size: 0.82rem; overflow-wrap: anywhere; }
+.ext-waiting { display: flex; align-items: center; gap: 0.5rem; color: var(--text-color) !important; font-weight: 700; }
+.ext-spinner {
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 2px solid var(--primary-color);
+    border-inline-end-color: transparent;
+    border-radius: 999px;
+    animation: ext-spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+@keyframes ext-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ext-spinner { animation-duration: 2.4s; } }
+.ext-waiting[hidden], .ext-connected[hidden] { display: none; }
+.ext-connected { display: flex; align-items: center; gap: 0.45rem; color: var(--success-color) !important; font-weight: 800; }
+.ext-actions-split { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+.ext-actions-split .action-btn { margin: 0 0 0 auto; }
+.ext-step-body .ext-store-btn {
+    border: 1px solid var(--primary-color);
+    background: var(--primary-color);
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+}
+.ext-step-body .ext-store-btn:hover:not(:disabled) { background: var(--btn-primary-hover); transform: none; box-shadow: none; }
+.ext-inline-link { display: inline; padding: 0; margin-inline-start: 0.25rem; color: var(--primary-color); font-size: inherit; text-decoration: underline; }

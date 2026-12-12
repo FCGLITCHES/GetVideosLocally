@@ -740,18 +740,47 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cookieHealth) localStorage.setItem(COOKIE_WARNING_DISMISSED_KEY, cookieWarningKey(cookieHealth));
     }
 
+    function cookieExpiryTitle(site) {
+        const name = site.label;
+        if (site.status === 'expired') return t('Your {site} sign-in has expired.', { site: name });
+        const left = getCookieCountdown(site.expiresAt);
+        return left.unit === 'soon'
+            ? t('Your {site} sign-in expires within the hour.', { site: name })
+            : left.unit === 'hours'
+                ? t.plural(left.count, 'Your {site} sign-in expires in {count} hour.', 'Your {site} sign-in expires in {count} hours.', { site: name })
+                : t.plural(left.count, 'Your {site} sign-in expires in {count} day.', 'Your {site} sign-in expires in {count} days.', { site: name });
+    }
+
+    // A system notification too, once per sign-in and state (expiring, then
+    // expired), so it reaches people while the app sits in the tray.
+    const COOKIE_EXPIRY_NOTIFIED_KEY = 'gvl.cookieExpiryNotified';
+    function notifyCookieExpiry(site) {
+        const key = site.id + ':' + site.status + ':' + (site.expiresAt || '');
+        if (localStorage.getItem(COOKIE_EXPIRY_NOTIFIED_KEY) === key) return;
+        if (!('Notification' in window) || Notification.permission === 'denied') return;
+        const send = () => {
+            localStorage.setItem(COOKIE_EXPIRY_NOTIFIED_KEY, key);
+            const notification = new Notification(cookieExpiryTitle(site), {
+                body: extensionPairings.length
+                    ? t('Open {site} in your browser while signed in, and the extension sends a fresh sign-in. Click here for help.', { site: site.label })
+                    : t('Import fresh cookies so signed-in downloads keep working. Click here to do it now.'),
+                icon: './assets/Logo 1.png',
+                tag: 'gvl-cookie-expiry'
+            });
+            notification.onclick = () => {
+                window.electronAPI?.showMainWindow?.();
+                window.focus();
+                showCookieExpiryHelp(site);
+            };
+        };
+        if (Notification.permission === 'granted') send();
+        else Notification.requestPermission().then((permission) => { if (permission === 'granted') send(); });
+    }
+
     function showCookieExpiryHelp(site) {
         const expired = site.status === 'expired';
         const name = site.label;
-        let title = t('Your {site} sign-in has expired.', { site: name });
-        if (!expired) {
-            const left = getCookieCountdown(site.expiresAt);
-            title = left.unit === 'soon'
-                ? t('Your {site} sign-in expires within the hour.', { site: name })
-                : left.unit === 'hours'
-                    ? t.plural(left.count, 'Your {site} sign-in expires in {count} hour.', 'Your {site} sign-in expires in {count} hours.', { site: name })
-                    : t.plural(left.count, 'Your {site} sign-in expires in {count} day.', 'Your {site} sign-in expires in {count} days.', { site: name });
-        }
+        const title = cookieExpiryTitle(site);
         renderHelpPanel({
             title,
             description: expired
@@ -791,6 +820,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const urgentSite = mostUrgentCookieSite(cookieHealth);
         const needsWarning = urgentSite?.status === 'expiring' || urgentSite?.status === 'expired';
+        if (needsWarning) notifyCookieExpiry(urgentSite);
         if (needsWarning && warn && localStorage.getItem(COOKIE_WARNING_DISMISSED_KEY) !== cookieWarningKey(cookieHealth)) {
             showCookieExpiryHelp(urgentSite);
         } else if (!needsWarning && failureHelpKind === 'cookies') {
@@ -805,15 +835,30 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('focus', () => {
         if (Date.now() - cookieHealthCheckedAt > 10000) void refreshCookieHealth({ warn: true });
     });
-    window.setInterval(() => void refreshCookieHealth({ warn: true }), 6 * 60 * 60 * 1000);
+    // Hourly, so the "expires soon" notification arrives in time.
+    window.setInterval(() => void refreshCookieHealth({ warn: true }), 60 * 60 * 1000);
 
     // ===== BROWSER EXTENSION =====
     // The extension sends links here and, for sites the person turns on,
     // keeps their sign-in cookies current (backend/routes/extension-routes.js).
-    const EXTENSION_INSTALL_URL = 'https://github.com/FCGLITCHES/GetVideosLocally/tree/main/browser-extension#readme';
+    // It ships inside the app: the guide below copies it to a folder and walks
+    // through loading it, since it is not in the browser stores yet.
+    const EXTENSION_INTRO_SEEN_KEY = 'gvl.extensionIntroSeen';
+    const BROWSER_ICONS = { chrome: 'fa-chrome', edge: 'fa-edge', brave: 'fa-brave', opera: 'fa-opera', vivaldi: 'fa-globe', firefox: 'fa-firefox-browser' };
     const extensionStatusDesc = document.getElementById('extensionStatusDesc');
     const extensionActionBtn = document.getElementById('extensionActionBtn');
+    const extensionGuideModal = document.getElementById('extensionGuideModal');
+    const extensionConnectModal = document.getElementById('extensionConnectModal');
     let extensionPairings = [];
+    let extensionInstallInfo = null;
+    let extensionGuideBrowser = null;
+    let extensionGuideMode = 'manual';
+    let extensionConnectRequest = null;
+
+    function browserIconClass(name) {
+        const id = String(name || '').toLowerCase().split(/\s+/)[0];
+        return BROWSER_ICONS[id] || 'fa-globe';
+    }
 
     async function refreshExtensionStatus() {
         if (!extensionActionBtn || !window.electronAPI?.listExtensionPairings) return;
@@ -834,9 +879,157 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // --- Setup guide ---
+    function setExtensionGuideStep(step) {
+        extensionGuideModal?.querySelectorAll('.ext-step').forEach((element) => {
+            const number = Number(element.dataset.step);
+            element.classList.toggle('is-done', number < step || (number === 3 && step > 3));
+            element.classList.toggle('is-current', number === step);
+        });
+    }
+
+    function renderExtensionBrowserPicker() {
+        const picker = document.getElementById('extensionBrowserPicker');
+        const browsers = extensionInstallInfo?.browsers || [];
+        document.getElementById('extensionNoBrowser').hidden = browsers.length > 0 || extensionGuideMode === 'store';
+        document.getElementById('extensionOpenPageBtn').disabled = browsers.length === 0;
+        picker.hidden = browsers.length < 2;
+        picker.innerHTML = browsers.map((browser) => `
+            <button type="button" class="ext-browser-chip" role="radio" data-browser="${escapeHtml(browser.id)}"
+                aria-checked="${browser.id === extensionGuideBrowser?.id}">
+                <i class="fab ${browserIconClass(browser.id)}" aria-hidden="true"></i><bdi>${escapeHtml(browser.name)}</bdi>
+            </button>`).join('');
+        picker.querySelectorAll('.ext-browser-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                extensionGuideBrowser = browsers.find((browser) => browser.id === chip.dataset.browser) || extensionGuideBrowser;
+                renderExtensionBrowserPicker();
+            });
+        });
+        const name = extensionGuideBrowser?.name;
+        document.getElementById('extensionStepsTitle').textContent = name
+            ? t('Add the extension to {browser}', { browser: name })
+            : t('Add the extension to your browser');
+        document.getElementById('extensionOpenPageLabel').textContent = name
+            ? t('Open {browser} extensions', { browser: name })
+            : t('Open extensions page');
+        // Edge installs from the Chrome Web Store after a prompt; when that
+        // fails, the manual route still works.
+        document.getElementById('extensionEdgeHint').hidden = extensionGuideMode !== 'store' || extensionGuideBrowser?.id !== 'edge';
+    }
+
+    function showExtensionGuideView(view) {
+        document.getElementById('extensionIntroView').hidden = view !== 'intro';
+        document.getElementById('extensionStepsView').hidden = view !== 'steps';
+        extensionGuideModal.querySelector('.ext-guide-modal').classList.toggle('is-steps', view === 'steps');
+        const title = view === 'intro' ? 'extensionGuideTitle' : 'extensionStepsTitle';
+        extensionGuideModal.setAttribute('aria-labelledby', title);
+    }
+
+    function setExtensionWaiting(waiting, browser) {
+        if (!extensionGuideModal) return;
+        const text = browser ? t('Connected in {browser}. You are all set!', { browser }) : t('Connected. You are all set!');
+        extensionGuideModal.querySelectorAll('.ext-waiting').forEach((element) => { element.hidden = !waiting; });
+        extensionGuideModal.querySelectorAll('.ext-connected').forEach((element) => { element.hidden = waiting; });
+        extensionGuideModal.querySelectorAll('.ext-connected-text').forEach((element) => { element.textContent = waiting ? '' : text; });
+    }
+
+    // The store is one click; the manual install stays for when it is not
+    // listed yet or the store is blocked.
+    function setExtensionGuideMode(mode) {
+        const storeUrl = extensionInstallInfo?.storeUrl;
+        extensionGuideMode = storeUrl ? mode : 'manual';
+        document.getElementById('extensionStoreSteps').hidden = extensionGuideMode !== 'store';
+        document.getElementById('extensionManualSteps').hidden = extensionGuideMode !== 'manual';
+        const switcher = document.getElementById('extensionSwitchModeBtn');
+        switcher.hidden = !storeUrl;
+        switcher.textContent = extensionGuideMode === 'store' ? t('Install it manually instead') : t('Use the Chrome Web Store instead');
+        setExtensionGuideStep(1);
+        renderExtensionBrowserPicker();
+    }
+
+    function showExtensionConnected(browser) {
+        if (!extensionGuideModal) return;
+        setExtensionWaiting(false, browser);
+        setExtensionGuideStep(4);
+        if (extensionGuideModal?.style.display === 'flex' && !document.getElementById('extensionStepsView').hidden) {
+            document.getElementById('extensionGuideDoneBtn')?.focus();
+        }
+    }
+
+    async function openExtensionGuide({ intro = false } = {}) {
+        if (!extensionGuideModal) return;
+        localStorage.setItem(EXTENSION_INTRO_SEEN_KEY, 'true');
+        if (!extensionInstallInfo && window.electronAPI?.getExtensionInstallInfo) {
+            try {
+                extensionInstallInfo = await window.electronAPI.getExtensionInstallInfo();
+            } catch (_) {
+                extensionInstallInfo = { browsers: [] };
+            }
+        }
+        extensionGuideBrowser = extensionGuideBrowser || extensionInstallInfo?.browsers?.[0] || null;
+        document.getElementById('extensionPageHint').hidden = true;
+        document.getElementById('extensionFolderHint').hidden = true;
+        setExtensionWaiting(true);
+        setExtensionGuideMode(extensionInstallInfo?.storeUrl ? 'store' : 'manual');
+        showExtensionGuideView(intro ? 'intro' : 'steps');
+        openModalWithFocus(extensionGuideModal, document.getElementById(intro ? 'extensionIntroStartBtn' : firstExtensionStepButton()));
+    }
+
+    function closeExtensionGuide() {
+        if (extensionGuideModal?.style.display === 'flex') closeModalWithFocusRestore(extensionGuideModal);
+    }
+
+    function firstExtensionStepButton() {
+        return extensionGuideMode === 'store' ? 'extensionStoreBtn' : 'extensionOpenPageBtn';
+    }
+
+    document.getElementById('extensionIntroStartBtn')?.addEventListener('click', () => {
+        showExtensionGuideView('steps');
+        document.getElementById(firstExtensionStepButton())?.focus();
+    });
+    document.getElementById('extensionSwitchModeBtn')?.addEventListener('click', () => {
+        setExtensionGuideMode(extensionGuideMode === 'store' ? 'manual' : 'store');
+        document.getElementById(firstExtensionStepButton())?.focus();
+    });
+    document.getElementById('extensionEdgeManualBtn')?.addEventListener('click', () => {
+        setExtensionGuideMode('manual');
+        document.getElementById('extensionOpenPageBtn')?.focus();
+    });
+    document.getElementById('extensionStoreBtn')?.addEventListener('click', async () => {
+        await window.electronAPI.openExtensionStore(extensionGuideBrowser?.id || '');
+        setExtensionGuideStep(3);
+    });
+    document.getElementById('extensionIntroLaterBtn')?.addEventListener('click', closeExtensionGuide);
+    document.getElementById('closeExtensionGuideBtn')?.addEventListener('click', closeExtensionGuide);
+    document.getElementById('extensionGuideDoneBtn')?.addEventListener('click', closeExtensionGuide);
+
+    document.getElementById('extensionOpenPageBtn')?.addEventListener('click', async () => {
+        if (!extensionGuideBrowser) return;
+        const result = await window.electronAPI.openBrowserExtensionsPage(extensionGuideBrowser.id);
+        const hint = document.getElementById('extensionPageHint');
+        hint.textContent = result?.success
+            ? t('Didn\'t open? Paste {page} into the address bar. It is already copied.', { page: extensionGuideBrowser.page })
+            : t('Could not open {browser}. Open it yourself and paste {page} into the address bar. It is already copied.', { browser: extensionGuideBrowser.name, page: extensionGuideBrowser.page });
+        hint.hidden = false;
+        setExtensionGuideStep(2);
+    });
+
+    document.getElementById('extensionRevealBtn')?.addEventListener('click', async () => {
+        const result = await window.electronAPI.revealExtensionFolder();
+        const hint = document.getElementById('extensionFolderHint');
+        if (!result?.success) {
+            hint.textContent = t('Could not prepare the extension folder: {error}', { error: result?.error || t('Unknown error') });
+            hint.hidden = false;
+            return;
+        }
+        hint.textContent = t('Folder location copied: {folder}', { folder: result.folder });
+        hint.hidden = false;
+        setExtensionGuideStep(3);
+    });
+
     extensionActionBtn?.addEventListener('click', async () => {
         if (!extensionPairings.length) {
-            window.open(EXTENSION_INSTALL_URL, '_blank', 'noopener');
+            void openExtensionGuide();
             return;
         }
         if (!confirm(t('Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.'))) return;
@@ -844,10 +1037,81 @@ document.addEventListener('DOMContentLoaded', () => {
         await refreshExtensionStatus();
     });
 
-    window.electronAPI?.onExtensionPairingsChanged?.(async () => {
+    window.electronAPI?.onExtensionPairingsChanged?.(async (detail) => {
         await refreshExtensionStatus();
+        showExtensionConnected(detail?.browser);
         showStatus(t('Browser extension connected.'), 'youtube', 'success');
     });
+
+    // --- Connect prompt: the extension asks to connect ---
+    function answerExtensionConnect(accepted) {
+        const request = extensionConnectRequest;
+        extensionConnectRequest = null;
+        if (extensionConnectModal?.style.display === 'flex') closeModalWithFocusRestore(extensionConnectModal);
+        if (request) void window.electronAPI.answerExtensionConnect(request.requestId, accepted);
+    }
+
+    window.electronAPI?.onExtensionConnectRequest?.((request) => {
+        if (!extensionConnectModal || !request?.requestId) return;
+        if (extensionConnectRequest) answerExtensionConnect(false);
+        extensionConnectRequest = request;
+        const browser = request.browser || t('your browser');
+        document.getElementById('extensionConnectTitle').textContent = t('Connect {browser}?', { browser });
+        document.getElementById('extensionConnectText').textContent = t('The GetVideosLocally extension in {browser} wants to connect to this app.', { browser });
+        document.getElementById('extensionConnectBrowserIcon').className = 'fab ' + browserIconClass(request.browser);
+        openModalWithFocus(extensionConnectModal, document.getElementById('extensionConnectAcceptBtn'));
+    });
+
+    window.electronAPI?.onExtensionConnectCancel?.((request) => {
+        if (extensionConnectRequest?.requestId === request?.requestId) {
+            extensionConnectRequest = null;
+            closeModalWithFocusRestore(extensionConnectModal);
+        }
+    });
+
+    document.getElementById('extensionConnectAcceptBtn')?.addEventListener('click', () => answerExtensionConnect(true));
+    document.getElementById('extensionConnectRejectBtn')?.addEventListener('click', () => answerExtensionConnect(false));
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        if (extensionConnectModal?.style.display === 'flex') {
+            event.stopImmediatePropagation();
+            answerExtensionConnect(false);
+        } else if (extensionGuideModal?.style.display === 'flex') {
+            event.stopImmediatePropagation();
+            closeExtensionGuide();
+        }
+    }, true);
+
+    // --- First time: introduce the extension once ---
+    function anyModalOpen() {
+        return Array.from(document.querySelectorAll('.modal, #onboardingModal')).some(
+            (modal) => getComputedStyle(modal).display !== 'none'
+        );
+    }
+
+    function scheduleExtensionIntro(delay) {
+        if (localStorage.getItem(EXTENSION_INTRO_SEEN_KEY) === 'true' || !extensionGuideModal) return;
+        window.setTimeout(async () => {
+            if (localStorage.getItem(EXTENSION_INTRO_SEEN_KEY) === 'true') return;
+            await refreshExtensionStatus();
+            if (extensionPairings.length) {
+                localStorage.setItem(EXTENSION_INTRO_SEEN_KEY, 'true');
+                return;
+            }
+            // Wait for a quiet moment: not during setup or another dialog.
+            if (!localStorage.getItem('ytdTutorialCompleted') || anyModalOpen() || !document.hasFocus()) {
+                scheduleExtensionIntro(15000);
+                return;
+            }
+            void openExtensionGuide({ intro: true });
+        }, delay);
+    }
+
+    window.addEventListener('gvl:onboarding-finished', () => scheduleExtensionIntro(1500));
+    // The layout and right-to-left checks open the guide like the intro does.
+    window.gvlOpenExtensionGuide = openExtensionGuide;
+    scheduleExtensionIntro(4000);
     void refreshExtensionStatus();
 
     const EXTERNAL_AUDIO_FORMATS = ['mp3', 'wav', 'm4a', 'opus', 'flac'];
@@ -7191,6 +7455,7 @@ function initOnboarding() {
         localStorage.setItem('ytdTutorialCompleted', 'true');
         flushSettingsToDisk();
         applyNotificationChoices();
+        window.dispatchEvent(new Event('gvl:onboarding-finished'));
     }
 
     window.openOnboarding = openModal;

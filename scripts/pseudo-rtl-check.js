@@ -31,6 +31,8 @@ const PDF = "‬";
 const UNTRANSLATED_OK = [
   /^GetVideosLocally$/,
   /^(yt-dlp|FFmpeg|FFprobe|Node(\.js)?|Electron|YouTube|TikTok|Vimeo|GitHub|Chromium|Ko-fi)$/i,
+  // Browser names, and the site shown in the extension's drawing.
+  /^(Chrome|Edge|Brave|Opera|Vivaldi|Firefox|youtube\.com)$/i,
   /^(MP4|MKV|WEBM|MOV|AVI|MP3|M4A|FLAC|WAV|OPUS|AAC|OGG|HLS|HDR|SDR|AV1|VP9|H\.?264|H\.?265|HEVC|SRT|VTT|ASS)$/i,
   /^\d+\s?(K|p|fps|kbps|Kbps|Mbps|MB\/s|KB\/s|MB|GB|KB|%)?$/,
   /^[\d.,:\s/·×x-]+$/,
@@ -168,11 +170,17 @@ async function main() {
       await context.addInitScript(({ language, serverToken, appVersion }) => {
         const set = (key, value) => localStorage.setItem(key, value);
         set("ytdUserSettings", JSON.stringify({ language, themePreset: "light", notificationSound: false, notificationPopup: false }));
-        for (const key of ["ytdTutorialCompleted", "hasLaunchedBefore", "simplyytd_rights_confirmed", "gvlSetupHealthHasRun", "gvl.cookieWarningDismissed"]) set(key, "true");
+        for (const key of ["ytdTutorialCompleted", "hasLaunchedBefore", "simplyytd_rights_confirmed", "gvlSetupHealthHasRun", "gvl.cookieWarningDismissed", "gvl.extensionIntroSeen"]) set(key, "true");
         // Skip the "what's new" and support popups: this check is about layout.
         set("gvl_lastSeenVersion", appVersion);
         set("gvl_supportPopupLastShownVersion", appVersion);
-        window.electronAPI = { getServerToken: async () => serverToken };
+        window.electronAPI = {
+          getServerToken: async () => serverToken,
+          // The browser extension's guide and connect prompt are checked too.
+          getExtensionInstallInfo: async () => ({ browsers: [{ id: "chrome", name: "Chrome", page: "chrome://extensions/" }, { id: "edge", name: "Edge", page: "edge://extensions/" }], folder: "C:\\Users\\you\\AppData\\Roaming\\GetVideosLocally\\browser-extension", storeUrl: null }),
+          onExtensionConnectRequest: (callback) => { window.gvlQaConnectRequest = callback; },
+          answerExtensionConnect: async () => true,
+        };
       }, { language: code, serverToken: token, appVersion: require(path.join(ROOT, "package.json")).version });
       await context.route(`**/public/i18n/locales/${code}.js`, (route) =>
         route.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: locale }),
@@ -208,6 +216,9 @@ async function main() {
         { name: "settings-network", open: () => click("settings-network", "#settingsTab-network") },
         { name: "settings-advanced", open: () => click("settings-advanced", "#settingsTab-advanced") },
         { name: "settings-about", open: () => click("settings-about", "#settingsTab-about") },
+        { name: "extension-intro", open: async () => { await page.keyboard.press("Escape"); await page.evaluate(() => window.gvlOpenExtensionGuide({ intro: true })); await page.waitForSelector("#extensionIntroView", { state: "visible" }); } },
+        { name: "extension-steps", open: async () => { await click("extension-steps", "#extensionIntroStartBtn"); await page.waitForSelector("#extensionStepsView", { state: "visible" }); } },
+        { name: "extension-connect", open: async () => { await page.keyboard.press("Escape"); await page.evaluate(() => window.gvlQaConnectRequest({ requestId: "qa", browser: "Chrome" })); await page.waitForSelector("#extensionConnectModal", { state: "visible" }); } },
       ];
       for (const screen of screens) {
         await screen.open();

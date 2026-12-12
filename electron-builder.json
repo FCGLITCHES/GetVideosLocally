@@ -34,6 +34,11 @@
       "from": "assets",
       "to": "assets",
       "filter": ["**/*"]
+    },
+    {
+      "from": "browser-extension",
+      "to": "browser-extension",
+      "filter": ["**/*", "!README.md"]
     }
   ],
   "asar": true,

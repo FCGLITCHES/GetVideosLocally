@@ -1,0 +1,89 @@
+main { max-width: 760px; margin: 0 auto; padding: 40px 28px 64px; }
+
+header { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 2.2rem; font-size: 1.05rem; font-weight: 800; }
+header img { border-radius: 10px; }
+
+.installed { display: inline-flex; gap: 0.35rem; color: var(--ok); }
+
+h1 { margin: 0.35rem 0 1.8rem; font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; }
+h1 .serif { font-size: 1.06em; }
+
+.steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+
+.step { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.3rem 1.4rem; border: 1px solid transparent; border-radius: 22px; }
+.step-pin { background: var(--champagne); }
+.step-connect { background: var(--pink); border-color: color-mix(in srgb, var(--ruby) 25%, transparent); }
+.step-use { background: var(--soft); }
+.step.is-done { background: var(--ok-soft); border-color: transparent; }
+.step.is-focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ruby) 35%, transparent); }
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  background: var(--ruby);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.step.is-done .num { background: var(--ok); font-size: 0; }
+.step.is-done .num::after { content: "✓"; font-size: 1rem; }
+
+.body h2 { margin: 0.2rem 0 0.25rem; font-size: 1.2rem; letter-spacing: -0.02em; }
+.body p { margin: 0; color: var(--muted); }
+
+.toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 420px;
+  margin-top: 1rem;
+  margin-bottom: 3.3rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.omnibox { flex: 1; height: 1.6rem; border-radius: 999px; background: var(--soft); }
+.tool { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 8px; color: var(--muted); }
+.tool svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.tool.is-target { background: color-mix(in srgb, var(--ruby) 14%, transparent); color: var(--ruby); box-shadow: 0 0 0 2px var(--ruby); }
+
+.menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  inset-inline-end: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.menu .pin { width: 1rem; height: 1rem; margin-inline-start: 0.6rem; padding: 0.1rem; border-radius: 4px; fill: var(--ruby); box-shadow: 0 0 0 2px var(--ruby); }
+
+.connect-area { display: grid; justify-items: start; gap: 0.6rem; margin-top: 1rem; }
+.big { min-height: 3rem; padding: 0.7rem 1.4rem; font-size: 1rem; border-radius: 14px; }
+.small-link { color: var(--ruby); font-size: 0.85rem; font-weight: 700; }
+
+.waiting { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; font-weight: 700; }
+.waiting li { display: flex; align-items: center; gap: 0.6rem; color: var(--text); }
+.waiting .spinner { color: var(--ruby); }
+
+.bad { color: var(--ruby) !important; font-weight: 700; }
+.done { margin-top: 0.8rem !important; color: var(--ok) !important; font-size: 1.05rem; font-weight: 800; }
+
+.uses { display: grid; gap: 0.45rem; margin: 0.4rem 0 0; padding-inline-start: 1.1rem; color: var(--muted); }
+.uses li::marker { color: var(--ruby); }

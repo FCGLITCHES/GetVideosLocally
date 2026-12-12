@@ -17,19 +17,49 @@ function setStatus(text, tone = "") {
   $("status").dataset.tone = tone;
 }
 
-function setConnection({ running, connected, connecting }) {
-  const dot = $("connectionDot");
-  if (connected) {
-    dot.dataset.tone = "ok";
-    $("connectionText").textContent = msg("connected");
-  } else if (connecting) {
-    dot.dataset.tone = "warn";
-    $("connectionText").textContent = msg("connecting");
+// The setup page walks through connecting step by step, and stays open while
+// the browser and the app ask their questions (this popup would close).
+function openSetupPage() {
+  void chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html#connect") });
+  window.close();
+}
+
+function showSetup({ kicker, title, text, button, action, getApp = false }) {
+  $("setupCard").hidden = false;
+  $("setupKicker").textContent = kicker;
+  $("setupTitle").textContent = title;
+  $("setupText").textContent = text;
+  $("setupBtn").textContent = button;
+  $("setupBtn").onclick = action;
+  $("getAppLink").hidden = !getApp;
+}
+
+function showConnection({ running, connected, connecting, hasKey }) {
+  const badge = $("connection");
+  badge.dataset.tone = connected ? "ok" : "";
+  $("connectionText").textContent = connected ? msg("connectedShort") : connecting ? msg("connectingShort") : running ? msg("notConnectedShort") : msg("appClosedShort");
+  $("setupCard").hidden = true;
+  if (connected) return;
+
+  if (connecting) {
+    showSetup({ kicker: msg("setupKicker"), title: msg("setupConnectTitle"), text: msg("connecting"), button: msg("showSteps"), action: openSetupPage });
+  } else if (hasKey && !running) {
+    // Connected before: the app is just closed.
+    showSetup({
+      kicker: "",
+      title: msg("closedTitle"),
+      text: msg("closedText"),
+      button: msg("openApp"),
+      action: () => {
+        void ask({ type: "open-app" });
+        window.close();
+      },
+    });
+  } else if (running) {
+    showSetup({ kicker: msg("setupKicker"), title: msg("setupConnectTitle"), text: msg("setupConnectText"), button: msg("connect"), action: openSetupPage });
   } else {
-    dot.dataset.tone = running ? "warn" : "";
-    $("connectionText").textContent = running ? msg("notConnected") : msg("appClosed");
+    showSetup({ kicker: msg("setupKicker"), title: msg("setupStartTitle"), text: msg("setupStartText"), button: msg("setupButton"), action: openSetupPage, getApp: true });
   }
-  $("connectBtn").hidden = connected || connecting;
 }
 
 async function init() {
@@ -39,6 +69,7 @@ async function init() {
   const domain = web ? registrableDomain(new URL(url).hostname) : "";
 
   $("pageHost").textContent = web ? domain : msg("notAPage");
+  $("pageHost").classList.toggle("is-empty", !web);
   $("downloadVideo").disabled = !web;
   $("downloadAudio").disabled = !web;
 
@@ -46,10 +77,11 @@ async function init() {
     button.addEventListener("click", async () => {
       $("downloadVideo").disabled = true;
       $("downloadAudio").disabled = true;
+      setStatus(msg("sending"));
       const result = await ask({ type: "send", url, kind });
       if (result?.sent) {
         setStatus(msg("sent"), "ok");
-        setTimeout(() => window.close(), 900);
+        setTimeout(() => window.close(), 1200);
       } else if (result?.opened) {
         setStatus(msg("openedApp"), "ok");
       } else {
@@ -60,24 +92,15 @@ async function init() {
     });
   }
 
-  $("connectBtn").addEventListener("click", () => {
-    setConnection({ connecting: true });
-    // The app asks the person to confirm; the popup may close meanwhile.
-    void ask({ type: "connect" }).then((result) => {
-      setConnection({ running: true, connected: Boolean(result?.ok) });
-      if (result?.ok) setStatus(msg("connectedNow"), "ok");
-    });
-  });
-
-  const status = await ask({ type: "status" });
-  setConnection(status || {});
+  const status = (await ask({ type: "status" })) || {};
+  showConnection(status);
 
   if (web) {
     $("signIn").hidden = false;
     $("syncLabel").textContent = msg("syncLabel", [domain]);
     $("syncHint").textContent = msg("syncHint", [domain]);
     const granted = await chrome.permissions.contains({ origins: originsFor(domain) });
-    $("syncToggle").checked = Boolean(status?.syncSites?.includes(domain) && granted);
+    $("syncToggle").checked = Boolean(status.syncSites?.includes(domain) && granted);
 
     $("syncToggle").addEventListener("change", (event) => {
       const enabled = event.target.checked;
@@ -88,6 +111,7 @@ async function init() {
       void permission.then(async (allowed) => {
         if (!allowed) {
           event.target.checked = false;
+          setStatus(msg("syncNeedsPermission", [domain]), "bad");
           return;
         }
         const result = await ask({ type: "set-sync", domain, enabled });

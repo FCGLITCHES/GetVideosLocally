@@ -48,7 +48,9 @@ test("installer packages each resource family exactly once", () => {
   assert.equal(packagedFiles.includes("public/**/*"), true);
   assert.equal(packagedFiles.includes("!bin/**"), true);
   assert.equal(packagedFiles.includes("!assets/**"), true);
-  assert.deepEqual(extraResourceNames, ["bin", "assets"]);
+  assert.deepEqual(extraResourceNames, ["bin", "assets", "browser-extension"]);
+  // The extension ships beside the app (not inside app.asar), so the browser can load its folder.
+  assert.equal(packagedFiles.some((pattern) => pattern.startsWith("browser-extension")), false);
 });
 
 test("Windows brand icon owns executable, installer, window, and tray surfaces", () => {

@@ -3,35 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header>
-    <img src="icons/32.png" alt="" width="24" height="24">
-    <span data-i18n="extName"></span>
+    <img src="icons/32.png" alt="" width="22" height="22">
+    <span class="brand" data-i18n="extName"></span>
+    <span id="connection" class="connection"><span class="dot"></span><span id="connectionText"></span></span>
   </header>
 
   <main>
-    <p id="pageHost" class="page-host"></p>
-    <div class="actions">
-      <button id="downloadVideo" class="primary" type="button" data-i18n="downloadVideo"></button>
-      <button id="downloadAudio" class="secondary" type="button" data-i18n="downloadAudio"></button>
-    </div>
-    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section id="setupCard" class="setup" hidden>
+      <span id="setupKicker" class="kicker"></span>
+      <h1 id="setupTitle"></h1>
+      <p id="setupText"></p>
+      <button id="setupBtn" class="primary wide" type="button"></button>
+      <a id="getAppLink" class="small-link" href="https://getvideoslocally.com/" target="_blank" rel="noopener" data-i18n="getApp" hidden></a>
+    </section>
+
+    <section class="page">
+      <span class="kicker" data-i18n="thisPage"></span>
+      <p id="pageHost" class="page-host"></p>
+      <div class="actions">
+        <button id="downloadVideo" class="primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          <span data-i18n="downloadVideo"></span>
+        </button>
+        <button id="downloadAudio" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+          <span data-i18n="downloadAudio"></span>
+        </button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
 
     <section id="signIn" class="sign-in" hidden>
-      <label class="toggle">
-        <input type="checkbox" id="syncToggle">
-        <span id="syncLabel"></span>
+      <label class="switch-row">
+        <span class="switch"><input type="checkbox" id="syncToggle"><span></span></span>
+        <span>
+          <strong id="syncLabel"></strong>
+          <small id="syncHint"></small>
+        </span>
       </label>
-      <p id="syncHint" class="hint"></p>
     </section>
   </main>
 
-  <footer>
-    <span class="connection"><span id="connectionDot" class="dot"></span><span id="connectionText"></span></span>
-    <button id="connectBtn" class="link" type="button" data-i18n="connect" hidden></button>
-  </footer>
+  <footer data-i18n="rightClickTip"></footer>
 
   <script src="common.js"></script>
   <script src="popup.js"></script>

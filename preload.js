@@ -133,7 +133,16 @@ contextBridge.exposeInMainWorld("electronAPI", {
   listExtensionPairings: () => ipcRenderer.invoke("list-extension-pairings"),
   removeExtensionPairing: (id) => ipcRenderer.invoke("remove-extension-pairing", id),
   onExtensionPairingsChanged: (callback) =>
-    ipcRenderer.on("extension-pairings-changed", () => callback()),
+    ipcRenderer.on("extension-pairings-changed", (_event, detail) => callback(detail || {})),
+  onExtensionConnectRequest: (callback) =>
+    ipcRenderer.on("extension-connect-request", (_event, request) => callback(request)),
+  onExtensionConnectCancel: (callback) =>
+    ipcRenderer.on("extension-connect-cancel", (_event, request) => callback(request)),
+  answerExtensionConnect: (requestId, accepted) => ipcRenderer.invoke("answer-extension-connect", requestId, accepted),
+  getExtensionInstallInfo: () => ipcRenderer.invoke("extension-install-info"),
+  openBrowserExtensionsPage: (browserId) => ipcRenderer.invoke("open-browser-extensions-page", browserId),
+  revealExtensionFolder: () => ipcRenderer.invoke("reveal-extension-folder"),
+  openExtensionStore: (browserId) => ipcRenderer.invoke("open-extension-store", browserId),
   // Close confirmation UI
   onShowCloseConfirmation: (callback) =>
     ipcRenderer.on("show-close-confirmation", (_, count) => callback(count)),

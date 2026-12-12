@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="setupPageTitle"></title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/48.png" alt="" width="40" height="40">
+      <span data-i18n="extName"></span>
+    </header>
+
+    <span class="kicker installed"><span aria-hidden="true">✓</span> <span data-i18n="welcomeKicker"></span></span>
+    <h1><span data-i18n="welcomeHeadlineA"></span> <span class="serif" data-i18n="welcomeHeadlineB"></span></h1>
+
+    <ol class="steps">
+      <li class="step step-pin">
+        <span class="num">1</span>
+        <div class="body">
+          <h2 data-i18n="stepPinTitle"></h2>
+          <p data-i18n="stepPinText"></p>
+          <div class="toolbar" aria-hidden="true">
+            <span class="omnibox"></span>
+            <span class="tool is-target">
+              <svg viewBox="0 0 24 24"><path d="M10 3.5a2 2 0 0 1 4 0V5h3a2 2 0 0 1 2 2v3h-1.5a2 2 0 0 0 0 4H19v3a2 2 0 0 1-2 2h-3v-1.5a2 2 0 0 0-4 0V19H7a2 2 0 0 1-2-2v-3h1.5a2 2 0 0 0 0-4H5V7a2 2 0 0 1 2-2h3V3.5Z"/></svg>
+            </span>
+            <span class="tool"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></span>
+            <span class="menu">
+              <img src="icons/16.png" alt="" width="16" height="16">
+              <span data-i18n="extName"></span>
+              <svg class="pin" viewBox="0 0 24 24"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4 1-3Z"/></svg>
+            </span>
+          </div>
+        </div>
+      </li>
+
+      <li id="connectStep" class="step step-connect">
+        <span class="num">2</span>
+        <div class="body">
+          <h2 data-i18n="stepConnectTitle"></h2>
+          <p id="connectIntro" data-i18n="stepConnectText"></p>
+
+          <div id="connectIdle" class="connect-area">
+            <button id="connectBtn" class="primary big" type="button" data-i18n="connectBig"></button>
+            <a class="small-link" href="https://getvideoslocally.com/" target="_blank" rel="noopener" data-i18n="getApp"></a>
+          </div>
+
+          <div id="connectWaiting" class="connect-area" hidden>
+            <ol class="waiting" aria-live="polite">
+              <li><span class="spinner" aria-hidden="true"></span><span data-i18n="connectWaitBrowser"></span></li>
+              <li><span class="spinner" aria-hidden="true"></span><span data-i18n="connectWaitApp"></span></li>
+            </ol>
+          </div>
+
+          <div id="connectFailed" class="connect-area" hidden>
+            <p class="bad" role="alert" data-i18n="connectTimeout"></p>
+            <button id="retryBtn" class="primary" type="button" data-i18n="tryAgain"></button>
+          </div>
+
+          <p id="connectDone" class="done" role="status" hidden><span aria-hidden="true">✓</span> <span data-i18n="connectDone"></span></p>
+        </div>
+      </li>
+
+      <li class="step step-use">
+        <span class="num">3</span>
+        <div class="body">
+          <h2 data-i18n="stepUseTitle"></h2>
+          <ul class="uses">
+            <li data-i18n="stepUseClick"></li>
+            <li data-i18n="stepUseRightClick"></li>
+            <li data-i18n="stepUseSignIn"></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

@@ -32,7 +32,7 @@ async function hmacHex(keyHex, text) {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function getState() {
-  return chrome.storage.local.get({ key: null, port: null, pendingKey: null, syncSites: [] });
+  return chrome.storage.local.get({ key: null, port: null, pendingKey: null, pendingAt: 0, syncSites: [] });
 }
 
 function detectBrowser() {
@@ -90,8 +90,12 @@ async function findApp(keyOverride) {
 
 // Hands a getvideoslocally:// link to the system. Opening it in the current
 // tab shows the browser's "Open GetVideosLocally?" prompt and leaves the page
-// where it is.
-async function openAppLink(link) {
+// where it is. `tabId` is the extension's own setup page when it asks.
+async function openAppLink(link, tabId) {
+  if (tabId !== undefined) {
+    await chrome.tabs.update(tabId, { url: link });
+    return;
+  }
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   if (tab?.id !== undefined && isWebPage(tab.url || "")) {
     await chrome.tabs.update(tab.id, { url: link });
@@ -183,12 +187,12 @@ let connecting = null;
 // Asks the app to trust a new key, then waits for the person to confirm in
 // the app. Each check touches extension storage, which keeps this worker
 // alive while it waits.
-function connect() {
+function connect(tabId) {
   if (connecting) return connecting;
   connecting = (async () => {
     const pendingKey = randomHex(32);
-    await chrome.storage.local.set({ pendingKey });
-    await openAppLink(`${APP_LINK}connect?key=${pendingKey}&browser=${encodeURIComponent(detectBrowser())}`);
+    await chrome.storage.local.set({ pendingKey, pendingAt: Date.now() });
+    await openAppLink(`${APP_LINK}connect?key=${pendingKey}&browser=${encodeURIComponent(detectBrowser())}`, tabId);
     for (let attempt = 0; attempt < 120; attempt += 1) {
       await sleep(1000);
       const { pendingKey: stillPending } = await getState();
@@ -221,7 +225,11 @@ function createMenus() {
   });
 }
 
-chrome.runtime.onInstalled.addListener(createMenus);
+chrome.runtime.onInstalled.addListener((details) => {
+  createMenus();
+  // First install: open the setup page that walks through pinning and connecting.
+  if (details.reason === "install") void chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
+});
 chrome.runtime.onStartup?.addListener(createMenus);
 
 chrome.contextMenus.onClicked.addListener((info) => {
@@ -237,10 +245,14 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   const work = {
     status: async () => {
       const [app, state] = await Promise.all([findApp(), getState()]);
-      return { running: app.running, connected: app.connected, connecting: Boolean(state.pendingKey), syncSites: state.syncSites };
+      return { running: app.running, connected: app.connected, connecting: Boolean(state.pendingKey) && Date.now() - state.pendingAt < 150000, hasKey: Boolean(state.key), syncSites: state.syncSites };
     },
     send: () => sendLink(message.url, message.kind),
-    connect: () => connect(),
+    connect: () => connect(sender.tab?.id),
+    "open-app": async () => {
+      await openAppLink(`${APP_LINK}open`);
+      return { ok: true };
+    },
     "set-sync": async () => {
       const { syncSites } = await getState();
       const next = syncSites.filter((domain) => domain !== message.domain);

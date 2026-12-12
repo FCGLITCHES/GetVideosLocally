@@ -111,6 +111,7 @@ const { getCookiesFilePath, isValidCookiesText } = require('./backend/utils/cook
 const { browserUserAgent, cookieMatchesHosts, createCookieReset, mergeCookiesText, normalizeVerificationUrl } =require('./backend/utils/verification-cookies');
 const { mergeCookieImport, removeCookieSite, summarizeCookieSites } = require('./backend/utils/cookie-jar');
 const { addPairing, isValidKey: isValidExtensionKey, listPairings, removePairing } = require('./backend/routes/extension-routes');
+const { STORE_URL: EXTENSION_STORE_URL, detectBrowsers, openExtensionsPage, prepareExtensionFolder } = require('./backend/utils/extension-install');
 const { contentFilter_isBlockedUrl } = require('./backend/shared/content-filter');
 const { matchLanguage, matchFirstLanguage } = require('./public/i18n/languages.js');
 const { tr, fillUiText } = require('./backend/utils/ui-message');
@@ -808,6 +809,13 @@ app.on('ready', async () => {
     // Started by a getvideoslocally:// link (the browser extension).
     const launchLink = findProtocolUrl(process.argv);
     if (launchLink) void handleProtocolUrl(launchLink);
+    // An extension loaded from the app's folder updates with the app: the
+    // browser reads the new files the next time it starts.
+    if (fs.existsSync(installedExtensionDir())) {
+      setTimeout(() => {
+        try { prepareExtensionFolder(bundledExtensionDir(), installedExtensionDir()); } catch (error) { console.warn('Could not update the browser extension folder:', error.message); }
+      }, 5000);
+    }
   } catch (error) {
     console.error('Failed to start application:', error);
     app.quit();
@@ -1058,26 +1066,21 @@ async function handleProtocolUrl(raw) {
     return;
   }
 
+  if (action === 'open') {
+    showMainWindow();
+    return;
+  }
+
   if (action === 'connect') {
     const key = parsed.searchParams.get('key');
     if (!isValidExtensionKey(key) || connectPromptOpen) return;
     showMainWindow();
     connectPromptOpen = true;
     try {
-      const browser = parsed.searchParams.get('browser') || 'Browser';
-      const { response } = await dialog.showMessageBox(mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined, {
-        type: 'question',
-        buttons: [mainT('Connect'), mainT('Cancel')],
-        defaultId: 0,
-        cancelId: 1,
-        noLink: true,
-        title: mainT('Connect browser extension'),
-        message: mainT('Connect the GetVideosLocally extension in {browser}?', { browser: browser.slice(0, 40) }),
-        detail: mainT('It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.')
-      });
-      if (response !== 0) return;
+      const browser = (parsed.searchParams.get('browser') || 'Browser').replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 40) || 'Browser';
+      if (!(await askToConnectExtension(browser))) return;
       addPairing(app.getPath('userData'), key, browser);
-      if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('extension-pairings-changed');
+      if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('extension-pairings-changed', { browser });
     } catch (error) {
       console.error('Could not connect the browser extension:', error);
     } finally {
@@ -1085,6 +1088,119 @@ async function handleProtocolUrl(raw) {
     }
   }
 }
+
+// Asks in the app's own window, styled like the rest of the app. Falls back to
+// a system dialog only when the window never finishes loading.
+const pendingConnectAnswers = new Map();
+
+function waitForRenderer(timeoutMs) {
+  return new Promise((resolve) => {
+    const started = Date.now();
+    const check = () => {
+      if (externalLinkListenerReady && mainWindow && !mainWindow.isDestroyed() && !mainWindow.webContents.isLoading()) return resolve(true);
+      if (Date.now() - started > timeoutMs) return resolve(false);
+      setTimeout(check, 200);
+    };
+    check();
+  });
+}
+
+async function askToConnectExtension(browser) {
+  if (await waitForRenderer(20000)) {
+    const requestId = require('crypto').randomBytes(16).toString('hex');
+    const answer = new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        pendingConnectAnswers.delete(requestId);
+        if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('extension-connect-cancel', { requestId });
+        resolve(false);
+      }, 2 * 60 * 1000);
+      pendingConnectAnswers.set(requestId, (accepted) => {
+        clearTimeout(timer);
+        pendingConnectAnswers.delete(requestId);
+        resolve(accepted === true);
+      });
+    });
+    showMainWindow();
+    mainWindow.webContents.send('extension-connect-request', { requestId, browser });
+    return answer;
+  }
+  const { response } = await dialog.showMessageBox(mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined, {
+    type: 'question',
+    buttons: [mainT('Connect'), mainT('Cancel')],
+    defaultId: 0,
+    cancelId: 1,
+    noLink: true,
+    title: mainT('Connect browser extension'),
+    message: mainT('Connect the GetVideosLocally extension in {browser}?', { browser }),
+    detail: mainT('It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.')
+  });
+  return response === 0;
+}
+
+ipcMain.handle('answer-extension-connect', (event, requestId, accepted) => {
+  assertTrustedIpcSender(event);
+  const resolve = typeof requestId === 'string' ? pendingConnectAnswers.get(requestId) : null;
+  if (resolve) resolve(accepted === true);
+  return Boolean(resolve);
+});
+
+// --- Installing the bundled extension ---
+function bundledExtensionDir() {
+  return app.isPackaged ? path.join(process.resourcesPath, 'browser-extension') : path.join(__dirname, 'browser-extension');
+}
+
+function installedExtensionDir() {
+  return path.join(app.getPath('userData'), 'browser-extension');
+}
+
+let detectedBrowsers = null;
+function getDetectedBrowsers() {
+  if (!detectedBrowsers) detectedBrowsers = detectBrowsers();
+  return detectedBrowsers;
+}
+
+ipcMain.handle('extension-install-info', (event) => {
+  assertTrustedIpcSender(event);
+  return {
+    browsers: getDetectedBrowsers().map(({ id, name, page }) => ({ id, name, page })),
+    folder: installedExtensionDir(),
+    storeUrl: EXTENSION_STORE_URL,
+    platform: process.platform
+  };
+});
+
+// The store page, in the browser the person picked (or their default one).
+ipcMain.handle('open-extension-store', async (event, browserId) => {
+  assertTrustedIpcSender(event);
+  if (!EXTENSION_STORE_URL) return { success: false };
+  const browser = getDetectedBrowsers().find((entry) => entry.id === browserId);
+  if (browser && await openExtensionsPage(browser, EXTENSION_STORE_URL)) return { success: true };
+  await shell.openExternal(EXTENSION_STORE_URL);
+  return { success: true };
+});
+
+ipcMain.handle('open-browser-extensions-page', async (event, browserId) => {
+  assertTrustedIpcSender(event);
+  const browser = getDetectedBrowsers().find((entry) => entry.id === browserId);
+  if (!browser) return { success: false };
+  clipboard.writeText(browser.page);
+  return { success: await openExtensionsPage(browser), page: browser.page };
+});
+
+// Copies the extension where the browser loads it from, shows that folder and
+// puts its location on the clipboard for the browser's folder picker.
+ipcMain.handle('reveal-extension-folder', async (event) => {
+  assertTrustedIpcSender(event);
+  try {
+    const folder = prepareExtensionFolder(bundledExtensionDir(), installedExtensionDir());
+    clipboard.writeText(folder);
+    shell.showItemInFolder(folder);
+    return { success: true, folder };
+  } catch (error) {
+    console.error('Could not prepare the browser extension folder:', error);
+    return { success: false, error: error.message };
+  }
+});
 
 // The renderer is listening: hand over links that arrived before it was.
 ipcMain.handle('take-external-links', (event) => {
