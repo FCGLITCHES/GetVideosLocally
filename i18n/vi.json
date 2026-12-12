@@ -998,5 +998,18 @@
   "Your {site} sign-in expires in {count} days.": "Đăng nhập {site} của bạn sẽ hết hạn sau {count} ngày.",
   "Your {site} sign-in expires in {count} hours.": "Đăng nhập {site} của bạn sẽ hết hạn sau {count} giờ.",
   "Your {site} sign-in expires within the hour.": "Đăng nhập {site} của bạn sẽ hết hạn trong vòng một giờ.",
-  "Your {site} sign-in has expired.": "Đăng nhập {site} của bạn đã hết hạn."
+  "Your {site} sign-in has expired.": "Đăng nhập {site} của bạn đã hết hạn.",
+  "Added a download from your browser.": "Đã thêm một lượt tải xuống từ trình duyệt của bạn.",
+  "Browser extension": "Tiện ích mở rộng trình duyệt",
+  "Browser extension connected.": "Đã kết nối tiện ích mở rộng trình duyệt.",
+  "Connect": "Kết nối",
+  "Connect browser extension": "Kết nối tiện ích mở rộng trình duyệt",
+  "Connect the GetVideosLocally extension in {browser}?": "Kết nối tiện ích mở rộng GetVideosLocally trong {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Đã kết nối trong {browsers}. Dùng nút trên thanh công cụ, hoặc nhấp chuột phải vào video, để gửi video đến đây",
+  "Disconnect": "Ngắt kết nối",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Ngắt kết nối tiện ích mở rộng trình duyệt? Tiện ích sẽ ngừng gửi liên kết và đăng nhập cho đến khi bạn kết nối lại.",
+  "Get the extension": "Tải tiện ích mở rộng",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Tiện ích có thể gửi liên kết đến ứng dụng này. Với những trang web bạn bật trong tiện ích, nó cũng giữ đăng nhập của bạn luôn mới. Mọi thứ đều ở lại trên máy tính này.",
+  "Link from your browser is ready. Press Start to download it.": "Liên kết từ trình duyệt của bạn đã sẵn sàng. Nhấn \"Bắt đầu tải xuống\" để tải xuống.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Gửi video từ trình duyệt chỉ với một cú nhấp và giữ đăng nhập luôn mới mà không cần xuất tệp"
 }

@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Trimiteți videoclipuri din browser în aplicația GetVideosLocally cu un singur clic și păstrați-vă autentificările la zi." },
+  "actionTitle": { "message": "Descărcați cu GetVideosLocally" },
+  "menuDownloadLink": { "message": "Descărcați linkul cu GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Descărcați acest videoclip cu GetVideosLocally" },
+  "menuDownloadPage": { "message": "Descărcați această pagină cu GetVideosLocally" },
+  "downloadVideo": { "message": "Descărcați videoclipul" },
+  "downloadAudio": { "message": "Doar audio" },
+  "notAPage": { "message": "Deschideți o pagină cu un videoclip pentru a-l descărca." },
+  "sent": { "message": "Trimis la GetVideosLocally." },
+  "openedApp": { "message": "Se deschide GetVideosLocally cu acest link…" },
+  "blocked": { "message": "Acest site este blocat în aplicație." },
+  "failed": { "message": "GetVideosLocally nu poate fi accesat. Asigurați-vă că aplicația este instalată și deschisă." },
+  "syncLabel": {
+    "message": "Păstrează la zi în aplicație autentificarea mea pe $SITE$",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Pentru videoclipuri private, doar pentru membri sau cu restricție de vârstă. Se trimit doar cookie-urile de pe $SITE$ și doar către aplicația de pe acest computer.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Autentificarea dvs. pe $SITE$ este acum în aplicație și rămâne la zi.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Conectați-vă mai întâi la aplicație. Alegerea dvs. este salvată și se aplică după conectare." },
+  "syncNoCookies": {
+    "message": "Nu s-a găsit nicio autentificare pe $SITE$ în acest browser. Autentificați-vă pe site, apoi încercați din nou.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Conectat la aplicație" },
+  "connectedNow": { "message": "Conectat. Linkurile și autentificările ajung acum direct în aplicație." },
+  "notConnected": { "message": "Aplicație deschisă, neconectată" },
+  "appClosed": { "message": "Aplicația nu rulează" },
+  "connecting": { "message": "Confirmați în fereastra GetVideosLocally…" },
+  "connect": { "message": "Conectați" }
+}

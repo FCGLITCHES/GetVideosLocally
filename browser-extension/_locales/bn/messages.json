@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "এক ক্লিকে আপনার ব্রাউজার থেকে GetVideosLocally অ্যাপে ভিডিও পাঠান, আর আপনার সাইন-ইন হালনাগাদ রাখুন।" },
+  "actionTitle": { "message": "GetVideosLocally দিয়ে ডাউনলোড করুন" },
+  "menuDownloadLink": { "message": "GetVideosLocally দিয়ে লিংকটি ডাউনলোড করুন" },
+  "menuDownloadMedia": { "message": "GetVideosLocally দিয়ে এই ভিডিওটি ডাউনলোড করুন" },
+  "menuDownloadPage": { "message": "GetVideosLocally দিয়ে এই পেজটি ডাউনলোড করুন" },
+  "downloadVideo": { "message": "ভিডিও ডাউনলোড করুন" },
+  "downloadAudio": { "message": "শুধু অডিও" },
+  "notAPage": { "message": "ডাউনলোড করতে ভিডিও আছে এমন একটি পেজ খুলুন।" },
+  "sent": { "message": "GetVideosLocally-এ পাঠানো হয়েছে।" },
+  "openedApp": { "message": "এই লিংক দিয়ে GetVideosLocally খোলা হচ্ছে…" },
+  "blocked": { "message": "এই সাইটটি অ্যাপে ব্লক করা আছে।" },
+  "failed": { "message": "GetVideosLocally-এর সাথে যোগাযোগ করা যায়নি। অ্যাপটি ইনস্টল করা ও খোলা আছে কি না দেখে নিন।" },
+  "syncLabel": {
+    "message": "অ্যাপে আমার $SITE$ সাইন-ইন হালনাগাদ রাখুন",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "প্রাইভেট, শুধু সদস্যদের জন্য বা বয়স-সীমাবদ্ধ ভিডিওর জন্য। শুধু $SITE$-এর কুকি পাঠানো হয়, আর শুধু এই কম্পিউটারের অ্যাপে।",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "আপনার $SITE$ সাইন-ইন এখন অ্যাপে আছে এবং হালনাগাদ থাকবে।",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "আগে অ্যাপের সাথে সংযুক্ত করুন। আপনার পছন্দ সংরক্ষিত আছে, সংযুক্ত হলেই চালু হবে।" },
+  "syncNoCookies": {
+    "message": "এই ব্রাউজারে কোনো $SITE$ সাইন-ইন পাওয়া যায়নি। সাইটে সাইন ইন করে আবার চেষ্টা করুন।",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "অ্যাপের সাথে সংযুক্ত" },
+  "connectedNow": { "message": "সংযুক্ত হয়েছে। লিংক ও সাইন-ইন এখন সরাসরি অ্যাপে যায়।" },
+  "notConnected": { "message": "অ্যাপ খোলা, সংযুক্ত নয়" },
+  "appClosed": { "message": "অ্যাপ চলছে না" },
+  "connecting": { "message": "GetVideosLocally উইন্ডোতে নিশ্চিত করুন…" },
+  "connect": { "message": "সংযুক্ত করুন" }
+}

@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "一键将浏览器中的视频发送到 GetVideosLocally 应用，并让你的登录保持最新。" },
+  "actionTitle": { "message": "用 GetVideosLocally 下载" },
+  "menuDownloadLink": { "message": "用 GetVideosLocally 下载链接" },
+  "menuDownloadMedia": { "message": "用 GetVideosLocally 下载此视频" },
+  "menuDownloadPage": { "message": "用 GetVideosLocally 下载此页面" },
+  "downloadVideo": { "message": "下载视频" },
+  "downloadAudio": { "message": "仅音频" },
+  "notAPage": { "message": "打开一个有视频的页面即可下载。" },
+  "sent": { "message": "已发送到 GetVideosLocally。" },
+  "openedApp": { "message": "正在用此链接打开 GetVideosLocally…" },
+  "blocked": { "message": "此网站已在应用中被屏蔽。" },
+  "failed": { "message": "无法连接到 GetVideosLocally。请确认应用已安装并已打开。" },
+  "syncLabel": {
+    "message": "在应用中让我的 $SITE$ 登录保持最新",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "适用于私密、仅限会员或有年龄限制的视频。只发送 $SITE$ 的 Cookie，而且只发送到这台电脑上的应用。",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "你的 $SITE$ 登录现已在应用中，并会保持最新。",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "请先连接应用。你的选择已保存，连接后生效。" },
+  "syncNoCookies": {
+    "message": "在此浏览器中找不到 $SITE$ 登录。请登录该网站，然后重试。",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "已连接到应用" },
+  "connectedNow": { "message": "已连接。链接和登录现在会直接发送到应用。" },
+  "notConnected": { "message": "应用已打开，未连接" },
+  "appClosed": { "message": "应用未运行" },
+  "connecting": { "message": "请在 GetVideosLocally 窗口中确认…" },
+  "connect": { "message": "连接" }
+}

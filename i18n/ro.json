@@ -1122,5 +1122,18 @@
     "other": "Autentificarea dvs. pe {site} expiră în {count} de ore."
   },
   "Your {site} sign-in expires within the hour.": "Autentificarea dvs. pe {site} expiră în mai puțin de o oră.",
-  "Your {site} sign-in has expired.": "Autentificarea dvs. pe {site} a expirat."
+  "Your {site} sign-in has expired.": "Autentificarea dvs. pe {site} a expirat.",
+  "Added a download from your browser.": "S-a adăugat o descărcare din browserul dvs.",
+  "Browser extension": "Extensie de browser",
+  "Browser extension connected.": "Extensia de browser s-a conectat.",
+  "Connect": "Conectați",
+  "Connect browser extension": "Conectați extensia de browser",
+  "Connect the GetVideosLocally extension in {browser}?": "Conectați extensia GetVideosLocally în {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Conectată în {browsers}. Folosiți butonul ei din bara de instrumente sau faceți clic dreapta pe un videoclip pentru a-l trimite aici",
+  "Disconnect": "Deconectați",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Deconectați extensia de browser? Nu va mai trimite linkuri și autentificări până când o conectați din nou.",
+  "Get the extension": "Obțineți extensia",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Poate trimite linkuri către această aplicație. Pentru site-urile pe care le activați în extensie, vă păstrează și autentificarea la zi. Totul rămâne pe acest computer.",
+  "Link from your browser is ready. Press Start to download it.": "Linkul din browser este gata. Apăsați „Începeți descărcarea” pentru a-l descărca.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Trimiteți videoclipuri din browser cu un singur clic și păstrați autentificările la zi fără să exportați fișiere"
 }

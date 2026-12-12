@@ -1122,5 +1122,18 @@
     "other": "Il tuo accesso a {site} scade tra {count} ore."
   },
   "Your {site} sign-in expires within the hour.": "Il tuo accesso a {site} scade entro un’ora.",
-  "Your {site} sign-in has expired.": "Il tuo accesso a {site} è scaduto."
+  "Your {site} sign-in has expired.": "Il tuo accesso a {site} è scaduto.",
+  "Added a download from your browser.": "Download aggiunto dal tuo browser.",
+  "Browser extension": "Estensione del browser",
+  "Browser extension connected.": "Estensione del browser connessa.",
+  "Connect": "Connetti",
+  "Connect browser extension": "Connetti l’estensione del browser",
+  "Connect the GetVideosLocally extension in {browser}?": "Connettere l’estensione GetVideosLocally in {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Connessa in {browsers}. Usa il suo pulsante nella barra degli strumenti, o fai clic destro su un video, per inviarlo qui",
+  "Disconnect": "Disconnetti",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Disconnettere l’estensione del browser? Smetterà di inviare link e accessi finché non la riconnetti.",
+  "Get the extension": "Ottieni l’estensione",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Può inviare link a questa app. Per i siti che attivi nell’estensione, mantiene anche aggiornato il tuo accesso. Tutto resta su questo computer.",
+  "Link from your browser is ready. Press Start to download it.": "Il link dal tuo browser è pronto. Premi «Avvia il download» per scaricarlo.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Invia video dal tuo browser con un clic e mantieni aggiornati gli accessi senza esportare file"
 }

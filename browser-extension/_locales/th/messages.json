@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "ส่งวิดีโอจากเบราว์เซอร์ไปยังแอป GetVideosLocally ได้ในคลิกเดียว และอัปเดตการลงชื่อเข้าใช้ให้เป็นปัจจุบันเสมอ" },
+  "actionTitle": { "message": "ดาวน์โหลดด้วย GetVideosLocally" },
+  "menuDownloadLink": { "message": "ดาวน์โหลดลิงก์ด้วย GetVideosLocally" },
+  "menuDownloadMedia": { "message": "ดาวน์โหลดวิดีโอนี้ด้วย GetVideosLocally" },
+  "menuDownloadPage": { "message": "ดาวน์โหลดหน้านี้ด้วย GetVideosLocally" },
+  "downloadVideo": { "message": "ดาวน์โหลดวิดีโอ" },
+  "downloadAudio": { "message": "เสียงเท่านั้น" },
+  "notAPage": { "message": "เปิดหน้าที่มีวิดีโอเพื่อดาวน์โหลด" },
+  "sent": { "message": "ส่งไปยัง GetVideosLocally แล้ว" },
+  "openedApp": { "message": "กำลังเปิด GetVideosLocally ด้วยลิงก์นี้…" },
+  "blocked": { "message": "เว็บไซต์นี้ถูกบล็อกในแอป" },
+  "failed": { "message": "ติดต่อ GetVideosLocally ไม่ได้ ตรวจสอบว่าติดตั้งแอปและเปิดไว้แล้ว" },
+  "syncLabel": {
+    "message": "อัปเดตการลงชื่อเข้าใช้ $SITE$ ของฉันในแอปให้เป็นปัจจุบันเสมอ",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "สำหรับวิดีโอส่วนตัว วิดีโอเฉพาะสมาชิก หรือวิดีโอที่จำกัดอายุ จะส่งเฉพาะคุกกี้ของ $SITE$ และส่งไปยังแอปในคอมพิวเตอร์เครื่องนี้เท่านั้น",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "การลงชื่อเข้าใช้ $SITE$ ของคุณอยู่ในแอปแล้ว และจะอัปเดตเป็นปัจจุบันเสมอ",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "เชื่อมต่อกับแอปก่อน ระบบบันทึกตัวเลือกของคุณไว้แล้ว และจะใช้เมื่อเชื่อมต่อ" },
+  "syncNoCookies": {
+    "message": "ไม่พบการลงชื่อเข้าใช้ $SITE$ ในเบราว์เซอร์นี้ ลงชื่อเข้าใช้เว็บไซต์ แล้วลองอีกครั้ง",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "เชื่อมต่อกับแอปแล้ว" },
+  "connectedNow": { "message": "เชื่อมต่อแล้ว ลิงก์และการลงชื่อเข้าใช้จะส่งตรงไปยังแอป" },
+  "notConnected": { "message": "แอปเปิดอยู่ แต่ยังไม่เชื่อมต่อ" },
+  "appClosed": { "message": "แอปไม่ได้ทำงาน" },
+  "connecting": { "message": "ยืนยันในหน้าต่าง GetVideosLocally…" },
+  "connect": { "message": "เชื่อมต่อ" }
+}

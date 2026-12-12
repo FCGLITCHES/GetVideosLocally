@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Hantar video daripada pelayar ke apl GetVideosLocally dengan satu klik, dan pastikan log masuk anda sentiasa terkini." },
+  "actionTitle": { "message": "Muat turun dengan GetVideosLocally" },
+  "menuDownloadLink": { "message": "Muat turun pautan dengan GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Muat turun video ini dengan GetVideosLocally" },
+  "menuDownloadPage": { "message": "Muat turun halaman ini dengan GetVideosLocally" },
+  "downloadVideo": { "message": "Muat turun video" },
+  "downloadAudio": { "message": "Audio sahaja" },
+  "notAPage": { "message": "Buka halaman yang ada video untuk memuat turunnya." },
+  "sent": { "message": "Dihantar ke GetVideosLocally." },
+  "openedApp": { "message": "Membuka GetVideosLocally dengan pautan ini…" },
+  "blocked": { "message": "Tapak ini disekat dalam apl." },
+  "failed": { "message": "Tidak dapat mencapai GetVideosLocally. Pastikan apl dipasang dan dibuka." },
+  "syncLabel": {
+    "message": "Pastikan log masuk $SITE$ saya sentiasa terkini dalam apl",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Untuk video peribadi, khas ahli atau terhad umur. Hanya kuki $SITE$ dihantar, dan hanya ke apl pada komputer ini.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Log masuk $SITE$ anda kini ada dalam apl dan sentiasa terkini.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Sambung ke apl dahulu. Pilihan anda disimpan dan akan berkuat kuasa selepas disambungkan." },
+  "syncNoCookies": {
+    "message": "Tiada log masuk $SITE$ ditemui dalam pelayar ini. Log masuk ke tapak itu, kemudian cuba lagi.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Disambungkan ke apl" },
+  "connectedNow": { "message": "Disambungkan. Pautan dan log masuk kini terus ke apl." },
+  "notConnected": { "message": "Apl dibuka, tidak disambungkan" },
+  "appClosed": { "message": "Apl tidak berjalan" },
+  "connecting": { "message": "Sahkan dalam tetingkap GetVideosLocally…" },
+  "connect": { "message": "Sambung" }
+}

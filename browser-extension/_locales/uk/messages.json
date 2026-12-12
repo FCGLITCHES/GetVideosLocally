@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Надсилайте відео з браузера в застосунок GetVideosLocally одним клацанням, а вхід на сайти завжди буде актуальним." },
+  "actionTitle": { "message": "Завантажити через GetVideosLocally" },
+  "menuDownloadLink": { "message": "Завантажити посилання через GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Завантажити це відео через GetVideosLocally" },
+  "menuDownloadPage": { "message": "Завантажити цю сторінку через GetVideosLocally" },
+  "downloadVideo": { "message": "Завантажити відео" },
+  "downloadAudio": { "message": "Лише аудіо" },
+  "notAPage": { "message": "Відкрийте сторінку з відео, щоб завантажити його." },
+  "sent": { "message": "Надіслано в GetVideosLocally." },
+  "openedApp": { "message": "Відкриваємо GetVideosLocally з цим посиланням…" },
+  "blocked": { "message": "Цей сайт заблоковано в застосунку." },
+  "failed": { "message": "Не вдалося зв’язатися з GetVideosLocally. Переконайтеся, що застосунок установлено й відкрито." },
+  "syncLabel": {
+    "message": "Підтримувати мій вхід у $SITE$ актуальним у застосунку",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Для приватних відео, відео лише для учасників або з віковими обмеженнями. Надсилаються лише cookies $SITE$ і лише в застосунок на цьому комп’ютері.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Ваш вхід у $SITE$ тепер у застосунку й залишатиметься актуальним.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Спочатку підключіться до застосунку. Ваш вибір збережено, він запрацює після підключення." },
+  "syncNoCookies": {
+    "message": "У цьому браузері не знайдено входу в $SITE$. Увійдіть на сайт і спробуйте ще раз.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Підключено до застосунку" },
+  "connectedNow": { "message": "Підключено. Посилання й дані входу тепер ідуть просто в застосунок." },
+  "notConnected": { "message": "Застосунок відкрито, але не підключено" },
+  "appClosed": { "message": "Застосунок не запущено" },
+  "connecting": { "message": "Підтвердьте у вікні GetVideosLocally…" },
+  "connect": { "message": "Підключити" }
+}

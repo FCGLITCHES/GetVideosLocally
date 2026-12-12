@@ -1215,5 +1215,18 @@
     "other": "ينتهي تسجيل دخولك إلى {site} بعد {count} ساعة."
   },
   "Your {site} sign-in expires within the hour.": "ينتهي تسجيل دخولك إلى {site} خلال أقل من ساعة.",
-  "Your {site} sign-in has expired.": "انتهى تسجيل دخولك إلى {site}."
+  "Your {site} sign-in has expired.": "انتهى تسجيل دخولك إلى {site}.",
+  "Added a download from your browser.": "أُضيف تنزيل من متصفحك.",
+  "Browser extension": "إضافة المتصفح",
+  "Browser extension connected.": "تم توصيل إضافة المتصفح.",
+  "Connect": "توصيل",
+  "Connect browser extension": "توصيل إضافة المتصفح",
+  "Connect the GetVideosLocally extension in {browser}?": "هل تريد توصيل إضافة GetVideosLocally في {browser}؟",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "متصلة في {browsers}. استخدم زرها في شريط الأدوات، أو انقر بزر الماوس الأيمن على فيديو، لإرساله إلى هنا",
+  "Disconnect": "قطع الاتصال",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "هل تريد قطع اتصال إضافة المتصفح؟ ستتوقف عن إرسال الروابط وتسجيلات الدخول حتى توصلها مرة أخرى.",
+  "Get the extension": "احصل على الإضافة",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "يمكنها إرسال الروابط إلى هذا التطبيق. وللمواقع التي تفعّلها في الإضافة، تُبقي تسجيل دخولك محدّثًا أيضًا. كل شيء يبقى على هذا الكمبيوتر.",
+  "Link from your browser is ready. Press Start to download it.": "الرابط القادم من متصفحك جاهز. اضغط «بدء التنزيل» لتنزيله.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "أرسل الفيديوهات من متصفحك بنقرة واحدة، وأبقِ تسجيلات الدخول محدّثة دون تصدير ملفات"
 }

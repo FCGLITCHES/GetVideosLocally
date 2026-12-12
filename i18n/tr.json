@@ -1091,5 +1091,18 @@
     "other": "{site} oturumunuzun süresi {count} saat içinde doluyor."
   },
   "Your {site} sign-in expires within the hour.": "{site} oturumunuzun süresi bir saat içinde doluyor.",
-  "Your {site} sign-in has expired.": "{site} oturumunuzun süresi doldu."
+  "Your {site} sign-in has expired.": "{site} oturumunuzun süresi doldu.",
+  "Added a download from your browser.": "Tarayıcınızdan bir indirme eklendi.",
+  "Browser extension": "Tarayıcı eklentisi",
+  "Browser extension connected.": "Tarayıcı eklentisi bağlandı.",
+  "Connect": "Bağla",
+  "Connect browser extension": "Tarayıcı eklentisini bağla",
+  "Connect the GetVideosLocally extension in {browser}?": "{browser} içindeki GetVideosLocally eklentisi bağlansın mı?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Bağlı: {browsers}. Bir videoyu buraya göndermek için eklentinin araç çubuğu düğmesini kullanın veya videoya sağ tıklayın",
+  "Disconnect": "Bağlantıyı kes",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Tarayıcı eklentisinin bağlantısı kesilsin mi? Siz yeniden bağlayana kadar bağlantı ve oturum göndermeyi bırakır.",
+  "Get the extension": "Eklentiyi al",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Bu uygulamaya bağlantı gönderebilir. Eklentide açtığınız sitelerde oturumunuzu da güncel tutar. Her şey bu bilgisayarda kalır.",
+  "Link from your browser is ready. Press Start to download it.": "Tarayıcınızdan gelen bağlantı hazır. İndirmek için \"İndirmeyi başlat\" düğmesine basın.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Videoları tarayıcınızdan tek tıkla gönderin, oturumlarınızı dosya dışa aktarmadan güncel tutun"
 }

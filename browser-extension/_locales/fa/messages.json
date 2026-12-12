@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "ویدیوها را با یک کلیک از مرورگر به برنامهٔ GetVideosLocally بفرستید و ورودهایتان را به‌روز نگه دارید." },
+  "actionTitle": { "message": "دانلود با GetVideosLocally" },
+  "menuDownloadLink": { "message": "دانلود پیوند با GetVideosLocally" },
+  "menuDownloadMedia": { "message": "دانلود این ویدیو با GetVideosLocally" },
+  "menuDownloadPage": { "message": "دانلود این صفحه با GetVideosLocally" },
+  "downloadVideo": { "message": "دانلود ویدیو" },
+  "downloadAudio": { "message": "فقط صدا" },
+  "notAPage": { "message": "برای دانلود، صفحه‌ای را باز کنید که ویدیو دارد." },
+  "sent": { "message": "به GetVideosLocally فرستاده شد." },
+  "openedApp": { "message": "در حال باز کردن GetVideosLocally با این پیوند…" },
+  "blocked": { "message": "این سایت در برنامه مسدود است." },
+  "failed": { "message": "دسترسی به GetVideosLocally ممکن نشد. مطمئن شوید برنامه نصب و باز است." },
+  "syncLabel": {
+    "message": "ورود من به $SITE$ در برنامه به‌روز بماند",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "برای ویدیوهای خصوصی، مخصوص اعضا یا دارای محدودیت سنی. فقط کوکی‌های $SITE$ فرستاده می‌شوند، آن هم فقط به برنامهٔ روی همین رایانه.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "ورود شما به $SITE$ اکنون در برنامه است و به‌روز می‌ماند.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "اول به برنامه وصل شوید. انتخاب شما ذخیره شده و پس از اتصال اعمال می‌شود." },
+  "syncNoCookies": {
+    "message": "هیچ ورودی به $SITE$ در این مرورگر پیدا نشد. وارد سایت شوید و دوباره امتحان کنید.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "به برنامه متصل است" },
+  "connectedNow": { "message": "متصل شد. پیوندها و ورودها حالا مستقیم به برنامه می‌روند." },
+  "notConnected": { "message": "برنامه باز است، متصل نیست" },
+  "appClosed": { "message": "برنامه اجرا نمی‌شود" },
+  "connecting": { "message": "در پنجرهٔ GetVideosLocally تأیید کنید…" },
+  "connect": { "message": "اتصال" }
+}

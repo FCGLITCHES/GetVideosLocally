@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "أرسل الفيديوهات من متصفحك إلى تطبيق GetVideosLocally بنقرة واحدة، وأبقِ تسجيلات دخولك محدّثة." },
+  "actionTitle": { "message": "التنزيل باستخدام GetVideosLocally" },
+  "menuDownloadLink": { "message": "تنزيل الرابط باستخدام GetVideosLocally" },
+  "menuDownloadMedia": { "message": "تنزيل هذا الفيديو باستخدام GetVideosLocally" },
+  "menuDownloadPage": { "message": "تنزيل هذه الصفحة باستخدام GetVideosLocally" },
+  "downloadVideo": { "message": "تنزيل الفيديو" },
+  "downloadAudio": { "message": "الصوت فقط" },
+  "notAPage": { "message": "افتح صفحة فيها فيديو لتنزيله." },
+  "sent": { "message": "أُرسل إلى GetVideosLocally." },
+  "openedApp": { "message": "جارٍ فتح GetVideosLocally بهذا الرابط…" },
+  "blocked": { "message": "هذا الموقع محظور في التطبيق." },
+  "failed": { "message": "تعذّر الوصول إلى GetVideosLocally. تأكد من أن التطبيق مثبّت ومفتوح." },
+  "syncLabel": {
+    "message": "أبقِ تسجيل دخولي إلى $SITE$ محدّثًا في التطبيق",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "للفيديوهات الخاصة أو المخصصة للأعضاء أو المقيّدة بالعمر. تُرسل ملفات تعريف الارتباط الخاصة بـ $SITE$ فقط، وإلى التطبيق على هذا الكمبيوتر فقط.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "أصبح تسجيل دخولك إلى $SITE$ في التطبيق الآن، وسيبقى محدّثًا.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "اتصل بالتطبيق أولًا. حُفظ اختيارك وسيُطبَّق بعد الاتصال." },
+  "syncNoCookies": {
+    "message": "لم يُعثر على تسجيل دخول إلى $SITE$ في هذا المتصفح. سجّل الدخول إلى الموقع، ثم حاول مرة أخرى.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "متصل بالتطبيق" },
+  "connectedNow": { "message": "تم الاتصال. تذهب الروابط وتسجيلات الدخول الآن مباشرة إلى التطبيق." },
+  "notConnected": { "message": "التطبيق مفتوح، غير متصل" },
+  "appClosed": { "message": "التطبيق لا يعمل" },
+  "connecting": { "message": "أكّد في نافذة GetVideosLocally…" },
+  "connect": { "message": "توصيل" }
+}

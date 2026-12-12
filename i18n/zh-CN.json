@@ -998,5 +998,18 @@
   "Your {site} sign-in expires in {count} days.": "你的 {site} 登录将在 {count} 天后过期。",
   "Your {site} sign-in expires in {count} hours.": "你的 {site} 登录将在 {count} 小时后过期。",
   "Your {site} sign-in expires within the hour.": "你的 {site} 登录将在一小时内过期。",
-  "Your {site} sign-in has expired.": "你的 {site} 登录已过期。"
+  "Your {site} sign-in has expired.": "你的 {site} 登录已过期。",
+  "Added a download from your browser.": "已从你的浏览器添加一个下载。",
+  "Browser extension": "浏览器扩展程序",
+  "Browser extension connected.": "浏览器扩展程序已连接。",
+  "Connect": "连接",
+  "Connect browser extension": "连接浏览器扩展程序",
+  "Connect the GetVideosLocally extension in {browser}?": "要在 {browser} 中连接 GetVideosLocally 扩展程序吗？",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "已在 {browsers} 中连接。使用工具栏按钮，或右键点击视频，即可将其发送到这里",
+  "Disconnect": "断开连接",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "要断开浏览器扩展程序吗？在你重新连接之前，它将不再发送链接和登录信息。",
+  "Get the extension": "获取扩展程序",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "它可以把链接发送到此应用。对于你在扩展程序中开启的网站，它还会让你的登录保持最新。所有内容都留在这台电脑上。",
+  "Link from your browser is ready. Press Start to download it.": "来自浏览器的链接已就绪。按“开始下载”即可下载。",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "一键从浏览器发送视频，无需导出文件即可让登录保持最新"
 }

@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Изпращайте видеа от браузъра към приложението GetVideosLocally с едно щракване и поддържайте входовете си актуални." },
+  "actionTitle": { "message": "Изтегляне с GetVideosLocally" },
+  "menuDownloadLink": { "message": "Изтегляне на връзката с GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Изтегляне на това видео с GetVideosLocally" },
+  "menuDownloadPage": { "message": "Изтегляне на тази страница с GetVideosLocally" },
+  "downloadVideo": { "message": "Изтегляне на видеото" },
+  "downloadAudio": { "message": "Само аудио" },
+  "notAPage": { "message": "Отворете страница с видео, за да го изтеглите." },
+  "sent": { "message": "Изпратено към GetVideosLocally." },
+  "openedApp": { "message": "GetVideosLocally се отваря с тази връзка…" },
+  "blocked": { "message": "Този сайт е блокиран в приложението." },
+  "failed": { "message": "GetVideosLocally не е достъпно. Уверете се, че приложението е инсталирано и отворено." },
+  "syncLabel": {
+    "message": "Поддържай входа ми в $SITE$ актуален в приложението",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "За лични видеа, видеа само за членове или с възрастово ограничение. Изпращат се само бисквитките на $SITE$ и само към приложението на този компютър.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Входът ви в $SITE$ вече е в приложението и остава актуален.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Първо се свържете с приложението. Изборът ви е запазен и ще се приложи след свързването." },
+  "syncNoCookies": {
+    "message": "В този браузър няма вход в $SITE$. Влезте в сайта и опитайте отново.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Свързано с приложението" },
+  "connectedNow": { "message": "Свързано. Връзките и входовете вече отиват направо в приложението." },
+  "notConnected": { "message": "Приложението е отворено, но не е свързано" },
+  "appClosed": { "message": "Приложението не работи" },
+  "connecting": { "message": "Потвърдете в прозореца на GetVideosLocally…" },
+  "connect": { "message": "Свързване" }
+}

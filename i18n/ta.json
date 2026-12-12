@@ -1091,5 +1091,18 @@
     "other": "உங்கள் {site} உள்நுழைவு {count} மணிநேரத்தில் காலாவதியாகும்."
   },
   "Your {site} sign-in expires within the hour.": "உங்கள் {site} உள்நுழைவு ஒரு மணிநேரத்துக்குள் காலாவதியாகும்.",
-  "Your {site} sign-in has expired.": "உங்கள் {site} உள்நுழைவு காலாவதியாகிவிட்டது."
+  "Your {site} sign-in has expired.": "உங்கள் {site} உள்நுழைவு காலாவதியாகிவிட்டது.",
+  "Added a download from your browser.": "உங்கள் உலாவியிலிருந்து ஒரு பதிவிறக்கம் சேர்க்கப்பட்டது.",
+  "Browser extension": "உலாவி நீட்டிப்பு",
+  "Browser extension connected.": "உலாவி நீட்டிப்பு இணைக்கப்பட்டது.",
+  "Connect": "இணை",
+  "Connect browser extension": "உலாவி நீட்டிப்பை இணை",
+  "Connect the GetVideosLocally extension in {browser}?": "{browser} இல் உள்ள GetVideosLocally நீட்டிப்பை இணைக்கவா?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "{browsers} இல் இணைக்கப்பட்டது. வீடியோவை இங்கே அனுப்ப, அதன் கருவிப்பட்டி பொத்தானைப் பயன்படுத்தவும் அல்லது வீடியோவில் வலது கிளிக் செய்யவும்",
+  "Disconnect": "துண்டி",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "உலாவி நீட்டிப்பைத் துண்டிக்கவா? நீங்கள் மீண்டும் இணைக்கும் வரை அது இணைப்புகளையும் உள்நுழைவுகளையும் அனுப்பாது.",
+  "Get the extension": "நீட்டிப்பைப் பெறு",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "இது இந்த ஆப்ஸுக்கு இணைப்புகளை அனுப்பும். நீட்டிப்பில் நீங்கள் இயக்கும் தளங்களுக்கு, உங்கள் உள்நுழைவையும் புதுப்பித்த நிலையில் வைத்திருக்கும். எல்லாமே இந்தக் கணினியிலேயே இருக்கும்.",
+  "Link from your browser is ready. Press Start to download it.": "உங்கள் உலாவியிலிருந்து வந்த இணைப்பு தயார். பதிவிறக்க “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தவும்.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "ஒரே கிளிக்கில் உங்கள் உலாவியிலிருந்து வீடியோக்களை அனுப்புங்கள், கோப்புகளை ஏற்றுமதி செய்யாமலேயே உள்நுழைவுகளைப் புதுப்பித்த நிலையில் வைத்திருங்கள்"
 }

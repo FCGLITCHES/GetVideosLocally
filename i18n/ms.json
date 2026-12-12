@@ -1060,5 +1060,18 @@
     "other": "Log masuk {site} anda tamat tempoh dalam {count} jam."
   },
   "Your {site} sign-in expires within the hour.": "Log masuk {site} anda tamat tempoh dalam masa sejam.",
-  "Your {site} sign-in has expired.": "Log masuk {site} anda sudah tamat tempoh."
+  "Your {site} sign-in has expired.": "Log masuk {site} anda sudah tamat tempoh.",
+  "Added a download from your browser.": "Muat turun daripada pelayar anda telah ditambah.",
+  "Browser extension": "Sambungan pelayar",
+  "Browser extension connected.": "Sambungan pelayar disambungkan.",
+  "Connect": "Sambung",
+  "Connect browser extension": "Sambungkan sambungan pelayar",
+  "Connect the GetVideosLocally extension in {browser}?": "Sambungkan sambungan GetVideosLocally dalam {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Disambungkan dalam {browsers}. Gunakan butang bar alatnya, atau klik kanan video, untuk menghantarnya ke sini",
+  "Disconnect": "Putuskan sambungan",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Putuskan sambungan pelayar? Ia berhenti menghantar pautan dan log masuk sehingga anda menyambungkannya semula.",
+  "Get the extension": "Dapatkan sambungan",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Ia boleh menghantar pautan ke apl ini. Bagi tapak yang anda hidupkan dalam sambungan, ia juga memastikan log masuk anda sentiasa terkini. Semuanya kekal pada komputer ini.",
+  "Link from your browser is ready. Press Start to download it.": "Pautan daripada pelayar anda sudah sedia. Tekan \"Mula Memuat Turun\" untuk memuat turunnya.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Hantar video daripada pelayar anda dengan satu klik, dan pastikan log masuk sentiasa terkini tanpa mengeksport fail"
 }

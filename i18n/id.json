@@ -998,5 +998,18 @@
   "Your {site} sign-in expires in {count} days.": "Login {site} Anda kedaluwarsa dalam {count} hari.",
   "Your {site} sign-in expires in {count} hours.": "Login {site} Anda kedaluwarsa dalam {count} jam.",
   "Your {site} sign-in expires within the hour.": "Login {site} Anda kedaluwarsa dalam satu jam.",
-  "Your {site} sign-in has expired.": "Login {site} Anda sudah kedaluwarsa."
+  "Your {site} sign-in has expired.": "Login {site} Anda sudah kedaluwarsa.",
+  "Added a download from your browser.": "Unduhan dari browser Anda ditambahkan.",
+  "Browser extension": "Ekstensi browser",
+  "Browser extension connected.": "Ekstensi browser terhubung.",
+  "Connect": "Hubungkan",
+  "Connect browser extension": "Hubungkan ekstensi browser",
+  "Connect the GetVideosLocally extension in {browser}?": "Hubungkan ekstensi GetVideosLocally di {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Terhubung di {browsers}. Gunakan tombolnya di toolbar, atau klik kanan video, untuk mengirimnya ke sini",
+  "Disconnect": "Putuskan",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Putuskan ekstensi browser? Ekstensi berhenti mengirim tautan dan login sampai Anda menghubungkannya lagi.",
+  "Get the extension": "Dapatkan ekstensi",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Ekstensi ini bisa mengirim tautan ke aplikasi ini. Untuk situs yang Anda aktifkan di ekstensi, ekstensi juga menjaga login Anda tetap terbaru. Semuanya tetap di komputer ini.",
+  "Link from your browser is ready. Press Start to download it.": "Tautan dari browser Anda sudah siap. Tekan \"Mulai mengunduh\" untuk mengunduhnya.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Kirim video dari browser Anda dengan sekali klik, dan jaga login tetap terbaru tanpa mengekspor file"
 }

@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Šaljite videozapise iz preglednika u aplikaciju GetVideosLocally jednim klikom i održavajte prijave ažurnima." },
+  "actionTitle": { "message": "Preuzmi pomoću GetVideosLocally" },
+  "menuDownloadLink": { "message": "Preuzmi poveznicu pomoću GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Preuzmi ovaj videozapis pomoću GetVideosLocally" },
+  "menuDownloadPage": { "message": "Preuzmi ovu stranicu pomoću GetVideosLocally" },
+  "downloadVideo": { "message": "Preuzmi videozapis" },
+  "downloadAudio": { "message": "Samo zvuk" },
+  "notAPage": { "message": "Otvorite stranicu s videozapisom da biste ga preuzeli." },
+  "sent": { "message": "Poslano u GetVideosLocally." },
+  "openedApp": { "message": "Otvaranje GetVideosLocally s ovom poveznicom…" },
+  "blocked": { "message": "Ovo je web-mjesto blokirano u aplikaciji." },
+  "failed": { "message": "GetVideosLocally nije dostupan. Provjerite je li aplikacija instalirana i otvorena." },
+  "syncLabel": {
+    "message": "Održavaj moju prijavu na $SITE$ ažurnom u aplikaciji",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Za privatne videozapise, one samo za članove ili s dobnim ograničenjem. Šalju se samo kolačići s $SITE$, i to samo aplikaciji na ovom računalu.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Vaša prijava na $SITE$ sada je u aplikaciji i ostaje ažurna.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Najprije se povežite s aplikacijom. Vaš je odabir spremljen i primijenit će se nakon povezivanja." },
+  "syncNoCookies": {
+    "message": "U ovom pregledniku nije pronađena prijava na $SITE$. Prijavite se na web-mjesto i pokušajte ponovno.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Povezano s aplikacijom" },
+  "connectedNow": { "message": "Povezano. Poveznice i prijave sada idu izravno u aplikaciju." },
+  "notConnected": { "message": "Aplikacija otvorena, nije povezana" },
+  "appClosed": { "message": "Aplikacija nije pokrenuta" },
+  "connecting": { "message": "Potvrdite u prozoru GetVideosLocally…" },
+  "connect": { "message": "Poveži" }
+}

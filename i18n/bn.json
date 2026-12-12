@@ -1091,5 +1091,18 @@
     "other": "আপনার {site} সাইন-ইনের মেয়াদ {count} ঘণ্টার মধ্যে শেষ হবে।"
   },
   "Your {site} sign-in expires within the hour.": "আপনার {site} সাইন-ইনের মেয়াদ এক ঘণ্টার মধ্যে শেষ হবে।",
-  "Your {site} sign-in has expired.": "আপনার {site} সাইন-ইনের মেয়াদ শেষ হয়ে গেছে।"
+  "Your {site} sign-in has expired.": "আপনার {site} সাইন-ইনের মেয়াদ শেষ হয়ে গেছে।",
+  "Added a download from your browser.": "আপনার ব্রাউজার থেকে একটি ডাউনলোড যোগ করা হয়েছে।",
+  "Browser extension": "ব্রাউজার এক্সটেনশন",
+  "Browser extension connected.": "ব্রাউজার এক্সটেনশন সংযুক্ত হয়েছে।",
+  "Connect": "সংযুক্ত করুন",
+  "Connect browser extension": "ব্রাউজার এক্সটেনশন সংযুক্ত করুন",
+  "Connect the GetVideosLocally extension in {browser}?": "{browser}-এ GetVideosLocally এক্সটেনশন সংযুক্ত করবেন?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "{browsers}-এ সংযুক্ত। কোনো ভিডিও এখানে পাঠাতে এর টুলবার বোতাম ব্যবহার করুন, বা ভিডিওতে রাইট-ক্লিক করুন",
+  "Disconnect": "সংযোগ বিচ্ছিন্ন করুন",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "ব্রাউজার এক্সটেনশনের সংযোগ বিচ্ছিন্ন করবেন? আবার সংযুক্ত না করা পর্যন্ত এটি লিংক ও সাইন-ইন পাঠানো বন্ধ রাখবে।",
+  "Get the extension": "এক্সটেনশনটি নিন",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "এটি এই অ্যাপে লিংক পাঠাতে পারে। এক্সটেনশনে আপনি যে সাইটগুলো চালু করবেন, সেগুলোর সাইন-ইনও এটি হালনাগাদ রাখে। সবকিছু এই কম্পিউটারেই থাকে।",
+  "Link from your browser is ready. Press Start to download it.": "আপনার ব্রাউজার থেকে আসা লিংক প্রস্তুত। ডাউনলোড করতে “ডাউনলোড শুরু করুন” চাপুন।",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "এক ক্লিকে আপনার ব্রাউজার থেকে ভিডিও পাঠান, আর ফাইল এক্সপোর্ট না করেই সাইন-ইন হালনাগাদ রাখুন"
 }

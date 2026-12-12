@@ -1153,5 +1153,18 @@
     "other": "Ваш вход в {site} истечёт через {count} часа."
   },
   "Your {site} sign-in expires within the hour.": "Ваш вход в {site} истечёт в течение часа.",
-  "Your {site} sign-in has expired.": "Ваш вход в {site} истёк."
+  "Your {site} sign-in has expired.": "Ваш вход в {site} истёк.",
+  "Added a download from your browser.": "Добавлена загрузка из вашего браузера.",
+  "Browser extension": "Расширение для браузера",
+  "Browser extension connected.": "Расширение для браузера подключено.",
+  "Connect": "Подключить",
+  "Connect browser extension": "Подключить расширение для браузера",
+  "Connect the GetVideosLocally extension in {browser}?": "Подключить расширение GetVideosLocally в браузере {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Подключено: {browsers}. Чтобы отправить видео сюда, нажмите кнопку расширения на панели инструментов или щёлкните видео правой кнопкой мыши",
+  "Disconnect": "Отключить",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Отключить расширение для браузера? Оно перестанет отправлять ссылки и данные входа, пока вы снова его не подключите.",
+  "Get the extension": "Установить расширение",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Оно может отправлять ссылки в это приложение. Для сайтов, которые вы включите в расширении, оно также сохраняет ваш вход актуальным. Всё остаётся на этом компьютере.",
+  "Link from your browser is ready. Press Start to download it.": "Ссылка из браузера готова. Нажмите «Начать загрузку», чтобы загрузить её.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Отправляйте видео из браузера в один клик, а вход на сайты будет обновляться сам — без экспорта файлов"
 }

@@ -1091,5 +1091,18 @@
     "other": "आपका {site} साइन-इन {count} घंटों में खत्म हो जाएगा।"
   },
   "Your {site} sign-in expires within the hour.": "आपका {site} साइन-इन एक घंटे के अंदर खत्म हो जाएगा।",
-  "Your {site} sign-in has expired.": "आपका {site} साइन-इन खत्म हो गया है।"
+  "Your {site} sign-in has expired.": "आपका {site} साइन-इन खत्म हो गया है।",
+  "Added a download from your browser.": "आपके ब्राउज़र से एक डाउनलोड जोड़ा गया।",
+  "Browser extension": "ब्राउज़र एक्सटेंशन",
+  "Browser extension connected.": "ब्राउज़र एक्सटेंशन कनेक्ट हो गया।",
+  "Connect": "कनेक्ट करें",
+  "Connect browser extension": "ब्राउज़र एक्सटेंशन कनेक्ट करें",
+  "Connect the GetVideosLocally extension in {browser}?": "{browser} में GetVideosLocally एक्सटेंशन कनेक्ट करें?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "{browsers} में कनेक्टेड। किसी वीडियो को यहाँ भेजने के लिए इसके टूलबार बटन का इस्तेमाल करें, या वीडियो पर राइट-क्लिक करें",
+  "Disconnect": "डिस्कनेक्ट करें",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "ब्राउज़र एक्सटेंशन डिस्कनेक्ट करें? जब तक आप इसे फिर से कनेक्ट नहीं करते, यह लिंक और साइन-इन भेजना बंद रखेगा।",
+  "Get the extension": "एक्सटेंशन पाएँ",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "यह इस ऐप में लिंक भेज सकता है। जिन साइटों को आप एक्सटेंशन में चालू करते हैं, उनके लिए यह आपका साइन-इन भी अप-टू-डेट रखता है। सब कुछ इसी कंप्यूटर पर रहता है।",
+  "Link from your browser is ready. Press Start to download it.": "आपके ब्राउज़र से आया लिंक तैयार है। इसे डाउनलोड करने के लिए \"डाउनलोड शुरू करें\" दबाएँ।",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "एक क्लिक में अपने ब्राउज़र से वीडियो भेजें, और फ़ाइलें एक्सपोर्ट किए बिना साइन-इन अप-टू-डेट रखें"
 }

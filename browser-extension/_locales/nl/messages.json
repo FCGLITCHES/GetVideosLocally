@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Stuur video’s met één klik vanuit je browser naar de GetVideosLocally-app en houd je aanmeldingen up-to-date." },
+  "actionTitle": { "message": "Downloaden met GetVideosLocally" },
+  "menuDownloadLink": { "message": "Link downloaden met GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Deze video downloaden met GetVideosLocally" },
+  "menuDownloadPage": { "message": "Deze pagina downloaden met GetVideosLocally" },
+  "downloadVideo": { "message": "Video downloaden" },
+  "downloadAudio": { "message": "Alleen audio" },
+  "notAPage": { "message": "Open een pagina met een video om die te downloaden." },
+  "sent": { "message": "Verstuurd naar GetVideosLocally." },
+  "openedApp": { "message": "GetVideosLocally wordt geopend met deze link…" },
+  "blocked": { "message": "Deze site is geblokkeerd in de app." },
+  "failed": { "message": "Kan GetVideosLocally niet bereiken. Controleer of de app is geïnstalleerd en geopend." },
+  "syncLabel": {
+    "message": "Mijn aanmelding bij $SITE$ up-to-date houden in de app",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Voor privévideo’s, video’s alleen voor leden of met leeftijdsgrens. Alleen cookies van $SITE$ worden verstuurd, en alleen naar de app op deze computer.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Je aanmelding bij $SITE$ staat nu in de app en blijft up-to-date.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Maak eerst verbinding met de app. Je keuze is opgeslagen en geldt zodra er verbinding is." },
+  "syncNoCookies": {
+    "message": "Geen aanmelding bij $SITE$ gevonden in deze browser. Meld je aan op de site en probeer het opnieuw.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Verbonden met de app" },
+  "connectedNow": { "message": "Verbonden. Links en aanmeldingen gaan nu direct naar de app." },
+  "notConnected": { "message": "App open, niet verbonden" },
+  "appClosed": { "message": "App is niet actief" },
+  "connecting": { "message": "Bevestig in het GetVideosLocally-venster…" },
+  "connect": { "message": "Verbinden" }
+}

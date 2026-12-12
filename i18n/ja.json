@@ -998,5 +998,18 @@
   "Your {site} sign-in expires in {count} days.": "{site}のサインインはあと{count}日で期限切れになります。",
   "Your {site} sign-in expires in {count} hours.": "{site}のサインインはあと{count}時間で期限切れになります。",
   "Your {site} sign-in expires within the hour.": "{site}のサインインは1時間以内に期限切れになります。",
-  "Your {site} sign-in has expired.": "{site}のサインインの期限が切れました。"
+  "Your {site} sign-in has expired.": "{site}のサインインの期限が切れました。",
+  "Added a download from your browser.": "ブラウザーからダウンロードを追加しました。",
+  "Browser extension": "ブラウザー拡張機能",
+  "Browser extension connected.": "ブラウザー拡張機能を接続しました。",
+  "Connect": "接続",
+  "Connect browser extension": "ブラウザー拡張機能を接続",
+  "Connect the GetVideosLocally extension in {browser}?": "{browser}のGetVideosLocally拡張機能を接続しますか？",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "{browsers}で接続済みです。ツールバーのボタンを使うか、動画を右クリックすると、ここに送れます",
+  "Disconnect": "接続を解除",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "ブラウザー拡張機能の接続を解除しますか？もう一度接続するまで、リンクやサインインは送られなくなります。",
+  "Get the extension": "拡張機能を入手",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "このアプリにリンクを送れます。拡張機能でオンにしたサイトでは、サインインも最新の状態に保ちます。すべてこのパソコン内にとどまります。",
+  "Link from your browser is ready. Press Start to download it.": "ブラウザーからのリンクの準備ができました。「ダウンロードを開始」を押すとダウンロードします。",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "ブラウザーからワンクリックで動画を送信し、ファイルをエクスポートせずにサインインを最新に保てます"
 }

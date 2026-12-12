@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "ブラウザーからワンクリックでGetVideosLocallyアプリに動画を送信し、サインインを最新の状態に保てます。" },
+  "actionTitle": { "message": "GetVideosLocallyでダウンロード" },
+  "menuDownloadLink": { "message": "リンクをGetVideosLocallyでダウンロード" },
+  "menuDownloadMedia": { "message": "この動画をGetVideosLocallyでダウンロード" },
+  "menuDownloadPage": { "message": "このページをGetVideosLocallyでダウンロード" },
+  "downloadVideo": { "message": "動画をダウンロード" },
+  "downloadAudio": { "message": "音声のみ" },
+  "notAPage": { "message": "ダウンロードするには、動画のあるページを開いてください。" },
+  "sent": { "message": "GetVideosLocallyに送信しました。" },
+  "openedApp": { "message": "このリンクでGetVideosLocallyを開いています…" },
+  "blocked": { "message": "このサイトはアプリでブロックされています。" },
+  "failed": { "message": "GetVideosLocallyに接続できませんでした。アプリがインストールされ、開いていることを確認してください。" },
+  "syncLabel": {
+    "message": "アプリ内の$SITE$のサインインを最新に保つ",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "非公開、メンバー限定、年齢制限のある動画向けです。送信されるのは$SITE$のCookieだけで、送信先はこのパソコンのアプリだけです。",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "$SITE$のサインインがアプリに保存され、今後も最新に保たれます。",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "まずアプリに接続してください。選択は保存され、接続後に適用されます。" },
+  "syncNoCookies": {
+    "message": "このブラウザーに$SITE$のサインインが見つかりません。サイトにサインインしてから、もう一度お試しください。",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "アプリに接続済み" },
+  "connectedNow": { "message": "接続しました。リンクとサインインはアプリに直接届きます。" },
+  "notConnected": { "message": "アプリは起動中、未接続" },
+  "appClosed": { "message": "アプリが起動していません" },
+  "connecting": { "message": "GetVideosLocallyのウィンドウで確認してください…" },
+  "connect": { "message": "接続" }
+}

@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "GetVideosLocally ஆப்ஸுக்கு ஒரே கிளிக்கில் வீடியோக்களை அனுப்புங்கள், உள்நுழைவுகளைப் புதுப்பித்த நிலையில் வைத்திருங்கள்." },
+  "actionTitle": { "message": "GetVideosLocally மூலம் பதிவிறக்கு" },
+  "menuDownloadLink": { "message": "GetVideosLocally மூலம் இணைப்பைப் பதிவிறக்கு" },
+  "menuDownloadMedia": { "message": "GetVideosLocally மூலம் இந்த வீடியோவைப் பதிவிறக்கு" },
+  "menuDownloadPage": { "message": "GetVideosLocally மூலம் இந்தப் பக்கத்தைப் பதிவிறக்கு" },
+  "downloadVideo": { "message": "வீடியோவைப் பதிவிறக்கு" },
+  "downloadAudio": { "message": "ஆடியோ மட்டும்" },
+  "notAPage": { "message": "பதிவிறக்க, வீடியோ உள்ள பக்கத்தைத் திறக்கவும்." },
+  "sent": { "message": "GetVideosLocally-க்கு அனுப்பப்பட்டது." },
+  "openedApp": { "message": "இந்த இணைப்புடன் GetVideosLocally திறக்கப்படுகிறது…" },
+  "blocked": { "message": "இந்தத் தளம் ஆப்ஸில் தடுக்கப்பட்டுள்ளது." },
+  "failed": { "message": "GetVideosLocally-ஐ அணுக முடியவில்லை. ஆப்ஸ் நிறுவப்பட்டு திறந்திருப்பதை உறுதிசெய்யவும்." },
+  "syncLabel": {
+    "message": "ஆப்ஸில் எனது $SITE$ உள்நுழைவைப் புதுப்பித்த நிலையில் வை",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "தனிப்பட்ட, உறுப்பினர்களுக்கு மட்டுமான அல்லது வயது வரம்புள்ள வீடியோக்களுக்கு. $SITE$ குக்கீகள் மட்டுமே அனுப்பப்படும், அதுவும் இந்தக் கணினியில் உள்ள ஆப்ஸுக்கு மட்டுமே.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "உங்கள் $SITE$ உள்நுழைவு இப்போது ஆப்ஸில் உள்ளது, புதுப்பித்த நிலையில் இருக்கும்.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "முதலில் ஆப்ஸுடன் இணைக்கவும். உங்கள் தேர்வு சேமிக்கப்பட்டது, இணைந்ததும் பொருந்தும்." },
+  "syncNoCookies": {
+    "message": "இந்த உலாவியில் $SITE$ உள்நுழைவு எதுவும் இல்லை. தளத்தில் உள்நுழைந்து மீண்டும் முயலவும்.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "ஆப்ஸுடன் இணைக்கப்பட்டது" },
+  "connectedNow": { "message": "இணைக்கப்பட்டது. இணைப்புகளும் உள்நுழைவுகளும் இனி நேரடியாக ஆப்ஸுக்குச் செல்லும்." },
+  "notConnected": { "message": "ஆப்ஸ் திறந்துள்ளது, இணைக்கப்படவில்லை" },
+  "appClosed": { "message": "ஆப்ஸ் இயங்கவில்லை" },
+  "connecting": { "message": "GetVideosLocally சாளரத்தில் உறுதிப்படுத்தவும்…" },
+  "connect": { "message": "இணை" }
+}

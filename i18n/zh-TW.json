@@ -998,5 +998,18 @@
   "Your {site} sign-in expires in {count} days.": "你的 {site} 登入將在 {count} 天後過期。",
   "Your {site} sign-in expires in {count} hours.": "你的 {site} 登入將在 {count} 小時後過期。",
   "Your {site} sign-in expires within the hour.": "你的 {site} 登入將在一小時內過期。",
-  "Your {site} sign-in has expired.": "你的 {site} 登入已過期。"
+  "Your {site} sign-in has expired.": "你的 {site} 登入已過期。",
+  "Added a download from your browser.": "已從你的瀏覽器新增一個下載。",
+  "Browser extension": "瀏覽器擴充功能",
+  "Browser extension connected.": "瀏覽器擴充功能已連線。",
+  "Connect": "連線",
+  "Connect browser extension": "連線瀏覽器擴充功能",
+  "Connect the GetVideosLocally extension in {browser}?": "要在 {browser} 中連線 GetVideosLocally 擴充功能嗎？",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "已在 {browsers} 中連線。使用工具列按鈕，或在影片上按右鍵，即可將影片傳送到這裡",
+  "Disconnect": "中斷連線",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "要中斷瀏覽器擴充功能的連線嗎？在你重新連線之前，它將不再傳送連結和登入資訊。",
+  "Get the extension": "取得擴充功能",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "它可以把連結傳送到這個應用程式。對於你在擴充功能中開啟的網站，它也會讓你的登入保持最新。所有內容都留在這台電腦上。",
+  "Link from your browser is ready. Press Start to download it.": "來自瀏覽器的連結已就緒。按「開始下載」即可下載。",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "一鍵從瀏覽器傳送影片，不必匯出檔案就能讓登入保持最新"
 }

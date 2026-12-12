@@ -1091,5 +1091,18 @@
     "other": "Din inloggning på {site} går ut om {count} timmar."
   },
   "Your {site} sign-in expires within the hour.": "Din inloggning på {site} går ut inom en timme.",
-  "Your {site} sign-in has expired.": "Din inloggning på {site} har gått ut."
+  "Your {site} sign-in has expired.": "Din inloggning på {site} har gått ut.",
+  "Added a download from your browser.": "Lade till en nedladdning från din webbläsare.",
+  "Browser extension": "Webbläsartillägg",
+  "Browser extension connected.": "Webbläsartillägget är anslutet.",
+  "Connect": "Anslut",
+  "Connect browser extension": "Anslut webbläsartillägget",
+  "Connect the GetVideosLocally extension in {browser}?": "Vill du ansluta GetVideosLocally-tillägget i {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Anslutet i {browsers}. Använd knappen i verktygsfältet, eller högerklicka på en video, för att skicka den hit",
+  "Disconnect": "Koppla från",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Vill du koppla från webbläsartillägget? Det slutar skicka länkar och inloggningar tills du ansluter det igen.",
+  "Get the extension": "Skaffa tillägget",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Det kan skicka länkar till den här appen. För webbplatser som du aktiverar i tillägget håller det också din inloggning uppdaterad. Allt stannar på den här datorn.",
+  "Link from your browser is ready. Press Start to download it.": "Länken från din webbläsare är klar. Tryck på ”Börja ladda ner” för att ladda ner den.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Skicka videor från webbläsaren med ett klick och håll inloggningarna uppdaterade utan att exportera filer"
 }

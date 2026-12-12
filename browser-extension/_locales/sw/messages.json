@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Tuma video kwenye programu ya GetVideosLocally kwa mbofyo mmoja, na uhakikishe kuingia kwako kunasasishwa." },
+  "actionTitle": { "message": "Pakua kwa GetVideosLocally" },
+  "menuDownloadLink": { "message": "Pakua kiungo kwa GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Pakua video hii kwa GetVideosLocally" },
+  "menuDownloadPage": { "message": "Pakua ukurasa huu kwa GetVideosLocally" },
+  "downloadVideo": { "message": "Pakua video" },
+  "downloadAudio": { "message": "Sauti pekee" },
+  "notAPage": { "message": "Fungua ukurasa wenye video ili kuipakua." },
+  "sent": { "message": "Imetumwa kwa GetVideosLocally." },
+  "openedApp": { "message": "Inafungua GetVideosLocally kwa kiungo hiki…" },
+  "blocked": { "message": "Tovuti hii imezuiwa kwenye programu." },
+  "failed": { "message": "Imeshindwa kufikia GetVideosLocally. Hakikisha programu imesakinishwa na iko wazi." },
+  "syncLabel": {
+    "message": "Hakikisha kuingia kwangu kwenye $SITE$ kunasasishwa kwenye programu",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Kwa video za faragha, za wanachama pekee au zenye vikwazo vya umri. Vidakuzi vya $SITE$ pekee ndivyo hutumwa, na kwa programu iliyo kwenye kompyuta hii pekee.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Kuingia kwako kwenye $SITE$ sasa kuko kwenye programu na kutaendelea kusasishwa.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Unganisha na programu kwanza. Chaguo lako limehifadhiwa na litatumika ukishaunganisha." },
+  "syncNoCookies": {
+    "message": "Hakuna kuingia kwenye $SITE$ kulikopatikana katika kivinjari hiki. Ingia kwenye tovuti, kisha ujaribu tena.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Imeunganishwa na programu" },
+  "connectedNow": { "message": "Imeunganishwa. Viungo na kuingia sasa vinaenda moja kwa moja kwenye programu." },
+  "notConnected": { "message": "Programu iko wazi, haijaunganishwa" },
+  "appClosed": { "message": "Programu haifanyi kazi" },
+  "connecting": { "message": "Thibitisha kwenye dirisha la GetVideosLocally…" },
+  "connect": { "message": "Unganisha" }
+}

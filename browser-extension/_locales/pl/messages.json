@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Wysyłaj filmy z przeglądarki do aplikacji GetVideosLocally jednym kliknięciem i miej zawsze aktualne logowania." },
+  "actionTitle": { "message": "Pobierz za pomocą GetVideosLocally" },
+  "menuDownloadLink": { "message": "Pobierz link za pomocą GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Pobierz ten film za pomocą GetVideosLocally" },
+  "menuDownloadPage": { "message": "Pobierz tę stronę za pomocą GetVideosLocally" },
+  "downloadVideo": { "message": "Pobierz film" },
+  "downloadAudio": { "message": "Tylko dźwięk" },
+  "notAPage": { "message": "Otwórz stronę z filmem, aby go pobrać." },
+  "sent": { "message": "Wysłano do GetVideosLocally." },
+  "openedApp": { "message": "Otwieranie GetVideosLocally z tym linkiem…" },
+  "blocked": { "message": "Ta witryna jest zablokowana w aplikacji." },
+  "failed": { "message": "Nie można połączyć się z GetVideosLocally. Upewnij się, że aplikacja jest zainstalowana i otwarta." },
+  "syncLabel": {
+    "message": "Utrzymuj aktualne logowanie do $SITE$ w aplikacji",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Dla filmów prywatnych, tylko dla członków lub z ograniczeniem wiekowym. Wysyłane są tylko pliki cookie z $SITE$ i tylko do aplikacji na tym komputerze.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Twoje logowanie do $SITE$ jest już w aplikacji i pozostaje aktualne.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Najpierw połącz się z aplikacją. Twój wybór został zapisany i zadziała po połączeniu." },
+  "syncNoCookies": {
+    "message": "Nie znaleziono logowania do $SITE$ w tej przeglądarce. Zaloguj się w witrynie i spróbuj ponownie.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Połączono z aplikacją" },
+  "connectedNow": { "message": "Połączono. Linki i logowania trafiają teraz prosto do aplikacji." },
+  "notConnected": { "message": "Aplikacja otwarta, niepołączona" },
+  "appClosed": { "message": "Aplikacja nie jest uruchomiona" },
+  "connecting": { "message": "Potwierdź w oknie GetVideosLocally…" },
+  "connect": { "message": "Połącz" }
+}

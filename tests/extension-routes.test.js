@@ -175,3 +175,22 @@ test("the extension tries the same ports the app may use, and ships for Chrome a
   assert.deepEqual(firefox.background, { scripts: ["common.js", "background.js"] });
   assert.ok(firefox.browser_specific_settings.gecko.id);
 });
+
+test("every extension language has the same messages and keeps its placeholders", () => {
+  const dir = path.join(__dirname, "..", "browser-extension", "_locales");
+  const english = JSON.parse(fs.readFileSync(path.join(dir, "en", "messages.json"), "utf8"));
+  const names = Object.keys(english).sort();
+  const locales = fs.readdirSync(dir);
+  assert.ok(locales.length > 30);
+  // Chrome refuses to load an extension with a locale folder it does not know.
+  assert.ok(!locales.includes("ur") && !locales.includes("nb"));
+  for (const locale of locales) {
+    const messages = JSON.parse(fs.readFileSync(path.join(dir, locale, "messages.json"), "utf8"));
+    assert.deepEqual(Object.keys(messages).sort(), names, locale);
+    assert.equal(messages.extName.message, "GetVideosLocally", locale);
+    assert.ok(messages.extDescription.message.length <= 132, `${locale} description too long`);
+    for (const name of names) {
+      if (english[name].placeholders) assert.match(messages[name].message, /\$SITE\$/, `${locale}.${name}`);
+    }
+  }
+});

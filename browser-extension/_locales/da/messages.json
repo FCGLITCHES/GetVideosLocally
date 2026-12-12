@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Send videoer fra din browser til GetVideosLocally-appen med ét klik, og hold dine logins opdaterede." },
+  "actionTitle": { "message": "Download med GetVideosLocally" },
+  "menuDownloadLink": { "message": "Download link med GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Download denne video med GetVideosLocally" },
+  "menuDownloadPage": { "message": "Download denne side med GetVideosLocally" },
+  "downloadVideo": { "message": "Download video" },
+  "downloadAudio": { "message": "Kun lyd" },
+  "notAPage": { "message": "Åbn en side med en video for at downloade den." },
+  "sent": { "message": "Sendt til GetVideosLocally." },
+  "openedApp": { "message": "Åbner GetVideosLocally med dette link…" },
+  "blocked": { "message": "Denne hjemmeside er blokeret i appen." },
+  "failed": { "message": "Kunne ikke nå GetVideosLocally. Sørg for, at appen er installeret og åben." },
+  "syncLabel": {
+    "message": "Hold mit login på $SITE$ opdateret i appen",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Til private videoer, videoer kun for medlemmer eller med aldersgrænse. Kun cookies fra $SITE$ sendes, og kun til appen på denne computer.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Dit login på $SITE$ er nu i appen og holdes opdateret.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Forbind til appen først. Dit valg er gemt og gælder, når der er forbindelse." },
+  "syncNoCookies": {
+    "message": "Intet login på $SITE$ fundet i denne browser. Log ind på hjemmesiden, og prøv igen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Forbundet til appen" },
+  "connectedNow": { "message": "Forbundet. Links og logins går nu direkte til appen." },
+  "notConnected": { "message": "Appen er åben, men ikke forbundet" },
+  "appClosed": { "message": "Appen kører ikke" },
+  "connecting": { "message": "Bekræft i GetVideosLocally-vinduet…" },
+  "connect": { "message": "Forbind" }
+}

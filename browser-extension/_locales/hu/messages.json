@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Küldjön videókat a böngészőből a GetVideosLocally alkalmazásba egy kattintással, és tartsa naprakészen a bejelentkezéseit." },
+  "actionTitle": { "message": "Letöltés a GetVideosLocally segítségével" },
+  "menuDownloadLink": { "message": "Hivatkozás letöltése a GetVideosLocally segítségével" },
+  "menuDownloadMedia": { "message": "A videó letöltése a GetVideosLocally segítségével" },
+  "menuDownloadPage": { "message": "Az oldal letöltése a GetVideosLocally segítségével" },
+  "downloadVideo": { "message": "Videó letöltése" },
+  "downloadAudio": { "message": "Csak hang" },
+  "notAPage": { "message": "Nyisson meg egy videót tartalmazó oldalt a letöltéshez." },
+  "sent": { "message": "Elküldve a GetVideosLocally alkalmazásnak." },
+  "openedApp": { "message": "A GetVideosLocally megnyitása ezzel a hivatkozással…" },
+  "blocked": { "message": "Ez a webhely le van tiltva az alkalmazásban." },
+  "failed": { "message": "A GetVideosLocally nem érhető el. Ellenőrizze, hogy az alkalmazás telepítve van és meg van nyitva." },
+  "syncLabel": {
+    "message": "A $SITE$ bejelentkezésem maradjon naprakész az alkalmazásban",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Privát, csak tagoknak szóló vagy korhatáros videókhoz. Csak a(z) $SITE$ sütijei kerülnek elküldésre, és csak az ezen a számítógépen lévő alkalmazásnak.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "A(z) $SITE$ bejelentkezése most már az alkalmazásban van, és naprakész marad.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Először csatlakozzon az alkalmazáshoz. A választását mentettük, és a csatlakozás után érvénybe lép." },
+  "syncNoCookies": {
+    "message": "Ebben a böngészőben nem található $SITE$ bejelentkezés. Jelentkezzen be a webhelyre, majd próbálja újra.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Csatlakoztatva az alkalmazáshoz" },
+  "connectedNow": { "message": "Csatlakoztatva. A hivatkozások és bejelentkezések mostantól közvetlenül az alkalmazásba kerülnek." },
+  "notConnected": { "message": "Az alkalmazás nyitva, de nincs csatlakoztatva" },
+  "appClosed": { "message": "Az alkalmazás nem fut" },
+  "connecting": { "message": "Erősítse meg a GetVideosLocally ablakában…" },
+  "connect": { "message": "Csatlakoztatás" }
+}

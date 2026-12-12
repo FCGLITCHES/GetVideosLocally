@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Videoları tarayıcınızdan GetVideosLocally uygulamasına tek tıkla gönderin ve oturumlarınızı güncel tutun." },
+  "actionTitle": { "message": "GetVideosLocally ile indir" },
+  "menuDownloadLink": { "message": "Bağlantıyı GetVideosLocally ile indir" },
+  "menuDownloadMedia": { "message": "Bu videoyu GetVideosLocally ile indir" },
+  "menuDownloadPage": { "message": "Bu sayfayı GetVideosLocally ile indir" },
+  "downloadVideo": { "message": "Videoyu indir" },
+  "downloadAudio": { "message": "Yalnızca ses" },
+  "notAPage": { "message": "İndirmek için videonun olduğu bir sayfa açın." },
+  "sent": { "message": "GetVideosLocally'ye gönderildi." },
+  "openedApp": { "message": "GetVideosLocally bu bağlantıyla açılıyor…" },
+  "blocked": { "message": "Bu site uygulamada engellenmiş." },
+  "failed": { "message": "GetVideosLocally'ye ulaşılamadı. Uygulamanın yüklü ve açık olduğundan emin olun." },
+  "syncLabel": {
+    "message": "$SITE$ oturumumu uygulamada güncel tut",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Özel, yalnızca üyelere açık veya yaş sınırlı videolar için. Yalnızca $SITE$ çerezleri gönderilir, o da yalnızca bu bilgisayardaki uygulamaya.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "$SITE$ oturumunuz artık uygulamada ve güncel kalacak.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Önce uygulamaya bağlanın. Seçiminiz kaydedildi, bağlandığınızda uygulanacak." },
+  "syncNoCookies": {
+    "message": "Bu tarayıcıda $SITE$ oturumu bulunamadı. Siteye giriş yapın, sonra tekrar deneyin.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Uygulamaya bağlı" },
+  "connectedNow": { "message": "Bağlandı. Bağlantılar ve oturumlar artık doğrudan uygulamaya gidiyor." },
+  "notConnected": { "message": "Uygulama açık, bağlı değil" },
+  "appClosed": { "message": "Uygulama çalışmıyor" },
+  "connecting": { "message": "GetVideosLocally penceresinde onaylayın…" },
+  "connect": { "message": "Bağla" }
+}

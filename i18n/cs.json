@@ -1153,5 +1153,18 @@
     "other": "Vaše přihlášení k {site} vyprší za {count} hodin."
   },
   "Your {site} sign-in expires within the hour.": "Vaše přihlášení k {site} vyprší do hodiny.",
-  "Your {site} sign-in has expired.": "Vaše přihlášení k {site} vypršelo."
+  "Your {site} sign-in has expired.": "Vaše přihlášení k {site} vypršelo.",
+  "Added a download from your browser.": "Přidáno stahování z vašeho prohlížeče.",
+  "Browser extension": "Rozšíření prohlížeče",
+  "Browser extension connected.": "Rozšíření prohlížeče je připojeno.",
+  "Connect": "Připojit",
+  "Connect browser extension": "Připojit rozšíření prohlížeče",
+  "Connect the GetVideosLocally extension in {browser}?": "Připojit rozšíření GetVideosLocally v prohlížeči {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Připojeno: {browsers}. Video sem pošlete tlačítkem rozšíření na panelu nástrojů nebo kliknutím pravým tlačítkem na video",
+  "Disconnect": "Odpojit",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Odpojit rozšíření prohlížeče? Přestane posílat odkazy a přihlášení, dokud ho znovu nepřipojíte.",
+  "Get the extension": "Získat rozšíření",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Může do této aplikace posílat odkazy. U webů, které v rozšíření zapnete, také udržuje vaše přihlášení aktuální. Vše zůstává v tomto počítači.",
+  "Link from your browser is ready. Press Start to download it.": "Odkaz z vašeho prohlížeče je připravený. Stáhnete ho tlačítkem „Začít stahovat“.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Posílejte videa z prohlížeče jedním kliknutím a udržujte přihlášení aktuální bez exportu souborů"
 }

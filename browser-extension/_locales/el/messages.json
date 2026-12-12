@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Στείλτε βίντεο στην εφαρμογή GetVideosLocally με ένα κλικ και κρατήστε τις συνδέσεις σας ενημερωμένες." },
+  "actionTitle": { "message": "Λήψη με το GetVideosLocally" },
+  "menuDownloadLink": { "message": "Λήψη συνδέσμου με το GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Λήψη αυτού του βίντεο με το GetVideosLocally" },
+  "menuDownloadPage": { "message": "Λήψη αυτής της σελίδας με το GetVideosLocally" },
+  "downloadVideo": { "message": "Λήψη βίντεο" },
+  "downloadAudio": { "message": "Μόνο ήχος" },
+  "notAPage": { "message": "Ανοίξτε μια σελίδα με βίντεο για να το κατεβάσετε." },
+  "sent": { "message": "Στάλθηκε στο GetVideosLocally." },
+  "openedApp": { "message": "Άνοιγμα του GetVideosLocally με αυτόν τον σύνδεσμο…" },
+  "blocked": { "message": "Αυτός ο ιστότοπος είναι αποκλεισμένος στην εφαρμογή." },
+  "failed": { "message": "Δεν ήταν δυνατή η επικοινωνία με το GetVideosLocally. Βεβαιωθείτε ότι η εφαρμογή είναι εγκατεστημένη και ανοιχτή." },
+  "syncLabel": {
+    "message": "Να μένει ενημερωμένη η σύνδεσή μου στο $SITE$ στην εφαρμογή",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Για ιδιωτικά βίντεο, βίντεο μόνο για μέλη ή με όριο ηλικίας. Στέλνονται μόνο τα cookies του $SITE$, και μόνο στην εφαρμογή σε αυτόν τον υπολογιστή.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Η σύνδεσή σας στο $SITE$ είναι πλέον στην εφαρμογή και μένει ενημερωμένη.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Συνδεθείτε πρώτα με την εφαρμογή. Η επιλογή σας αποθηκεύτηκε και θα ισχύσει μόλις συνδεθείτε." },
+  "syncNoCookies": {
+    "message": "Δεν βρέθηκε σύνδεση στο $SITE$ σε αυτό το πρόγραμμα περιήγησης. Συνδεθείτε στον ιστότοπο και δοκιμάστε ξανά.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Συνδεδεμένο με την εφαρμογή" },
+  "connectedNow": { "message": "Συνδέθηκε. Οι σύνδεσμοι και τα στοιχεία σύνδεσης πηγαίνουν πλέον κατευθείαν στην εφαρμογή." },
+  "notConnected": { "message": "Η εφαρμογή είναι ανοιχτή, χωρίς σύνδεση" },
+  "appClosed": { "message": "Η εφαρμογή δεν εκτελείται" },
+  "connecting": { "message": "Επιβεβαιώστε στο παράθυρο του GetVideosLocally…" },
+  "connect": { "message": "Σύνδεση" }
+}

@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "एका क्लिकमध्ये तुमच्या ब्राउझरमधून GetVideosLocally अॅपवर व्हिडिओ पाठवा, आणि तुमचे साइन-इन अद्ययावत ठेवा." },
+  "actionTitle": { "message": "GetVideosLocally ने डाउनलोड करा" },
+  "menuDownloadLink": { "message": "GetVideosLocally ने लिंक डाउनलोड करा" },
+  "menuDownloadMedia": { "message": "GetVideosLocally ने हा व्हिडिओ डाउनलोड करा" },
+  "menuDownloadPage": { "message": "GetVideosLocally ने हे पेज डाउनलोड करा" },
+  "downloadVideo": { "message": "व्हिडिओ डाउनलोड करा" },
+  "downloadAudio": { "message": "फक्त ऑडिओ" },
+  "notAPage": { "message": "डाउनलोड करण्यासाठी व्हिडिओ असलेले पेज उघडा." },
+  "sent": { "message": "GetVideosLocally ला पाठवले." },
+  "openedApp": { "message": "या लिंकसह GetVideosLocally उघडत आहे…" },
+  "blocked": { "message": "ही साइट अॅपमध्ये ब्लॉक केलेली आहे." },
+  "failed": { "message": "GetVideosLocally पर्यंत पोहोचता आले नाही. अॅप इन्स्टॉल केलेले आणि उघडे असल्याची खात्री करा." },
+  "syncLabel": {
+    "message": "अॅपमध्ये माझे $SITE$ साइन-इन अद्ययावत ठेवा",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "खाजगी, फक्त सदस्यांसाठी किंवा वयोमर्यादा असलेल्या व्हिडिओंसाठी. फक्त $SITE$ च्या कुकीज पाठवल्या जातात, आणि त्याही फक्त या कॉम्प्युटरवरील अॅपला.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "तुमचे $SITE$ साइन-इन आता अॅपमध्ये आहे आणि अद्ययावत राहील.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "आधी अॅपशी कनेक्ट करा. तुमची निवड जतन केली आहे आणि कनेक्ट झाल्यावर लागू होईल." },
+  "syncNoCookies": {
+    "message": "या ब्राउझरमध्ये $SITE$ साइन-इन सापडले नाही. साइटवर साइन इन करा, मग पुन्हा प्रयत्न करा.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "अॅपशी कनेक्ट केलेले" },
+  "connectedNow": { "message": "कनेक्ट झाले. लिंक आणि साइन-इन आता थेट अॅपमध्ये जातात." },
+  "notConnected": { "message": "अॅप उघडे आहे, कनेक्ट केलेले नाही" },
+  "appClosed": { "message": "अॅप चालू नाही" },
+  "connecting": { "message": "GetVideosLocally विंडोमध्ये पुष्टी करा…" },
+  "connect": { "message": "कनेक्ट करा" }
+}

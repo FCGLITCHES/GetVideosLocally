@@ -1091,5 +1091,18 @@
     "other": "Η σύνδεσή σας στο {site} λήγει σε {count} ώρες."
   },
   "Your {site} sign-in expires within the hour.": "Η σύνδεσή σας στο {site} λήγει μέσα στην επόμενη ώρα.",
-  "Your {site} sign-in has expired.": "Η σύνδεσή σας στο {site} έληξε."
+  "Your {site} sign-in has expired.": "Η σύνδεσή σας στο {site} έληξε.",
+  "Added a download from your browser.": "Προστέθηκε μια λήψη από το πρόγραμμα περιήγησής σας.",
+  "Browser extension": "Επέκταση προγράμματος περιήγησης",
+  "Browser extension connected.": "Η επέκταση προγράμματος περιήγησης συνδέθηκε.",
+  "Connect": "Σύνδεση",
+  "Connect browser extension": "Σύνδεση επέκτασης προγράμματος περιήγησης",
+  "Connect the GetVideosLocally extension in {browser}?": "Σύνδεση της επέκτασης GetVideosLocally στο {browser};",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Συνδεδεμένη σε: {browsers}. Χρησιμοποιήστε το κουμπί της στη γραμμή εργαλείων ή κάντε δεξί κλικ σε ένα βίντεο για να το στείλετε εδώ",
+  "Disconnect": "Αποσύνδεση",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Αποσύνδεση της επέκτασης προγράμματος περιήγησης; Θα σταματήσει να στέλνει συνδέσμους και στοιχεία σύνδεσης μέχρι να τη συνδέσετε ξανά.",
+  "Get the extension": "Αποκτήστε την επέκταση",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Μπορεί να στέλνει συνδέσμους σε αυτή την εφαρμογή. Για τους ιστότοπους που ενεργοποιείτε στην επέκταση, διατηρεί επίσης ενημερωμένη τη σύνδεσή σας. Όλα μένουν σε αυτόν τον υπολογιστή.",
+  "Link from your browser is ready. Press Start to download it.": "Ο σύνδεσμος από το πρόγραμμα περιήγησής σας είναι έτοιμος. Πατήστε «Έναρξη λήψης» για να τον κατεβάσετε.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Στείλτε βίντεο από το πρόγραμμα περιήγησής σας με ένα κλικ και διατηρήστε τις συνδέσεις σας ενημερωμένες χωρίς εξαγωγή αρχείων"
 }

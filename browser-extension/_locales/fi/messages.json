@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Lähetä videoita selaimesta GetVideosLocally-sovellukseen yhdellä napsautuksella ja pidä kirjautumiset ajan tasalla." },
+  "actionTitle": { "message": "Lataa GetVideosLocally-sovelluksella" },
+  "menuDownloadLink": { "message": "Lataa linkki GetVideosLocally-sovelluksella" },
+  "menuDownloadMedia": { "message": "Lataa tämä video GetVideosLocally-sovelluksella" },
+  "menuDownloadPage": { "message": "Lataa tämä sivu GetVideosLocally-sovelluksella" },
+  "downloadVideo": { "message": "Lataa video" },
+  "downloadAudio": { "message": "Vain ääni" },
+  "notAPage": { "message": "Avaa sivu, jolla on video, niin voit ladata sen." },
+  "sent": { "message": "Lähetetty GetVideosLocally-sovellukseen." },
+  "openedApp": { "message": "Avataan GetVideosLocally tällä linkillä…" },
+  "blocked": { "message": "Tämä sivusto on estetty sovelluksessa." },
+  "failed": { "message": "GetVideosLocally-sovellukseen ei saatu yhteyttä. Varmista, että sovellus on asennettu ja auki." },
+  "syncLabel": {
+    "message": "Pidä $SITE$-kirjautumiseni ajan tasalla sovelluksessa",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Yksityisille, vain jäsenille tarkoitetuille tai ikärajoitetuille videoille. Vain sivuston $SITE$ evästeet lähetetään, ja vain tämän tietokoneen sovellukseen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "$SITE$-kirjautumisesi on nyt sovelluksessa ja pysyy ajan tasalla.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Yhdistä ensin sovellukseen. Valintasi on tallennettu ja tulee voimaan, kun yhteys on muodostettu." },
+  "syncNoCookies": {
+    "message": "Tästä selaimesta ei löytynyt kirjautumista sivustolle $SITE$. Kirjaudu sivustolle ja yritä uudelleen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Yhdistetty sovellukseen" },
+  "connectedNow": { "message": "Yhdistetty. Linkit ja kirjautumiset menevät nyt suoraan sovellukseen." },
+  "notConnected": { "message": "Sovellus auki, ei yhdistetty" },
+  "appClosed": { "message": "Sovellus ei ole käynnissä" },
+  "connecting": { "message": "Vahvista GetVideosLocally-ikkunassa…" },
+  "connect": { "message": "Yhdistä" }
+}

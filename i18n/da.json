@@ -1091,5 +1091,18 @@
     "other": "Dit login på {site} udløber om {count} timer."
   },
   "Your {site} sign-in expires within the hour.": "Dit login på {site} udløber inden for en time.",
-  "Your {site} sign-in has expired.": "Dit login på {site} er udløbet."
+  "Your {site} sign-in has expired.": "Dit login på {site} er udløbet.",
+  "Added a download from your browser.": "Tilføjede en download fra din browser.",
+  "Browser extension": "Browserudvidelse",
+  "Browser extension connected.": "Browserudvidelsen er forbundet.",
+  "Connect": "Forbind",
+  "Connect browser extension": "Forbind browserudvidelse",
+  "Connect the GetVideosLocally extension in {browser}?": "Vil du forbinde GetVideosLocally-udvidelsen i {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Forbundet i {browsers}. Brug dens knap på værktøjslinjen, eller højreklik på en video, for at sende den hertil",
+  "Disconnect": "Afbryd forbindelsen",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Vil du afbryde forbindelsen til browserudvidelsen? Den holder op med at sende links og logins, indtil du forbinder den igen.",
+  "Get the extension": "Hent udvidelsen",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Den kan sende links til denne app. For hjemmesider, du slår til i udvidelsen, holder den også dit login opdateret. Alt bliver på denne computer.",
+  "Link from your browser is ready. Press Start to download it.": "Linket fra din browser er klar. Tryk på »Begynd at downloade« for at downloade det.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Send videoer fra din browser med ét klik, og hold logins opdaterede uden at eksportere filer"
 }

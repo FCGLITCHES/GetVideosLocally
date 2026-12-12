@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Kirim video dari browser ke aplikasi GetVideosLocally dengan sekali klik, dan jaga login Anda tetap terbaru." },
+  "actionTitle": { "message": "Unduh dengan GetVideosLocally" },
+  "menuDownloadLink": { "message": "Unduh tautan dengan GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Unduh video ini dengan GetVideosLocally" },
+  "menuDownloadPage": { "message": "Unduh halaman ini dengan GetVideosLocally" },
+  "downloadVideo": { "message": "Unduh video" },
+  "downloadAudio": { "message": "Audio saja" },
+  "notAPage": { "message": "Buka halaman yang berisi video untuk mengunduhnya." },
+  "sent": { "message": "Terkirim ke GetVideosLocally." },
+  "openedApp": { "message": "Membuka GetVideosLocally dengan tautan ini…" },
+  "blocked": { "message": "Situs ini diblokir di aplikasi." },
+  "failed": { "message": "Tidak dapat menjangkau GetVideosLocally. Pastikan aplikasi sudah terpasang dan terbuka." },
+  "syncLabel": {
+    "message": "Jaga login $SITE$ saya tetap terbaru di aplikasi",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Untuk video pribadi, khusus anggota, atau dengan batasan usia. Hanya cookie $SITE$ yang dikirim, dan hanya ke aplikasi di komputer ini.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Login $SITE$ Anda kini ada di aplikasi dan tetap terbaru.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Hubungkan ke aplikasi dulu. Pilihan Anda tersimpan dan berlaku setelah terhubung." },
+  "syncNoCookies": {
+    "message": "Tidak ada login $SITE$ di browser ini. Login ke situs tersebut, lalu coba lagi.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Terhubung ke aplikasi" },
+  "connectedNow": { "message": "Terhubung. Tautan dan login kini langsung masuk ke aplikasi." },
+  "notConnected": { "message": "Aplikasi terbuka, belum terhubung" },
+  "appClosed": { "message": "Aplikasi tidak berjalan" },
+  "connecting": { "message": "Konfirmasi di jendela GetVideosLocally…" },
+  "connect": { "message": "Hubungkan" }
+}

@@ -1091,5 +1091,18 @@
     "other": "A(z) {site} bejelentkezése {count} óra múlva lejár."
   },
   "Your {site} sign-in expires within the hour.": "A(z) {site} bejelentkezése egy órán belül lejár.",
-  "Your {site} sign-in has expired.": "A(z) {site} bejelentkezése lejárt."
+  "Your {site} sign-in has expired.": "A(z) {site} bejelentkezése lejárt.",
+  "Added a download from your browser.": "Letöltés hozzáadva a böngészőjéből.",
+  "Browser extension": "Böngészőbővítmény",
+  "Browser extension connected.": "A böngészőbővítmény csatlakoztatva.",
+  "Connect": "Csatlakoztatás",
+  "Connect browser extension": "Böngészőbővítmény csatlakoztatása",
+  "Connect the GetVideosLocally extension in {browser}?": "Csatlakoztatja a GetVideosLocally bővítményt itt: {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Csatlakoztatva: {browsers}. Videó ideküldéséhez használja a bővítmény eszköztárgombját, vagy kattintson jobb gombbal egy videóra",
+  "Disconnect": "Leválasztás",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Leválasztja a böngészőbővítményt? Nem küld több hivatkozást és bejelentkezést, amíg újra nem csatlakoztatja.",
+  "Get the extension": "Bővítmény beszerzése",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Hivatkozásokat küldhet ebbe az alkalmazásba. A bővítményben bekapcsolt webhelyeken a bejelentkezését is naprakészen tartja. Minden ezen a számítógépen marad.",
+  "Link from your browser is ready. Press Start to download it.": "A böngészőből érkezett hivatkozás készen áll. A letöltéshez nyomja meg a „Letöltés indítása” gombot.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Küldjön videókat a böngészőből egyetlen kattintással, és tartsa naprakészen a bejelentkezéseit fájlexportálás nélkül"
 }

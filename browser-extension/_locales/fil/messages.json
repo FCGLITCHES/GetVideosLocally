@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Ipadala ang mga video sa GetVideosLocally app sa isang click, at panatilihing updated ang mga pag-sign in mo." },
+  "actionTitle": { "message": "I-download gamit ang GetVideosLocally" },
+  "menuDownloadLink": { "message": "I-download ang link gamit ang GetVideosLocally" },
+  "menuDownloadMedia": { "message": "I-download ang video na ito gamit ang GetVideosLocally" },
+  "menuDownloadPage": { "message": "I-download ang page na ito gamit ang GetVideosLocally" },
+  "downloadVideo": { "message": "I-download ang video" },
+  "downloadAudio": { "message": "Audio lang" },
+  "notAPage": { "message": "Magbukas ng page na may video para i-download ito." },
+  "sent": { "message": "Naipadala sa GetVideosLocally." },
+  "openedApp": { "message": "Binubuksan ang GetVideosLocally gamit ang link na ito…" },
+  "blocked": { "message": "Naka-block ang site na ito sa app." },
+  "failed": { "message": "Hindi maabot ang GetVideosLocally. Tiyaking naka-install at bukas ang app." },
+  "syncLabel": {
+    "message": "Panatilihing updated sa app ang pag-sign in ko sa $SITE$",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Para sa mga private, members-only, o age-restricted na video. Mga cookie lang ng $SITE$ ang ipinapadala, at sa app lang sa computer na ito.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Nasa app na ang pag-sign in mo sa $SITE$ at mananatili itong updated.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Kumonekta muna sa app. Naka-save ang pinili mo at gagana ito kapag nakakonekta na." },
+  "syncNoCookies": {
+    "message": "Walang nakitang pag-sign in sa $SITE$ sa browser na ito. Mag-sign in sa site, saka subukan ulit.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Nakakonekta sa app" },
+  "connectedNow": { "message": "Nakakonekta na. Direkta na sa app ang mga link at pag-sign in." },
+  "notConnected": { "message": "Bukas ang app, hindi nakakonekta" },
+  "appClosed": { "message": "Hindi tumatakbo ang app" },
+  "connecting": { "message": "Kumpirmahin sa window ng GetVideosLocally…" },
+  "connect": { "message": "Ikonekta" }
+}

@@ -1091,5 +1091,18 @@
     "other": "మీ {site} సైన్-ఇన్ గడువు {count} గంటల్లో ముగుస్తుంది."
   },
   "Your {site} sign-in expires within the hour.": "మీ {site} సైన్-ఇన్ గడువు గంటలోపు ముగుస్తుంది.",
-  "Your {site} sign-in has expired.": "మీ {site} సైన్-ఇన్ గడువు ముగిసింది."
+  "Your {site} sign-in has expired.": "మీ {site} సైన్-ఇన్ గడువు ముగిసింది.",
+  "Added a download from your browser.": "మీ బ్రౌజర్ నుండి ఒక డౌన్‌లోడ్ జోడించబడింది.",
+  "Browser extension": "బ్రౌజర్ ఎక్స్‌టెన్షన్",
+  "Browser extension connected.": "బ్రౌజర్ ఎక్స్‌టెన్షన్ కనెక్ట్ అయింది.",
+  "Connect": "కనెక్ట్ చేయండి",
+  "Connect browser extension": "బ్రౌజర్ ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయండి",
+  "Connect the GetVideosLocally extension in {browser}?": "{browser}లో GetVideosLocally ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయాలా?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "{browsers}లో కనెక్ట్ అయింది. వీడియోను ఇక్కడికి పంపడానికి దాని టూల్‌బార్ బటన్‌ను ఉపయోగించండి, లేదా వీడియోపై రైట్-క్లిక్ చేయండి",
+  "Disconnect": "డిస్‌కనెక్ట్ చేయండి",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "బ్రౌజర్ ఎక్స్‌టెన్షన్‌ను డిస్‌కనెక్ట్ చేయాలా? మీరు మళ్లీ కనెక్ట్ చేసే వరకు అది లింక్‌లు, సైన్-ఇన్‌లు పంపడం ఆపివేస్తుంది.",
+  "Get the extension": "ఎక్స్‌టెన్షన్‌ను పొందండి",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "ఇది ఈ యాప్‌కు లింక్‌లను పంపగలదు. మీరు ఎక్స్‌టెన్షన్‌లో ఆన్ చేసిన సైట్‌ల కోసం, ఇది మీ సైన్-ఇన్‌ను కూడా తాజాగా ఉంచుతుంది. అంతా ఈ కంప్యూటర్‌లోనే ఉంటుంది.",
+  "Link from your browser is ready. Press Start to download it.": "మీ బ్రౌజర్ నుండి వచ్చిన లింక్ సిద్ధంగా ఉంది. దాన్ని డౌన్‌లోడ్ చేయడానికి \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కండి.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "ఒకే క్లిక్‌తో మీ బ్రౌజర్ నుండి వీడియోలను పంపండి, ఫైల్‌లను ఎగుమతి చేయకుండానే సైన్-ఇన్‌లను తాజాగా ఉంచండి"
 }

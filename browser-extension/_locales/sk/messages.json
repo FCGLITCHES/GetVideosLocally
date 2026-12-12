@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Posielajte videá z prehliadača do aplikácie GetVideosLocally jedným kliknutím a udržiavajte prihlásenia aktuálne." },
+  "actionTitle": { "message": "Stiahnuť pomocou GetVideosLocally" },
+  "menuDownloadLink": { "message": "Stiahnuť odkaz pomocou GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Stiahnuť toto video pomocou GetVideosLocally" },
+  "menuDownloadPage": { "message": "Stiahnuť túto stránku pomocou GetVideosLocally" },
+  "downloadVideo": { "message": "Stiahnuť video" },
+  "downloadAudio": { "message": "Iba zvuk" },
+  "notAPage": { "message": "Otvorte stránku s videom, ktoré chcete stiahnuť." },
+  "sent": { "message": "Odoslané do GetVideosLocally." },
+  "openedApp": { "message": "Otvára sa GetVideosLocally s týmto odkazom…" },
+  "blocked": { "message": "Tento web je v aplikácii zablokovaný." },
+  "failed": { "message": "GetVideosLocally nie je dostupná. Skontrolujte, či je aplikácia nainštalovaná a otvorená." },
+  "syncLabel": {
+    "message": "Udržiavať moje prihlásenie do $SITE$ v aplikácii aktuálne",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Pre súkromné videá, videá len pre členov alebo s vekovým obmedzením. Odosielajú sa len súbory cookie z $SITE$, a to len do aplikácie v tomto počítači.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Vaše prihlásenie do $SITE$ je teraz v aplikácii a zostane aktuálne.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Najprv sa pripojte k aplikácii. Vaša voľba je uložená a použije sa po pripojení." },
+  "syncNoCookies": {
+    "message": "V tomto prehliadači sa nenašlo prihlásenie do $SITE$. Prihláste sa na web a skúste to znova.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Pripojené k aplikácii" },
+  "connectedNow": { "message": "Pripojené. Odkazy a prihlásenia teraz idú priamo do aplikácie." },
+  "notConnected": { "message": "Aplikácia je otvorená, ale nepripojená" },
+  "appClosed": { "message": "Aplikácia nebeží" },
+  "connecting": { "message": "Potvrďte v okne GetVideosLocally…" },
+  "connect": { "message": "Pripojiť" }
+}

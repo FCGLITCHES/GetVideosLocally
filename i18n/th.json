@@ -998,5 +998,18 @@
   "Your {site} sign-in expires in {count} days.": "การลงชื่อเข้าใช้ {site} ของคุณจะหมดอายุในอีก {count} วัน",
   "Your {site} sign-in expires in {count} hours.": "การลงชื่อเข้าใช้ {site} ของคุณจะหมดอายุในอีก {count} ชั่วโมง",
   "Your {site} sign-in expires within the hour.": "การลงชื่อเข้าใช้ {site} ของคุณจะหมดอายุภายในหนึ่งชั่วโมง",
-  "Your {site} sign-in has expired.": "การลงชื่อเข้าใช้ {site} ของคุณหมดอายุแล้ว"
+  "Your {site} sign-in has expired.": "การลงชื่อเข้าใช้ {site} ของคุณหมดอายุแล้ว",
+  "Added a download from your browser.": "เพิ่มการดาวน์โหลดจากเบราว์เซอร์ของคุณแล้ว",
+  "Browser extension": "ส่วนขยายเบราว์เซอร์",
+  "Browser extension connected.": "เชื่อมต่อส่วนขยายเบราว์เซอร์แล้ว",
+  "Connect": "เชื่อมต่อ",
+  "Connect browser extension": "เชื่อมต่อส่วนขยายเบราว์เซอร์",
+  "Connect the GetVideosLocally extension in {browser}?": "เชื่อมต่อส่วนขยาย GetVideosLocally ใน {browser} ไหม",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "เชื่อมต่อแล้วใน {browsers} ใช้ปุ่มบนแถบเครื่องมือ หรือคลิกขวาที่วิดีโอ เพื่อส่งมาที่นี่",
+  "Disconnect": "ยกเลิกการเชื่อมต่อ",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "ยกเลิกการเชื่อมต่อส่วนขยายเบราว์เซอร์ไหม ส่วนขยายจะหยุดส่งลิงก์และการลงชื่อเข้าใช้จนกว่าคุณจะเชื่อมต่ออีกครั้ง",
+  "Get the extension": "รับส่วนขยาย",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "ส่วนขยายนี้ส่งลิงก์มายังแอปนี้ได้ และสำหรับเว็บไซต์ที่คุณเปิดใช้ในส่วนขยาย ก็จะอัปเดตการลงชื่อเข้าใช้ให้เป็นปัจจุบันเสมอ ทุกอย่างอยู่ในคอมพิวเตอร์เครื่องนี้",
+  "Link from your browser is ready. Press Start to download it.": "ลิงก์จากเบราว์เซอร์ของคุณพร้อมแล้ว กด \"เริ่มดาวน์โหลด\" เพื่อดาวน์โหลด",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "ส่งวิดีโอจากเบราว์เซอร์ได้ในคลิกเดียว และอัปเดตการลงชื่อเข้าใช้ให้เป็นปัจจุบันโดยไม่ต้องส่งออกไฟล์"
 }

@@ -1091,5 +1091,18 @@
     "other": "Kirjautumisesi sivustolle {site} vanhenee {count} tunnin kuluttua."
   },
   "Your {site} sign-in expires within the hour.": "Kirjautumisesi sivustolle {site} vanhenee tunnin sisällä.",
-  "Your {site} sign-in has expired.": "Kirjautumisesi sivustolle {site} on vanhentunut."
+  "Your {site} sign-in has expired.": "Kirjautumisesi sivustolle {site} on vanhentunut.",
+  "Added a download from your browser.": "Lisättiin lataus selaimestasi.",
+  "Browser extension": "Selainlaajennus",
+  "Browser extension connected.": "Selainlaajennus yhdistetty.",
+  "Connect": "Yhdistä",
+  "Connect browser extension": "Yhdistä selainlaajennus",
+  "Connect the GetVideosLocally extension in {browser}?": "Yhdistetäänkö GetVideosLocally-laajennus selaimessa {browser}?",
+  "Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here": "Yhdistetty: {browsers}. Lähetä video tänne laajennuksen työkalupalkin painikkeella tai napsauttamalla videota hiiren oikealla painikkeella",
+  "Disconnect": "Katkaise yhteys",
+  "Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.": "Katkaistaanko yhteys selainlaajennukseen? Se lopettaa linkkien ja kirjautumisten lähettämisen, kunnes yhdistät sen uudelleen.",
+  "Get the extension": "Hanki laajennus",
+  "It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.": "Se voi lähettää linkkejä tähän sovellukseen. Sivustoilla, jotka otat laajennuksessa käyttöön, se myös pitää kirjautumisesi ajan tasalla. Kaikki pysyy tällä tietokoneella.",
+  "Link from your browser is ready. Press Start to download it.": "Linkki selaimestasi on valmis. Lataa se painamalla ”Aloita lataus”.",
+  "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Lähetä videoita selaimesta yhdellä napsautuksella ja pidä kirjautumiset ajan tasalla ilman tiedostojen vientiä"
 }

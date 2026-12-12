@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "שלח סרטונים מהדפדפן לאפליקציית GetVideosLocally בלחיצה אחת, ושמור על ההתחברויות שלך מעודכנות." },
+  "actionTitle": { "message": "הורדה עם GetVideosLocally" },
+  "menuDownloadLink": { "message": "הורדת הקישור עם GetVideosLocally" },
+  "menuDownloadMedia": { "message": "הורדת הסרטון הזה עם GetVideosLocally" },
+  "menuDownloadPage": { "message": "הורדת הדף הזה עם GetVideosLocally" },
+  "downloadVideo": { "message": "הורדת סרטון" },
+  "downloadAudio": { "message": "אודיו בלבד" },
+  "notAPage": { "message": "פתח דף עם סרטון כדי להוריד אותו." },
+  "sent": { "message": "נשלח אל GetVideosLocally." },
+  "openedApp": { "message": "פותח את GetVideosLocally עם הקישור הזה…" },
+  "blocked": { "message": "האתר הזה חסום באפליקציה." },
+  "failed": { "message": "אין גישה אל GetVideosLocally. ודא שהאפליקציה מותקנת ופתוחה." },
+  "syncLabel": {
+    "message": "שמור את ההתחברות שלי ל-$SITE$ מעודכנת באפליקציה",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "לסרטונים פרטיים, לחברים בלבד או עם הגבלת גיל. נשלחים רק קובצי ה-Cookie של $SITE$, ורק לאפליקציה במחשב הזה.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "ההתחברות שלך ל-$SITE$ נמצאת עכשיו באפליקציה ונשארת מעודכנת.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "קודם התחבר לאפליקציה. הבחירה שלך נשמרה ותחול אחרי החיבור." },
+  "syncNoCookies": {
+    "message": "לא נמצאה התחברות ל-$SITE$ בדפדפן הזה. התחבר לאתר ונסה שוב.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "מחובר לאפליקציה" },
+  "connectedNow": { "message": "מחובר. קישורים והתחברויות עוברים עכשיו ישירות לאפליקציה." },
+  "notConnected": { "message": "האפליקציה פתוחה, לא מחוברת" },
+  "appClosed": { "message": "האפליקציה לא פועלת" },
+  "connecting": { "message": "אשר בחלון של GetVideosLocally…" },
+  "connect": { "message": "חבר" }
+}

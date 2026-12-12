@@ -1,0 +1,38 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Gửi video từ trình duyệt đến ứng dụng GetVideosLocally chỉ với một cú nhấp và giữ đăng nhập của bạn luôn mới." },
+  "actionTitle": { "message": "Tải xuống bằng GetVideosLocally" },
+  "menuDownloadLink": { "message": "Tải xuống liên kết bằng GetVideosLocally" },
+  "menuDownloadMedia": { "message": "Tải xuống video này bằng GetVideosLocally" },
+  "menuDownloadPage": { "message": "Tải xuống trang này bằng GetVideosLocally" },
+  "downloadVideo": { "message": "Tải xuống video" },
+  "downloadAudio": { "message": "Chỉ âm thanh" },
+  "notAPage": { "message": "Mở một trang có video để tải xuống." },
+  "sent": { "message": "Đã gửi đến GetVideosLocally." },
+  "openedApp": { "message": "Đang mở GetVideosLocally với liên kết này…" },
+  "blocked": { "message": "Trang web này bị chặn trong ứng dụng." },
+  "failed": { "message": "Không kết nối được với GetVideosLocally. Hãy đảm bảo ứng dụng đã được cài đặt và đang mở." },
+  "syncLabel": {
+    "message": "Giữ đăng nhập $SITE$ của tôi luôn mới trong ứng dụng",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Dành cho video riêng tư, chỉ dành cho thành viên hoặc giới hạn độ tuổi. Chỉ cookie của $SITE$ được gửi, và chỉ gửi đến ứng dụng trên máy tính này.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Đăng nhập $SITE$ của bạn giờ đã có trong ứng dụng và luôn được cập nhật.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Hãy kết nối với ứng dụng trước. Lựa chọn của bạn đã được lưu và sẽ áp dụng khi kết nối." },
+  "syncNoCookies": {
+    "message": "Không tìm thấy đăng nhập $SITE$ trong trình duyệt này. Hãy đăng nhập vào trang web rồi thử lại.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connected": { "message": "Đã kết nối với ứng dụng" },
+  "connectedNow": { "message": "Đã kết nối. Liên kết và đăng nhập giờ được gửi thẳng đến ứng dụng." },
+  "notConnected": { "message": "Ứng dụng đang mở, chưa kết nối" },
+  "appClosed": { "message": "Ứng dụng không chạy" },
+  "connecting": { "message": "Xác nhận trong cửa sổ GetVideosLocally…" },
+  "connect": { "message": "Kết nối" }
+}
