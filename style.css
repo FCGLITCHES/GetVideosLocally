@@ -10273,3 +10273,152 @@ html[data-script="urdu"] .gvl-select-option {
     overflow-x: clip;
     overflow-y: visible;
 }
+
+/* =========================================================================
+   Follow a channel: options under the playlist choices, and the Following
+   list under the download button.
+   ========================================================================= */
+.playlist-options .follow-options {
+    margin-top: 0.25rem;
+}
+
+.playlist-options .follow-shorts-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.playlist-options .follow-shorts-label.is-hidden-initial {
+    display: none;
+}
+
+.playlist-options .follow-options-note {
+    margin: 0;
+    text-align: start;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.following-panel {
+    /* A long channel name wraps instead of widening the card. */
+    contain: inline-size;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    text-align: start;
+}
+
+.following-panel[hidden] {
+    display: none;
+}
+
+.following-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.6rem;
+    font-size: 1rem;
+}
+
+.following-header h3 i {
+    color: #e11d2e;
+}
+
+.following-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.following-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--card-bg);
+}
+
+.following-item-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.following-item-title {
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+.following-item-meta {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.following-item.is-paused .following-item-status {
+    font-style: italic;
+}
+
+.following-item-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.3rem;
+}
+
+.following-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.following-action:hover:not(:disabled) {
+    border-color: #e11d2e;
+    color: #e11d2e;
+}
+
+.following-action:focus-visible {
+    outline: 2px solid #e11d2e;
+    outline-offset: 2px;
+}
+
+.following-action:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.following-action-check:disabled i {
+    animation: following-spin 1s linear infinite;
+}
+
+@keyframes following-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .following-action-check:disabled i {
+        animation: none;
+    }
+}

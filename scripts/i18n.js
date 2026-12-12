@@ -23,6 +23,7 @@ const JS_FILES = [
     'public/local-api-auth.js',
     'public/download-dismissals.js',
     'public/content-filter-client.js',
+    'public/subscription-links.js',
     ...listJs('backend')
 ];
 const ATTRIBUTES = ['placeholder', 'title', 'aria-label', 'alt', 'label', 'data-tooltip'];

@@ -61,6 +61,36 @@ function buildPseudoLocale(code) {
   return `(function (r) { (r.GVL_LOCALES = r.GVL_LOCALES || {})[${JSON.stringify(code)}] = ${JSON.stringify(messages)}; })(self);`;
 }
 
+// Followed channels for the Following list, served in place of the real
+// (empty) list. Names are user data and stay as they are.
+function followingSeed(now = Date.now()) {
+  const hoursAgo = (hours) => new Date(now - hours * 60 * 60 * 1000).toISOString();
+  return [
+    { id: "qa-follow-1", url: "https://www.youtube.com/@qa-reports/videos", title: "قناة التقارير الأسبوعية", site: "youtube", kind: "channel", paused: false, checking: false, checkEveryHours: 6, lastCheckedAt: hoursAgo(2), lastResult: { ok: true, newCount: 3 } },
+    { id: "qa-follow-2", url: "https://www.youtube.com/@qa-long/videos", title: "A much longer channel name that will not fit on one line at the narrowest window size (Official)", site: "youtube", kind: "channel", paused: true, checking: false, checkEveryHours: 24, lastCheckedAt: hoursAgo(30), lastResult: { ok: true, newCount: 0 } },
+    { id: "qa-follow-3", url: "https://www.youtube.com/playlist?list=PLqa", title: "Weekly Reports (2026)", site: "youtube", kind: "playlist", paused: false, checking: false, checkEveryHours: 6, lastCheckedAt: hoursAgo(0.5), lastResult: { ok: false, newCount: 0, error: "HTTP Error 429: Too Many Requests" } },
+  ];
+}
+
+// The Following list holds followingSeed() in this browser context.
+async function routeFollowing(context) {
+  await context.route("**/api/subscriptions", (route) =>
+    route.request().method() === "GET" ? route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ items: followingSeed() }) }) : route.continue(),
+  );
+}
+
+// Puts a channel link in the URL field and picks "Follow", which shows the
+// follow choices. A channel link starts no preview, so nothing is fetched.
+async function openFollowChoices(page) {
+  await page.fill("#youtubeUrl", "https://www.youtube.com/@qa-reports");
+  await page.evaluate(() => {
+    const select = document.getElementById("playlistAction");
+    select.value = "follow";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForSelector("#followOptionsGroup", { state: "visible", timeout: 3000 });
+}
+
 function startServer() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "gvl-pseudo-rtl-"));
   const port = String(9800 + Math.floor(Math.random() * 150));
@@ -174,6 +204,7 @@ async function main() {
         set("gvl_supportPopupLastShownVersion", appVersion);
         window.electronAPI = { getServerToken: async () => serverToken };
       }, { language: code, serverToken: token, appVersion: require(path.join(ROOT, "package.json")).version });
+      await routeFollowing(context);
       await context.route(`**/public/i18n/locales/${code}.js`, (route) =>
         route.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: locale }),
       );
@@ -202,6 +233,7 @@ async function main() {
       };
       const screens = [
         { name: "downloads", open: async () => {} },
+        { name: "follow", open: () => openFollowChoices(page) },
         { name: "history", open: () => click("history", "#historyTab") },
         { name: "settings-general", open: async () => { await click("settings-general", "#youtubeTab"); await click("settings-general", "#settingsBtn"); await page.waitForSelector("#settingsModal", { state: "visible" }); } },
         { name: "settings-downloads", open: () => click("settings-downloads", "#settingsTab-downloads") },
@@ -247,7 +279,7 @@ async function main() {
   process.exitCode = report.failures.length ? 1 : 0;
 }
 
-module.exports = { buildPseudoLocale, inspectPage, pseudoText, startServer, UNTRANSLATED_OK };
+module.exports = { buildPseudoLocale, followingSeed, inspectPage, openFollowChoices, pseudoText, routeFollowing, startServer, UNTRANSLATED_OK };
 
 if (require.main === module) {
   main().catch((error) => {
