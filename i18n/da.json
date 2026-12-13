@@ -1091,5 +1091,28 @@
     "other": "Dit login på {site} udløber om {count} timer."
   },
   "Your {site} sign-in expires within the hour.": "Dit login på {site} udløber inden for en time.",
-  "Your {site} sign-in has expired.": "Dit login på {site} er udløbet."
+  "Your {site} sign-in has expired.": "Dit login på {site} er udløbet.",
+  "{count} days left": {
+    "one": "{count} dag tilbage",
+    "other": "{count} dage tilbage"
+  },
+  "Any number of files · each adds its own site": "Så mange filer du vil · hver tilføjer sin egen hjemmeside",
+  "Choose files": "Vælg filer",
+  "Drop every cookies.txt <span>right here.</span>": "Slip alle cookies.txt-filer <span>lige her.</span>",
+  "Drop it here": "Slip den her",
+  "Expired": "Udløbet",
+  "Expiring": "Udløber snart",
+  "Export while signed in": "Eksportér, mens du er logget ind",
+  "Get an exporter": "Hent et eksportværktøj",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Installér en cookies.txt-udvidelse som <a>Get cookies.txt LOCALLY</a> i Chrome, Edge eller Firefox.",
+  "No sign-in": "Intet login",
+  "Not added": "Ikke tilføjet",
+  "Only use cookies for content you have permission to access.": "Brug kun cookies til indhold, som du har tilladelse til at få adgang til.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Åbn den hjemmeside, hvor du har tilladelse til at få adgang til indholdet, log ind, og eksportér dens cookies.",
+  "Paste text instead": "Indsæt tekst i stedet",
+  "Repeat for every site you use. They all stay saved.": "Gentag for hver hjemmeside, du bruger. De forbliver alle gemt.",
+  "Signed in": "Logget ind",
+  "Three steps. <span>That's it.</span>": "Tre trin. <span>Det er det hele.</span>",
+  "Until browser closes": "Indtil browseren lukkes",
+  "Which sites are you <span>signed in to?</span>": "Hvilke hjemmesider er du <span>logget ind på?</span>"
 }

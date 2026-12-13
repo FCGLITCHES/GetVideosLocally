@@ -1091,5 +1091,28 @@
     "other": "Din inloggning på {site} går ut om {count} timmar."
   },
   "Your {site} sign-in expires within the hour.": "Din inloggning på {site} går ut inom en timme.",
-  "Your {site} sign-in has expired.": "Din inloggning på {site} har gått ut."
+  "Your {site} sign-in has expired.": "Din inloggning på {site} har gått ut.",
+  "{count} days left": {
+    "one": "{count} dag kvar",
+    "other": "{count} dagar kvar"
+  },
+  "Any number of files · each adds its own site": "Hur många filer som helst · varje fil lägger till sin egen webbplats",
+  "Choose files": "Välj filer",
+  "Drop every cookies.txt <span>right here.</span>": "Släpp alla cookies.txt-filer <span>precis här.</span>",
+  "Drop it here": "Släpp den här",
+  "Expired": "Utgången",
+  "Expiring": "Går snart ut",
+  "Export while signed in": "Exportera medan du är inloggad",
+  "Get an exporter": "Skaffa ett exportverktyg",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Installera ett cookies.txt-tillägg, till exempel <a>Get cookies.txt LOCALLY</a>, i Chrome, Edge eller Firefox.",
+  "No sign-in": "Ingen inloggning",
+  "Not added": "Inte tillagd",
+  "Only use cookies for content you have permission to access.": "Använd bara cookies för innehåll som du har tillstånd att komma åt.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Öppna webbplatsen där du har tillstånd att komma åt innehållet, logga in och exportera dess cookies.",
+  "Paste text instead": "Klistra in text i stället",
+  "Repeat for every site you use. They all stay saved.": "Upprepa för varje webbplats du använder. Alla förblir sparade.",
+  "Signed in": "Inloggad",
+  "Three steps. <span>That's it.</span>": "Tre steg. <span>Det är allt.</span>",
+  "Until browser closes": "Tills webbläsaren stängs",
+  "Which sites are you <span>signed in to?</span>": "Vilka webbplatser är du <span>inloggad på?</span>"
 }

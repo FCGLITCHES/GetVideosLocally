@@ -1091,5 +1091,28 @@
     "other": "Kirjautumisesi sivustolle {site} vanhenee {count} tunnin kuluttua."
   },
   "Your {site} sign-in expires within the hour.": "Kirjautumisesi sivustolle {site} vanhenee tunnin sisällä.",
-  "Your {site} sign-in has expired.": "Kirjautumisesi sivustolle {site} on vanhentunut."
+  "Your {site} sign-in has expired.": "Kirjautumisesi sivustolle {site} on vanhentunut.",
+  "{count} days left": {
+    "one": "{count} päivä jäljellä",
+    "other": "{count} päivää jäljellä"
+  },
+  "Any number of files · each adds its own site": "Mikä tahansa määrä tiedostoja · jokainen lisää oman sivustonsa",
+  "Choose files": "Valitse tiedostot",
+  "Drop every cookies.txt <span>right here.</span>": "Pudota kaikki cookies.txt-tiedostot <span>tähän.</span>",
+  "Drop it here": "Pudota tähän",
+  "Expired": "Vanhentunut",
+  "Expiring": "Vanhenemassa",
+  "Export while signed in": "Vie kirjautuneena",
+  "Get an exporter": "Hanki vientityökalu",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Asenna cookies.txt-laajennus, kuten <a>Get cookies.txt LOCALLY</a>, Chromeen, Edgeen tai Firefoxiin.",
+  "No sign-in": "Ei kirjautumista",
+  "Not added": "Ei lisätty",
+  "Only use cookies for content you have permission to access.": "Käytä evästeitä vain sisältöön, johon sinulla on käyttölupa.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Avaa sivusto, jonka sisältöön sinulla on käyttölupa, kirjaudu sisään ja vie sen evästeet.",
+  "Paste text instead": "Liitä teksti sen sijaan",
+  "Repeat for every site you use. They all stay saved.": "Toista jokaiselle käyttämällesi sivustolle. Ne kaikki pysyvät tallennettuina.",
+  "Signed in": "Kirjautuneena",
+  "Three steps. <span>That's it.</span>": "Kolme vaihetta. <span>Siinä kaikki.</span>",
+  "Until browser closes": "Kunnes selain suljetaan",
+  "Which sites are you <span>signed in to?</span>": "Mille sivustoille olet <span>kirjautunut?</span>"
 }

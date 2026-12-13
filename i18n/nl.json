@@ -1091,5 +1091,28 @@
     "other": "Je aanmelding bij {site} verloopt over {count} uur."
   },
   "Your {site} sign-in expires within the hour.": "Je aanmelding bij {site} verloopt binnen het uur.",
-  "Your {site} sign-in has expired.": "Je aanmelding bij {site} is verlopen."
+  "Your {site} sign-in has expired.": "Je aanmelding bij {site} is verlopen.",
+  "{count} days left": {
+    "one": "nog {count} dag",
+    "other": "nog {count} dagen"
+  },
+  "Any number of files · each adds its own site": "Zoveel bestanden als je wilt · elk bestand voegt een eigen site toe",
+  "Choose files": "Bestanden kiezen",
+  "Drop every cookies.txt <span>right here.</span>": "Sleep elke cookies.txt <span>hierheen.</span>",
+  "Drop it here": "Hier neerzetten",
+  "Expired": "Verlopen",
+  "Expiring": "Verloopt bijna",
+  "Export while signed in": "Exporteer terwijl je aangemeld bent",
+  "Get an exporter": "Haal een exporttool",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Installeer een cookies.txt-extensie zoals <a>Get cookies.txt LOCALLY</a> in Chrome, Edge of Firefox.",
+  "No sign-in": "Geen aanmelding",
+  "Not added": "Niet toegevoegd",
+  "Only use cookies for content you have permission to access.": "Gebruik cookies alleen voor inhoud waartoe je toegang mag hebben.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Open de site waar je toestemming hebt om inhoud te openen, meld je aan en exporteer de cookies ervan.",
+  "Paste text instead": "Liever tekst plakken",
+  "Repeat for every site you use. They all stay saved.": "Herhaal dit voor elke site die je gebruikt. Ze blijven allemaal opgeslagen.",
+  "Signed in": "Aangemeld",
+  "Three steps. <span>That's it.</span>": "Drie stappen. <span>Meer niet.</span>",
+  "Until browser closes": "Tot de browser sluit",
+  "Which sites are you <span>signed in to?</span>": "Bij welke sites ben je <span>aangemeld?</span>"
 }

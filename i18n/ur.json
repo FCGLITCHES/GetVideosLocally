@@ -1091,5 +1091,28 @@
     "other": "آپ کا {site} سائن اِن {count} گھنٹوں میں ختم ہو جائے گا۔"
   },
   "Your {site} sign-in expires within the hour.": "آپ کا {site} سائن اِن ایک گھنٹے کے اندر ختم ہو جائے گا۔",
-  "Your {site} sign-in has expired.": "آپ کا {site} سائن اِن ختم ہو گیا ہے۔"
+  "Your {site} sign-in has expired.": "آپ کا {site} سائن اِن ختم ہو گیا ہے۔",
+  "{count} days left": {
+    "one": "{count} دن باقی",
+    "other": "{count} دن باقی"
+  },
+  "Any number of files · each adds its own site": "جتنی چاہیں فائلیں · ہر فائل اپنی سائٹ شامل کرتی ہے",
+  "Choose files": "فائلیں منتخب کریں",
+  "Drop every cookies.txt <span>right here.</span>": "ہر cookies.txt <span>یہیں چھوڑیں۔</span>",
+  "Drop it here": "یہاں چھوڑیں",
+  "Expired": "ختم ہو گیا",
+  "Expiring": "ختم ہو رہا ہے",
+  "Export while signed in": "سائن اِن رہتے ہوئے ایکسپورٹ کریں",
+  "Get an exporter": "ایکسپورٹ ایکسٹینشن حاصل کریں",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Chrome، Edge یا Firefox میں <a>Get cookies.txt LOCALLY</a> جیسی cookies.txt ایکسٹینشن انسٹال کریں۔",
+  "No sign-in": "سائن اِن نہیں",
+  "Not added": "شامل نہیں",
+  "Only use cookies for content you have permission to access.": "کوکیز صرف اُس مواد کے لیے استعمال کریں جس تک رسائی کی آپ کو اجازت ہے۔",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "وہ سائٹ کھولیں جہاں آپ کو مواد تک رسائی کی اجازت ہے، سائن اِن کریں، اور اس کی کوکیز ایکسپورٹ کریں۔",
+  "Paste text instead": "اس کے بجائے متن پیسٹ کریں",
+  "Repeat for every site you use. They all stay saved.": "ہر اُس سائٹ کے لیے دہرائیں جو آپ استعمال کرتے ہیں۔ سب محفوظ رہیں گی۔",
+  "Signed in": "سائن اِن ہے",
+  "Three steps. <span>That's it.</span>": "تین مراحل۔ <span>بس اتنا ہی۔</span>",
+  "Until browser closes": "براؤزر بند ہونے تک",
+  "Which sites are you <span>signed in to?</span>": "آپ کن سائٹس میں <span>سائن اِن ہیں؟</span>"
 }

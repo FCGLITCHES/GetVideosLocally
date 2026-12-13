@@ -1122,5 +1122,29 @@
     "other": "Votre connexion à {site} expire dans {count} heures."
   },
   "Your {site} sign-in expires within the hour.": "Votre connexion à {site} expire dans moins d’une heure.",
-  "Your {site} sign-in has expired.": "Votre connexion à {site} a expiré."
+  "Your {site} sign-in has expired.": "Votre connexion à {site} a expiré.",
+  "{count} days left": {
+    "one": "{count} jour restant",
+    "many": "{count} jours restants",
+    "other": "{count} jours restants"
+  },
+  "Any number of files · each adds its own site": "Autant de fichiers que vous voulez · chacun ajoute son propre site",
+  "Choose files": "Choisir des fichiers",
+  "Drop every cookies.txt <span>right here.</span>": "Déposez chaque cookies.txt <span>juste ici.</span>",
+  "Drop it here": "Déposez-le ici",
+  "Expired": "Expiré",
+  "Expiring": "Expire bientôt",
+  "Export while signed in": "Exportez en étant connecté",
+  "Get an exporter": "Obtenir un outil d’export",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Installez une extension cookies.txt comme <a>Get cookies.txt LOCALLY</a> dans Chrome, Edge ou Firefox.",
+  "No sign-in": "Aucune connexion",
+  "Not added": "Non ajouté",
+  "Only use cookies for content you have permission to access.": "N’utilisez les cookies que pour du contenu auquel vous avez l’autorisation d’accéder.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Ouvrez le site où vous avez l’autorisation d’accéder au contenu, connectez-vous et exportez ses cookies.",
+  "Paste text instead": "Coller du texte à la place",
+  "Repeat for every site you use. They all stay saved.": "Recommencez pour chaque site que vous utilisez. Ils restent tous enregistrés.",
+  "Signed in": "Connecté",
+  "Three steps. <span>That's it.</span>": "Trois étapes. <span>C’est tout.</span>",
+  "Until browser closes": "Jusqu’à la fermeture du navigateur",
+  "Which sites are you <span>signed in to?</span>": "Sur quels sites êtes-vous <span>connecté ?</span>"
 }

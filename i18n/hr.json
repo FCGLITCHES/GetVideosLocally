@@ -1122,5 +1122,29 @@
     "other": "Vaša prijava na {site} istječe za {count} sati."
   },
   "Your {site} sign-in expires within the hour.": "Vaša prijava na {site} istječe unutar sat vremena.",
-  "Your {site} sign-in has expired.": "Vaša prijava na {site} je istekla."
+  "Your {site} sign-in has expired.": "Vaša prijava na {site} je istekla.",
+  "{count} days left": {
+    "one": "Još {count} dan",
+    "few": "Još {count} dana",
+    "other": "Još {count} dana"
+  },
+  "Any number of files · each adds its own site": "Bilo koji broj datoteka · svaka dodaje svoje web-mjesto",
+  "Choose files": "Odaberi datoteke",
+  "Drop every cookies.txt <span>right here.</span>": "Ispustite svaki cookies.txt <span>baš ovdje.</span>",
+  "Drop it here": "Ispustite ovdje",
+  "Expired": "Isteklo",
+  "Expiring": "Uskoro istječe",
+  "Export while signed in": "Izvezite dok ste prijavljeni",
+  "Get an exporter": "Nabavite alat za izvoz",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Instalirajte proširenje za cookies.txt poput <a>Get cookies.txt LOCALLY</a> u preglednik Chrome, Edge ili Firefox.",
+  "No sign-in": "Nema prijave",
+  "Not added": "Nije dodano",
+  "Only use cookies for content you have permission to access.": "Kolačiće koristite samo za sadržaj kojem imate dopuštenje pristupa.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Otvorite web-mjesto na kojem imate dopuštenje za pristup sadržaju, prijavite se i izvezite njegove kolačiće.",
+  "Paste text instead": "Zalijepi tekst umjesto toga",
+  "Repeat for every site you use. They all stay saved.": "Ponovite za svako web-mjesto koje koristite. Sva ostaju spremljena.",
+  "Signed in": "Prijavljeni",
+  "Three steps. <span>That's it.</span>": "Tri koraka. <span>To je sve.</span>",
+  "Until browser closes": "Do zatvaranja preglednika",
+  "Which sites are you <span>signed in to?</span>": "Na koja ste web-mjesta <span>prijavljeni?</span>"
 }

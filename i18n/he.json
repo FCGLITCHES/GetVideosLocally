@@ -1122,5 +1122,29 @@
     "other": "ההתחברות שלך ל-{site} תפוג בעוד {count} שעות."
   },
   "Your {site} sign-in expires within the hour.": "ההתחברות שלך ל-{site} תפוג תוך שעה.",
-  "Your {site} sign-in has expired.": "ההתחברות שלך ל-{site} פגה."
+  "Your {site} sign-in has expired.": "ההתחברות שלך ל-{site} פגה.",
+  "{count} days left": {
+    "one": "נותר {count} יום",
+    "two": "נותרו {count} ימים",
+    "other": "נותרו {count} ימים"
+  },
+  "Any number of files · each adds its own site": "כמה קבצים שתרצה · כל אחד מוסיף אתר משלו",
+  "Choose files": "בחר קבצים",
+  "Drop every cookies.txt <span>right here.</span>": "שחרר כל קובץ cookies.txt <span>ממש כאן.</span>",
+  "Drop it here": "שחרר כאן",
+  "Expired": "פג תוקף",
+  "Expiring": "עומד לפוג",
+  "Export while signed in": "ייצא בזמן שאתה מחובר",
+  "Get an exporter": "השג כלי ייצוא",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "התקן תוסף cookies.txt כמו <a>Get cookies.txt LOCALLY</a> ב-Chrome, ב-Edge או ב-Firefox.",
+  "No sign-in": "אין התחברות",
+  "Not added": "לא נוסף",
+  "Only use cookies for content you have permission to access.": "השתמש בקובצי Cookie רק עבור תוכן שיש לך הרשאה לגשת אליו.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "פתח את האתר שבו יש לך הרשאה לגשת לתוכן, התחבר וייצא את קובצי ה-Cookie שלו.",
+  "Paste text instead": "הדבק טקסט במקום",
+  "Repeat for every site you use. They all stay saved.": "חזור על זה לכל אתר שאתה משתמש בו. כולם נשארים שמורים.",
+  "Signed in": "מחובר",
+  "Three steps. <span>That's it.</span>": "שלושה שלבים. <span>זה הכול.</span>",
+  "Until browser closes": "עד סגירת הדפדפן",
+  "Which sites are you <span>signed in to?</span>": "לאילו אתרים <span>אתה מחובר?</span>"
 }

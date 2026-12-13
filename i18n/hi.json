@@ -1091,5 +1091,28 @@
     "other": "आपका {site} साइन-इन {count} घंटों में खत्म हो जाएगा।"
   },
   "Your {site} sign-in expires within the hour.": "आपका {site} साइन-इन एक घंटे के अंदर खत्म हो जाएगा।",
-  "Your {site} sign-in has expired.": "आपका {site} साइन-इन खत्म हो गया है।"
+  "Your {site} sign-in has expired.": "आपका {site} साइन-इन खत्म हो गया है।",
+  "{count} days left": {
+    "one": "{count} दिन बाकी",
+    "other": "{count} दिन बाकी"
+  },
+  "Any number of files · each adds its own site": "जितनी चाहें उतनी फ़ाइलें · हर फ़ाइल अपनी साइट जोड़ती है",
+  "Choose files": "फ़ाइलें चुनें",
+  "Drop every cookies.txt <span>right here.</span>": "हर cookies.txt <span>यहीं छोड़ें।</span>",
+  "Drop it here": "यहाँ छोड़ें",
+  "Expired": "खत्म हो गया",
+  "Expiring": "खत्म होने वाला",
+  "Export while signed in": "साइन इन रहते हुए एक्सपोर्ट करें",
+  "Get an exporter": "एक्सपोर्टर पाएँ",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Chrome, Edge या Firefox में <a>Get cookies.txt LOCALLY</a> जैसा कोई cookies.txt एक्सटेंशन इंस्टॉल करें।",
+  "No sign-in": "साइन-इन नहीं",
+  "Not added": "जोड़ा नहीं गया",
+  "Only use cookies for content you have permission to access.": "कुकीज़ का इस्तेमाल सिर्फ़ उसी सामग्री के लिए करें जिसे देखने की आपके पास अनुमति है।",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "वह साइट खोलें जहाँ सामग्री देखने की आपके पास अनुमति है, साइन इन करें और उसकी कुकीज़ एक्सपोर्ट करें।",
+  "Paste text instead": "इसके बजाय टेक्स्ट पेस्ट करें",
+  "Repeat for every site you use. They all stay saved.": "आप जिन साइटों का इस्तेमाल करते हैं, हर एक के लिए यही दोहराएँ। सभी सहेजी रहती हैं।",
+  "Signed in": "साइन इन है",
+  "Three steps. <span>That's it.</span>": "तीन चरण। <span>बस इतना ही।</span>",
+  "Until browser closes": "ब्राउज़र बंद होने तक",
+  "Which sites are you <span>signed in to?</span>": "आप किन साइटों में <span>साइन इन हैं?</span>"
 }

@@ -1153,5 +1153,30 @@
     "other": "Ваш вхід у {site} спливе через {count} години."
   },
   "Your {site} sign-in expires within the hour.": "Ваш вхід у {site} спливе протягом години.",
-  "Your {site} sign-in has expired.": "Ваш вхід у {site} сплив."
+  "Your {site} sign-in has expired.": "Ваш вхід у {site} сплив.",
+  "{count} days left": {
+    "one": "Ще {count} день",
+    "few": "Ще {count} дні",
+    "many": "Ще {count} днів",
+    "other": "Ще {count} дня"
+  },
+  "Any number of files · each adds its own site": "Скільки завгодно файлів · кожен додає свій сайт",
+  "Choose files": "Вибрати файли",
+  "Drop every cookies.txt <span>right here.</span>": "Перетягніть усі cookies.txt <span>просто сюди.</span>",
+  "Drop it here": "Перетягніть сюди",
+  "Expired": "Сплив",
+  "Expiring": "Спливає",
+  "Export while signed in": "Експортуйте після входу",
+  "Get an exporter": "Отримайте розширення для експорту",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Встановіть у Chrome, Edge або Firefox розширення для cookies.txt, наприклад <a>Get cookies.txt LOCALLY</a>.",
+  "No sign-in": "Без входу",
+  "Not added": "Не додано",
+  "Only use cookies for content you have permission to access.": "Використовуйте cookies лише для вмісту, до якого маєте дозвіл на доступ.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Відкрийте сайт, де маєте дозвіл на доступ до вмісту, увійдіть і експортуйте його cookies.",
+  "Paste text instead": "Вставити текст натомість",
+  "Repeat for every site you use. They all stay saved.": "Повторіть для кожного сайту, яким користуєтеся. Усі вони залишаться збереженими.",
+  "Signed in": "Вхід виконано",
+  "Three steps. <span>That's it.</span>": "Три кроки. <span>От і все.</span>",
+  "Until browser closes": "Доки відкритий браузер",
+  "Which sites are you <span>signed in to?</span>": "На яких сайтах <span>ви ввійшли?</span>"
 }
