@@ -11,7 +11,7 @@ const { spawn } = require("child_process");
 
 // The extension's Chrome Web Store id, once it is listed. Edge, Brave, Opera
 // and Vivaldi install from the same store. Empty: only the manual install.
-const CHROME_WEB_STORE_ID = "";
+const CHROME_WEB_STORE_ID = "ejmadajhmlldookddolefjgeodpgniif";
 const STORE_URL = CHROME_WEB_STORE_ID ? `https://chromewebstore.google.com/detail/${CHROME_WEB_STORE_ID}` : null;
 
 // Chromium browsers only: Firefox will not keep an unsigned extension.
