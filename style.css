@@ -10555,3 +10555,131 @@ html[data-script="urdu"] .gvl-select-option {
 
 /* Settings rows marked hidden stay hidden (the beta updates row is, while there are no public betas). */
 #settingsModal .setting-item.checkbox-group[hidden] { display: none; }
+
+/* ===== Smart download: Settings > Downloads > Downloads from your browser ===== */
+#settingsModal .smart-dl-card {
+    container-type: inline-size;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--text-color) 3%, transparent);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+#settingsModal .smart-dl-card.is-on { border-color: color-mix(in srgb, var(--primary-color) 45%, var(--border-color)); }
+#settingsModal .setting-item.checkbox-group.smart-dl-head {
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0.95rem 1rem;
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
+}
+#settingsModal .smart-dl-head label { flex: 1 1 auto; }
+#settingsModal .smart-dl-head .setting-label { font-size: 1rem; font-weight: 800; }
+.smart-dl-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 12px;
+    background: #e11d2e;
+    color: #ffffff;
+    font-size: 1.1rem;
+    transition: background-color 0.2s ease;
+}
+#settingsModal .smart-dl-card:not(.is-on) .smart-dl-icon { background: color-mix(in srgb, var(--text-color) 22%, transparent); }
+
+#settingsModal .smart-dl-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem 0.2rem;
+    transition: opacity 0.2s ease;
+}
+#settingsModal .smart-dl-card:not(.is-on) .smart-dl-choices { opacity: 0.5; }
+#settingsModal .smart-dl-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+    padding: 0.7rem 0.75rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+#settingsModal .smart-dl-card.is-on .smart-dl-choice:hover,
+#settingsModal .smart-dl-card.is-on .smart-dl-choice:focus-within { border-color: var(--primary-color); }
+#settingsModal .smart-dl-choice-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+}
+.smart-dl-choice-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.smart-dl-choice-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"]) .smart-dl-choice-label {
+    letter-spacing: 0;
+    font-size: 0.85rem;
+}
+.smart-dl-choice-label i { color: var(--primary-color); font-size: 0.85rem; }
+.smart-dl-choice-hint { color: var(--text-muted); font-size: 0.82rem; line-height: 1.4; }
+#settingsModal .smart-dl-choice .select-field { width: 100%; min-width: 0; font-weight: 600; }
+#settingsModal .smart-dl-choice-wide .select-field { width: auto; min-width: 15.5rem; max-width: 100%; flex: 0 1 auto; }
+
+.smart-dl-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--text-color);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+#settingsModal .smart-dl-preview { margin: 0.8rem 1rem 1rem; padding: 0.65rem 0.8rem; border-radius: 10px; background: color-mix(in srgb, var(--primary-color) 8%, transparent); }
+#settingsModal .smart-dl-preview.is-off { background: color-mix(in srgb, var(--text-color) 6%, transparent); color: var(--text-muted); }
+.smart-dl-preview-icon { color: var(--primary-color); }
+.smart-dl-preview.is-off .smart-dl-preview-icon { color: var(--text-muted); }
+.smart-dl-tags { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.smart-dl-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding: 0 0.5rem;
+    border-radius: 5px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.smart-dl-tag.is-format,
+.smart-dl-tag.is-quality { background: var(--primary-color); color: #ffffff; letter-spacing: 0.3px; }
+.smart-dl-tag.is-format { text-transform: uppercase; }
+.smart-dl-tag.is-plain { border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); white-space: normal; height: auto; min-height: 1.5rem; }
+
+@container (max-width: 420px) {
+    #settingsModal .smart-dl-choices { grid-template-columns: 1fr; }
+    #settingsModal .smart-dl-choice-wide .select-field { width: 100%; }
+}
+
+/* The same preview inside the extension guide's last step. */
+.ext-step-body .ext-smart-now { margin-top: 0.55rem; padding: 0.5rem 0.65rem; border-radius: 8px; background: color-mix(in srgb, var(--primary-color) 8%, transparent); color: var(--text-color); font-size: 0.85rem; }
+.smart-dl-preview-text { flex: 1 1 12rem; min-width: 0; }
+.smart-dl-preview { flex-wrap: nowrap; }
+.smart-dl-preview .smart-dl-tags { flex: 1 1 auto; min-width: 0; }
+.smart-dl-preview-lead { flex: 0 0 auto; }

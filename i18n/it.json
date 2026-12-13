@@ -1215,5 +1215,22 @@
   "Already downloading": "Già in download",
   "Download started": "Download avviato",
   "Get beta versions": "Ricevi le versioni beta",
-  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Prova le novità prima di tutti. Le versioni beta possono avere più bug. Disattiva l'opzione per tornare alle versioni normali dalla prossima."
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Prova le novità prima di tutti. Le versioni beta possono avere più bug. Disattiva l'opzione per tornare alle versioni normali dalla prossima.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Impostalo una volta.</strong> Scegli formato e qualità, e ogni download dal browser li userà.",
+  "Choose format and quality": "Scegli formato e qualità",
+  "Choose how it downloads": "Scegli come scaricare",
+  "Download just that video": "Scarica solo quel video",
+  "Download the whole playlist": "Scarica l’intera playlist",
+  "Downloads from your browser": "Download dal browser",
+  "Just that video": "Solo quel video",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Scegli formato e qualità una volta sola. Poi fai clic destro su una pagina video e scegli <b>Scarica questa pagina con GetVideosLocally</b>. Il download parte subito. Non serve aprire l’estensione.",
+  "Right now: {choices}": "Ora: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Fai clic destro su una pagina video nel browser e il download parte subito, con le scelte qui sotto. Disattiva questa opzione per controllare prima ogni link nell’app.",
+  "Same as the main window": "Come nella finestra principale",
+  "Same format and quality as the main window": "Stesso formato e qualità della finestra principale",
+  "Smart download": "Download intelligente",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Il download intelligente è disattivato. I link dal browser aspettano nell’app finché non premi «Avvia il download».",
+  "Video in a playlist": "Video in una playlist",
+  "When the video you send is part of a playlist": "Quando il video inviato fa parte di una playlist",
+  "Whole playlist": "Intera playlist"
 }

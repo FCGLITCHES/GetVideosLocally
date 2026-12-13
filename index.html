@@ -578,6 +578,62 @@
                                         class="tip-link-bold">Media Player Classic</a>.</small>
                             </p>
                         </div>
+
+                        <!-- Smart download: what a link sent from the browser extension downloads as. -->
+                        <div id="browserDownloadsSection" class="settings-section browser-downloads-section">
+                            <h3>Downloads from your browser</h3>
+                            <div class="smart-dl-card">
+                                <div class="setting-item checkbox-group smart-dl-head">
+                                    <span class="smart-dl-icon" aria-hidden="true"><i
+                                            class="fas fa-wand-magic-sparkles"></i></span>
+                                    <label for="browserSmartDownload"><span class="setting-label">Smart
+                                            download</span><span class="setting-desc">Right-click a video page in your
+                                            browser and it starts downloading right away, with the choices below. Turn
+                                            this off to check each link in the app first.</span></label>
+                                    <input type="checkbox" id="browserSmartDownload" name="browserSmartDownload">
+                                </div>
+                                <div id="browserDownloadChoices" class="smart-dl-choices">
+                                    <label class="smart-dl-choice" for="browserFormat">
+                                        <span class="smart-dl-choice-label"><i class="fas fa-film"
+                                                aria-hidden="true"></i> <span>Format</span></span>
+                                        <select id="browserFormat" class="select-field">
+                                            <option value="">Same as the main window</option>
+                                            <optgroup label="Video">
+                                                <option value="mp4">MP4</option>
+                                                <option value="mkv">MKV</option>
+                                                <option value="mov">MOV</option>
+                                                <option value="webm">WEBM</option>
+                                            </optgroup>
+                                            <optgroup label="Audio">
+                                                <option value="mp3">MP3</option>
+                                                <option value="wav">WAV</option>
+                                                <option value="m4a">M4A</option>
+                                                <option value="opus">OPUS</option>
+                                                <option value="flac">FLAC</option>
+                                            </optgroup>
+                                        </select>
+                                    </label>
+                                    <label class="smart-dl-choice" for="browserQuality">
+                                        <span class="smart-dl-choice-label"><i class="fas fa-signal"
+                                                aria-hidden="true"></i> <span>Quality</span></span>
+                                        <select id="browserQuality" class="select-field"></select>
+                                    </label>
+                                    <label class="smart-dl-choice smart-dl-choice-wide" for="browserPlaylist">
+                                        <span class="smart-dl-choice-text">
+                                            <span class="smart-dl-choice-label"><i class="fas fa-list-ul"
+                                                    aria-hidden="true"></i> <span>Video in a playlist</span></span>
+                                            <span class="smart-dl-choice-hint">When the video you send is part of a
+                                                playlist</span>
+                                        </span>
+                                        <select id="browserPlaylist" class="select-field">
+                                            <option value="single">Download just that video</option>
+                                            <option value="full">Download the whole playlist</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <p id="browserDownloadSummary" class="smart-dl-preview" aria-live="polite"></p>
+                            </div>
+                        </div>
                     </section>
 
                     <!-- Network -->
@@ -904,6 +960,8 @@
                     <li><i class="fas fa-hand-pointer" aria-hidden="true"></i><span data-i18n-key="&lt;strong&gt;One click on any video page&lt;/strong&gt; sends it here and starts the download."><strong>One click on any video page</strong> sends it here and starts the download.</span></li>
                     <li><i class="fas fa-computer-mouse" aria-hidden="true"></i><span data-i18n-key="&lt;strong&gt;Right-click any link&lt;/strong&gt; and choose Download with GetVideosLocally."><strong>Right-click any link</strong> and choose Download with GetVideosLocally.</span></li>
                     <li><i class="fas fa-cookie-bite" aria-hidden="true"></i><span data-i18n-key="&lt;strong&gt;No more cookie files.&lt;/strong&gt; It keeps your sign-ins fresh for the sites you choose."><strong>No more cookie files.</strong> It keeps your sign-ins fresh for the sites you choose.</span></li>
+                    <li><i class="fas fa-sliders" aria-hidden="true"></i><span data-i18n-key="&lt;strong&gt;Set it once.&lt;/strong&gt; Pick the format and quality, and every download from your browser uses them.">
+                            <strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.</span></li>
                 </ul>
                 <div class="ext-actions">
                     <button id="extensionIntroStartBtn" class="action-btn primary" type="button">Set it up · about 2
@@ -948,6 +1006,16 @@
                                     class="ext-connected-text"></span></p>
                         </div>
                     </li>
+                    <li class="ext-step ext-step-smart" data-step="4">
+                        <span class="ext-step-num"><span>3</span><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <div class="ext-step-body">
+                            <strong>Choose how it downloads</strong>
+                            <p data-i18n-key="Pick the format and quality once. Then right-click any video page and choose &lt;b&gt;Download this page with GetVideosLocally&lt;/b&gt;. It starts right away. You don't need to open the extension.">Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.</p>
+                            <p class="ext-smart-now smart-dl-preview" aria-live="polite"></p>
+                            <button class="action-btn secondary ext-smart-btn" type="button"><i
+                                    class="fas fa-sliders"></i> Choose format and quality</button>
+                        </div>
+                    </li>
                 </ol>
 
                 <ol id="extensionManualSteps" class="ext-steps">
@@ -981,6 +1049,16 @@
                                 <span>Waiting for the extension…</span></p>
                             <p class="ext-connected" role="status" hidden><i class="fas fa-circle-check"></i> <span
                                     class="ext-connected-text"></span></p>
+                        </div>
+                    </li>
+                    <li class="ext-step ext-step-smart" data-step="4">
+                        <span class="ext-step-num"><span>4</span><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <div class="ext-step-body">
+                            <strong>Choose how it downloads</strong>
+                            <p data-i18n-key="Pick the format and quality once. Then right-click any video page and choose &lt;b&gt;Download this page with GetVideosLocally&lt;/b&gt;. It starts right away. You don't need to open the extension.">Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.</p>
+                            <p class="ext-smart-now smart-dl-preview" aria-live="polite"></p>
+                            <button class="action-btn secondary ext-smart-btn" type="button"><i
+                                    class="fas fa-sliders"></i> Choose format and quality</button>
                         </div>
                     </li>
                 </ol>

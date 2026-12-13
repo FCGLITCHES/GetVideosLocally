@@ -1183,5 +1183,22 @@
   "Already downloading": "ఇప్పటికే డౌన్‌లోడ్ అవుతోంది",
   "Download started": "డౌన్‌లోడ్ ప్రారంభమైంది",
   "Get beta versions": "బీటా వెర్షన్‌లు పొందండి",
-  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "అందరికంటే ముందే కొత్త ఫీచర్‌లను ప్రయత్నించండి. బీటా వెర్షన్‌లలో ఎక్కువ లోపాలు ఉండవచ్చు. తదుపరి వెర్షన్ నుండి సాధారణ విడుదలలకు తిరిగి వెళ్లడానికి దీన్ని ఆఫ్ చేయండి."
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "అందరికంటే ముందే కొత్త ఫీచర్‌లను ప్రయత్నించండి. బీటా వెర్షన్‌లలో ఎక్కువ లోపాలు ఉండవచ్చు. తదుపరి వెర్షన్ నుండి సాధారణ విడుదలలకు తిరిగి వెళ్లడానికి దీన్ని ఆఫ్ చేయండి.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>ఒక్కసారి సెట్ చేయండి.</strong> ఫార్మాట్, నాణ్యతను ఎంచుకోండి. మీ బ్రౌజర్ నుండి వచ్చే ప్రతి డౌన్‌లోడ్ వాటినే ఉపయోగిస్తుంది.",
+  "Choose format and quality": "ఫార్మాట్, నాణ్యతను ఎంచుకోండి",
+  "Choose how it downloads": "ఎలా డౌన్‌లోడ్ కావాలో ఎంచుకోండి",
+  "Download just that video": "ఆ వీడియోను మాత్రమే డౌన్‌లోడ్ చేయి",
+  "Download the whole playlist": "మొత్తం ప్లేలిస్ట్‌ను డౌన్‌లోడ్ చేయి",
+  "Downloads from your browser": "మీ బ్రౌజర్ నుండి డౌన్‌లోడ్‌లు",
+  "Just that video": "ఆ వీడియో మాత్రమే",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "ఫార్మాట్, నాణ్యతను ఒక్కసారి ఎంచుకోండి. తర్వాత ఏ వీడియో పేజీపైనైనా రైట్-క్లిక్ చేసి <b>GetVideosLocallyతో ఈ పేజీని డౌన్‌లోడ్ చేయండి</b> ఎంచుకోండి. డౌన్‌లోడ్ వెంటనే మొదలవుతుంది. ఎక్స్‌టెన్షన్‌ను తెరవాల్సిన అవసరం లేదు.",
+  "Right now: {choices}": "ప్రస్తుతం: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "మీ బ్రౌజర్‌లో వీడియో పేజీపై రైట్-క్లిక్ చేస్తే, కింది ఎంపికలతో డౌన్‌లోడ్ వెంటనే మొదలవుతుంది. ప్రతి లింక్‌ను ముందుగా యాప్‌లో చూసుకోవాలంటే దీన్ని ఆఫ్ చేయండి.",
+  "Same as the main window": "ప్రధాన విండోలో ఉన్నట్లే",
+  "Same format and quality as the main window": "ప్రధాన విండోలోని ఫార్మాట్, నాణ్యతే",
+  "Smart download": "స్మార్ట్ డౌన్‌లోడ్",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "స్మార్ట్ డౌన్‌లోడ్ ఆఫ్‌లో ఉంది. మీరు \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కే వరకు మీ బ్రౌజర్ నుండి వచ్చిన లింక్‌లు యాప్‌లో వేచి ఉంటాయి.",
+  "Video in a playlist": "ప్లేలిస్ట్‌లోని వీడియో",
+  "When the video you send is part of a playlist": "మీరు పంపిన వీడియో ఏదైనా ప్లేలిస్ట్‌లో భాగమైతే",
+  "Whole playlist": "మొత్తం ప్లేలిస్ట్"
 }

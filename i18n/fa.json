@@ -1183,5 +1183,22 @@
   "Already downloading": "در حال دانلود است",
   "Download started": "دانلود شروع شد",
   "Get beta versions": "دریافت نسخه‌های بتا",
-  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "ویژگی‌های جدید را زودتر از همه امتحان کنید. نسخه‌های بتا ممکن است اشکال‌های بیشتری داشته باشند. برای بازگشت به نسخه‌های عادی از نسخهٔ بعد، این گزینه را خاموش کنید."
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "ویژگی‌های جدید را زودتر از همه امتحان کنید. نسخه‌های بتا ممکن است اشکال‌های بیشتری داشته باشند. برای بازگشت به نسخه‌های عادی از نسخهٔ بعد، این گزینه را خاموش کنید.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>یک بار تنظیم کنید.</strong> قالب و کیفیت را انتخاب کنید تا همهٔ دانلودها از مرورگرتان از آن‌ها استفاده کنند.",
+  "Choose format and quality": "انتخاب قالب و کیفیت",
+  "Choose how it downloads": "انتخاب نحوهٔ دانلود",
+  "Download just that video": "دانلود فقط همین ویدیو",
+  "Download the whole playlist": "دانلود کل فهرست پخش",
+  "Downloads from your browser": "دانلودها از مرورگر شما",
+  "Just that video": "فقط همین ویدیو",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "قالب و کیفیت را یک بار انتخاب کنید. سپس روی هر صفحهٔ ویدیو کلیک راست کنید و <b>دانلود این صفحه با GetVideosLocally</b> را انتخاب کنید. دانلود بی‌درنگ شروع می‌شود. لازم نیست افزونه را باز کنید.",
+  "Right now: {choices}": "اکنون: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "در مرورگر روی یک صفحهٔ ویدیو کلیک راست کنید تا دانلود با گزینه‌های زیر بی‌درنگ شروع شود. برای بررسی هر پیوند در برنامه پیش از دانلود، این گزینه را خاموش کنید.",
+  "Same as the main window": "مانند پنجرهٔ اصلی",
+  "Same format and quality as the main window": "همان قالب و کیفیت پنجرهٔ اصلی",
+  "Smart download": "دانلود هوشمند",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "دانلود هوشمند خاموش است. پیوندهای مرورگر شما تا وقتی «شروع دانلود» را بزنید، در برنامه منتظر می‌مانند.",
+  "Video in a playlist": "ویدیوی داخل فهرست پخش",
+  "When the video you send is part of a playlist": "وقتی ویدیویی که می‌فرستید بخشی از یک فهرست پخش است",
+  "Whole playlist": "کل فهرست پخش"
 }

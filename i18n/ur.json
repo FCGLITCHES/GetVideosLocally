@@ -1183,5 +1183,22 @@
   "Already downloading": "پہلے ہی ڈاؤن لوڈ ہو رہی ہے",
   "Download started": "ڈاؤن لوڈ شروع ہو گئی",
   "Get beta versions": "بیٹا ورژن حاصل کریں",
-  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "نئی خصوصیات سب سے پہلے آزمائیں۔ بیٹا ورژن میں زیادہ خرابیاں ہو سکتی ہیں۔ اگلے ورژن سے عام ریلیز پر واپس جانے کے لیے اسے بند کریں۔"
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "نئی خصوصیات سب سے پہلے آزمائیں۔ بیٹا ورژن میں زیادہ خرابیاں ہو سکتی ہیں۔ اگلے ورژن سے عام ریلیز پر واپس جانے کے لیے اسے بند کریں۔",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>ایک بار سیٹ کریں۔</strong> فارمیٹ اور معیار منتخب کریں، پھر آپ کے براؤزر سے ہر ڈاؤن لوڈ انہی کو استعمال کرے گا۔",
+  "Choose format and quality": "فارمیٹ اور معیار منتخب کریں",
+  "Choose how it downloads": "منتخب کریں کہ ڈاؤن لوڈ کیسے ہو",
+  "Download just that video": "صرف وہی ویڈیو ڈاؤن لوڈ کریں",
+  "Download the whole playlist": "پوری پلے لسٹ ڈاؤن لوڈ کریں",
+  "Downloads from your browser": "آپ کے براؤزر سے ڈاؤن لوڈز",
+  "Just that video": "صرف وہی ویڈیو",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "فارمیٹ اور معیار ایک بار منتخب کریں۔ پھر کسی بھی ویڈیو صفحے پر رائٹ کلک کریں اور <b>Download this page with GetVideosLocally</b> منتخب کریں۔ ڈاؤن لوڈ فوراً شروع ہو جاتا ہے۔ ایکسٹینشن کھولنے کی ضرورت نہیں۔",
+  "Right now: {choices}": "ابھی: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "اپنے براؤزر میں کسی ویڈیو صفحے پر رائٹ کلک کریں، اور نیچے دیے گئے انتخاب کے ساتھ ڈاؤن لوڈ فوراً شروع ہو جائے گا۔ ہر لنک کو پہلے ایپ میں دیکھنے کے لیے اسے بند کریں۔",
+  "Same as the main window": "مرکزی ونڈو جیسا",
+  "Same format and quality as the main window": "مرکزی ونڈو جیسا فارمیٹ اور معیار",
+  "Smart download": "اسمارٹ ڈاؤن لوڈ",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "اسمارٹ ڈاؤن لوڈ بند ہے۔ آپ کے براؤزر سے آئے لنکس ایپ میں تب تک انتظار کرتے ہیں جب تک آپ \"ڈاؤن لوڈ شروع کریں\" نہ دبائیں۔",
+  "Video in a playlist": "پلے لسٹ میں موجود ویڈیو",
+  "When the video you send is part of a playlist": "جب آپ کی بھیجی گئی ویڈیو کسی پلے لسٹ کا حصہ ہو",
+  "Whole playlist": "پوری پلے لسٹ"
 }

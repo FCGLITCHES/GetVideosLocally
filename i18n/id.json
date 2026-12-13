@@ -1087,5 +1087,22 @@
   "Already downloading": "Sudah sedang diunduh",
   "Download started": "Unduhan dimulai",
   "Get beta versions": "Dapatkan versi beta",
-  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Coba fitur baru lebih dulu dari yang lain. Versi beta bisa memiliki lebih banyak bug. Matikan ini untuk kembali ke rilis biasa mulai versi berikutnya."
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Coba fitur baru lebih dulu dari yang lain. Versi beta bisa memiliki lebih banyak bug. Matikan ini untuk kembali ke rilis biasa mulai versi berikutnya.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Atur sekali saja.</strong> Pilih format dan kualitas, dan setiap unduhan dari browser Anda akan memakainya.",
+  "Choose format and quality": "Pilih format dan kualitas",
+  "Choose how it downloads": "Pilih cara mengunduh",
+  "Download just that video": "Unduh video itu saja",
+  "Download the whole playlist": "Unduh seluruh playlist",
+  "Downloads from your browser": "Unduhan dari browser Anda",
+  "Just that video": "Video itu saja",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Pilih format dan kualitas sekali saja. Lalu klik kanan halaman video mana pun dan pilih <b>Unduh halaman ini dengan GetVideosLocally</b>. Unduhan langsung dimulai. Anda tidak perlu membuka ekstensi.",
+  "Right now: {choices}": "Saat ini: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Klik kanan halaman video di browser Anda dan unduhan langsung dimulai dengan pilihan di bawah. Matikan ini untuk memeriksa setiap tautan di aplikasi terlebih dahulu.",
+  "Same as the main window": "Sama seperti jendela utama",
+  "Same format and quality as the main window": "Format dan kualitas sama seperti jendela utama",
+  "Smart download": "Unduhan pintar",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Unduhan pintar nonaktif. Tautan dari browser Anda menunggu di aplikasi sampai Anda menekan \"Mulai mengunduh\".",
+  "Video in a playlist": "Video dalam playlist",
+  "When the video you send is part of a playlist": "Saat video yang Anda kirim adalah bagian dari playlist",
+  "Whole playlist": "Seluruh playlist"
 }

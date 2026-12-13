@@ -1087,5 +1087,22 @@
   "Already downloading": "已在下载中",
   "Download started": "已开始下载",
   "Get beta versions": "获取测试版",
-  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "抢先体验新功能。测试版可能有更多错误。关闭此项后，将从下一个版本起恢复为正式版。"
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "抢先体验新功能。测试版可能有更多错误。关闭此项后，将从下一个版本起恢复为正式版。",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>只需设置一次。</strong>选好格式和画质后，从浏览器发起的每次下载都会使用它们。",
+  "Choose format and quality": "选择格式和画质",
+  "Choose how it downloads": "选择下载方式",
+  "Download just that video": "只下载这个视频",
+  "Download the whole playlist": "下载整个播放列表",
+  "Downloads from your browser": "来自浏览器的下载",
+  "Just that video": "仅此视频",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "只需选择一次格式和画质。之后在任意视频页面上右键点击，选择<b>用 GetVideosLocally 下载此页面</b>，下载会立即开始，无需打开扩展程序。",
+  "Right now: {choices}": "当前：{choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "在浏览器中右键点击视频页面，就会按下面的选项立即开始下载。关闭此功能后，可以先在应用中检查每个链接。",
+  "Same as the main window": "与主窗口相同",
+  "Same format and quality as the main window": "与主窗口相同的格式和画质",
+  "Smart download": "智能下载",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "智能下载已关闭。来自浏览器的链接会在应用中等待，直到你按“开始下载”。",
+  "Video in a playlist": "播放列表中的视频",
+  "When the video you send is part of a playlist": "当你发送的视频属于某个播放列表时",
+  "Whole playlist": "整个播放列表"
 }

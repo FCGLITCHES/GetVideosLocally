@@ -50,7 +50,22 @@
         return /\/playlist(?:\/|$)|\/videos\/?$|\/channel\/|\/user\//.test(parsed.pathname) ? 'full' : 'single';
     }
 
-    const api = { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction };
+    // A link sent from the browser. A video that is also in a playlist
+    // (watch?v=...&list=...) downloads just that video, unless the person chose
+    // whole playlists in Settings. Mixes YouTube makes on its own (list=RD...)
+    // are endless radio lists, not playlists, so they never count.
+    function browserPlaylistAction(url, preference) {
+        const action = batchPlaylistAction(url);
+        if (action !== 'single' || preference !== 'full') return action;
+        try {
+            const list = new URL(url).searchParams.get('list') || '';
+            return list && !/^RD/.test(list) ? 'full' : 'single';
+        } catch (_) {
+            return 'single';
+        }
+    }
+
+    const api = { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.downloadLinks = api;
 })(typeof window === 'undefined' ? globalThis : window);

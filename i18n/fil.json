@@ -1183,5 +1183,22 @@
   "Already downloading": "Dina-download na",
   "Download started": "Nagsimula ang pag-download",
   "Get beta versions": "Kumuha ng mga beta na bersyon",
-  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Subukan ang mga bagong feature bago ang lahat. Maaaring mas maraming bug ang mga beta. I-off ito para bumalik sa mga regular na release simula sa susunod."
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Subukan ang mga bagong feature bago ang lahat. Maaaring mas maraming bug ang mga beta. I-off ito para bumalik sa mga regular na release simula sa susunod.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Isang beses lang i-set.</strong> Piliin ang format at kalidad, at gagamitin ito ng bawat download mula sa browser mo.",
+  "Choose format and quality": "Piliin ang format at kalidad",
+  "Choose how it downloads": "Piliin kung paano ida-download",
+  "Download just that video": "I-download lang ang video na iyon",
+  "Download the whole playlist": "I-download ang buong playlist",
+  "Downloads from your browser": "Mga download mula sa browser mo",
+  "Just that video": "Ang video na iyon lang",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Piliin ang format at kalidad nang isang beses. Pagkatapos, i-right-click ang kahit anong page ng video at piliin ang <b>I-download ang page na ito gamit ang GetVideosLocally</b>. Magsisimula ito agad. Hindi mo na kailangang buksan ang extension.",
+  "Right now: {choices}": "Sa ngayon: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "I-right-click ang page ng video sa browser mo at magsisimula agad ang pag-download, gamit ang mga pinili sa ibaba. I-off ito para masuri muna ang bawat link sa app.",
+  "Same as the main window": "Kapareho ng pangunahing window",
+  "Same format and quality as the main window": "Parehong format at kalidad sa pangunahing window",
+  "Smart download": "Smart download",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Naka-off ang Smart download. Maghihintay sa app ang mga link mula sa browser mo hanggang pindutin mo ang \"Simulang Mag-download\".",
+  "Video in a playlist": "Video sa isang playlist",
+  "When the video you send is part of a playlist": "Kapag bahagi ng playlist ang video na ipinadala mo",
+  "Whole playlist": "Buong playlist"
 }

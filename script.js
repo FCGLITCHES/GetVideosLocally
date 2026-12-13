@@ -535,7 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Several links pasted into the field at once are queued one by one.
-    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction } = window.downloadLinks;
+    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction } = window.downloadLinks;
     const batchLinksHint = document.getElementById('batchLinksHint');
 
     function getBatchUrls() {
@@ -947,6 +947,20 @@ document.addEventListener('DOMContentLoaded', () => {
         renderExtensionBrowserPicker();
     }
 
+    // The guide's last step: what a right-click will download, and a way to change it.
+    function refreshExtensionSmartStep() {
+        const choices = savedBrowserDownloadChoices();
+        extensionGuideModal?.querySelectorAll('.ext-smart-now').forEach((element) => renderBrowserDownloadPreview(element, choices));
+    }
+
+    extensionGuideModal?.querySelectorAll('.ext-smart-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+            closeExtensionGuide();
+            openSettingsWithSection(browserDownloadsSection);
+            window.setTimeout(() => browserFormatSelect?.focus(), 120);
+        });
+    });
+
     function showExtensionConnected(browser) {
         if (!extensionGuideModal) return;
         setExtensionWaiting(false, browser);
@@ -970,6 +984,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('extensionPageHint').hidden = true;
         document.getElementById('extensionFolderHint').hidden = true;
         setExtensionWaiting(true);
+        refreshExtensionSmartStep();
         setExtensionGuideMode(extensionInstallInfo?.storeUrl ? 'store' : 'manual');
         showExtensionGuideView(intro ? 'intro' : 'steps');
         openModalWithFocus(extensionGuideModal, document.getElementById(intro ? 'extensionIntroStartBtn' : firstExtensionStepButton()));
@@ -1124,10 +1139,8 @@ document.addEventListener('DOMContentLoaded', () => {
     async function handleExternalLink(link) {
         const url = typeof link?.url === 'string' ? link.url : '';
         if (!url || !formatSelect || !qualitySelect) return;
-        const wantsAudio = link.kind === 'audio';
-        const keepsFormat = EXTERNAL_AUDIO_FORMATS.includes(formatSelect.value) === wantsAudio;
-        const format = keepsFormat ? formatSelect.value : (wantsAudio ? 'mp3' : 'mp4');
-        const quality = keepsFormat ? qualitySelect.value : 'highest';
+        const smartDownload = userSettings.browserSmartDownload !== false;
+        const { format, quality } = browserLinkFormat(link.kind, smartDownload);
         const rightsConfirmed = localStorage.getItem('simplyytd_rights_confirmed') === 'true';
         const browser = typeof link.browser === 'string' ? link.browser : '';
 
@@ -1146,18 +1159,19 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        if (!link.autoStart || !rightsConfirmed) {
-            if (!keepsFormat) {
+        if (!link.autoStart || !rightsConfirmed || !smartDownload) {
+            if (formatSelect.value !== format) {
                 formatSelect.value = format;
                 formatSelect.dispatchEvent(new Event('change', { bubbles: true }));
             }
+            if (selectHasValue(qualitySelect, quality)) qualitySelect.value = quality;
             setUrlFieldText(url);
             window.electronAPI?.showMainWindow?.();
             showStatus(t('Link from your browser is ready. Press Start to download it.'), 'youtube', 'info');
             return;
         }
 
-        const playlistAction = batchPlaylistAction(url);
+        const playlistAction = browserPlaylistAction(url, userSettings.browserPlaylist);
         const singleConcurrency = parseInt(document.getElementById('singleConcurrencySelect')?.value || '1', 10) || 1;
         const playlistConcurrency = parseInt(playlistConcurrencySelect?.value || '1', 10) || 1;
         try {
@@ -1179,6 +1193,153 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!userSettings.notificationPopup || document.hasFocus()) return;
         showDesktopNotification(title, body);
     }
+
+    // ----- Smart download: what a link from the browser downloads as -----
+    // Settings > Downloads > Downloads from your browser. With no format
+    // chosen, the main window's format and quality are used, as before.
+    // An audio request (the extension's Audio only button, or right-clicking
+    // an audio player) always saves audio.
+    function browserLinkFormat(kind, useChoices) {
+        const wantsAudio = kind === 'audio';
+        const chosen = useChoices ? (userSettings.browserFormat || '') : '';
+        const baseFormat = chosen || formatSelect.value;
+        const baseQuality = chosen ? (userSettings.browserQuality || 'highest') : qualitySelect.value;
+        const isAudio = EXTERNAL_AUDIO_FORMATS.includes(baseFormat);
+        // A format picked here is used for every video request, even an audio format.
+        const keepsFormat = wantsAudio ? isAudio : (Boolean(chosen) || !isAudio);
+        return keepsFormat
+            ? { format: baseFormat, quality: baseQuality }
+            : { format: wantsAudio ? 'mp3' : 'mp4', quality: 'highest' };
+    }
+
+    const browserDownloadsSection = document.getElementById('browserDownloadsSection');
+    const browserSmartDownloadCheckbox = document.getElementById('browserSmartDownload');
+    const browserFormatSelect = document.getElementById('browserFormat');
+    const browserQualitySelect = document.getElementById('browserQuality');
+    const browserPlaylistSelect = document.getElementById('browserPlaylist');
+
+    function fillBrowserQualityOptions(format, quality) {
+        if (!browserQualitySelect) return;
+        if (!format) {
+            browserQualitySelect.innerHTML = '';
+            const option = document.createElement('option');
+            option.value = '';
+            option.textContent = t('Same as the main window');
+            browserQualitySelect.appendChild(option);
+            browserQualitySelect.disabled = true;
+            return;
+        }
+        populateQualityOptions(browserQualitySelect, format, 'youtube');
+        browserQualitySelect.disabled = browserSmartDownloadCheckbox ? !browserSmartDownloadCheckbox.checked : false;
+        browserQualitySelect.value = selectHasValue(browserQualitySelect, quality) ? quality : 'highest';
+    }
+
+    // What the next right-click will download, as tags: [MKV] [1080p] [Just that video].
+    function browserDownloadTags(choices) {
+        const tags = [];
+        if (choices.browserFormat) {
+            tags.push({ text: choices.browserFormat.toUpperCase(), kind: 'format' });
+            const probe = document.createElement('select');
+            populateQualityOptions(probe, choices.browserFormat, 'youtube');
+            const quality = Array.from(probe.options).find((option) => option.value === choices.browserQuality) || probe.options[0];
+            if (quality) tags.push({ text: quality.textContent, kind: 'quality' });
+        } else {
+            tags.push({ text: t('Same format and quality as the main window'), kind: 'plain' });
+        }
+        tags.push({ text: choices.browserPlaylist === 'full' ? t('Whole playlist') : t('Just that video'), kind: 'plain' });
+        return tags;
+    }
+
+    function describeBrowserDownloads(choices) {
+        if (choices.browserSmartDownload === false) {
+            return t('Smart download is off. Links from your browser wait in the app until you press Start.');
+        }
+        return t('Right now: {choices}', { choices: browserDownloadTags(choices).map((tag) => tag.text).join(' · ') });
+    }
+
+    // Fills a preview line: a mouse icon, "Right now:" and the tags. The
+    // sentence is split around its placeholder so every language keeps its own order.
+    function renderBrowserDownloadPreview(container, choices) {
+        if (!container) return;
+        container.textContent = '';
+        container.classList.toggle('is-off', choices.browserSmartDownload === false);
+        const icon = document.createElement('i');
+        icon.className = `fas ${choices.browserSmartDownload === false ? 'fa-hand' : 'fa-computer-mouse'} smart-dl-preview-icon`;
+        icon.setAttribute('aria-hidden', 'true');
+        container.appendChild(icon);
+        if (choices.browserSmartDownload === false) {
+            const text = document.createElement('span');
+            text.className = 'smart-dl-preview-text';
+            text.textContent = describeBrowserDownloads(choices);
+            container.appendChild(text);
+            container.removeAttribute('aria-label');
+            return;
+        }
+        const marker = '\u0001';
+        const [before = '', after = ''] = t('Right now: {choices}', { choices: marker }).split(marker);
+        if (before.trim()) {
+            const lead = document.createElement('span');
+            lead.className = 'smart-dl-preview-lead';
+            lead.textContent = before.trim();
+            container.appendChild(lead);
+        }
+        const tags = document.createElement('span');
+        tags.className = 'smart-dl-tags';
+        browserDownloadTags(choices).forEach((tag) => {
+            const chip = document.createElement('span');
+            chip.className = `smart-dl-tag is-${tag.kind}`;
+            chip.textContent = tag.text;
+            tags.appendChild(chip);
+        });
+        container.appendChild(tags);
+        if (after.trim()) container.appendChild(document.createTextNode(after.trim()));
+        container.setAttribute('aria-label', describeBrowserDownloads(choices));
+    }
+
+    function savedBrowserDownloadChoices() {
+        return {
+            browserSmartDownload: userSettings.browserSmartDownload !== false,
+            browserFormat: userSettings.browserFormat || '',
+            browserQuality: userSettings.browserQuality || 'highest',
+            browserPlaylist: userSettings.browserPlaylist === 'full' ? 'full' : 'single',
+        };
+    }
+
+    function readBrowserDownloadChoices() {
+        if (!browserFormatSelect) return savedBrowserDownloadChoices();
+        return {
+            browserSmartDownload: browserSmartDownloadCheckbox ? browserSmartDownloadCheckbox.checked : true,
+            browserFormat: browserFormatSelect.value,
+            browserQuality: browserFormatSelect.value ? (browserQualitySelect?.value || 'highest') : 'highest',
+            browserPlaylist: browserPlaylistSelect?.value === 'full' ? 'full' : 'single',
+        };
+    }
+
+    function refreshBrowserDownloadSummary() {
+        const smartOn = browserSmartDownloadCheckbox ? browserSmartDownloadCheckbox.checked : true;
+        [browserFormatSelect, browserPlaylistSelect].forEach((select) => { if (select) select.disabled = !smartOn; });
+        if (browserQualitySelect) browserQualitySelect.disabled = !smartOn || !browserFormatSelect?.value;
+        document.querySelector('#browserDownloadsSection .smart-dl-card')?.classList.toggle('is-on', smartOn);
+        renderBrowserDownloadPreview(document.getElementById('browserDownloadSummary'), readBrowserDownloadChoices());
+    }
+
+    function showBrowserDownloadChoices() {
+        if (!browserFormatSelect) return;
+        if (browserSmartDownloadCheckbox) browserSmartDownloadCheckbox.checked = userSettings.browserSmartDownload !== false;
+        const format = selectHasValue(browserFormatSelect, userSettings.browserFormat) ? userSettings.browserFormat : '';
+        browserFormatSelect.value = format;
+        fillBrowserQualityOptions(format, userSettings.browserQuality || 'highest');
+        if (browserPlaylistSelect) browserPlaylistSelect.value = userSettings.browserPlaylist === 'full' ? 'full' : 'single';
+        refreshBrowserDownloadSummary();
+    }
+
+    browserFormatSelect?.addEventListener('change', () => {
+        fillBrowserQualityOptions(browserFormatSelect.value, browserQualitySelect?.value || 'highest');
+        refreshBrowserDownloadSummary();
+    });
+    [browserQualitySelect, browserPlaylistSelect, browserSmartDownloadCheckbox].forEach((control) => {
+        control?.addEventListener('change', refreshBrowserDownloadSummary);
+    });
 
     window.electronAPI?.onExternalLink?.(handleExternalLink)
         ?.then((links) => (links || []).forEach((link) => void handleExternalLink(link)))
@@ -3582,6 +3743,11 @@ document.addEventListener('DOMContentLoaded', () => {
             autoUpdateTools: true, // Enable auto-updates by default
             autoCheckUpdates: true, // Look for new app versions on launch and every few hours
             betaUpdates: false, // Opt-in: also offer beta versions (GitHub pre-releases)
+            // Smart download: links from the browser extension start right away with these.
+            browserSmartDownload: true,
+            browserFormat: '', // '' = same as the main window
+            browserQuality: 'highest',
+            browserPlaylist: 'single',
             errorTelemetry: false, // Legacy key; mirrors usageStats (default: disabled for privacy)
             usageStats: false, // Opt-in anonymous usage statistics (default: disabled)
             startWithWindows: false, // Start app with Windows (default: disabled)
@@ -3648,6 +3814,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? document.getElementById('autoCheckUpdates').checked
                 : userSettings.autoCheckUpdates !== false,
             betaUpdates: newBetaUpdates,
+            ...readBrowserDownloadChoices(),
             errorTelemetry: newUsageStats,
             usageStats: newUsageStats,
             startWithWindows: newStartWithWindows,
@@ -3860,6 +4027,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (autoCheckUpdatesCheckbox) autoCheckUpdatesCheckbox.checked = userSettings.autoCheckUpdates !== false;
         const betaUpdatesCheckbox = document.getElementById('betaUpdates');
         if (betaUpdatesCheckbox) betaUpdatesCheckbox.checked = userSettings.betaUpdates === true;
+        showBrowserDownloadChoices();
         void refreshAboutPanel();
         const usageStatsCheckbox = document.getElementById('usageStats');
         if (usageStatsCheckbox) usageStatsCheckbox.checked = userSettings.usageStats === true;

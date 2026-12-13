@@ -1247,5 +1247,22 @@
   "Already downloading": "Уже завантажується",
   "Download started": "Завантаження почалося",
   "Get beta versions": "Отримувати бета-версії",
-  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Пробуйте нові функції раніше за всіх. У бета-версіях може бути більше помилок. Вимкніть, щоб із наступною версією повернутися до звичайних випусків."
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Пробуйте нові функції раніше за всіх. У бета-версіях може бути більше помилок. Вимкніть, щоб із наступною версією повернутися до звичайних випусків.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Налаштуйте один раз.</strong> Виберіть формат і якість, і всі завантаження з браузера використовуватимуть їх.",
+  "Choose format and quality": "Виберіть формат і якість",
+  "Choose how it downloads": "Виберіть, як завантажувати",
+  "Download just that video": "Завантажити лише це відео",
+  "Download the whole playlist": "Завантажити весь плейліст",
+  "Downloads from your browser": "Завантаження з браузера",
+  "Just that video": "Лише це відео",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Виберіть формат і якість один раз. Потім клацніть правою кнопкою миші будь-яку сторінку з відео й виберіть <b>Завантажити цю сторінку через GetVideosLocally</b>. Завантаження почнеться одразу. Відкривати розширення не потрібно.",
+  "Right now: {choices}": "Зараз: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Клацніть правою кнопкою миші сторінку з відео в браузері, і завантаження почнеться одразу з вибраними нижче параметрами. Вимкніть це, щоб спершу перевіряти кожне посилання в застосунку.",
+  "Same as the main window": "Як у головному вікні",
+  "Same format and quality as the main window": "Формат і якість як у головному вікні",
+  "Smart download": "Розумне завантаження",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Розумне завантаження вимкнено. Посилання з браузера чекатимуть у застосунку, доки ви не натиснете «Почати завантаження».",
+  "Video in a playlist": "Відео в плейлисті",
+  "When the video you send is part of a playlist": "Коли надіслане відео є частиною плейлиста",
+  "Whole playlist": "Весь плейліст"
 }

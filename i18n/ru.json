@@ -1247,5 +1247,22 @@
   "Already downloading": "Уже скачивается",
   "Download started": "Загрузка началась",
   "Get beta versions": "Получать бета-версии",
-  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Пробуйте новые функции раньше всех. В бета-версиях может быть больше ошибок. Отключите, чтобы со следующей версии вернуться к обычным выпускам."
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Пробуйте новые функции раньше всех. В бета-версиях может быть больше ошибок. Отключите, чтобы со следующей версии вернуться к обычным выпускам.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Настройте один раз.</strong> Выберите формат и качество, и все загрузки из браузера будут их использовать.",
+  "Choose format and quality": "Выберите формат и качество",
+  "Choose how it downloads": "Выберите, как загружать",
+  "Download just that video": "Загрузить только это видео",
+  "Download the whole playlist": "Загрузить весь плейлист",
+  "Downloads from your browser": "Загрузки из браузера",
+  "Just that video": "Только это видео",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Выберите формат и качество один раз. Затем нажмите правой кнопкой на любую страницу с видео и выберите <b>Загрузить эту страницу через GetVideosLocally</b>. Загрузка начнётся сразу. Открывать расширение не нужно.",
+  "Right now: {choices}": "Сейчас: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Нажмите правой кнопкой на страницу с видео в браузере, и загрузка сразу начнётся с настройками ниже. Отключите это, чтобы сначала проверять каждую ссылку в приложении.",
+  "Same as the main window": "Как в главном окне",
+  "Same format and quality as the main window": "Формат и качество как в главном окне",
+  "Smart download": "Умная загрузка",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Умная загрузка выключена. Ссылки из браузера ждут в приложении, пока вы не нажмёте «Начать загрузку».",
+  "Video in a playlist": "Видео в плейлисте",
+  "When the video you send is part of a playlist": "Если отправленное видео входит в плейлист",
+  "Whole playlist": "Весь плейлист"
 }
