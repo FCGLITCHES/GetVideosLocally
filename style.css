@@ -10701,5 +10701,5 @@ html[data-script="urdu"] .gvl-select-option {
         animation: none;
     }
 }
-/* Beta updates row stays in the markup but is hidden while there are no public betas. */
-#betaUpdatesRow[hidden] { display: none; }
+/* Settings rows marked hidden stay hidden (the beta updates row is, while there are no public betas). */
+#settingsModal .setting-item.checkbox-group[hidden] { display: none; }
