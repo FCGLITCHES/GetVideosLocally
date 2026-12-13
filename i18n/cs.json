@@ -1214,5 +1214,30 @@
   "Recommended": "Doporučeno",
   "Use the Chrome Web Store instead": "Místo toho použít Chrome Web Store",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "Po přidání se otevře stránka nastavení. Klikněte tam na <b>Připojit ke GetVideosLocally</b> a pak to potvrďte tady.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "V prohlížeči Edge klikněte na <b>Povolit rozšíření z jiných obchodů</b>, pokud o to stránka obchodu požádá. Pokud se ani tak nenainstaluje, použijte ruční postup."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "V prohlížeči Edge klikněte na <b>Povolit rozšíření z jiných obchodů</b>, pokud o to stránka obchodu požádá. Pokud se ani tak nenainstaluje, použijte ruční postup.",
+  "{count} days left": {
+    "one": "Zbývá {count} den",
+    "few": "Zbývají {count} dny",
+    "many": "Zbývá {count} dne",
+    "other": "Zbývá {count} dní"
+  },
+  "Any number of files · each adds its own site": "Libovolný počet souborů · každý přidá svůj web",
+  "Choose files": "Vybrat soubory",
+  "Drop every cookies.txt <span>right here.</span>": "Přetáhněte všechny cookies.txt <span>přímo sem.</span>",
+  "Drop it here": "Pusťte sem",
+  "Expired": "Vypršelo",
+  "Expiring": "Brzy vyprší",
+  "Export while signed in": "Exportujte, když jste přihlášeni",
+  "Get an exporter": "Získejte nástroj pro export",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Nainstalujte rozšíření pro cookies.txt, například <a>Get cookies.txt LOCALLY</a>, v Chrome, Edge nebo Firefox.",
+  "No sign-in": "Bez přihlášení",
+  "Not added": "Nepřidáno",
+  "Only use cookies for content you have permission to access.": "Soubory cookie používejte jen pro obsah, ke kterému máte oprávnění k přístupu.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Otevřete web, kde máte oprávnění k přístupu k obsahu, přihlaste se a exportujte jeho soubory cookie.",
+  "Paste text instead": "Nebo vložte text",
+  "Repeat for every site you use. They all stay saved.": "Opakujte pro každý web, který používáte. Všechny zůstanou uložené.",
+  "Signed in": "Přihlášeno",
+  "Three steps. <span>That's it.</span>": "Tři kroky. <span>To je vše.</span>",
+  "Until browser closes": "Do zavření prohlížeče",
+  "Which sites are you <span>signed in to?</span>": "Ke kterým webům jste <span>přihlášeni?</span>"
 }

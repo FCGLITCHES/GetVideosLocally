@@ -1152,5 +1152,28 @@
   "Recommended": "Προτείνεται",
   "Use the Chrome Web Store instead": "Εναλλακτικά, μέσω Chrome Web Store",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "Μόλις προστεθεί, ανοίγει μια σελίδα ρύθμισης. Κάντε κλικ εκεί στο <b>Σύνδεση με το GetVideosLocally</b> και μετά επιβεβαιώστε εδώ.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Στο Edge, κάντε κλικ στο <b>Να επιτρέπονται επεκτάσεις από άλλα καταστήματα</b> αν το ζητήσει η σελίδα του καταστήματος. Αν και πάλι δεν εγκαθίσταται, ακολουθήστε τα χειροκίνητα βήματα."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Στο Edge, κάντε κλικ στο <b>Να επιτρέπονται επεκτάσεις από άλλα καταστήματα</b> αν το ζητήσει η σελίδα του καταστήματος. Αν και πάλι δεν εγκαθίσταται, ακολουθήστε τα χειροκίνητα βήματα.",
+  "{count} days left": {
+    "one": "Απομένει {count} ημέρα",
+    "other": "Απομένουν {count} ημέρες"
+  },
+  "Any number of files · each adds its own site": "Όσα αρχεία θέλετε · το καθένα προσθέτει τον δικό του ιστότοπο",
+  "Choose files": "Επιλογή αρχείων",
+  "Drop every cookies.txt <span>right here.</span>": "Αφήστε κάθε cookies.txt <span>ακριβώς εδώ.</span>",
+  "Drop it here": "Αφήστε το εδώ",
+  "Expired": "Έληξε",
+  "Expiring": "Λήγει σύντομα",
+  "Export while signed in": "Εξαγωγή ενώ είστε συνδεδεμένοι",
+  "Get an exporter": "Αποκτήστε ένα εργαλείο εξαγωγής",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Εγκαταστήστε μια επέκταση cookies.txt όπως το <a>Get cookies.txt LOCALLY</a> στο Chrome, στο Edge ή στο Firefox.",
+  "No sign-in": "Χωρίς σύνδεση",
+  "Not added": "Δεν προστέθηκε",
+  "Only use cookies for content you have permission to access.": "Χρησιμοποιείτε cookies μόνο για περιεχόμενο στο οποίο έχετε άδεια πρόσβασης.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Ανοίξτε τον ιστότοπο στου οποίου το περιεχόμενο έχετε άδεια πρόσβασης, συνδεθείτε και εξαγάγετε τα cookies του.",
+  "Paste text instead": "Ή επικολλήστε κείμενο",
+  "Repeat for every site you use. They all stay saved.": "Επαναλάβετε για κάθε ιστότοπο που χρησιμοποιείτε. Όλοι παραμένουν αποθηκευμένοι.",
+  "Signed in": "Συνδεδεμένοι",
+  "Three steps. <span>That's it.</span>": "Τρία βήματα. <span>Αυτό ήταν.</span>",
+  "Until browser closes": "Μέχρι να κλείσει το πρόγραμμα περιήγησης",
+  "Which sites are you <span>signed in to?</span>": "Σε ποιους ιστότοπους <span>είστε συνδεδεμένοι;</span>"
 }

@@ -1152,5 +1152,28 @@
   "Recommended": "Inirerekomenda",
   "Use the Chrome Web Store instead": "Gamitin na lang ang Chrome Web Store",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "Kapag naidagdag na, may magbubukas na setup page. I-click doon ang <b>Ikonekta sa GetVideosLocally</b>, saka kumpirmahin dito.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Sa Edge, i-click ang <b>Payagan ang mga extension mula sa ibang store</b> kung hihingin ito ng store page. Kung ayaw pa ring mag-install, sundin ang mga mano-manong hakbang."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Sa Edge, i-click ang <b>Payagan ang mga extension mula sa ibang store</b> kung hihingin ito ng store page. Kung ayaw pa ring mag-install, sundin ang mga mano-manong hakbang.",
+  "{count} days left": {
+    "one": "{count} araw na lang",
+    "other": "{count} araw na lang"
+  },
+  "Any number of files · each adds its own site": "Kahit ilang file · bawat isa ay nagdadagdag ng sariling site",
+  "Choose files": "Pumili ng mga file",
+  "Drop every cookies.txt <span>right here.</span>": "I-drop ang bawat cookies.txt <span>dito mismo.</span>",
+  "Drop it here": "I-drop dito",
+  "Expired": "Expired na",
+  "Expiring": "Malapit nang mag-expire",
+  "Export while signed in": "Mag-export habang naka-sign in",
+  "Get an exporter": "Kumuha ng exporter",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Mag-install ng cookies.txt extension tulad ng <a>Get cookies.txt LOCALLY</a> sa Chrome, Edge o Firefox.",
+  "No sign-in": "Walang pag-sign in",
+  "Not added": "Hindi pa naidagdag",
+  "Only use cookies for content you have permission to access.": "Gamitin lang ang mga cookie para sa nilalamang may pahintulot kang ma-access.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Buksan ang site kung saan may pahintulot kang ma-access ang nilalaman, mag-sign in, at i-export ang mga cookie nito.",
+  "Paste text instead": "I-paste na lang ang text",
+  "Repeat for every site you use. They all stay saved.": "Ulitin para sa bawat site na ginagamit mo. Mananatiling naka-save ang lahat.",
+  "Signed in": "Naka-sign in",
+  "Three steps. <span>That's it.</span>": "Tatlong hakbang. <span>Iyon lang.</span>",
+  "Until browser closes": "Hanggang isara ang browser",
+  "Which sites are you <span>signed in to?</span>": "Saang mga site ka <span>naka-sign in?</span>"
 }

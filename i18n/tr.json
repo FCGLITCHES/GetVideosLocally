@@ -1152,5 +1152,28 @@
   "Recommended": "Önerilen",
   "Use the Chrome Web Store instead": "Bunun yerine Chrome Web Store'u kullanın",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "Eklendiğinde bir kurulum sayfası açılır. Orada <b>GetVideosLocally'ye bağlan</b> düğmesine tıklayın, sonra burada onaylayın.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Mağaza sayfası isterse Edge'de <b>Diğer mağazalardan uzantılara izin ver</b>'e tıklayın. Yine de yüklenmezse elle yükleme adımlarını izleyin."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Mağaza sayfası isterse Edge'de <b>Diğer mağazalardan uzantılara izin ver</b>'e tıklayın. Yine de yüklenmezse elle yükleme adımlarını izleyin.",
+  "{count} days left": {
+    "one": "{count} gün kaldı",
+    "other": "{count} gün kaldı"
+  },
+  "Any number of files · each adds its own site": "İstediğiniz kadar dosya · her biri kendi sitesini ekler",
+  "Choose files": "Dosya seçin",
+  "Drop every cookies.txt <span>right here.</span>": "Tüm cookies.txt dosyalarını <span>buraya bırakın.</span>",
+  "Drop it here": "Buraya bırakın",
+  "Expired": "Süresi doldu",
+  "Expiring": "Süresi doluyor",
+  "Export while signed in": "Oturum açıkken dışa aktarın",
+  "Get an exporter": "Dışa aktarma eklentisi edinin",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Chrome, Edge veya Firefox'a <a>Get cookies.txt LOCALLY</a> gibi bir cookies.txt eklentisi yükleyin.",
+  "No sign-in": "Oturum yok",
+  "Not added": "Eklenmedi",
+  "Only use cookies for content you have permission to access.": "Çerezleri yalnızca erişim izniniz olan içerikler için kullanın.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "İçeriğine erişim izniniz olan siteyi açın, oturum açın ve çerezlerini dışa aktarın.",
+  "Paste text instead": "Bunun yerine metin yapıştırın",
+  "Repeat for every site you use. They all stay saved.": "Kullandığınız her site için tekrarlayın. Hepsi kayıtlı kalır.",
+  "Signed in": "Oturum açık",
+  "Three steps. <span>That's it.</span>": "Üç adım. <span>Hepsi bu.</span>",
+  "Until browser closes": "Tarayıcı kapanana kadar",
+  "Which sites are you <span>signed in to?</span>": "Hangi sitelerde <span>oturumunuz açık?</span>"
 }

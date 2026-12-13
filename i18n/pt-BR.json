@@ -1183,5 +1183,29 @@
   "Recommended": "Recomendada",
   "Use the Chrome Web Store instead": "Usar a Chrome Web Store em vez disso",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "Depois de adicionada, uma página de configuração abre. Clique em <b>Conectar ao GetVideosLocally</b> lá e depois confirme aqui.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "No Edge, clique em <b>Permitir extensões de outras lojas</b> se a página da loja pedir. Se ainda assim não instalar, siga as etapas manuais."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "No Edge, clique em <b>Permitir extensões de outras lojas</b> se a página da loja pedir. Se ainda assim não instalar, siga as etapas manuais.",
+  "{count} days left": {
+    "one": "{count} dia restante",
+    "many": "{count} de dias restantes",
+    "other": "{count} dias restantes"
+  },
+  "Any number of files · each adds its own site": "Quantos arquivos quiser · cada um adiciona o próprio site",
+  "Choose files": "Escolher arquivos",
+  "Drop every cookies.txt <span>right here.</span>": "Solte todos os cookies.txt <span>bem aqui.</span>",
+  "Drop it here": "Solte aqui",
+  "Expired": "Expirado",
+  "Expiring": "Expirando",
+  "Export while signed in": "Exporte com o login feito",
+  "Get an exporter": "Pegue um exportador",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Instale uma extensão de cookies.txt, como a <a>Get cookies.txt LOCALLY</a>, no Chrome, Edge ou Firefox.",
+  "No sign-in": "Sem login",
+  "Not added": "Não adicionado",
+  "Only use cookies for content you have permission to access.": "Só use cookies para conteúdo que você tem permissão para acessar.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Abra o site em que você tem permissão para acessar o conteúdo, faça login e exporte os cookies dele.",
+  "Paste text instead": "Colar texto em vez disso",
+  "Repeat for every site you use. They all stay saved.": "Repita para cada site que você usa. Todos continuam salvos.",
+  "Signed in": "Com login",
+  "Three steps. <span>That's it.</span>": "Três passos. <span>Só isso.</span>",
+  "Until browser closes": "Até fechar o navegador",
+  "Which sites are you <span>signed in to?</span>": "Em quais sites você <span>fez login?</span>"
 }

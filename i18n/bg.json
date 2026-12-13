@@ -1152,5 +1152,28 @@
   "Recommended": "Препоръчително",
   "Use the Chrome Web Store instead": "Използвайте Chrome Web Store вместо това",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "След като бъде добавено, се отваря страница за настройка. Щракнете там върху <b>Свързване с GetVideosLocally</b>, след което потвърдете тук.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "В Edge щракнете върху <b>Разрешаване на разширения от други магазини</b>, ако страницата на магазина поиска. Ако пак не се инсталира, използвайте ръчните стъпки."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "В Edge щракнете върху <b>Разрешаване на разширения от други магазини</b>, ако страницата на магазина поиска. Ако пак не се инсталира, използвайте ръчните стъпки.",
+  "{count} days left": {
+    "one": "Още {count} ден",
+    "other": "Още {count} дни"
+  },
+  "Any number of files · each adds its own site": "Колкото искате файлове · всеки добавя свой сайт",
+  "Choose files": "Избор на файлове",
+  "Drop every cookies.txt <span>right here.</span>": "Пуснете всеки cookies.txt <span>точно тук.</span>",
+  "Drop it here": "Пуснете го тук",
+  "Expired": "Изтекъл",
+  "Expiring": "Изтича скоро",
+  "Export while signed in": "Експортирайте, докато сте влезли",
+  "Get an exporter": "Вземете инструмент за експорт",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Инсталирайте разширение за cookies.txt, например <a>Get cookies.txt LOCALLY</a>, в Chrome, Edge или Firefox.",
+  "No sign-in": "Без вход",
+  "Not added": "Не е добавен",
+  "Only use cookies for content you have permission to access.": "Използвайте бисквитки само за съдържание, до което имате разрешение за достъп.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Отворете сайта, в който имате разрешение за достъп до съдържанието, влезте в акаунта си и експортирайте бисквитките му.",
+  "Paste text instead": "Или поставете текст",
+  "Repeat for every site you use. They all stay saved.": "Повторете за всеки сайт, който използвате. Всички остават запазени.",
+  "Signed in": "С вход",
+  "Three steps. <span>That's it.</span>": "Три стъпки. <span>Това е всичко.</span>",
+  "Until browser closes": "До затваряне на браузъра",
+  "Which sites are you <span>signed in to?</span>": "В кои сайтове <span>сте влезли?</span>"
 }

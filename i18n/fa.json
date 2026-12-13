@@ -1152,5 +1152,28 @@
   "Recommended": "پیشنهادی",
   "Use the Chrome Web Store instead": "به‌جایش از Chrome Web Store استفاده کنید",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "پس از افزودن، یک صفحهٔ راه‌اندازی باز می‌شود. آنجا روی <b>اتصال به GetVideosLocally</b> کلیک کنید و سپس اینجا تأیید کنید.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "در Edge، اگر صفحهٔ فروشگاه خواست، روی <b>اجازه به افزونه‌های فروشگاه‌های دیگر</b> کلیک کنید. اگر باز هم نصب نشد، از مراحل دستی استفاده کنید."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "در Edge، اگر صفحهٔ فروشگاه خواست، روی <b>اجازه به افزونه‌های فروشگاه‌های دیگر</b> کلیک کنید. اگر باز هم نصب نشد، از مراحل دستی استفاده کنید.",
+  "{count} days left": {
+    "one": "{count} روز مانده",
+    "other": "{count} روز مانده"
+  },
+  "Any number of files · each adds its own site": "هر تعداد فایل · هر کدام سایت خودش را اضافه می‌کند",
+  "Choose files": "انتخاب فایل‌ها",
+  "Drop every cookies.txt <span>right here.</span>": "همهٔ فایل‌های cookies.txt را <span>همین‌جا رها کنید.</span>",
+  "Drop it here": "اینجا رها کنید",
+  "Expired": "منقضی شده",
+  "Expiring": "رو به انقضا",
+  "Export while signed in": "وقتی وارد حساب هستید صادر کنید",
+  "Get an exporter": "یک ابزار صادر کردن تهیه کنید",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "یک افزونهٔ cookies.txt مانند <a>Get cookies.txt LOCALLY</a> را در Chrome، Edge یا Firefox نصب کنید.",
+  "No sign-in": "بدون ورود",
+  "Not added": "اضافه نشده",
+  "Only use cookies for content you have permission to access.": "فقط برای محتوایی که اجازهٔ دسترسی به آن را دارید از کوکی‌ها استفاده کنید.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "سایتی را که اجازهٔ دسترسی به محتوای آن را دارید باز کنید، وارد حساب شوید و کوکی‌هایش را صادر کنید.",
+  "Paste text instead": "به‌جای آن متن را جای‌گذاری کنید",
+  "Repeat for every site you use. They all stay saved.": "برای هر سایتی که استفاده می‌کنید تکرار کنید. همه ذخیره‌شده می‌مانند.",
+  "Signed in": "وارد شده",
+  "Three steps. <span>That's it.</span>": "سه مرحله. <span>همین.</span>",
+  "Until browser closes": "تا بسته شدن مرورگر",
+  "Which sites are you <span>signed in to?</span>": "به کدام سایت‌ها <span>وارد شده‌اید؟</span>"
 }

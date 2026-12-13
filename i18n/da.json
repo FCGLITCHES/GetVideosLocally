@@ -1152,5 +1152,28 @@
   "Recommended": "Anbefalet",
   "Use the Chrome Web Store instead": "Brug Chrome Web Store i stedet",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "Når den er tilføjet, åbnes en opsætningsside. Klik på <b>Forbind til GetVideosLocally</b> der, og bekræft så her.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Klik på <b>Tillad udvidelser fra andre butikker</b> i Edge, hvis butikssiden beder om det. Kan den stadig ikke installeres, så brug de manuelle trin."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Klik på <b>Tillad udvidelser fra andre butikker</b> i Edge, hvis butikssiden beder om det. Kan den stadig ikke installeres, så brug de manuelle trin.",
+  "{count} days left": {
+    "one": "{count} dag tilbage",
+    "other": "{count} dage tilbage"
+  },
+  "Any number of files · each adds its own site": "Så mange filer du vil · hver tilføjer sin egen hjemmeside",
+  "Choose files": "Vælg filer",
+  "Drop every cookies.txt <span>right here.</span>": "Slip alle cookies.txt-filer <span>lige her.</span>",
+  "Drop it here": "Slip den her",
+  "Expired": "Udløbet",
+  "Expiring": "Udløber snart",
+  "Export while signed in": "Eksportér, mens du er logget ind",
+  "Get an exporter": "Hent et eksportværktøj",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Installér en cookies.txt-udvidelse som <a>Get cookies.txt LOCALLY</a> i Chrome, Edge eller Firefox.",
+  "No sign-in": "Intet login",
+  "Not added": "Ikke tilføjet",
+  "Only use cookies for content you have permission to access.": "Brug kun cookies til indhold, som du har tilladelse til at få adgang til.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Åbn den hjemmeside, hvor du har tilladelse til at få adgang til indholdet, log ind, og eksportér dens cookies.",
+  "Paste text instead": "Indsæt tekst i stedet",
+  "Repeat for every site you use. They all stay saved.": "Gentag for hver hjemmeside, du bruger. De forbliver alle gemt.",
+  "Signed in": "Logget ind",
+  "Three steps. <span>That's it.</span>": "Tre trin. <span>Det er det hele.</span>",
+  "Until browser closes": "Indtil browseren lukkes",
+  "Which sites are you <span>signed in to?</span>": "Hvilke hjemmesider er du <span>logget ind på?</span>"
 }

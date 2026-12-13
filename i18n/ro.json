@@ -1183,5 +1183,29 @@
   "Recommended": "Recomandată",
   "Use the Chrome Web Store instead": "Folosiți Chrome Web Store în schimb",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "După ce este adăugată, se deschide o pagină de configurare. Faceți clic acolo pe <b>Conectați-vă la GetVideosLocally</b>, apoi confirmați aici.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "În Edge, faceți clic pe <b>Permiteți extensiile din alte magazine</b> dacă pagina magazinului vă cere. Dacă tot nu se instalează, folosiți pașii manuali."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "În Edge, faceți clic pe <b>Permiteți extensiile din alte magazine</b> dacă pagina magazinului vă cere. Dacă tot nu se instalează, folosiți pașii manuali.",
+  "{count} days left": {
+    "one": "{count} zi rămasă",
+    "few": "{count} zile rămase",
+    "other": "{count} de zile rămase"
+  },
+  "Any number of files · each adds its own site": "Oricâte fișiere · fiecare adaugă propriul site",
+  "Choose files": "Alegeți fișiere",
+  "Drop every cookies.txt <span>right here.</span>": "Plasați toate fișierele cookies.txt <span>chiar aici.</span>",
+  "Drop it here": "Plasați aici",
+  "Expired": "Expirată",
+  "Expiring": "Expiră curând",
+  "Export while signed in": "Exportați după autentificare",
+  "Get an exporter": "Obțineți un instrument de export",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Instalați o extensie cookies.txt, cum ar fi <a>Get cookies.txt LOCALLY</a>, în Chrome, Edge sau Firefox.",
+  "No sign-in": "Fără autentificare",
+  "Not added": "Neadăugat",
+  "Only use cookies for content you have permission to access.": "Folosiți cookie-uri doar pentru conținutul pe care aveți permisiunea să-l accesați.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Deschideți site-ul unde aveți permisiunea de a accesa conținutul, autentificați-vă și exportați-i cookie-urile.",
+  "Paste text instead": "Lipiți text în schimb",
+  "Repeat for every site you use. They all stay saved.": "Repetați pentru fiecare site pe care îl folosiți. Toate rămân salvate.",
+  "Signed in": "Autentificat",
+  "Three steps. <span>That's it.</span>": "Trei pași. <span>Asta e tot.</span>",
+  "Until browser closes": "Până la închiderea browserului",
+  "Which sites are you <span>signed in to?</span>": "Pe ce site-uri sunteți <span>autentificat?</span>"
 }

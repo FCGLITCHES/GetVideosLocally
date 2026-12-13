@@ -1152,5 +1152,28 @@
   "Recommended": "প্রস্তাবিত",
   "Use the Chrome Web Store instead": "বরং Chrome Web Store ব্যবহার করুন",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "যোগ করা হলে একটি সেটআপ পেজ খুলবে। সেখানে <b>GetVideosLocally-এর সাথে সংযুক্ত করুন</b>-এ ক্লিক করুন, তারপর এখানে নিশ্চিত করুন।",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edge-এ স্টোর পেজ চাইলে <b>অন্যান্য স্টোর থেকে এক্সটেনশন অনুমতি দিন</b>-এ ক্লিক করুন। তবুও ইনস্টল না হলে ম্যানুয়াল ধাপগুলো অনুসরণ করুন।"
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edge-এ স্টোর পেজ চাইলে <b>অন্যান্য স্টোর থেকে এক্সটেনশন অনুমতি দিন</b>-এ ক্লিক করুন। তবুও ইনস্টল না হলে ম্যানুয়াল ধাপগুলো অনুসরণ করুন।",
+  "{count} days left": {
+    "one": "{count} দিন বাকি",
+    "other": "{count} দিন বাকি"
+  },
+  "Any number of files · each adds its own site": "যত খুশি ফাইল · প্রতিটি নিজের সাইট যোগ করে",
+  "Choose files": "ফাইল বেছে নিন",
+  "Drop every cookies.txt <span>right here.</span>": "সব cookies.txt ফাইল <span>এখানেই ছেড়ে দিন।</span>",
+  "Drop it here": "এখানে ছেড়ে দিন",
+  "Expired": "মেয়াদ শেষ",
+  "Expiring": "মেয়াদ শেষ হচ্ছে",
+  "Export while signed in": "সাইন ইন থাকা অবস্থায় এক্সপোর্ট করুন",
+  "Get an exporter": "একটি এক্সপোর্ট টুল নিন",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Chrome, Edge বা Firefox-এ <a>Get cookies.txt LOCALLY</a>-এর মতো একটি cookies.txt এক্সটেনশন ইনস্টল করুন।",
+  "No sign-in": "সাইন-ইন নেই",
+  "Not added": "যোগ করা হয়নি",
+  "Only use cookies for content you have permission to access.": "শুধু সেই কনটেন্টের জন্য কুকি ব্যবহার করুন, যা অ্যাক্সেস করার অনুমতি আপনার আছে।",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "যে সাইটের কনটেন্ট অ্যাক্সেস করার অনুমতি আপনার আছে সেটি খুলুন, সাইন ইন করুন, তারপর তার কুকি এক্সপোর্ট করুন।",
+  "Paste text instead": "এর বদলে টেক্সট পেস্ট করুন",
+  "Repeat for every site you use. They all stay saved.": "আপনার ব্যবহার করা প্রতিটি সাইটের জন্য একই কাজ করুন। সবগুলো সংরক্ষিত থাকবে।",
+  "Signed in": "সাইন ইন করা আছে",
+  "Three steps. <span>That's it.</span>": "তিনটি ধাপ। <span>ব্যস, এটুকুই।</span>",
+  "Until browser closes": "ব্রাউজার বন্ধ না হওয়া পর্যন্ত",
+  "Which sites are you <span>signed in to?</span>": "কোন কোন সাইটে আপনি <span>সাইন ইন করে আছেন?</span>"
 }

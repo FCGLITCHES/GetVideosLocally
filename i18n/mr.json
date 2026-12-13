@@ -1152,5 +1152,28 @@
   "Recommended": "शिफारस केलेले",
   "Use the Chrome Web Store instead": "त्याऐवजी Chrome Web Store वापरा",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "जोडल्यावर एक सेटअप पेज उघडेल. तिथे <b>GetVideosLocally शी कनेक्ट करा</b> वर क्लिक करा, मग इथे पुष्टी करा.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edge मध्ये, स्टोअर पेजने विचारल्यास <b>इतर स्टोअरमधील एक्सटेन्शन्सना परवानगी द्या</b> वर क्लिक करा. तरीही इंस्टॉल होत नसेल, तर मॅन्युअल पायऱ्या वापरा."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edge मध्ये, स्टोअर पेजने विचारल्यास <b>इतर स्टोअरमधील एक्सटेन्शन्सना परवानगी द्या</b> वर क्लिक करा. तरीही इंस्टॉल होत नसेल, तर मॅन्युअल पायऱ्या वापरा.",
+  "{count} days left": {
+    "one": "{count} दिवस शिल्लक",
+    "other": "{count} दिवस शिल्लक"
+  },
+  "Any number of files · each adds its own site": "कितीही फाइल्स · प्रत्येक फाइल स्वतःची साइट जोडते",
+  "Choose files": "फाइल्स निवडा",
+  "Drop every cookies.txt <span>right here.</span>": "प्रत्येक cookies.txt <span>इथेच टाका.</span>",
+  "Drop it here": "इथे टाका",
+  "Expired": "मुदत संपली",
+  "Expiring": "लवकरच संपेल",
+  "Export while signed in": "साइन इन असतानाच एक्सपोर्ट करा",
+  "Get an exporter": "एक्सपोर्टर मिळवा",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Chrome, Edge किंवा Firefox मध्ये <a>Get cookies.txt LOCALLY</a> सारखे cookies.txt एक्सटेन्शन इंस्टॉल करा.",
+  "No sign-in": "साइन-इन नाही",
+  "Not added": "जोडलेली नाही",
+  "Only use cookies for content you have permission to access.": "ज्या मजकुराची तुमच्याकडे परवानगी आहे, फक्त त्यासाठीच कुकीज वापरा.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "ज्या साइटवर मजकूर पाहण्याची तुमच्याकडे परवानगी आहे ती उघडा, साइन इन करा आणि तिच्या कुकीज एक्सपोर्ट करा.",
+  "Paste text instead": "त्याऐवजी मजकूर पेस्ट करा",
+  "Repeat for every site you use. They all stay saved.": "तुम्ही वापरत असलेल्या प्रत्येक साइटसाठी हेच करा. सगळ्या कुकीज जतन राहतात.",
+  "Signed in": "साइन इन आहे",
+  "Three steps. <span>That's it.</span>": "तीन पायऱ्या. <span>इतकेच.</span>",
+  "Until browser closes": "ब्राउझर बंद होईपर्यंत",
+  "Which sites are you <span>signed in to?</span>": "तुम्ही कोणत्या साइट्सवर <span>साइन इन आहात?</span>"
 }

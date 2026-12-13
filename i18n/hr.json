@@ -1183,5 +1183,29 @@
   "Recommended": "Preporučeno",
   "Use the Chrome Web Store instead": "Radije upotrijebite Chrome Web Store",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "Kad se doda, otvara se stranica za postavljanje. Ondje kliknite <b>Poveži s GetVideosLocally</b>, a zatim potvrdite ovdje.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "U Edgeu kliknite <b>Dopusti proširenja iz drugih trgovina</b> ako to stranica trgovine zatraži. Ako se ni tada ne instalira, slijedite ručne korake."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "U Edgeu kliknite <b>Dopusti proširenja iz drugih trgovina</b> ako to stranica trgovine zatraži. Ako se ni tada ne instalira, slijedite ručne korake.",
+  "{count} days left": {
+    "one": "Još {count} dan",
+    "few": "Još {count} dana",
+    "other": "Još {count} dana"
+  },
+  "Any number of files · each adds its own site": "Bilo koji broj datoteka · svaka dodaje svoje web-mjesto",
+  "Choose files": "Odaberi datoteke",
+  "Drop every cookies.txt <span>right here.</span>": "Ispustite svaki cookies.txt <span>baš ovdje.</span>",
+  "Drop it here": "Ispustite ovdje",
+  "Expired": "Isteklo",
+  "Expiring": "Uskoro istječe",
+  "Export while signed in": "Izvezite dok ste prijavljeni",
+  "Get an exporter": "Nabavite alat za izvoz",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Instalirajte proširenje za cookies.txt poput <a>Get cookies.txt LOCALLY</a> u preglednik Chrome, Edge ili Firefox.",
+  "No sign-in": "Nema prijave",
+  "Not added": "Nije dodano",
+  "Only use cookies for content you have permission to access.": "Kolačiće koristite samo za sadržaj kojem imate dopuštenje pristupa.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Otvorite web-mjesto na kojem imate dopuštenje za pristup sadržaju, prijavite se i izvezite njegove kolačiće.",
+  "Paste text instead": "Zalijepi tekst umjesto toga",
+  "Repeat for every site you use. They all stay saved.": "Ponovite za svako web-mjesto koje koristite. Sva ostaju spremljena.",
+  "Signed in": "Prijavljeni",
+  "Three steps. <span>That's it.</span>": "Tri koraka. <span>To je sve.</span>",
+  "Until browser closes": "Do zatvaranja preglednika",
+  "Which sites are you <span>signed in to?</span>": "Na koja ste web-mjesta <span>prijavljeni?</span>"
 }

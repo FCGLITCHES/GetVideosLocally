@@ -1214,5 +1214,30 @@
   "Recommended": "Рекомендуется",
   "Use the Chrome Web Store instead": "Использовать Chrome Web Store",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "После добавления откроется страница настройки. Нажмите там <b>Подключиться к GetVideosLocally</b>, а затем подтвердите здесь.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "В Edge нажмите <b>Разрешить расширения из других магазинов</b>, если страница магазина попросит. Если установить всё равно не получается, воспользуйтесь ручной установкой."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "В Edge нажмите <b>Разрешить расширения из других магазинов</b>, если страница магазина попросит. Если установить всё равно не получается, воспользуйтесь ручной установкой.",
+  "{count} days left": {
+    "one": "ещё {count} день",
+    "few": "ещё {count} дня",
+    "many": "ещё {count} дней",
+    "other": "ещё {count} дня"
+  },
+  "Any number of files · each adds its own site": "Сколько угодно файлов · каждый добавляет свой сайт",
+  "Choose files": "Выбрать файлы",
+  "Drop every cookies.txt <span>right here.</span>": "Перетащите все cookies.txt <span>прямо сюда.</span>",
+  "Drop it here": "Отпустите здесь",
+  "Expired": "Истёк",
+  "Expiring": "Скоро истечёт",
+  "Export while signed in": "Экспортируйте после входа",
+  "Get an exporter": "Установите экспортёр",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Установите расширение для cookies.txt, например <a>Get cookies.txt LOCALLY</a>, в Chrome, Edge или Firefox.",
+  "No sign-in": "Без входа",
+  "Not added": "Не добавлен",
+  "Only use cookies for content you have permission to access.": "Используйте cookies только для контента, к которому у вас есть право доступа.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Откройте сайт, где у вас есть разрешение на доступ к контенту, войдите и экспортируйте его cookies.",
+  "Paste text instead": "Или вставьте текст",
+  "Repeat for every site you use. They all stay saved.": "Повторите для каждого сайта, которым пользуетесь. Все они останутся сохранёнными.",
+  "Signed in": "Вход выполнен",
+  "Three steps. <span>That's it.</span>": "Три шага. <span>Вот и всё.</span>",
+  "Until browser closes": "Пока открыт браузер",
+  "Which sites are you <span>signed in to?</span>": "На каких сайтах <span>вы вошли?</span>"
 }

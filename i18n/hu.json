@@ -1152,5 +1152,28 @@
   "Recommended": "Ajánlott",
   "Use the Chrome Web Store instead": "Inkább a Chrome Web Store használata",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "Hozzáadás után megnyílik egy beállítási oldal. Kattintson ott a <b>Csatlakozás a GetVideosLocally alkalmazáshoz</b> gombra, majd erősítse meg itt.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edge-ben kattintson a <b>Más áruházakból származó bővítmények engedélyezése</b> gombra, ha az áruház oldala kéri. Ha így sem települ, kövesse a kézi lépéseket."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edge-ben kattintson a <b>Más áruházakból származó bővítmények engedélyezése</b> gombra, ha az áruház oldala kéri. Ha így sem települ, kövesse a kézi lépéseket.",
+  "{count} days left": {
+    "one": "Még {count} nap",
+    "other": "Még {count} nap"
+  },
+  "Any number of files · each adds its own site": "Bármennyi fájl · mindegyik a saját webhelyét adja hozzá",
+  "Choose files": "Fájlok kiválasztása",
+  "Drop every cookies.txt <span>right here.</span>": "Minden cookies.txt fájlt <span>húzzon ide.</span>",
+  "Drop it here": "Húzza ide",
+  "Expired": "Lejárt",
+  "Expiring": "Hamarosan lejár",
+  "Export while signed in": "Exportálás bejelentkezve",
+  "Get an exporter": "Exportáló beszerzése",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Telepítsen egy cookies.txt bővítményt, például a <a>Get cookies.txt LOCALLY</a> bővítményt a Chrome, Edge vagy Firefox böngészőbe.",
+  "No sign-in": "Nincs bejelentkezés",
+  "Not added": "Nincs hozzáadva",
+  "Only use cookies for content you have permission to access.": "Csak olyan tartalomhoz használjon sütiket, amelynek elérésére engedélye van.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "Nyissa meg azt a webhelyet, ahol engedélye van a tartalom elérésére, jelentkezzen be, és exportálja a sütijeit.",
+  "Paste text instead": "Beillesztés szövegként",
+  "Repeat for every site you use. They all stay saved.": "Ismételje meg minden használt webhelynél. Mind mentve marad.",
+  "Signed in": "Bejelentkezve",
+  "Three steps. <span>That's it.</span>": "Három lépés. <span>Ennyi az egész.</span>",
+  "Until browser closes": "A böngésző bezárásáig",
+  "Which sites are you <span>signed in to?</span>": "Mely webhelyeken <span>van bejelentkezve?</span>"
 }

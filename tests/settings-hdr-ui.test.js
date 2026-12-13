@@ -96,23 +96,32 @@ test("modal headings_are_bold_and_support_actions_are_flat", () => {
   );
 });
 
-test("cookie_importer_uses_responsive_flat_red_and_white_flow", () => {
+test("cookie_importer_puts_sites_and_the_drop_zone_first", () => {
   const cookieMarkup = cookiesHtml.slice(0, cookiesHtml.indexOf("<script>"));
 
   assert.match(cookiesHtml, /min-height:\s*100dvh/);
   assert.doesNotMatch(cookiesHtml, /100vh/);
-  assert.match(cookiesHtml, /--cookies-accent:\s*#d7192d/);
+  assert.match(cookiesHtml, /--cookies-ruby:\s*#9b111e/);
+  assert.match(cookiesHtml, /--cookies-wine:\s*#47191f/);
+  // Sites render as chips; the wine drop zone keeps the file input.
+  assert.match(cookieMarkup, /id="cookieSiteList" class="cookie-chips"/);
+  assert.match(cookieMarkup, /class="cookie-drop" id="uploadZone"/);
+  assert.match(cookieMarkup, /id="fileInput"[^>]*multiple/);
+  assert.match(cookieMarkup, /id="chooseFilesBtn"/);
+  assert.match(cookieMarkup, /id="pasteToggleBtn"[^>]*aria-controls="cookiePastePanel"/);
+  assert.match(cookieMarkup, /id="cookiePastePanel"[^>]*hidden/);
   assert.match(cookiesHtml, /class="upload-zone-content"/);
   assert.match(cookiesHtml, /class="cookie-note"/);
+  // Fonts and icons ship with the app; nothing loads from a CDN.
+  assert.match(cookieMarkup, /href="fontawesome\/css\/all\.min\.css"/);
+  assert.doesNotMatch(cookieMarkup, /cdnjs/);
   // Steps with inline markup carry a data-i18n-key on their span.
-  assert.equal((cookieMarkup.match(/<li><span[\s>]/g) || []).length, 8);
+  assert.equal((cookieMarkup.match(/<li><span[\s>]/g) || []).length, 4);
+  assert.equal((cookieMarkup.match(/class="cookie-step"/g) || []).length, 3);
   assert.match(cookieMarkup, /Saving checks the file format/);
   assert.match(cookieMarkup, /id="youtubeCookieExportGuide"/);
   assert.match(cookieMarkup, /The text on the robots\.txt page is not the cookies file/);
   assert.doesNotMatch(cookieMarkup, /style="/);
   assert.match(cookiesHtml, /\.cookie-btn\s*\{[^}]*box-shadow:\s*none;/s);
-  assert.doesNotMatch(
-    cookiesHtml,
-    /\.cookie-btn-(?:clear|save)\s*\{[^}]*linear-gradient/s,
-  );
+  assert.doesNotMatch(cookiesHtml, /gradient\(/);
 });

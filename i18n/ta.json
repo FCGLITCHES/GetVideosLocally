@@ -1152,5 +1152,28 @@
   "Recommended": "பரிந்துரைக்கப்படுகிறது",
   "Use the Chrome Web Store instead": "அதற்குப் பதிலாக Chrome Web Store-ஐப் பயன்படுத்து",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "சேர்த்ததும் ஒரு அமைவுப் பக்கம் திறக்கும். அங்கே <b>GetVideosLocally-உடன் இணை</b> என்பதைக் கிளிக் செய்து, பிறகு இங்கே உறுதிப்படுத்தவும்.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edge-இல், ஸ்டோர் பக்கம் கேட்டால் <b>பிற ஸ்டோர்களிலிருந்து நீட்டிப்புகளை அனுமதி</b> என்பதைக் கிளிக் செய்யவும். அப்போதும் நிறுவ முடியவில்லை என்றால், கைமுறைப் படிகளைப் பின்பற்றவும்."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edge-இல், ஸ்டோர் பக்கம் கேட்டால் <b>பிற ஸ்டோர்களிலிருந்து நீட்டிப்புகளை அனுமதி</b> என்பதைக் கிளிக் செய்யவும். அப்போதும் நிறுவ முடியவில்லை என்றால், கைமுறைப் படிகளைப் பின்பற்றவும்.",
+  "{count} days left": {
+    "one": "{count} நாள் மீதம்",
+    "other": "{count} நாட்கள் மீதம்"
+  },
+  "Any number of files · each adds its own site": "எத்தனை கோப்புகளும் · ஒவ்வொன்றும் அதன் தளத்தைச் சேர்க்கும்",
+  "Choose files": "கோப்புகளைத் தேர்வுசெய்",
+  "Drop every cookies.txt <span>right here.</span>": "எல்லா cookies.txt கோப்புகளையும் <span>இங்கே விடுங்கள்.</span>",
+  "Drop it here": "இங்கே விடுங்கள்",
+  "Expired": "காலாவதியானது",
+  "Expiring": "காலாவதியாகிறது",
+  "Export while signed in": "உள்நுழைந்திருக்கும்போது ஏற்றுமதி செய்யவும்",
+  "Get an exporter": "ஏற்றுமதி நீட்டிப்பைப் பெறுங்கள்",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Chrome, Edge அல்லது Firefox-இல் <a>Get cookies.txt LOCALLY</a> போன்ற cookies.txt நீட்டிப்பை நிறுவவும்.",
+  "No sign-in": "உள்நுழைவு இல்லை",
+  "Not added": "சேர்க்கப்படவில்லை",
+  "Only use cookies for content you have permission to access.": "நீங்கள் அணுக அனுமதி உள்ள உள்ளடக்கத்திற்கு மட்டுமே குக்கீகளைப் பயன்படுத்தவும்.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "உள்ளடக்கத்தை அணுக உங்களுக்கு அனுமதி உள்ள தளத்தைத் திறந்து, உள்நுழைந்து, அதன் குக்கீகளை ஏற்றுமதி செய்யவும்.",
+  "Paste text instead": "பதிலாக உரையை ஒட்டவும்",
+  "Repeat for every site you use. They all stay saved.": "நீங்கள் பயன்படுத்தும் ஒவ்வொரு தளத்திற்கும் இதையே செய்யவும். அவை அனைத்தும் சேமிக்கப்பட்டே இருக்கும்.",
+  "Signed in": "உள்நுழைந்துள்ளது",
+  "Three steps. <span>That's it.</span>": "மூன்று படிகள். <span>அவ்வளவுதான்.</span>",
+  "Until browser closes": "உலாவியை மூடும் வரை",
+  "Which sites are you <span>signed in to?</span>": "நீங்கள் எந்தத் தளங்களில் <span>உள்நுழைந்துள்ளீர்கள்?</span>"
 }

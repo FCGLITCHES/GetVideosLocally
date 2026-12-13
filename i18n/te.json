@@ -1152,5 +1152,28 @@
   "Recommended": "సిఫార్సు చేయబడింది",
   "Use the Chrome Web Store instead": "బదులుగా Chrome Web Store ఉపయోగించండి",
   "When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "జోడించిన తర్వాత సెటప్ పేజీ తెరుచుకుంటుంది. అక్కడ <b>GetVideosLocallyకు కనెక్ట్ చేయండి</b> క్లిక్ చేసి, ఆపై ఇక్కడ నిర్ధారించండి.",
-  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edgeలో, స్టోర్ పేజీ అడిగితే <b>ఇతర స్టోర్‌ల నుండి ఎక్స్‌టెన్షన్‌లను అనుమతించు</b> క్లిక్ చేయండి. అయినా ఇన్‌స్టాల్ కాకపోతే, మాన్యువల్ దశలను అనుసరించండి."
+  "In Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it still won't install, use the manual steps.": "Edgeలో, స్టోర్ పేజీ అడిగితే <b>ఇతర స్టోర్‌ల నుండి ఎక్స్‌టెన్షన్‌లను అనుమతించు</b> క్లిక్ చేయండి. అయినా ఇన్‌స్టాల్ కాకపోతే, మాన్యువల్ దశలను అనుసరించండి.",
+  "{count} days left": {
+    "one": "{count} రోజు మిగిలి ఉంది",
+    "other": "{count} రోజులు మిగిలి ఉన్నాయి"
+  },
+  "Any number of files · each adds its own site": "ఎన్ని ఫైళ్లైనా · ప్రతి ఫైల్ దాని సొంత సైట్‌ను జోడిస్తుంది",
+  "Choose files": "ఫైళ్లను ఎంచుకోండి",
+  "Drop every cookies.txt <span>right here.</span>": "ప్రతి cookies.txt ను <span>ఇక్కడే వదలండి.</span>",
+  "Drop it here": "ఇక్కడ వదలండి",
+  "Expired": "గడువు ముగిసింది",
+  "Expiring": "గడువు ముగుస్తోంది",
+  "Export while signed in": "సైన్ ఇన్ చేసి ఉన్నప్పుడు ఎగుమతి చేయండి",
+  "Get an exporter": "ఎగుమతి ఎక్స్‌టెన్షన్ పొందండి",
+  "Install a cookies.txt extension such as <a>Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.": "Chrome, Edge లేదా Firefox లో <a>Get cookies.txt LOCALLY</a> వంటి cookies.txt ఎక్స్‌టెన్షన్‌ను ఇన్‌స్టాల్ చేయండి.",
+  "No sign-in": "సైన్-ఇన్ లేదు",
+  "Not added": "జోడించలేదు",
+  "Only use cookies for content you have permission to access.": "మీకు యాక్సెస్ అనుమతి ఉన్న కంటెంట్ కోసం మాత్రమే కుకీలను ఉపయోగించండి.",
+  "Open the site where you have permission to access content, sign in, and export its cookies.": "కంటెంట్‌ను యాక్సెస్ చేయడానికి మీకు అనుమతి ఉన్న సైట్‌ను తెరిచి, సైన్ ఇన్ చేసి, దాని కుకీలను ఎగుమతి చేయండి.",
+  "Paste text instead": "బదులుగా టెక్స్ట్ అతికించండి",
+  "Repeat for every site you use. They all stay saved.": "మీరు ఉపయోగించే ప్రతి సైట్ కోసం ఇలాగే చేయండి. అవన్నీ సేవ్ అయి ఉంటాయి.",
+  "Signed in": "సైన్ ఇన్ అయింది",
+  "Three steps. <span>That's it.</span>": "మూడు దశలు. <span>అంతే.</span>",
+  "Until browser closes": "బ్రౌజర్ మూసే వరకు",
+  "Which sites are you <span>signed in to?</span>": "మీరు ఏ సైట్‌లలో <span>సైన్ ఇన్ అయ్యారు?</span>"
 }
