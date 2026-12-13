@@ -1390,5 +1390,22 @@
   "Unfollow?": "إلغاء المتابعة؟",
   "You already follow this.": "أنت تتابع هذا بالفعل.",
   "You no longer follow {title}.": "لم تعد تتابع {title}.",
-  "You no longer follow this.": "لم تعد تتابع هذا."
+  "You no longer follow this.": "لم تعد تتابع هذا.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>اضبطه مرة واحدة.</strong> اختر الصيغة والجودة، وستستخدمهما كل التنزيلات من متصفحك.",
+  "Choose format and quality": "اختيار الصيغة والجودة",
+  "Choose how it downloads": "اختيار طريقة التنزيل",
+  "Download just that video": "تنزيل هذا الفيديو فقط",
+  "Download the whole playlist": "تنزيل قائمة التشغيل بالكامل",
+  "Downloads from your browser": "التنزيلات من متصفحك",
+  "Just that video": "هذا الفيديو فقط",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "اختر الصيغة والجودة مرة واحدة. ثم انقر بزر الماوس الأيمن على أي صفحة فيديو واختر <b>تنزيل هذه الصفحة باستخدام GetVideosLocally</b>. يبدأ التنزيل فورًا، ولا حاجة إلى فتح الإضافة.",
+  "Right now: {choices}": "حاليًا: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "انقر بزر الماوس الأيمن على صفحة فيديو في متصفحك ليبدأ تنزيلها فورًا بالخيارات أدناه. أوقف هذا الخيار لمراجعة كل رابط في التطبيق أولًا.",
+  "Same as the main window": "مثل النافذة الرئيسية",
+  "Same format and quality as the main window": "الصيغة والجودة نفسها كما في النافذة الرئيسية",
+  "Smart download": "التنزيل الذكي",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "التنزيل الذكي متوقف. تنتظر الروابط القادمة من متصفحك في التطبيق حتى تضغط «بدء التنزيل».",
+  "Video in a playlist": "فيديو ضمن قائمة تشغيل",
+  "When the video you send is part of a playlist": "عندما يكون الفيديو الذي ترسله جزءًا من قائمة تشغيل",
+  "Whole playlist": "قائمة التشغيل بالكامل"
 }

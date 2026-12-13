@@ -1145,5 +1145,22 @@
   "Unfollow?": "Bỏ theo dõi?",
   "You already follow this.": "Bạn đã theo dõi mục này rồi.",
   "You no longer follow {title}.": "Bạn đã bỏ theo dõi {title}.",
-  "You no longer follow this.": "Bạn đã bỏ theo dõi mục này."
+  "You no longer follow this.": "Bạn đã bỏ theo dõi mục này.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Chỉ cần thiết lập một lần.</strong> Chọn định dạng và chất lượng, mọi lượt tải xuống từ trình duyệt của bạn sẽ dùng các lựa chọn này.",
+  "Choose format and quality": "Chọn định dạng và chất lượng",
+  "Choose how it downloads": "Chọn cách tải xuống",
+  "Download just that video": "Chỉ tải xuống video đó",
+  "Download the whole playlist": "Tải xuống cả danh sách phát",
+  "Downloads from your browser": "Tải xuống từ trình duyệt",
+  "Just that video": "Chỉ video đó",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Chọn định dạng và chất lượng một lần. Sau đó nhấp chuột phải vào bất kỳ trang video nào và chọn <b>Tải xuống trang này bằng GetVideosLocally</b>. Video sẽ bắt đầu tải ngay. Bạn không cần mở tiện ích.",
+  "Right now: {choices}": "Hiện tại: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Nhấp chuột phải vào một trang video trong trình duyệt và video sẽ bắt đầu tải xuống ngay với các lựa chọn bên dưới. Tắt mục này để kiểm tra từng liên kết trong ứng dụng trước.",
+  "Same as the main window": "Giống cửa sổ chính",
+  "Same format and quality as the main window": "Định dạng và chất lượng giống cửa sổ chính",
+  "Smart download": "Tải xuống thông minh",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Tải xuống thông minh đang tắt. Liên kết từ trình duyệt của bạn sẽ chờ trong ứng dụng cho đến khi bạn nhấn \"Bắt đầu tải xuống\".",
+  "Video in a playlist": "Video trong danh sách phát",
+  "When the video you send is part of a playlist": "Khi video bạn gửi thuộc một danh sách phát",
+  "Whole playlist": "Cả danh sách phát"
 }

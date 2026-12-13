@@ -1213,5 +1213,22 @@
   "Unfollow?": "Berhenti mengikuti?",
   "You already follow this.": "Anda sudah mengikuti ini.",
   "You no longer follow {title}.": "Anda tidak lagi mengikuti {title}.",
-  "You no longer follow this.": "Anda tidak lagi mengikuti ini."
+  "You no longer follow this.": "Anda tidak lagi mengikuti ini.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Tetapkan sekali sahaja.</strong> Pilih format dan kualiti, dan setiap muat turun daripada pelayar anda akan menggunakannya.",
+  "Choose format and quality": "Pilih format dan kualiti",
+  "Choose how it downloads": "Pilih cara ia dimuat turun",
+  "Download just that video": "Muat turun video itu sahaja",
+  "Download the whole playlist": "Muat turun seluruh senarai main",
+  "Downloads from your browser": "Muat turun daripada pelayar anda",
+  "Just that video": "Video itu sahaja",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Pilih format dan kualiti sekali sahaja. Kemudian klik kanan mana-mana halaman video dan pilih <b>Muat turun halaman ini dengan GetVideosLocally</b>. Ia bermula serta-merta. Anda tidak perlu membuka sambungan.",
+  "Right now: {choices}": "Sekarang: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Klik kanan halaman video dalam pelayar anda dan ia terus mula dimuat turun dengan pilihan di bawah. Matikan ini untuk menyemak setiap pautan dalam apl dahulu.",
+  "Same as the main window": "Sama seperti tetingkap utama",
+  "Same format and quality as the main window": "Format dan kualiti sama seperti tetingkap utama",
+  "Smart download": "Muat turun pintar",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Muat turun pintar dimatikan. Pautan daripada pelayar anda menunggu dalam apl sehingga anda menekan \"Mula Memuat Turun\".",
+  "Video in a playlist": "Video dalam senarai main",
+  "When the video you send is part of a playlist": "Apabila video yang anda hantar ialah sebahagian daripada senarai main",
+  "Whole playlist": "Seluruh senarai main"
 }

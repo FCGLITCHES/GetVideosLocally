@@ -1285,5 +1285,22 @@
   "Unfollow?": "Ne plus suivre ?",
   "You already follow this.": "Vous suivez déjà ce contenu.",
   "You no longer follow {title}.": "Vous ne suivez plus {title}.",
-  "You no longer follow this.": "Vous ne suivez plus ce contenu."
+  "You no longer follow this.": "Vous ne suivez plus ce contenu.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Réglez-le une fois.</strong> Choisissez le format et la qualité, et chaque téléchargement depuis votre navigateur les utilise.",
+  "Choose format and quality": "Choisir le format et la qualité",
+  "Choose how it downloads": "Choisir comment télécharger",
+  "Download just that video": "Télécharger cette vidéo seule",
+  "Download the whole playlist": "Télécharger toute la playlist",
+  "Downloads from your browser": "Téléchargements depuis le navigateur",
+  "Just that video": "Cette vidéo seule",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Choisissez le format et la qualité une fois. Ensuite, faites un clic droit sur une page vidéo et choisissez <b>Télécharger cette page avec GetVideosLocally</b>. Le téléchargement démarre aussitôt. Inutile d’ouvrir l’extension.",
+  "Right now: {choices}": "Actuellement : {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Faites un clic droit sur une page vidéo dans votre navigateur et le téléchargement démarre aussitôt, avec les choix ci-dessous. Désactivez cette option pour vérifier d’abord chaque lien dans l’application.",
+  "Same as the main window": "Comme la fenêtre principale",
+  "Same format and quality as the main window": "Même format et même qualité que la fenêtre principale",
+  "Smart download": "Téléchargement intelligent",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Le téléchargement intelligent est désactivé. Les liens venant de votre navigateur attendent dans l’application jusqu’à ce que vous appuyiez sur « Démarrer le téléchargement ».",
+  "Video in a playlist": "Vidéo dans une playlist",
+  "When the video you send is part of a playlist": "Quand la vidéo envoyée fait partie d’une playlist",
+  "Whole playlist": "Toute la playlist"
 }

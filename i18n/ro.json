@@ -1285,5 +1285,22 @@
   "Unfollow?": "Nu mai urmăriți?",
   "You already follow this.": "Urmăriți deja acest link.",
   "You no longer follow {title}.": "Nu mai urmăriți {title}.",
-  "You no longer follow this.": "Nu mai urmăriți acest link."
+  "You no longer follow this.": "Nu mai urmăriți acest link.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Setați o singură dată.</strong> Alegeți formatul și calitatea, iar fiecare descărcare din browser le va folosi.",
+  "Choose format and quality": "Alegeți formatul și calitatea",
+  "Choose how it downloads": "Alegeți cum se descarcă",
+  "Download just that video": "Descarcă doar acel videoclip",
+  "Download the whole playlist": "Descarcă întregul playlist",
+  "Downloads from your browser": "Descărcări din browser",
+  "Just that video": "Doar acel videoclip",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Alegeți formatul și calitatea o singură dată. Apoi faceți clic dreapta pe orice pagină cu un videoclip și alegeți <b>Descărcați această pagină cu GetVideosLocally</b>. Descărcarea începe imediat. Nu trebuie să deschideți extensia.",
+  "Right now: {choices}": "Acum: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Faceți clic dreapta pe o pagină cu un videoclip în browser și descărcarea începe imediat, cu opțiunile de mai jos. Dezactivați această opțiune pentru a verifica mai întâi fiecare link în aplicație.",
+  "Same as the main window": "La fel ca în fereastra principală",
+  "Same format and quality as the main window": "Același format și aceeași calitate ca în fereastra principală",
+  "Smart download": "Descărcare inteligentă",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Descărcarea inteligentă este dezactivată. Linkurile din browser așteaptă în aplicație până apăsați „Începeți descărcarea”.",
+  "Video in a playlist": "Videoclip dintr-un playlist",
+  "When the video you send is part of a playlist": "Când videoclipul trimis face parte dintr-un playlist",
+  "Whole playlist": "Întregul playlist"
 }

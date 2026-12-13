@@ -1250,5 +1250,22 @@
   "Unfollow?": "Leállítja a követést?",
   "You already follow this.": "Ezt már követi.",
   "You no longer follow {title}.": "Már nem követi: {title}.",
-  "You no longer follow this.": "Ezt már nem követi."
+  "You no longer follow this.": "Ezt már nem követi.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Elég egyszer beállítani.</strong> Válassza ki a formátumot és a minőséget, és a böngészőből indított minden letöltés ezeket használja.",
+  "Choose format and quality": "Formátum és minőség kiválasztása",
+  "Choose how it downloads": "Letöltés módjának kiválasztása",
+  "Download just that video": "Csak az adott videó letöltése",
+  "Download the whole playlist": "Teljes lejátszási lista letöltése",
+  "Downloads from your browser": "Letöltések a böngészőből",
+  "Just that video": "Csak az adott videó",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Válassza ki egyszer a formátumot és a minőséget. Ezután kattintson jobb gombbal bármely videóoldalra, és válassza ezt: <b>Az oldal letöltése a GetVideosLocally segítségével</b>. A letöltés azonnal elindul. Nem kell megnyitnia a bővítményt.",
+  "Right now: {choices}": "Jelenleg: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Kattintson jobb gombbal egy videóoldalra a böngészőben, és a letöltés azonnal elindul az alábbi beállításokkal. Kapcsolja ki, ha előbb minden hivatkozást ellenőrizni szeretne az alkalmazásban.",
+  "Same as the main window": "Ugyanaz, mint a főablakban",
+  "Same format and quality as the main window": "Ugyanaz a formátum és minőség, mint a főablakban",
+  "Smart download": "Intelligens letöltés",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Az intelligens letöltés ki van kapcsolva. A böngészőből érkező hivatkozások az alkalmazásban várnak, amíg meg nem nyomja a „Letöltés indítása” gombot.",
+  "Video in a playlist": "Videó lejátszási listában",
+  "When the video you send is part of a playlist": "Ha az elküldött videó egy lejátszási lista része",
+  "Whole playlist": "Teljes lejátszási lista"
 }

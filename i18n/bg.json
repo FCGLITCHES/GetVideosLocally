@@ -1250,5 +1250,22 @@
   "Unfollow?": "Спиране на следването?",
   "You already follow this.": "Вече следвате това.",
   "You no longer follow {title}.": "Вече не следвате {title}.",
-  "You no longer follow this.": "Вече не следвате това."
+  "You no longer follow this.": "Вече не следвате това.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Задайте веднъж.</strong> Изберете формат и качество и всяко изтегляне от браузъра ще ги използва.",
+  "Choose format and quality": "Избор на формат и качество",
+  "Choose how it downloads": "Изберете начина на изтегляне",
+  "Download just that video": "Изтегляне само на това видео",
+  "Download the whole playlist": "Изтегляне на целия плейлист",
+  "Downloads from your browser": "Изтегляния от браузъра",
+  "Just that video": "Само това видео",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Изберете формат и качество веднъж. След това щракнете с десния бутон върху страница с видео и изберете <b>Изтегляне на тази страница с GetVideosLocally</b>. Изтеглянето започва веднага. Не е нужно да отваряте разширението.",
+  "Right now: {choices}": "В момента: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Щракнете с десния бутон върху страница с видео в браузъра и изтеглянето започва веднага с избраното по-долу. Изключете това, за да преглеждате всяка връзка първо в приложението.",
+  "Same as the main window": "Като в главния прозорец",
+  "Same format and quality as the main window": "Формат и качество като в главния прозорец",
+  "Smart download": "Умно изтегляне",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "Умното изтегляне е изключено. Връзките от браузъра ви чакат в приложението, докато не натиснете „Започване на изтеглянето“.",
+  "Video in a playlist": "Видео в плейлист",
+  "When the video you send is part of a playlist": "Когато изпратеното видео е част от плейлист",
+  "Whole playlist": "Целият плейлист"
 }

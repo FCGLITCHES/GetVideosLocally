@@ -1145,5 +1145,22 @@
   "Unfollow?": "取消追蹤？",
   "You already follow this.": "你已追蹤此項目。",
   "You no longer follow {title}.": "已取消追蹤 {title}。",
-  "You no longer follow this.": "已取消追蹤此項目。"
+  "You no longer follow this.": "已取消追蹤此項目。",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>只需設定一次。</strong>選好格式和畫質後，從瀏覽器發起的每次下載都會使用它們。",
+  "Choose format and quality": "選擇格式和畫質",
+  "Choose how it downloads": "選擇下載方式",
+  "Download just that video": "只下載這部影片",
+  "Download the whole playlist": "下載整個播放清單",
+  "Downloads from your browser": "來自瀏覽器的下載",
+  "Just that video": "僅此影片",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "只需選擇一次格式和畫質。之後在任何影片頁面上按右鍵，選擇<b>用 GetVideosLocally 下載這個頁面</b>，下載就會立即開始，不必開啟擴充功能。",
+  "Right now: {choices}": "目前：{choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "在瀏覽器中的影片頁面上按右鍵，就會依照下方的選項立即開始下載。關閉此功能，即可先在應用程式中檢查每個連結。",
+  "Same as the main window": "與主視窗相同",
+  "Same format and quality as the main window": "與主視窗相同的格式和畫質",
+  "Smart download": "智慧下載",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "智慧下載已關閉。來自瀏覽器的連結會在應用程式中等待，直到你按「開始下載」。",
+  "Video in a playlist": "播放清單中的影片",
+  "When the video you send is part of a playlist": "當你傳送的影片屬於某個播放清單時",
+  "Whole playlist": "整個播放清單"
 }

@@ -1285,5 +1285,22 @@
   "Unfollow?": "¿Dejar de seguir?",
   "You already follow this.": "Ya sigues esto.",
   "You no longer follow {title}.": "Ya no sigues {title}.",
-  "You no longer follow this.": "Ya no sigues esto."
+  "You no longer follow this.": "Ya no sigues esto.",
+  "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Configúralo una vez.</strong> Elige el formato y la calidad, y todas las descargas desde tu navegador los usarán.",
+  "Choose format and quality": "Elegir formato y calidad",
+  "Choose how it downloads": "Elegir cómo se descarga",
+  "Download just that video": "Descargar solo ese video",
+  "Download the whole playlist": "Descargar toda la lista",
+  "Downloads from your browser": "Descargas desde tu navegador",
+  "Just that video": "Solo ese video",
+  "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Elige el formato y la calidad una sola vez. Luego haz clic derecho en cualquier página de video y elige <b>Descargar esta página con GetVideosLocally</b>. Empieza al instante. No necesitas abrir la extensión.",
+  "Right now: {choices}": "Ahora: {choices}",
+  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Haz clic derecho en una página de video en tu navegador y la descarga empieza al instante, con las opciones de abajo. Desactívalo para revisar primero cada enlace en la app.",
+  "Same as the main window": "Igual que la ventana principal",
+  "Same format and quality as the main window": "Mismo formato y calidad que la ventana principal",
+  "Smart download": "Descarga inteligente",
+  "Smart download is off. Links from your browser wait in the app until you press Start.": "La descarga inteligente está desactivada. Los enlaces de tu navegador esperan en la app hasta que pulses “Empezar a descargar”.",
+  "Video in a playlist": "Video en una lista de reproducción",
+  "When the video you send is part of a playlist": "Cuando el video que envías forma parte de una lista de reproducción",
+  "Whole playlist": "Toda la lista de reproducción"
 }

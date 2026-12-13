@@ -6,6 +6,7 @@ const {
   normalizeUrlFieldText,
   mergePastedLinks,
   batchPlaylistAction,
+  browserPlaylistAction,
 } = require("../public/download-links");
 
 test("links are read from any mix of lines, spaces and separators", () => {
@@ -79,4 +80,16 @@ test("short and Shorts video links with a list= parameter download one video", (
   assert.equal(batchPlaylistAction("https://youtu.be/abc?list=PL123"), "single");
   assert.equal(batchPlaylistAction("https://www.youtube.com/shorts/abc?list=PL123"), "single");
   assert.equal(batchPlaylistAction("https://m.youtube.com/playlist?list=PL123"), "full");
+});
+
+test("a video in a playlist sent from the browser follows the playlist choice in Settings", () => {
+  const inList = "https://www.youtube.com/watch?v=abc&list=PL123";
+  assert.equal(browserPlaylistAction(inList, "single"), "single");
+  assert.equal(browserPlaylistAction(inList, "full"), "full");
+  // YouTube's own endless mixes are not playlists.
+  assert.equal(browserPlaylistAction("https://www.youtube.com/watch?v=abc&list=RDabc", "full"), "single");
+  // A plain video stays a single video, and a playlist page stays a playlist.
+  assert.equal(browserPlaylistAction("https://www.youtube.com/watch?v=abc", "full"), "single");
+  assert.equal(browserPlaylistAction("https://www.youtube.com/playlist?list=PL123", "single"), "full");
+  assert.equal(browserPlaylistAction("not a link", "full"), "single");
 });
