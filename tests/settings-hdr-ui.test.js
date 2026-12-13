@@ -110,6 +110,9 @@ test("cookie_importer_puts_sites_and_the_drop_zone_first", () => {
   assert.match(cookieMarkup, /id="chooseFilesBtn"/);
   assert.match(cookieMarkup, /id="pasteToggleBtn"[^>]*aria-controls="cookiePastePanel"/);
   assert.match(cookieMarkup, /id="cookiePastePanel"[^>]*hidden/);
+  // The extension band stays hidden until the page knows none is connected.
+  assert.match(cookieMarkup, /id="cookieExtensionBand" class="cookie-ext" hidden/);
+  assert.match(cookiesHtml, /api\.openExtensionGuide\(\)/);
   assert.match(cookiesHtml, /class="upload-zone-content"/);
   assert.match(cookiesHtml, /class="cookie-note"/);
   // Fonts and icons ship with the app; nothing loads from a CDN.

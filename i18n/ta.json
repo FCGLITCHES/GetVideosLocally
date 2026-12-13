@@ -1175,5 +1175,7 @@
   "Signed in": "உள்நுழைந்துள்ளது",
   "Three steps. <span>That's it.</span>": "மூன்று படிகள். <span>அவ்வளவுதான்.</span>",
   "Until browser closes": "உலாவியை மூடும் வரை",
-  "Which sites are you <span>signed in to?</span>": "நீங்கள் எந்தத் தளங்களில் <span>உள்நுழைந்துள்ளீர்கள்?</span>"
+  "Which sites are you <span>signed in to?</span>": "நீங்கள் எந்தத் தளங்களில் <span>உள்நுழைந்துள்ளீர்கள்?</span>",
+  "Skip the files entirely": "கோப்புகளே தேவையில்லை",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally நீட்டிப்பு இந்த உள்நுழைவுகளைத் தானாகவே புதுப்பித்து வைக்கிறது."
 }

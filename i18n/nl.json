@@ -1175,5 +1175,7 @@
   "Signed in": "Aangemeld",
   "Three steps. <span>That's it.</span>": "Drie stappen. <span>Meer niet.</span>",
   "Until browser closes": "Tot de browser sluit",
-  "Which sites are you <span>signed in to?</span>": "Bij welke sites ben je <span>aangemeld?</span>"
+  "Which sites are you <span>signed in to?</span>": "Bij welke sites ben je <span>aangemeld?</span>",
+  "Skip the files entirely": "Helemaal zonder bestanden",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "De GetVideosLocally-extensie houdt deze aanmeldingen vanzelf actueel."
 }

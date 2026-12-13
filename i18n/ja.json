@@ -1079,5 +1079,7 @@
   "Signed in": "サインイン済み",
   "Three steps. <span>That's it.</span>": "3つのステップ。<span>それだけです。</span>",
   "Until browser closes": "ブラウザーを閉じるまで",
-  "Which sites are you <span>signed in to?</span>": "どのサイトに<span>サインインしていますか？</span>"
+  "Which sites are you <span>signed in to?</span>": "どのサイトに<span>サインインしていますか？</span>",
+  "Skip the files entirely": "ファイルはもう不要",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally 拡張機能が、これらのログイン情報を自動で最新に保ちます。"
 }

@@ -1175,5 +1175,7 @@
   "Signed in": "Kirjautuneena",
   "Three steps. <span>That's it.</span>": "Kolme vaihetta. <span>Siinä kaikki.</span>",
   "Until browser closes": "Kunnes selain suljetaan",
-  "Which sites are you <span>signed in to?</span>": "Mille sivustoille olet <span>kirjautunut?</span>"
+  "Which sites are you <span>signed in to?</span>": "Mille sivustoille olet <span>kirjautunut?</span>",
+  "Skip the files entirely": "Ohita tiedostot kokonaan",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally-laajennus pitää nämä kirjautumiset ajan tasalla itsestään."
 }

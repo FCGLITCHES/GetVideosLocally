@@ -1207,5 +1207,7 @@
   "Signed in": "Prijavljeni",
   "Three steps. <span>That's it.</span>": "Tri koraka. <span>To je sve.</span>",
   "Until browser closes": "Do zatvaranja preglednika",
-  "Which sites are you <span>signed in to?</span>": "Na koja ste web-mjesta <span>prijavljeni?</span>"
+  "Which sites are you <span>signed in to?</span>": "Na koja ste web-mjesta <span>prijavljeni?</span>",
+  "Skip the files entirely": "Bez ikakvih datoteka",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Proširenje GetVideosLocally samo održava ove prijave ažurnima."
 }

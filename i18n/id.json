@@ -1079,5 +1079,7 @@
   "Signed in": "Sudah masuk",
   "Three steps. <span>That's it.</span>": "Tiga langkah. <span>Itu saja.</span>",
   "Until browser closes": "Sampai browser ditutup",
-  "Which sites are you <span>signed in to?</span>": "Di situs mana saja Anda <span>sudah masuk?</span>"
+  "Which sites are you <span>signed in to?</span>": "Di situs mana saja Anda <span>sudah masuk?</span>",
+  "Skip the files entirely": "Lewati file sepenuhnya",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Ekstensi GetVideosLocally menjaga info masuk ini tetap baru dengan sendirinya."
 }

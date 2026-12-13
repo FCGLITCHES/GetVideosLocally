@@ -1175,5 +1175,7 @@
   "Signed in": "Umeingia",
   "Three steps. <span>That's it.</span>": "Hatua tatu. <span>Ni hayo tu.</span>",
   "Until browser closes": "Hadi kivinjari kifungwe",
-  "Which sites are you <span>signed in to?</span>": "Ni tovuti zipi <span>ulizoingia?</span>"
+  "Which sites are you <span>signed in to?</span>": "Ni tovuti zipi <span>ulizoingia?</span>",
+  "Skip the files entirely": "Achana na faili kabisa",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Kiendelezi cha GetVideosLocally huweka kuingia huku kukiwa kipya chenyewe."
 }

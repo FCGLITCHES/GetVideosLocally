@@ -975,6 +975,8 @@ document.addEventListener('DOMContentLoaded', () => {
         openModalWithFocus(extensionGuideModal, document.getElementById(intro ? 'extensionIntroStartBtn' : firstExtensionStepButton()));
     }
 
+    window.electronAPI?.onOpenExtensionGuide?.(() => openExtensionGuide());
+
     function closeExtensionGuide() {
         if (extensionGuideModal?.style.display === 'flex') closeModalWithFocusRestore(extensionGuideModal);
     }

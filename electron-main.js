@@ -1214,6 +1214,17 @@ ipcMain.handle('show-main-window', (event) => {
   showMainWindow();
 });
 
+// The cookie window's "Get the extension" button: close it and show the
+// extension guide in the main window.
+ipcMain.handle('open-extension-guide', (event) => {
+  assertTrustedIpcSender(event);
+  if (!mainWindow || mainWindow.isDestroyed()) return false;
+  if (cookieWindow && !cookieWindow.isDestroyed()) cookieWindow.close();
+  showMainWindow();
+  mainWindow.webContents.send('open-extension-guide');
+  return true;
+});
+
 ipcMain.handle('list-extension-pairings', (event) => {
   assertTrustedIpcSender(event);
   return listPairings(app.getPath('userData'));

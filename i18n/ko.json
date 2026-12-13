@@ -1079,5 +1079,7 @@
   "Signed in": "로그인됨",
   "Three steps. <span>That's it.</span>": "세 단계. <span>그게 전부입니다.</span>",
   "Until browser closes": "브라우저를 닫을 때까지",
-  "Which sites are you <span>signed in to?</span>": "어떤 사이트에 <span>로그인되어 있나요?</span>"
+  "Which sites are you <span>signed in to?</span>": "어떤 사이트에 <span>로그인되어 있나요?</span>",
+  "Skip the files entirely": "파일 없이 간편하게",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally 확장 프로그램이 이 로그인 정보를 알아서 최신으로 유지합니다."
 }

@@ -1175,5 +1175,7 @@
   "Signed in": "Inloggad",
   "Three steps. <span>That's it.</span>": "Tre steg. <span>Det är allt.</span>",
   "Until browser closes": "Tills webbläsaren stängs",
-  "Which sites are you <span>signed in to?</span>": "Vilka webbplatser är du <span>inloggad på?</span>"
+  "Which sites are you <span>signed in to?</span>": "Vilka webbplatser är du <span>inloggad på?</span>",
+  "Skip the files entirely": "Hoppa över filerna helt",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Tillägget GetVideosLocally håller de här inloggningarna uppdaterade av sig självt."
 }

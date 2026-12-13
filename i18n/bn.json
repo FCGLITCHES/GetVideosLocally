@@ -1175,5 +1175,7 @@
   "Signed in": "সাইন ইন করা আছে",
   "Three steps. <span>That's it.</span>": "তিনটি ধাপ। <span>ব্যস, এটুকুই।</span>",
   "Until browser closes": "ব্রাউজার বন্ধ না হওয়া পর্যন্ত",
-  "Which sites are you <span>signed in to?</span>": "কোন কোন সাইটে আপনি <span>সাইন ইন করে আছেন?</span>"
+  "Which sites are you <span>signed in to?</span>": "কোন কোন সাইটে আপনি <span>সাইন ইন করে আছেন?</span>",
+  "Skip the files entirely": "ফাইলের ঝামেলাই বাদ দিন",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally এক্সটেনশন এই সাইন-ইনগুলো নিজে থেকেই হালনাগাদ রাখে।"
 }

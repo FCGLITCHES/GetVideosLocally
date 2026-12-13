@@ -1175,5 +1175,7 @@
   "Signed in": "Bejelentkezve",
   "Three steps. <span>That's it.</span>": "Három lépés. <span>Ennyi az egész.</span>",
   "Until browser closes": "A böngésző bezárásáig",
-  "Which sites are you <span>signed in to?</span>": "Mely webhelyeken <span>van bejelentkezve?</span>"
+  "Which sites are you <span>signed in to?</span>": "Mely webhelyeken <span>van bejelentkezve?</span>",
+  "Skip the files entirely": "Felejtsd el a fájlokat",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "A GetVideosLocally bővítmény magától naprakészen tartja ezeket a bejelentkezéseket."
 }

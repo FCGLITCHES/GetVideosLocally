@@ -1175,5 +1175,7 @@
   "Signed in": "Angemeldet",
   "Three steps. <span>That's it.</span>": "Drei Schritte. <span>Das ist alles.</span>",
   "Until browser closes": "Bis der Browser schließt",
-  "Which sites are you <span>signed in to?</span>": "Bei welchen Websites sind Sie <span>angemeldet?</span>"
+  "Which sites are you <span>signed in to?</span>": "Bei welchen Websites sind Sie <span>angemeldet?</span>",
+  "Skip the files entirely": "Ganz ohne Dateien",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Die GetVideosLocally-Erweiterung hält diese Anmeldungen von selbst aktuell."
 }

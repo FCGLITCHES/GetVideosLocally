@@ -1239,5 +1239,7 @@
   "Signed in": "Prihlásené",
   "Three steps. <span>That's it.</span>": "Tri kroky. <span>To je všetko.</span>",
   "Until browser closes": "Kým sa prehliadač nezatvorí",
-  "Which sites are you <span>signed in to?</span>": "Na ktorých weboch <span>ste prihlásení?</span>"
+  "Which sites are you <span>signed in to?</span>": "Na ktorých weboch <span>ste prihlásení?</span>",
+  "Skip the files entirely": "Úplne bez súborov",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Rozšírenie GetVideosLocally udržiava tieto prihlásenia aktuálne samo."
 }

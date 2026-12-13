@@ -1207,5 +1207,7 @@
   "Signed in": "Autentificat",
   "Three steps. <span>That's it.</span>": "Trei pași. <span>Asta e tot.</span>",
   "Until browser closes": "Până la închiderea browserului",
-  "Which sites are you <span>signed in to?</span>": "Pe ce site-uri sunteți <span>autentificat?</span>"
+  "Which sites are you <span>signed in to?</span>": "Pe ce site-uri sunteți <span>autentificat?</span>",
+  "Skip the files entirely": "Renunță complet la fișiere",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Extensia GetVideosLocally păstrează singură aceste autentificări la zi."
 }

@@ -1207,5 +1207,7 @@
   "Signed in": "Com login",
   "Three steps. <span>That's it.</span>": "Três passos. <span>Só isso.</span>",
   "Until browser closes": "Até fechar o navegador",
-  "Which sites are you <span>signed in to?</span>": "Em quais sites você <span>fez login?</span>"
+  "Which sites are you <span>signed in to?</span>": "Em quais sites você <span>fez login?</span>",
+  "Skip the files entirely": "Esqueça os arquivos",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "A extensão GetVideosLocally mantém esses logins atualizados sozinha."
 }

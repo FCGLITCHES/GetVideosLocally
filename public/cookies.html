@@ -491,6 +491,58 @@
             color: #5fd3b4;
         }
 
+        /* ---- Extension band ---- */
+        .cookie-ext {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding: 1rem 1.1rem;
+            border-radius: 18px;
+            background: var(--cookies-champagne);
+            color: var(--cookies-text);
+            text-align: start;
+        }
+
+        .cookie-ext[hidden] {
+            display: none;
+        }
+
+        .cookie-ext-icon {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 12px;
+            background: var(--cookies-wine);
+            color: #f3c6ce;
+        }
+
+        .cookie-ext-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cookie-ext-text strong {
+            display: block;
+            font-size: 1rem;
+        }
+
+        .cookie-ext-text span {
+            color: var(--cookies-muted);
+            font-size: 0.9rem;
+        }
+
+        .cookie-btn-wine {
+            background: var(--cookies-wine);
+            color: #ffffff;
+        }
+
+        .cookie-btn-wine:hover {
+            background: #5a222a;
+        }
+
         /* ---- Three steps ---- */
         .cookie-how {
             margin-top: 2.75rem;
@@ -651,6 +703,10 @@
             .cookie-steps {
                 grid-template-columns: 1fr;
             }
+
+            .cookie-ext {
+                flex-wrap: wrap;
+            }
         }
     </style>
 </head>
@@ -711,6 +767,16 @@
         </section>
 
         <div id="cookieStatus" class="cookie-status" role="status" aria-live="polite"></div>
+
+        <!-- Shown until a browser extension is connected -->
+        <section id="cookieExtensionBand" class="cookie-ext" hidden aria-labelledby="cookieExtensionTitle">
+            <span class="cookie-ext-icon" aria-hidden="true"><i class="fas fa-puzzle-piece"></i></span>
+            <div class="cookie-ext-text">
+                <strong id="cookieExtensionTitle">Skip the files entirely</strong>
+                <span>The GetVideosLocally extension keeps these sign-ins fresh on its own.</span>
+            </div>
+            <button id="cookieExtensionBtn" class="cookie-btn cookie-btn-wine" type="button">Get the extension</button>
+        </section>
 
         <!-- How to get a cookies.txt -->
         <section class="cookie-how" aria-labelledby="cookieHowTitle">
@@ -1080,7 +1146,21 @@
             }
         });
 
+        // Offer the extension until one is connected; it keeps sign-ins current.
+        async function loadExtensionBand() {
+            if (!api?.listExtensionPairings || !api?.openExtensionGuide) return;
+            try {
+                const pairings = await api.listExtensionPairings();
+                document.getElementById('cookieExtensionBand').hidden = Array.isArray(pairings) && pairings.length > 0;
+            } catch (error) {
+                console.warn('Could not check the browser extension:', error);
+            }
+        }
+
+        document.getElementById('cookieExtensionBtn').addEventListener('click', () => api.openExtensionGuide());
+
         loadSites();
+        loadExtensionBand();
     </script>
 </body>
 </html>

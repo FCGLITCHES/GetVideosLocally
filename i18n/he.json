@@ -1207,5 +1207,7 @@
   "Signed in": "מחובר",
   "Three steps. <span>That's it.</span>": "שלושה שלבים. <span>זה הכול.</span>",
   "Until browser closes": "עד סגירת הדפדפן",
-  "Which sites are you <span>signed in to?</span>": "לאילו אתרים <span>אתה מחובר?</span>"
+  "Which sites are you <span>signed in to?</span>": "לאילו אתרים <span>אתה מחובר?</span>",
+  "Skip the files entirely": "בלי קבצים בכלל",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "התוסף של GetVideosLocally שומר על ההתחברויות האלה עדכניות בעצמו."
 }

@@ -1175,5 +1175,7 @@
   "Signed in": "سائن اِن ہے",
   "Three steps. <span>That's it.</span>": "تین مراحل۔ <span>بس اتنا ہی۔</span>",
   "Until browser closes": "براؤزر بند ہونے تک",
-  "Which sites are you <span>signed in to?</span>": "آپ کن سائٹس میں <span>سائن اِن ہیں؟</span>"
+  "Which sites are you <span>signed in to?</span>": "آپ کن سائٹس میں <span>سائن اِن ہیں؟</span>",
+  "Skip the files entirely": "فائلوں کی ضرورت ہی نہیں",
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally ایکسٹینشن ان سائن اِنز کو خود ہی تازہ رکھتی ہے۔"
 }
