@@ -1254,18 +1254,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Indstil det én gang.</strong> Vælg format og kvalitet, så bruger alle downloads fra din browser dem.",
   "Choose format and quality": "Vælg format og kvalitet",
   "Choose how it downloads": "Vælg, hvordan der downloades",
-  "Download just that video": "Download kun den video",
-  "Download the whole playlist": "Download hele playlisten",
   "Downloads from your browser": "Downloads fra din browser",
   "Just that video": "Kun den video",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Vælg format og kvalitet én gang. Højreklik derefter på en hvilken som helst videoside, og vælg <b>Download denne side med GetVideosLocally</b>. Det starter med det samme. Du behøver ikke at åbne udvidelsen.",
   "Right now: {choices}": "Lige nu: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Højreklik på en videoside i din browser, så starter downloadet med det samme med valgene nedenfor. Slå dette fra for at tjekke hvert link i appen først.",
   "Same as the main window": "Samme som hovedvinduet",
-  "Same format and quality as the main window": "Samme format og kvalitet som hovedvinduet",
   "Smart download": "Smart download",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Smart download er slået fra. Links fra din browser venter i appen, indtil du trykker på »Begynd at downloade«.",
   "Video in a playlist": "Video i en playliste",
-  "When the video you send is part of a playlist": "Når den video, du sender, er en del af en playliste",
-  "Whole playlist": "Hele playlisten"
+  "Whole playlist": "Hele playlisten",
+  "Off. Browser links wait until you press Start.": "Fra. Links fra browseren venter, til du trykker på »Begynd at downloade«.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Højreklik på en video i din browser, så downloades den med det samme med disse indstillinger."
 }

@@ -1324,18 +1324,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Nastavte jednou.</strong> Vyberte formát a kvalitu a každé stahování z prohlížeče je použije.",
   "Choose format and quality": "Vybrat formát a kvalitu",
   "Choose how it downloads": "Vybrat způsob stahování",
-  "Download just that video": "Stáhnout jen toto video",
-  "Download the whole playlist": "Stáhnout celý playlist",
   "Downloads from your browser": "Stahování z prohlížeče",
   "Just that video": "Jen toto video",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Jednou vyberte formát a kvalitu. Pak klikněte pravým tlačítkem na libovolnou stránku s videem a zvolte <b>Stáhnout tuto stránku pomocí GetVideosLocally</b>. Stahování začne hned. Rozšíření nemusíte otevírat.",
   "Right now: {choices}": "Aktuálně: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Klikněte pravým tlačítkem na stránku s videem v prohlížeči a stahování začne hned s volbami níže. Vypněte to, pokud chcete každý odkaz nejdřív zkontrolovat v aplikaci.",
   "Same as the main window": "Stejně jako v hlavním okně",
-  "Same format and quality as the main window": "Stejný formát a kvalita jako v hlavním okně",
   "Smart download": "Chytré stahování",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Chytré stahování je vypnuté. Odkazy z prohlížeče čekají v aplikaci, dokud nestisknete „Začít stahovat“.",
   "Video in a playlist": "Video v playlistu",
-  "When the video you send is part of a playlist": "Když je odeslané video součástí playlistu",
-  "Whole playlist": "Celý playlist"
+  "Whole playlist": "Celý playlist",
+  "Off. Browser links wait until you press Start.": "Vypnuto. Odkazy z prohlížeče počkají, dokud nestisknete „Začít stahovat“.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Klikněte pravým tlačítkem na video v prohlížeči a hned se stáhne s tímto nastavením."
 }

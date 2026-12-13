@@ -1254,18 +1254,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Ορίστε το μία φορά.</strong> Επιλέξτε μορφή και ποιότητα, και κάθε λήψη από το πρόγραμμα περιήγησής σας θα τις χρησιμοποιεί.",
   "Choose format and quality": "Επιλογή μορφής και ποιότητας",
   "Choose how it downloads": "Επιλογή τρόπου λήψης",
-  "Download just that video": "Λήψη μόνο αυτού του βίντεο",
-  "Download the whole playlist": "Λήψη όλης της λίστας",
   "Downloads from your browser": "Λήψεις από το πρόγραμμα περιήγησης",
   "Just that video": "Μόνο αυτό το βίντεο",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Επιλέξτε μορφή και ποιότητα μία φορά. Έπειτα κάντε δεξί κλικ σε οποιαδήποτε σελίδα βίντεο και επιλέξτε <b>Λήψη αυτής της σελίδας με το GetVideosLocally</b>. Η λήψη ξεκινά αμέσως. Δεν χρειάζεται να ανοίξετε την επέκταση.",
   "Right now: {choices}": "Αυτή τη στιγμή: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Κάντε δεξί κλικ σε μια σελίδα βίντεο στο πρόγραμμα περιήγησης και η λήψη ξεκινά αμέσως, με τις παρακάτω επιλογές. Απενεργοποιήστε το για να ελέγχετε πρώτα κάθε σύνδεσμο στην εφαρμογή.",
   "Same as the main window": "Όπως στο κύριο παράθυρο",
-  "Same format and quality as the main window": "Ίδια μορφή και ποιότητα με το κύριο παράθυρο",
   "Smart download": "Έξυπνη λήψη",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Η έξυπνη λήψη είναι απενεργοποιημένη. Οι σύνδεσμοι από το πρόγραμμα περιήγησής σας περιμένουν στην εφαρμογή μέχρι να πατήσετε «Έναρξη λήψης».",
   "Video in a playlist": "Βίντεο σε λίστα αναπαραγωγής",
-  "When the video you send is part of a playlist": "Όταν το βίντεο που στέλνετε ανήκει σε λίστα αναπαραγωγής",
-  "Whole playlist": "Ολόκληρη η λίστα αναπαραγωγής"
+  "Whole playlist": "Ολόκληρη η λίστα αναπαραγωγής",
+  "Off. Browser links wait until you press Start.": "Ανενεργό. Οι σύνδεσμοι από το πρόγραμμα περιήγησης περιμένουν μέχρι να πατήσετε «Έναρξη λήψης».",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Κάντε δεξί κλικ σε ένα βίντεο στο πρόγραμμα περιήγησης και η λήψη ξεκινά αμέσως με αυτές τις ρυθμίσεις."
 }

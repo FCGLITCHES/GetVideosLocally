@@ -1254,18 +1254,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Eén keer instellen.</strong> Kies het formaat en de kwaliteit, en elke download uit je browser gebruikt die.",
   "Choose format and quality": "Formaat en kwaliteit kiezen",
   "Choose how it downloads": "Kiezen hoe het wordt gedownload",
-  "Download just that video": "Alleen die video downloaden",
-  "Download the whole playlist": "Hele afspeellijst downloaden",
   "Downloads from your browser": "Downloads uit je browser",
   "Just that video": "Alleen die video",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Kies één keer het formaat en de kwaliteit. Klik daarna met rechts op een videopagina en kies <b>Deze pagina downloaden met GetVideosLocally</b>. De download begint meteen. Je hoeft de extensie niet te openen.",
   "Right now: {choices}": "Nu: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Klik met rechts op een videopagina in je browser en de download begint meteen, met de keuzes hieronder. Zet dit uit om eerst elke link in de app te controleren.",
   "Same as the main window": "Hetzelfde als in het hoofdvenster",
-  "Same format and quality as the main window": "Zelfde formaat en kwaliteit als in het hoofdvenster",
   "Smart download": "Slim downloaden",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Slim downloaden staat uit. Links uit je browser wachten in de app tot je op \"Beginnen met downloaden\" klikt.",
   "Video in a playlist": "Video in een afspeellijst",
-  "When the video you send is part of a playlist": "Als de video die je stuurt in een afspeellijst staat",
-  "Whole playlist": "Hele afspeellijst"
+  "Whole playlist": "Hele afspeellijst",
+  "Off. Browser links wait until you press Start.": "Uit. Links uit je browser wachten tot je op \"Beginnen met downloaden\" klikt.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Klik met rechts op een video in je browser en hij wordt meteen gedownload met deze instellingen."
 }

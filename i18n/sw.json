@@ -1254,18 +1254,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Weka mara moja tu.</strong> Chagua umbizo na ubora, na kila upakuaji kutoka kwenye kivinjari chako utavitumia.",
   "Choose format and quality": "Chagua umbizo na ubora",
   "Choose how it downloads": "Chagua jinsi ya kupakua",
-  "Download just that video": "Pakua video hiyo pekee",
-  "Download the whole playlist": "Pakua orodha yote ya kucheza",
   "Downloads from your browser": "Upakuaji kutoka kwenye kivinjari",
   "Just that video": "Video hiyo pekee",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Chagua umbizo na ubora mara moja. Kisha bofya kulia ukurasa wowote wa video na uchague <b>Pakua ukurasa huu kwa GetVideosLocally</b>. Upakuaji unaanza mara moja. Huhitaji kufungua kiendelezi.",
   "Right now: {choices}": "Kwa sasa: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Bofya kulia ukurasa wa video kwenye kivinjari chako na upakuaji utaanza mara moja, kwa chaguo zilizo hapa chini. Zima hili ili kukagua kila kiungo kwenye programu kwanza.",
   "Same as the main window": "Sawa na dirisha kuu",
-  "Same format and quality as the main window": "Umbizo na ubora sawa na dirisha kuu",
   "Smart download": "Upakuaji mahiri",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Upakuaji mahiri umezimwa. Viungo kutoka kwenye kivinjari chako vinasubiri kwenye programu hadi ubonyeze \"Anza Kupakua\".",
   "Video in a playlist": "Video iliyo kwenye orodha ya kucheza",
-  "When the video you send is part of a playlist": "Video unayotuma ikiwa ni sehemu ya orodha ya kucheza",
-  "Whole playlist": "Orodha yote ya kucheza"
+  "Whole playlist": "Orodha yote ya kucheza",
+  "Off. Browser links wait until you press Start.": "Imezimwa. Viungo kutoka kwenye kivinjari vinasubiri hadi ubonyeze \"Anza Kupakua\".",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Bofya kulia video kwenye kivinjari chako na itapakuliwa mara moja kwa mipangilio hii."
 }

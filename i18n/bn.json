@@ -1254,18 +1254,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>একবার সেট করুন।</strong> ফরম্যাট ও মান বেছে নিন, আপনার ব্রাউজার থেকে প্রতিটি ডাউনলোডে সেগুলোই ব্যবহার হবে।",
   "Choose format and quality": "ফরম্যাট ও মান বেছে নিন",
   "Choose how it downloads": "কীভাবে ডাউনলোড হবে বেছে নিন",
-  "Download just that video": "শুধু ওই ভিডিওটি ডাউনলোড করুন",
-  "Download the whole playlist": "পুরো প্লেলিস্ট ডাউনলোড করুন",
   "Downloads from your browser": "আপনার ব্রাউজার থেকে ডাউনলোড",
   "Just that video": "শুধু ওই ভিডিওটি",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "ফরম্যাট ও মান একবার বেছে নিন। তারপর যেকোনো ভিডিও পেজে রাইট-ক্লিক করে <b>GetVideosLocally দিয়ে এই পেজটি ডাউনলোড করুন</b> বেছে নিন। ডাউনলোড সঙ্গে সঙ্গে শুরু হবে। এক্সটেনশন খোলার দরকার নেই।",
   "Right now: {choices}": "এখন: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "আপনার ব্রাউজারে কোনো ভিডিও পেজে রাইট-ক্লিক করুন, নিচের পছন্দগুলো দিয়ে সঙ্গে সঙ্গে ডাউনলোড শুরু হবে। প্রতিটি লিংক আগে অ্যাপে দেখে নিতে চাইলে এটি বন্ধ করুন।",
   "Same as the main window": "মূল উইন্ডোর মতোই",
-  "Same format and quality as the main window": "মূল উইন্ডোর মতোই ফরম্যাট ও মান",
   "Smart download": "স্মার্ট ডাউনলোড",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "স্মার্ট ডাউনলোড বন্ধ আছে। আপনার ব্রাউজার থেকে আসা লিংক অ্যাপে অপেক্ষা করবে, যতক্ষণ না আপনি “ডাউনলোড শুরু করুন” চাপেন।",
   "Video in a playlist": "প্লেলিস্টের ভিডিও",
-  "When the video you send is part of a playlist": "আপনার পাঠানো ভিডিওটি যখন কোনো প্লেলিস্টের অংশ",
-  "Whole playlist": "পুরো প্লেলিস্ট"
+  "Whole playlist": "পুরো প্লেলিস্ট",
+  "Off. Browser links wait until you press Start.": "বন্ধ। “ডাউনলোড শুরু করুন” না চাপা পর্যন্ত ব্রাউজারের লিংক অপেক্ষা করবে।",
+  "Right-click a video in your browser and it downloads right away with these settings.": "ব্রাউজারে কোনো ভিডিওতে রাইট-ক্লিক করুন, এই সেটিংসে সঙ্গে সঙ্গে ডাউনলোড হবে।"
 }

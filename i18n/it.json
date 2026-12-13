@@ -1289,18 +1289,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Impostalo una volta.</strong> Scegli formato e qualità, e ogni download dal browser li userà.",
   "Choose format and quality": "Scegli formato e qualità",
   "Choose how it downloads": "Scegli come scaricare",
-  "Download just that video": "Scarica solo quel video",
-  "Download the whole playlist": "Scarica l’intera playlist",
   "Downloads from your browser": "Download dal browser",
   "Just that video": "Solo quel video",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Scegli formato e qualità una volta sola. Poi fai clic destro su una pagina video e scegli <b>Scarica questa pagina con GetVideosLocally</b>. Il download parte subito. Non serve aprire l’estensione.",
   "Right now: {choices}": "Ora: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Fai clic destro su una pagina video nel browser e il download parte subito, con le scelte qui sotto. Disattiva questa opzione per controllare prima ogni link nell’app.",
   "Same as the main window": "Come nella finestra principale",
-  "Same format and quality as the main window": "Stesso formato e qualità della finestra principale",
   "Smart download": "Download intelligente",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Il download intelligente è disattivato. I link dal browser aspettano nell’app finché non premi «Avvia il download».",
   "Video in a playlist": "Video in una playlist",
-  "When the video you send is part of a playlist": "Quando il video inviato fa parte di una playlist",
-  "Whole playlist": "Intera playlist"
+  "Whole playlist": "Intera playlist",
+  "Off. Browser links wait until you press Start.": "Disattivato. I link dal browser aspettano finché non premi «Avvia il download».",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Fai clic destro su un video nel browser e si scarica subito con queste impostazioni."
 }

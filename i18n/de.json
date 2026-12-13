@@ -1254,18 +1254,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Einmal festlegen.</strong> Wählen Sie Format und Qualität, und jeder Download aus Ihrem Browser verwendet sie.",
   "Choose format and quality": "Format und Qualität wählen",
   "Choose how it downloads": "Festlegen, wie heruntergeladen wird",
-  "Download just that video": "Nur dieses Video herunterladen",
-  "Download the whole playlist": "Gesamte Playlist herunterladen",
   "Downloads from your browser": "Downloads aus Ihrem Browser",
   "Just that video": "Nur dieses Video",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Wählen Sie Format und Qualität einmal aus. Klicken Sie dann mit der rechten Maustaste auf eine beliebige Videoseite und wählen Sie <b>Diese Seite mit GetVideosLocally herunterladen</b>. Der Download startet sofort. Sie müssen die Erweiterung nicht öffnen.",
   "Right now: {choices}": "Aktuell: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Klicken Sie im Browser mit der rechten Maustaste auf eine Videoseite, und der Download startet sofort mit den Einstellungen unten. Schalten Sie dies aus, um jeden Link zuerst in der App zu prüfen.",
   "Same as the main window": "Wie im Hauptfenster",
-  "Same format and quality as the main window": "Format und Qualität wie im Hauptfenster",
   "Smart download": "Smart-Download",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Smart-Download ist aus. Links aus Ihrem Browser warten in der App, bis Sie auf „Herunterladen starten“ klicken.",
   "Video in a playlist": "Video in einer Playlist",
-  "When the video you send is part of a playlist": "Wenn das gesendete Video Teil einer Playlist ist",
-  "Whole playlist": "Gesamte Playlist"
+  "Whole playlist": "Gesamte Playlist",
+  "Off. Browser links wait until you press Start.": "Aus. Links aus dem Browser warten, bis Sie auf „Herunterladen starten“ klicken.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Klicken Sie im Browser mit der rechten Maustaste auf ein Video, und es wird sofort mit diesen Einstellungen heruntergeladen."
 }

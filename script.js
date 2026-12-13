@@ -1259,7 +1259,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const quality = Array.from(probe.options).find((option) => option.value === choices.browserQuality) || probe.options[0];
             if (quality) tags.push({ text: quality.textContent, kind: 'quality' });
         } else {
-            tags.push({ text: t('Same format and quality as the main window'), kind: 'plain' });
+            tags.push({ text: t('Same as the main window'), kind: 'plain' });
         }
         tags.push({ text: choices.browserPlaylist === 'full' ? t('Whole playlist') : t('Just that video'), kind: 'plain' });
         return tags;
@@ -1267,7 +1267,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function describeBrowserDownloads(choices) {
         if (choices.browserSmartDownload === false) {
-            return t('Smart download is off. Links from your browser wait in the app until you press Start.');
+            return t('Off. Browser links wait until you press Start.');
         }
         return t('Right now: {choices}', { choices: browserDownloadTags(choices).map((tag) => tag.text).join(' · ') });
     }

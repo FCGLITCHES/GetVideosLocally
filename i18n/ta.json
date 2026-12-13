@@ -1254,18 +1254,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>ஒருமுறை அமைத்தால் போதும்.</strong> வடிவத்தையும் தரத்தையும் தேர்ந்தெடுக்கவும். உங்கள் உலாவியிலிருந்து வரும் ஒவ்வொரு பதிவிறக்கமும் அவற்றையே பயன்படுத்தும்.",
   "Choose format and quality": "வடிவம், தரத்தைத் தேர்ந்தெடு",
   "Choose how it downloads": "பதிவிறக்கும் முறையைத் தேர்ந்தெடு",
-  "Download just that video": "அந்த வீடியோவை மட்டும் பதிவிறக்கு",
-  "Download the whole playlist": "முழுப் பிளேலிஸ்ட்டையும் பதிவிறக்கு",
   "Downloads from your browser": "உலாவியிலிருந்து வரும் பதிவிறக்கங்கள்",
   "Just that video": "அந்த வீடியோ மட்டும்",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "வடிவத்தையும் தரத்தையும் ஒருமுறை தேர்ந்தெடுக்கவும். பிறகு எந்த வீடியோ பக்கத்திலும் வலது கிளிக் செய்து <b>GetVideosLocally மூலம் இந்தப் பக்கத்தைப் பதிவிறக்கு</b> என்பதைத் தேர்வுசெய்யவும். பதிவிறக்கம் உடனே தொடங்கும். நீட்டிப்பைத் திறக்க வேண்டியதில்லை.",
   "Right now: {choices}": "இப்போது: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "உங்கள் உலாவியில் ஒரு வீடியோ பக்கத்தில் வலது கிளிக் செய்தால், கீழே உள்ள தேர்வுகளுடன் பதிவிறக்கம் உடனே தொடங்கும். ஒவ்வொரு இணைப்பையும் முதலில் ஆப்ஸில் சரிபார்க்க விரும்பினால் இதை அணைக்கவும்.",
   "Same as the main window": "முதன்மைச் சாளரத்தில் உள்ளபடியே",
-  "Same format and quality as the main window": "முதன்மைச் சாளரத்தின் அதே வடிவம், தரம்",
   "Smart download": "ஸ்மார்ட் பதிவிறக்கம்",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "ஸ்மார்ட் பதிவிறக்கம் அணைக்கப்பட்டுள்ளது. நீங்கள் “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தும் வரை உலாவியிலிருந்து வரும் இணைப்புகள் ஆப்ஸில் காத்திருக்கும்.",
   "Video in a playlist": "பிளேலிஸ்ட்டில் உள்ள வீடியோ",
-  "When the video you send is part of a playlist": "நீங்கள் அனுப்பும் வீடியோ ஒரு பிளேலிஸ்ட்டின் பகுதியாக இருக்கும்போது",
-  "Whole playlist": "முழுப் பிளேலிஸ்ட்"
+  "Whole playlist": "முழுப் பிளேலிஸ்ட்",
+  "Off. Browser links wait until you press Start.": "அணைவு. “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தும் வரை உலாவி இணைப்புகள் காத்திருக்கும்.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "உலாவியில் ஒரு வீடியோவை வலது கிளிக் செய்தால், இந்த அமைப்புகளுடன் உடனே பதிவிறக்கப்படும்."
 }

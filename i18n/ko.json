@@ -1149,18 +1149,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>한 번만 설정하세요.</strong> 형식과 화질을 고르면 브라우저에서 받는 모든 다운로드에 적용됩니다.",
   "Choose format and quality": "형식 및 화질 선택",
   "Choose how it downloads": "다운로드 방식 선택",
-  "Download just that video": "해당 동영상만 다운로드",
-  "Download the whole playlist": "재생목록 전체 다운로드",
   "Downloads from your browser": "브라우저에서 받는 다운로드",
   "Just that video": "해당 동영상만",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "형식과 화질을 한 번만 고르세요. 그다음 동영상 페이지를 마우스 오른쪽 버튼으로 클릭하고 <b>GetVideosLocally로 이 페이지 다운로드</b>를 선택하면 바로 다운로드가 시작됩니다. 확장 프로그램을 열 필요가 없습니다.",
   "Right now: {choices}": "현재: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "브라우저에서 동영상 페이지를 마우스 오른쪽 버튼으로 클릭하면 아래 설정으로 바로 다운로드가 시작됩니다. 앱에서 각 링크를 먼저 확인하려면 이 기능을 끄세요.",
   "Same as the main window": "기본 창과 동일",
-  "Same format and quality as the main window": "기본 창과 같은 형식 및 화질",
   "Smart download": "스마트 다운로드",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "스마트 다운로드가 꺼져 있습니다. 브라우저에서 보낸 링크는 \"다운로드 시작\"을 누를 때까지 앱에서 대기합니다.",
   "Video in a playlist": "재생목록의 동영상",
-  "When the video you send is part of a playlist": "보낸 동영상이 재생목록에 포함된 경우",
-  "Whole playlist": "재생목록 전체"
+  "Whole playlist": "재생목록 전체",
+  "Off. Browser links wait until you press Start.": "끔. 브라우저에서 보낸 링크는 \"다운로드 시작\"을 누를 때까지 대기합니다.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "브라우저에서 동영상을 마우스 오른쪽 버튼으로 클릭하면 이 설정으로 바로 다운로드됩니다."
 }

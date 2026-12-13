@@ -1324,18 +1324,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Nastavte to raz.</strong> Vyberte formát a kvalitu a každé sťahovanie z prehliadača ich použije.",
   "Choose format and quality": "Vyberte formát a kvalitu",
   "Choose how it downloads": "Vyberte, ako sa má sťahovať",
-  "Download just that video": "Stiahnuť iba to video",
-  "Download the whole playlist": "Stiahnuť celý playlist",
   "Downloads from your browser": "Sťahovanie z prehliadača",
   "Just that video": "Iba to video",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Formát a kvalitu vyberte iba raz. Potom kliknite pravým tlačidlom na ľubovoľnú stránku s videom a vyberte <b>Stiahnuť túto stránku pomocou GetVideosLocally</b>. Sťahovanie sa začne hneď. Rozšírenie nemusíte otvárať.",
   "Right now: {choices}": "Teraz: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Kliknite pravým tlačidlom na stránku s videom v prehliadači a sťahovanie sa hneď začne s nastaveniami nižšie. Vypnite to, ak chcete každý odkaz najprv skontrolovať v aplikácii.",
   "Same as the main window": "Rovnaké ako v hlavnom okne",
-  "Same format and quality as the main window": "Rovnaký formát a kvalita ako v hlavnom okne",
   "Smart download": "Inteligentné sťahovanie",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Inteligentné sťahovanie je vypnuté. Odkazy z prehliadača čakajú v aplikácii, kým nestlačíte „Začať sťahovať“.",
   "Video in a playlist": "Video v playliste",
-  "When the video you send is part of a playlist": "Keď je odoslané video súčasťou playlistu",
-  "Whole playlist": "Celý playlist"
+  "Whole playlist": "Celý playlist",
+  "Off. Browser links wait until you press Start.": "Vypnuté. Odkazy z prehliadača počkajú, kým nestlačíte „Začať sťahovať“.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Kliknite pravým tlačidlom na video v prehliadači a hneď sa stiahne s týmito nastaveniami."
 }

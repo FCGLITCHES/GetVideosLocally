@@ -1254,18 +1254,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>एकदाच सेट करा.</strong> फॉरमॅट आणि गुणवत्ता निवडा, मग तुमच्या ब्राउझरमधून होणारा प्रत्येक डाउनलोड तेच वापरेल.",
   "Choose format and quality": "फॉरमॅट आणि गुणवत्ता निवडा",
   "Choose how it downloads": "डाउनलोड कसे व्हावे ते निवडा",
-  "Download just that video": "फक्त तो व्हिडिओ डाउनलोड करा",
-  "Download the whole playlist": "संपूर्ण प्लेलिस्ट डाउनलोड करा",
   "Downloads from your browser": "तुमच्या ब्राउझरमधून डाउनलोड",
   "Just that video": "फक्त तो व्हिडिओ",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "फॉरमॅट आणि गुणवत्ता एकदाच निवडा. मग कोणत्याही व्हिडिओ पेजवर राइट-क्लिक करा आणि <b>GetVideosLocally ने हे पेज डाउनलोड करा</b> निवडा. डाउनलोड लगेच सुरू होतो. एक्सटेन्शन उघडण्याची गरज नाही.",
   "Right now: {choices}": "सध्या: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "तुमच्या ब्राउझरमध्ये व्हिडिओ पेजवर राइट-क्लिक करा, आणि खालील निवडींसह डाउनलोड लगेच सुरू होतो. प्रत्येक लिंक आधी अॅपमध्ये तपासायची असल्यास हे बंद करा.",
   "Same as the main window": "मुख्य विंडोप्रमाणेच",
-  "Same format and quality as the main window": "मुख्य विंडोप्रमाणेच फॉरमॅट आणि गुणवत्ता",
   "Smart download": "स्मार्ट डाउनलोड",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "स्मार्ट डाउनलोड बंद आहे. तुम्ही \"डाउनलोड सुरू करा\" दाबेपर्यंत तुमच्या ब्राउझरमधील लिंक अॅपमध्ये थांबून राहतात.",
   "Video in a playlist": "प्लेलिस्टमधील व्हिडिओ",
-  "When the video you send is part of a playlist": "तुम्ही पाठवलेला व्हिडिओ प्लेलिस्टचा भाग असल्यास",
-  "Whole playlist": "संपूर्ण प्लेलिस्ट"
+  "Whole playlist": "संपूर्ण प्लेलिस्ट",
+  "Off. Browser links wait until you press Start.": "बंद. \"डाउनलोड सुरू करा\" दाबेपर्यंत ब्राउझरमधील लिंक थांबून राहतात.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "तुमच्या ब्राउझरमध्ये व्हिडिओवर राइट-क्लिक करा आणि तो या सेटिंग्जसह लगेच डाउनलोड होईल."
 }
