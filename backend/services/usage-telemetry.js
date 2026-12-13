@@ -5,7 +5,8 @@
 // Off by default. Nothing is recorded, stored or sent until the user turns on
 // "Share anonymous usage statistics" in Settings. Only coarse, allowlisted
 // values leave the machine: app version, install channel, OS family/major
-// version, CPU architecture, UI language, and per-download outcome buckets.
+// version, CPU architecture, UI language, whether the browser extension is
+// connected and in which browser family, and per-download outcome buckets.
 // Source URLs, titles, file names, paths, usernames, hostnames and cookies are
 // never included. The install ID is a random UUID created on opt-in and
 // deleted on opt-out.
@@ -51,6 +52,7 @@ const VERSION_PATTERN = /^\d{1,4}\.\d{1,4}\.\d{1,4}(?:-[0-9A-Za-z.]{1,24})?$/;
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const OFF_VALUES = new Set(["0", "false", "off", "no", "disabled"]);
+const EXTENSION_BROWSERS = Object.freeze(["chrome", "edge", "brave", "opera", "vivaldi", "firefox", "other"]);
 
 function platformFromUrl(value) {
   let hostname;
@@ -67,6 +69,24 @@ function platformFromUrl(value) {
     }
   }
   return "other";
+}
+
+// The browser a connected extension runs in, as one coarse family. Several
+// connected browsers count as "multiple".
+function extensionBrowserBucket(names) {
+  const buckets = new Set(
+    (Array.isArray(names) ? names : []).map((name) => {
+      const id = String(name || "").trim().toLowerCase().replace(/^(google|microsoft)\s+/, "").split(/\s+/)[0];
+      return EXTENSION_BROWSERS.includes(id) ? id : "other";
+    }),
+  );
+  if (!buckets.size) return null;
+  return buckets.size === 1 ? [...buckets][0] : "multiple";
+}
+
+function extensionProps(names) {
+  const browser = extensionBrowserBucket(names);
+  return browser ? { extension: "connected", extension_browser: browser } : { extension: "none" };
 }
 
 function mediaFromFormat(format) {
@@ -265,6 +285,8 @@ function createUsageTelemetry({
   timers = { setTimeout, clearTimeout, setInterval, clearInterval },
   system,
   channel,
+  // Returns the browser names of connected extensions, read at each launch.
+  getExtensionBrowsers = () => [],
   logger = console,
 } = {}) {
   const statePath = userDataPath ? path.join(userDataPath, STATE_FILE_NAME) : null;
@@ -343,7 +365,13 @@ function createUsageTelemetry({
       enqueue("app_update", { from_version: state.lastSeenVersion, to_version: version });
     }
     state.lastSeenVersion = version;
-    enqueue("app_open", { ...getSystem() });
+    let browsers = [];
+    try {
+      browsers = getExtensionBrowsers() || [];
+    } catch (_) {
+      browsers = [];
+    }
+    enqueue("app_open", { ...getSystem(), ...extensionProps(browsers) });
   }
 
   async function init() {
@@ -513,6 +541,9 @@ module.exports = {
   describeSystem,
   detectChannel,
   durationBucket,
+  EXTENSION_BROWSERS,
+  extensionBrowserBucket,
+  extensionProps,
   fileSize,
   isLoopbackUrl,
   languageOnly,

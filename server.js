@@ -36,7 +36,7 @@ const {
   summarizeCookieHealth,
 } = require("./backend/services/diagnostics-report");
 const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cookie-storage");
-const { createExtensionRouter } = require("./backend/routes/extension-routes");
+const { createExtensionRouter, listPairings: listExtensionPairings } = require("./backend/routes/extension-routes");
 // Ports the browser extension tries, in order. Keep in step with
 // browser-extension/background.js.
 const EXTENSION_PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
@@ -185,6 +185,8 @@ const env = loadEnv(process.env);
   const usageTelemetry = createUsageTelemetry({
     userDataPath: writableDataRoot,
     appVersion: readAppVersion(),
+    getExtensionBrowsers: () =>
+      listExtensionPairings(env.USER_DATA_PATH || fallbackUserDataRoot).map((pairing) => pairing.browser),
     logger,
   });
   usageTelemetry.init().catch((error) =>
