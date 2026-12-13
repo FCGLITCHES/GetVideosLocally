@@ -1251,18 +1251,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Ustaw raz.</strong> Wybierz format i jakość, a każde pobieranie z przeglądarki będzie ich używać.",
   "Choose format and quality": "Wybierz format i jakość",
   "Choose how it downloads": "Wybierz sposób pobierania",
-  "Download just that video": "Pobierz tylko ten film",
-  "Download the whole playlist": "Pobierz całą playlistę",
   "Downloads from your browser": "Pobieranie z przeglądarki",
   "Just that video": "Tylko ten film",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Wybierz format i jakość tylko raz. Potem kliknij prawym przyciskiem dowolną stronę z filmem i wybierz <b>Pobierz tę stronę za pomocą GetVideosLocally</b>. Pobieranie zacznie się od razu. Nie musisz otwierać rozszerzenia.",
   "Right now: {choices}": "Obecnie: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Kliknij prawym przyciskiem stronę z filmem w przeglądarce, a pobieranie zacznie się od razu z poniższymi ustawieniami. Wyłącz to, aby najpierw sprawdzać każdy link w aplikacji.",
   "Same as the main window": "Tak jak w oknie głównym",
-  "Same format and quality as the main window": "Ten sam format i jakość co w oknie głównym",
   "Smart download": "Inteligentne pobieranie",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Inteligentne pobieranie jest wyłączone. Linki z przeglądarki czekają w aplikacji, aż naciśniesz „Zacznij pobierać”.",
   "Video in a playlist": "Film z playlisty",
-  "When the video you send is part of a playlist": "Gdy wysłany film jest częścią playlisty",
-  "Whole playlist": "Cała playlista"
+  "Whole playlist": "Cała playlista",
+  "Off. Browser links wait until you press Start.": "Wyłączone. Linki z przeglądarki czekają, aż naciśniesz „Zacznij pobierać”.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Kliknij prawym przyciskiem film w przeglądarce, a pobierze się od razu z tymi ustawieniami."
 }

@@ -1219,18 +1219,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Postavite jednom.</strong> Odaberite format i kvalitetu i svako preuzimanje iz preglednika koristit će ih.",
   "Choose format and quality": "Odaberite format i kvalitetu",
   "Choose how it downloads": "Odaberite način preuzimanja",
-  "Download just that video": "Preuzmi samo taj videozapis",
-  "Download the whole playlist": "Preuzmi cijeli playlist",
   "Downloads from your browser": "Preuzimanja iz preglednika",
   "Just that video": "Samo taj videozapis",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Jednom odaberite format i kvalitetu. Zatim desnom tipkom kliknite bilo koju stranicu s videozapisom i odaberite <b>Preuzmi ovu stranicu pomoću GetVideosLocally</b>. Preuzimanje počinje odmah. Ne trebate otvarati proširenje.",
   "Right now: {choices}": "Trenutačno: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Desnom tipkom kliknite stranicu s videozapisom u pregledniku i preuzimanje odmah počinje, s odabirom u nastavku. Isključite ovo ako najprije želite provjeriti svaku poveznicu u aplikaciji.",
   "Same as the main window": "Isto kao u glavnom prozoru",
-  "Same format and quality as the main window": "Isti format i kvaliteta kao u glavnom prozoru",
   "Smart download": "Pametno preuzimanje",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Pametno preuzimanje je isključeno. Poveznice iz preglednika čekaju u aplikaciji dok ne pritisnete „Započni preuzimanje“.",
   "Video in a playlist": "Videozapis u playlistu",
-  "When the video you send is part of a playlist": "Kada je poslani videozapis dio playlista",
-  "Whole playlist": "Cijeli playlist"
+  "Whole playlist": "Cijeli playlist",
+  "Off. Browser links wait until you press Start.": "Isključeno. Poveznice iz preglednika čekaju dok ne pritisnete „Započni preuzimanje“.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Desnom tipkom kliknite videozapis u pregledniku i odmah će se preuzeti s ovim postavkama."
 }

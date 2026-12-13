@@ -1187,18 +1187,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>एक बार सेट करें।</strong> फ़ॉर्मैट और क्वालिटी चुनें, और आपके ब्राउज़र से होने वाला हर डाउनलोड उन्हीं का इस्तेमाल करेगा।",
   "Choose format and quality": "फ़ॉर्मैट और क्वालिटी चुनें",
   "Choose how it downloads": "चुनें कि डाउनलोड कैसे हो",
-  "Download just that video": "सिर्फ़ वही वीडियो डाउनलोड करें",
-  "Download the whole playlist": "पूरी प्लेलिस्ट डाउनलोड करें",
   "Downloads from your browser": "आपके ब्राउज़र से डाउनलोड",
   "Just that video": "सिर्फ़ वही वीडियो",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "फ़ॉर्मैट और क्वालिटी एक बार चुनें। फिर किसी भी वीडियो पेज पर राइट-क्लिक करें और <b>GetVideosLocally से यह पेज डाउनलोड करें</b> चुनें। डाउनलोड तुरंत शुरू हो जाता है। एक्सटेंशन खोलने की ज़रूरत नहीं है।",
   "Right now: {choices}": "अभी: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "अपने ब्राउज़र में किसी वीडियो पेज पर राइट-क्लिक करें, और नीचे दिए गए विकल्पों के साथ डाउनलोड तुरंत शुरू हो जाता है। हर लिंक को पहले ऐप में जाँचना हो, तो इसे बंद करें।",
   "Same as the main window": "मुख्य विंडो जैसा ही",
-  "Same format and quality as the main window": "मुख्य विंडो जैसा ही फ़ॉर्मैट और क्वालिटी",
   "Smart download": "स्मार्ट डाउनलोड",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "स्मार्ट डाउनलोड बंद है। आपके ब्राउज़र से आए लिंक ऐप में तब तक इंतज़ार करते हैं, जब तक आप \"डाउनलोड शुरू करें\" नहीं दबाते।",
   "Video in a playlist": "प्लेलिस्ट में शामिल वीडियो",
-  "When the video you send is part of a playlist": "जब आपका भेजा गया वीडियो किसी प्लेलिस्ट का हिस्सा हो",
-  "Whole playlist": "पूरी प्लेलिस्ट"
+  "Whole playlist": "पूरी प्लेलिस्ट",
+  "Off. Browser links wait until you press Start.": "बंद। ब्राउज़र से आए लिंक तब तक रुके रहेंगे जब तक आप \"डाउनलोड शुरू करें\" नहीं दबाते।",
+  "Right-click a video in your browser and it downloads right away with these settings.": "अपने ब्राउज़र में किसी वीडियो पर राइट-क्लिक करें, वह इन सेटिंग के साथ तुरंत डाउनलोड हो जाएगा।"
 }

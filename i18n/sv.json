@@ -1187,18 +1187,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Ställ in en gång.</strong> Välj format och kvalitet, så används de för alla nedladdningar från din webbläsare.",
   "Choose format and quality": "Välj format och kvalitet",
   "Choose how it downloads": "Välj hur den laddas ner",
-  "Download just that video": "Ladda bara ner den videon",
-  "Download the whole playlist": "Ladda ner hela spellistan",
   "Downloads from your browser": "Nedladdningar från webbläsaren",
   "Just that video": "Bara den videon",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Välj format och kvalitet en gång. Högerklicka sedan på en videosida och välj <b>Ladda ner den här sidan med GetVideosLocally</b>. Nedladdningen startar direkt. Du behöver inte öppna tillägget.",
   "Right now: {choices}": "Just nu: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Högerklicka på en videosida i webbläsaren så börjar nedladdningen direkt, med valen nedan. Stäng av det här om du vill kontrollera varje länk i appen först.",
   "Same as the main window": "Samma som i huvudfönstret",
-  "Same format and quality as the main window": "Samma format och kvalitet som i huvudfönstret",
   "Smart download": "Smart nedladdning",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Smart nedladdning är av. Länkar från webbläsaren väntar i appen tills du trycker på ”Börja ladda ner”.",
   "Video in a playlist": "Video i en spellista",
-  "When the video you send is part of a playlist": "När videon du skickar ingår i en spellista",
-  "Whole playlist": "Hela spellistan"
+  "Whole playlist": "Hela spellistan",
+  "Off. Browser links wait until you press Start.": "Av. Länkar från webbläsaren väntar tills du trycker på ”Börja ladda ner”.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Högerklicka på en video i webbläsaren så laddas den ner direkt med de här inställningarna."
 }

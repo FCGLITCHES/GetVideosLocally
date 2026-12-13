@@ -1091,18 +1091,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>ตั้งค่าครั้งเดียว</strong> เลือกรูปแบบและคุณภาพ แล้วทุกการดาวน์โหลดจากเบราว์เซอร์ของคุณจะใช้ค่านี้",
   "Choose format and quality": "เลือกรูปแบบและคุณภาพ",
   "Choose how it downloads": "เลือกวิธีดาวน์โหลด",
-  "Download just that video": "ดาวน์โหลดเฉพาะวิดีโอนั้น",
-  "Download the whole playlist": "ดาวน์โหลดเพลย์ลิสต์ทั้งหมด",
   "Downloads from your browser": "การดาวน์โหลดจากเบราว์เซอร์",
   "Just that video": "เฉพาะวิดีโอนั้น",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "เลือกรูปแบบและคุณภาพเพียงครั้งเดียว จากนั้นคลิกขวาที่หน้าวิดีโอใดก็ได้แล้วเลือก <b>ดาวน์โหลดหน้านี้ด้วย GetVideosLocally</b> การดาวน์โหลดจะเริ่มทันที ไม่ต้องเปิดส่วนขยาย",
   "Right now: {choices}": "ตอนนี้: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "คลิกขวาที่หน้าวิดีโอในเบราว์เซอร์ แล้วการดาวน์โหลดจะเริ่มทันทีด้วยตัวเลือกด้านล่าง ปิดตัวเลือกนี้หากต้องการตรวจดูแต่ละลิงก์ในแอปก่อน",
   "Same as the main window": "เหมือนหน้าต่างหลัก",
-  "Same format and quality as the main window": "รูปแบบและคุณภาพเดียวกับหน้าต่างหลัก",
   "Smart download": "ดาวน์โหลดอัจฉริยะ",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "ดาวน์โหลดอัจฉริยะปิดอยู่ ลิงก์จากเบราว์เซอร์ของคุณจะรออยู่ในแอปจนกว่าคุณจะกด \"เริ่มดาวน์โหลด\"",
   "Video in a playlist": "วิดีโอในเพลย์ลิสต์",
-  "When the video you send is part of a playlist": "เมื่อวิดีโอที่คุณส่งเป็นส่วนหนึ่งของเพลย์ลิสต์",
-  "Whole playlist": "ทั้งเพลย์ลิสต์"
+  "Whole playlist": "ทั้งเพลย์ลิสต์",
+  "Off. Browser links wait until you press Start.": "ปิด ลิงก์จากเบราว์เซอร์จะรอจนกว่าคุณจะกด \"เริ่มดาวน์โหลด\"",
+  "Right-click a video in your browser and it downloads right away with these settings.": "คลิกขวาที่วิดีโอในเบราว์เซอร์ แล้ววิดีโอจะดาวน์โหลดทันทีด้วยการตั้งค่าเหล่านี้"
 }

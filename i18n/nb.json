@@ -1187,18 +1187,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Still det inn én gang.</strong> Velg format og kvalitet, så brukes de for alle nedlastinger fra nettleseren din.",
   "Choose format and quality": "Velg format og kvalitet",
   "Choose how it downloads": "Velg hvordan den lastes ned",
-  "Download just that video": "Last bare ned den videoen",
-  "Download the whole playlist": "Last ned hele spillelisten",
   "Downloads from your browser": "Nedlastinger fra nettleseren",
   "Just that video": "Bare den videoen",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Velg format og kvalitet én gang. Deretter høyreklikker du på en videoside og velger <b>Last ned denne siden med GetVideosLocally</b>. Nedlastingen starter med en gang. Du trenger ikke å åpne utvidelsen.",
   "Right now: {choices}": "Nå: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Høyreklikk på en videoside i nettleseren, så starter nedlastingen med en gang med valgene nedenfor. Slå av dette hvis du vil sjekke hver lenke i appen først.",
   "Same as the main window": "Samme som i hovedvinduet",
-  "Same format and quality as the main window": "Samme format og kvalitet som i hovedvinduet",
   "Smart download": "Smart nedlasting",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Smart nedlasting er av. Lenker fra nettleseren venter i appen til du trykker på «Start nedlasting».",
   "Video in a playlist": "Video i en spilleliste",
-  "When the video you send is part of a playlist": "Når videoen du sender, er en del av en spilleliste",
-  "Whole playlist": "Hele spillelisten"
+  "Whole playlist": "Hele spillelisten",
+  "Off. Browser links wait until you press Start.": "Av. Lenker fra nettleseren venter til du trykker på «Start nedlasting».",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Høyreklikk på en video i nettleseren, så lastes den ned med en gang med disse innstillingene."
 }

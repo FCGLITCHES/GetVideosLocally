@@ -1187,18 +1187,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Aseta kerran.</strong> Valitse muoto ja laatu, niin jokainen lataus selaimestasi käyttää niitä.",
   "Choose format and quality": "Valitse muoto ja laatu",
   "Choose how it downloads": "Valitse, miten ladataan",
-  "Download just that video": "Lataa vain se video",
-  "Download the whole playlist": "Lataa koko soittolista",
   "Downloads from your browser": "Lataukset selaimesta",
   "Just that video": "Vain se video",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Valitse muoto ja laatu kerran. Napsauta sitten mitä tahansa videosivua hiiren oikealla painikkeella ja valitse <b>Lataa tämä sivu GetVideosLocally-sovelluksella</b>. Lataus alkaa heti. Laajennusta ei tarvitse avata.",
   "Right now: {choices}": "Nyt: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Napsauta selaimessa videosivua hiiren oikealla painikkeella, niin lataus alkaa heti alla olevilla valinnoilla. Poista tämä käytöstä, jos haluat tarkistaa jokaisen linkin ensin sovelluksessa.",
   "Same as the main window": "Sama kuin pääikkunassa",
-  "Same format and quality as the main window": "Sama muoto ja laatu kuin pääikkunassa",
   "Smart download": "Älykäs lataus",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Älykäs lataus on pois päältä. Selaimestasi tulevat linkit odottavat sovelluksessa, kunnes painat ”Aloita lataus”.",
   "Video in a playlist": "Video soittolistassa",
-  "When the video you send is part of a playlist": "Kun lähettämäsi video kuuluu soittolistaan",
-  "Whole playlist": "Koko soittolista"
+  "Whole playlist": "Koko soittolista",
+  "Off. Browser links wait until you press Start.": "Pois. Selaimen linkit odottavat, kunnes painat ”Aloita lataus”.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Napsauta videota selaimessa hiiren kakkospainikkeella, niin se latautuu heti näillä asetuksilla."
 }

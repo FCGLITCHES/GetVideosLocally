@@ -1187,18 +1187,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>Bir kez ayarlayın.</strong> Biçimi ve kaliteyi seçin; tarayıcınızdan yapılan her indirme bunları kullanır.",
   "Choose format and quality": "Biçimi ve kaliteyi seçin",
   "Choose how it downloads": "Nasıl indirileceğini seçin",
-  "Download just that video": "Yalnızca o videoyu indir",
-  "Download the whole playlist": "Tüm oynatma listesini indir",
   "Downloads from your browser": "Tarayıcınızdan gelen indirmeler",
   "Just that video": "Yalnızca o video",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "Biçimi ve kaliteyi bir kez seçin. Ardından herhangi bir video sayfasına sağ tıklayıp <b>Bu sayfayı GetVideosLocally ile indir</b> seçeneğini seçin. İndirme hemen başlar. Eklentiyi açmanız gerekmez.",
   "Right now: {choices}": "Şu an: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "Tarayıcınızda bir video sayfasına sağ tıkladığınızda indirme, aşağıdaki seçimlerle hemen başlar. Her bağlantıyı önce uygulamada kontrol etmek isterseniz bunu kapatın.",
   "Same as the main window": "Ana penceredekiyle aynı",
-  "Same format and quality as the main window": "Ana penceredekiyle aynı biçim ve kalite",
   "Smart download": "Akıllı indirme",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "Akıllı indirme kapalı. Tarayıcınızdan gelen bağlantılar, siz \"İndirmeyi başlat\" düğmesine basana kadar uygulamada bekler.",
   "Video in a playlist": "Oynatma listesindeki video",
-  "When the video you send is part of a playlist": "Gönderdiğiniz video bir oynatma listesinin parçasıysa",
-  "Whole playlist": "Tüm oynatma listesi"
+  "Whole playlist": "Tüm oynatma listesi",
+  "Off. Browser links wait until you press Start.": "Kapalı. Tarayıcıdan gelen bağlantılar, \"İndirmeyi başlat\" düğmesine basana kadar bekler.",
+  "Right-click a video in your browser and it downloads right away with these settings.": "Tarayıcınızda bir videoya sağ tıklayın; bu ayarlarla hemen indirilir."
 }

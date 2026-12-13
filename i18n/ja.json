@@ -1091,18 +1091,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>設定は一度だけ。</strong>形式と画質を選んでおくと、ブラウザーからのダウンロードすべてに使われます。",
   "Choose format and quality": "形式と画質を選ぶ",
   "Choose how it downloads": "ダウンロード方法を選ぶ",
-  "Download just that video": "その動画だけをダウンロード",
-  "Download the whole playlist": "プレイリスト全体をダウンロード",
   "Downloads from your browser": "ブラウザーからのダウンロード",
   "Just that video": "その動画だけ",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "形式と画質を一度選んでおきます。あとは動画のページを右クリックして<b>このページをGetVideosLocallyでダウンロード</b>を選ぶだけです。すぐにダウンロードが始まります。拡張機能を開く必要はありません。",
   "Right now: {choices}": "現在の設定：{choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "ブラウザーで動画のページを右クリックすると、下の設定ですぐにダウンロードが始まります。オフにすると、各リンクを先にアプリで確認できます。",
   "Same as the main window": "メインウィンドウと同じ",
-  "Same format and quality as the main window": "メインウィンドウと同じ形式と画質",
   "Smart download": "スマートダウンロード",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "スマートダウンロードはオフです。ブラウザーからのリンクは、「ダウンロードを開始」を押すまでアプリで待機します。",
   "Video in a playlist": "プレイリスト内の動画",
-  "When the video you send is part of a playlist": "送った動画がプレイリストに含まれている場合",
-  "Whole playlist": "プレイリスト全体"
+  "Whole playlist": "プレイリスト全体",
+  "Off. Browser links wait until you press Start.": "オフ。ブラウザーからのリンクは「ダウンロードを開始」を押すまで待機します。",
+  "Right-click a video in your browser and it downloads right away with these settings.": "ブラウザーで動画を右クリックすると、この設定ですぐにダウンロードされます。"
 }

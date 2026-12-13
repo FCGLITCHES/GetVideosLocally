@@ -10583,9 +10583,10 @@ html[data-script="urdu"] .gvl-select-option {
     width: 2.6rem;
     height: 2.6rem;
     border-radius: 12px;
-    background: #e11d2e;
-    color: #ffffff;
-    font-size: 1.1rem;
+    /* Gold marks Smart download as the special one among the settings. */
+    background: #e8b10e;
+    color: #2b1d00;
+    font-size: 1.15rem;
     transition: background-color 0.2s ease;
 }
 #settingsModal .smart-dl-card:not(.is-on) .smart-dl-icon { background: color-mix(in srgb, var(--text-color) 22%, transparent); }

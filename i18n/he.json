@@ -1219,18 +1219,14 @@
   "<strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.": "<strong>מגדירים פעם אחת.</strong> בחר את הפורמט והאיכות, וכל הורדה מהדפדפן תשתמש בהם.",
   "Choose format and quality": "בחר פורמט ואיכות",
   "Choose how it downloads": "בחר איך להוריד",
-  "Download just that video": "הורד רק את הסרטון הזה",
-  "Download the whole playlist": "הורד את כל רשימת ההשמעה",
   "Downloads from your browser": "הורדות מהדפדפן",
   "Just that video": "רק הסרטון הזה",
   "Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.": "בחר את הפורמט והאיכות פעם אחת. אחר כך לחץ לחיצה ימנית על דף של סרטון ובחר <b>הורדת הדף הזה עם GetVideosLocally</b>. ההורדה מתחילה מיד. אין צורך לפתוח את התוסף.",
   "Right now: {choices}": "כרגע: {choices}",
-  "Right-click a video page in your browser and it starts downloading right away, with the choices below. Turn this off to check each link in the app first.": "לחץ לחיצה ימנית על דף של סרטון בדפדפן וההורדה תתחיל מיד, לפי הבחירות שלמטה. כבה את האפשרות הזו כדי לבדוק קודם כל קישור באפליקציה.",
   "Same as the main window": "כמו בחלון הראשי",
-  "Same format and quality as the main window": "אותו פורמט ואיכות כמו בחלון הראשי",
   "Smart download": "הורדה חכמה",
-  "Smart download is off. Links from your browser wait in the app until you press Start.": "ההורדה החכמה כבויה. קישורים מהדפדפן ממתינים באפליקציה עד שתלחץ על \"התחל להוריד\".",
   "Video in a playlist": "סרטון ברשימת השמעה",
-  "When the video you send is part of a playlist": "כשהסרטון שאתה שולח הוא חלק מרשימת השמעה",
-  "Whole playlist": "כל רשימת ההשמעה"
+  "Whole playlist": "כל רשימת ההשמעה",
+  "Off. Browser links wait until you press Start.": "כבוי. קישורים מהדפדפן ממתינים עד שתלחץ על \"התחל להוריד\".",
+  "Right-click a video in your browser and it downloads right away with these settings.": "לחץ לחיצה ימנית על סרטון בדפדפן והוא יורד מיד עם ההגדרות האלה."
 }
