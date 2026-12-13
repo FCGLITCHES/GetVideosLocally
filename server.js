@@ -109,6 +109,8 @@ const {
 } = require("./backend/utils/download-job-helpers");
 const { createWebSocketHub } = require("./backend/websocket/client-hub");
 const { registerApiRoutes } = require("./backend/routes/api-routes");
+const { registerSubscriptionRoutes } = require("./backend/routes/subscription-routes");
+const { createSubscriptionService } = require("./backend/services/subscription-service");
 const {
   contentFilter_isBlockedUrl,
 } = require("./backend/shared/content-filter");
@@ -884,6 +886,8 @@ const env = loadEnv(process.env);
     urlParser: url,
     state: downloadState,
     logger: logger,
+    // A window that connects (or reconnects) reloads its Following list.
+    onConnect: (clientId) => sendMessageToClient(clientId, { type: "subscriptions_changed" }),
     onMessage: async (clientId, messageData) => {
       const { type, itemId } = messageData;
 
@@ -917,6 +921,54 @@ const env = loadEnv(process.env);
   });
 
   sendMessageToClient = wsHub.sendMessageToClient;
+
+  // Followed channels and playlists. New uploads go through
+  // handleDownloadRequest, the same path as a pasted link.
+  // The window that followed gets the downloads; when it is not connected,
+  // the window that is.
+  function subscriptionClientId(storedClientId) {
+    if (storedClientId && clients.has(storedClientId)) return storedClientId;
+    const connected = Array.from(clients.keys());
+    return connected[connected.length - 1] || storedClientId || "subscriptions";
+  }
+  const subscriptionService = createSubscriptionService({
+    filePath: path.join(writableDataRoot, "subscriptions.json"),
+    listEntries: ({ url: listUrl, limit, subscription }) =>
+      playlistService.listRecentEntries(subscriptionClientId(subscription.clientId), listUrl, {
+        limit,
+        itemId: `subscription_${subscription.id}_${Date.now()}`,
+      }),
+    queueDownload: async (subscription, entry) => {
+      if (!entry.url) throw new Error("The listing gave no link for this video.");
+      const itemId = await handleDownloadRequest(subscriptionClientId(subscription.clientId), {
+        ...subscription.settings,
+        url: entry.url,
+        format: subscription.format,
+        quality: subscription.quality,
+        source: "youtube",
+        playlistAction: "single",
+        concurrency: 1,
+        singleConcurrency: subscription.settings?.singleConcurrency || 1,
+        downloadFolder: subscription.downloadFolder,
+      });
+      if (!itemId) throw new Error("The download could not be queued.");
+      return itemId;
+    },
+    checkUrl: (candidateUrl) => {
+      assertMediaUrl(candidateUrl, true);
+      const blocked = contentFilter_isBlockedUrl(candidateUrl);
+      if (blocked.blocked) {
+        throw new TypeError(
+          blocked.reason === "pornography"
+            ? tr("Pornography sites are not allowed.")
+            : tr("Gambling sites are not allowed."),
+        );
+      }
+    },
+    onChange: () => wsHub.broadcast({ type: "subscriptions_changed" }),
+    logger,
+  });
+  await subscriptionService.ready;
 
 
   function applyQueueProfile(profileName) {
@@ -5190,6 +5242,7 @@ const env = loadEnv(process.env);
   };
 
   // ==================== HTTP ROUTES ====================
+  registerSubscriptionRoutes(app, { subscriptionService, logger });
   registerApiRoutes(app, {
     gracefulShutdown,
     checkAndUpdateTools,
@@ -5282,6 +5335,10 @@ const env = loadEnv(process.env);
 
     startPeriodicAutoUpdate();
 
+    subscriptionService.start().catch((error) => {
+      logger.error("[Subscriptions] Could not start the checker:", error);
+    });
+
     if (process.send) {
       logger.info("Sending server_ready message to parent process...");
       process.send({ type: "server_ready", port: PORT, serverToken });
@@ -5318,6 +5375,8 @@ const env = loadEnv(process.env);
       autoUpdateInterval = null;
       logger.info("Auto-update interval cleared");
     }
+
+    subscriptionService.stop();
 
     for (const [, timer] of scheduledDownloadTimers.entries()) {
       clearTimeout(timer);

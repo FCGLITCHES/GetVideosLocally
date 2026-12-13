@@ -25,7 +25,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { startServer } = require("./pseudo-rtl-check");
+const { startServer, routeFollowing, openFollowChoices } = require("./pseudo-rtl-check");
 const { inspectLayout, focusedElement, compareTabOrder } = require("./layout-inspect");
 
 const ROOT = path.join(__dirname, "..");
@@ -323,6 +323,8 @@ async function runLanguage(browser, port, token, language, width, english) {
       },
       { language: language.code, serverToken: token, appVersion: APP_VERSION, history: historySeed() },
     );
+    // The Following list shows a few followed channels (see pseudo-rtl-check.js).
+    await routeFollowing(context);
     // The download list gets cards through the server's socket: one per file name.
     const sockets = [];
     await context.routeWebSocket(/.*/, (ws) => {
@@ -388,6 +390,7 @@ async function runLanguage(browser, port, token, language, width, english) {
     };
     const screens = [
       { name: "downloads", open: async () => {}, tab: true, names: ".item-title" },
+      { name: "follow", open: () => openFollowChoices(page), tab: true },
       { name: "history", open: () => click("#historyTab"), tab: true, names: ".history-title", wait: ".history-title" },
       {
         name: "settings-general",

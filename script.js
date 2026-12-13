@@ -289,6 +289,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const hdrModeOverrideSelect = document.getElementById('hdrModeOverride');
     const scheduleDownloadToggle = document.getElementById('scheduleDownloadToggle');
     const scheduleDownloadAt = document.getElementById('scheduleDownloadAt');
+    const followOptionsGroup = document.getElementById('followOptionsGroup');
+    const playlistActionFollowOption = document.getElementById('playlistActionFollow');
+    const followDownloadLatestSelect = document.getElementById('followDownloadLatest');
+    const followCheckEverySelect = document.getElementById('followCheckEvery');
+    const followIncludeShorts = document.getElementById('followIncludeShorts');
+    const followShortsLabel = document.getElementById('followShortsLabel');
+    const followingPanel = document.getElementById('followingPanel');
+    const followingList = document.getElementById('followingList');
     const startYoutubeDownloadBtn = document.getElementById('startYoutubeDownloadBtn');
     const youtubeStatusDiv = document.getElementById('status');
     const failureHelpPanel = document.getElementById('failureHelpPanel');
@@ -537,7 +545,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function isLikelyPlaylistUrl(url) {
-        return url.includes('list=') || url.includes('/playlist') || url.includes('/videos') || url.includes('/channel/') || url.includes('/user/');
+        return url.includes('list=') || url.includes('/playlist') || url.includes('/videos') || url.includes('/channel/') || url.includes('/user/')
+            || window.subscriptionLinks?.followTarget(url)?.kind === 'channel';
     }
 
     // Several links pasted into the field at once are queued one by one.
@@ -2080,6 +2089,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
                 break;
+            case 'subscriptions_changed':
+                scheduleSubscriptionsRefresh();
+                break;
             case 'playlist_complete':
                 const statusDivForPlaylist = youtubeStatusDiv;
                 if (statusDivForPlaylist) {
@@ -3266,6 +3278,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            if (isPlaylist && playlistAction === 'follow') {
+                await followFromForm(url, format, qualityVal, parseInt(singleConcurrency) || 1);
+                return;
+            }
+
             // Use 'youtube' source for backwards compatibility, but backend will handle all sites uniformly
             const requestPayload = {
                 url,
@@ -3287,6 +3304,254 @@ document.addEventListener('DOMContentLoaded', () => {
                 showStatus(t('Could not start download: {error}', { error: error.displayMessage || error.message }), 'youtube', 'error');
             }
         };
+    }
+
+    // --- Follow a channel or playlist ---
+    // "Follow" sits with the playlist choices. Following saves the link with the
+    // format and quality above; the server then downloads each new upload.
+    const subscriptionLinks = window.subscriptionLinks;
+    let followModeShown = false;
+    let singleHiddenForChannel = false;
+    let followRequestInFlight = false;
+    let followedChannels = [];
+    let followRefreshTimer = 0;
+
+    function isFollowSelected() {
+        return Boolean(playlistOptionsDiv && playlistOptionsDiv.style.display !== 'none'
+            && playlistActionSelect && playlistActionSelect.value === 'follow');
+    }
+
+    function updateFollowControls() {
+        if (!playlistActionSelect || !subscriptionLinks) return;
+        const url = youtubeUrlInput ? youtubeUrlInput.value.trim() : '';
+        const target = getBatchUrls().length ? null : subscriptionLinks.followTarget(url);
+        const followable = Boolean(target) && subscriptionLinks.canFollow(url);
+        if (playlistActionFollowOption) playlistActionFollowOption.hidden = !followable;
+        // A channel link has no single video to download.
+        const singleOption = playlistActionSelect.querySelector('option[value="single"]');
+        const channelOnly = target?.kind === 'channel';
+        if (singleOption) singleOption.hidden = channelOnly;
+        if (channelOnly && playlistActionSelect.value === 'single') {
+            playlistActionSelect.value = 'full';
+            singleHiddenForChannel = true;
+        } else if (!channelOnly && singleHiddenForChannel) {
+            playlistActionSelect.value = 'single';
+            singleHiddenForChannel = false;
+        }
+        if (!followable && playlistActionSelect.value === 'follow') playlistActionSelect.value = channelOnly ? 'full' : 'single';
+        setElementHiddenState(followShortsLabel, !(target?.kind === 'channel' && target.tab === 'videos'));
+        const following = isFollowSelected();
+        setElementHiddenState(followOptionsGroup, !following);
+        if (following !== followModeShown && startYoutubeDownloadBtn) {
+            followModeShown = following;
+            const label = startYoutubeDownloadBtn.querySelector('.btn-text');
+            const icon = startYoutubeDownloadBtn.querySelector('i');
+            if (label) label.textContent = following ? t('Follow') : t('Download Now');
+            if (icon) icon.className = following ? 'fas fa-rss' : 'fas fa-download';
+        }
+    }
+
+    async function followFromForm(url, format, quality, singleConcurrency) {
+        if (followRequestInFlight) return;
+        if (navigator.onLine === false) {
+            showStatus(t("You're offline. Reconnect to download."), 'youtube', 'offline');
+            return;
+        }
+        const blocked = window.contentFilter_isBlockedUrl ? window.contentFilter_isBlockedUrl(url) : { blocked: false };
+        if (blocked.blocked) {
+            showStatus(blocked.reason === 'pornography' ? t('Pornography sites are not allowed.') : t('Gambling sites are not allowed.'), 'youtube', 'error');
+            return;
+        }
+        followRequestInFlight = true;
+        if (startYoutubeDownloadBtn) startYoutubeDownloadBtn.disabled = true;
+        showStatus(t('Looking up the latest videos...'), 'youtube', 'info');
+        hideFailureHelp();
+        try {
+            const hdrOverride = hdrModeOverrideSelect?.value;
+            const preferHdr = hdrOverride === 'enabled' ? true : hdrOverride === 'disabled' ? false : userSettings.preferHdr === true;
+            const response = await window.localApiAuth.authorizedFetch('/api/subscriptions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    ...userSettings,
+                    preferHdr,
+                    url,
+                    format,
+                    quality,
+                    clientId,
+                    source: 'youtube',
+                    singleConcurrency,
+                    downloadFolder: getDownloadFolder(),
+                    checkEveryHours: Number(followCheckEverySelect?.value) || 6,
+                    downloadLatest: Number(followDownloadLatestSelect?.value) || 0,
+                    includeShorts: followIncludeShorts?.checked === true
+                })
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(serverError(data, t('Could not follow this link.')));
+            const followed = data.subscription || {};
+            const title = followed.title || url;
+            const started = Number(followed.lastResult?.newCount) || 0;
+            showStatus(started
+                ? t.plural(started, 'Following {title}. {count} video is downloading now.', 'Following {title}. {count} videos are downloading now.', { title })
+                : t('Following {title}. New videos will download by themselves.', { title }), 'youtube', 'success');
+            if (youtubeUrlInput && youtubeUrlInput.value.trim() === url) setUrlFieldText('');
+            await loadSubscriptions();
+        } catch (error) {
+            showStatus(t('Could not follow: {error}', { error: error.message }), 'youtube', 'error');
+        } finally {
+            followRequestInFlight = false;
+            updateNetworkUI();
+        }
+    }
+
+    async function loadSubscriptions() {
+        if (!followingPanel || !window.localApiAuth) return;
+        try {
+            const response = await window.localApiAuth.authorizedFetch('/api/subscriptions');
+            if (!response.ok) return;
+            const data = await response.json();
+            followedChannels = Array.isArray(data.items) ? data.items : [];
+            renderFollowingList();
+        } catch (error) {
+            console.warn('Could not load followed channels:', error);
+        }
+    }
+
+    function scheduleSubscriptionsRefresh() {
+        window.clearTimeout(followRefreshTimer);
+        followRefreshTimer = window.setTimeout(() => void loadSubscriptions(), 250);
+    }
+
+    function createFollowingButton(action, icon, label, disabled = false) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `following-action following-action-${action}`;
+        button.dataset.action = action;
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        button.disabled = disabled;
+        const glyph = document.createElement('i');
+        glyph.className = `fas ${icon}`;
+        glyph.setAttribute('aria-hidden', 'true');
+        button.appendChild(glyph);
+        return button;
+    }
+
+    function buildFollowingRow(subscription) {
+        const row = document.createElement('li');
+        row.className = 'following-item';
+        row.classList.toggle('is-paused', subscription.paused === true);
+        row.dataset.id = subscription.id;
+
+        const text = document.createElement('div');
+        text.className = 'following-item-text';
+        const name = document.createElement('span');
+        name.className = 'following-item-title';
+        name.dir = 'auto';
+        name.translate = false;
+        name.textContent = subscription.title || subscription.url;
+        name.title = subscription.title || subscription.url;
+        const meta = document.createElement('span');
+        meta.className = 'following-item-meta';
+        const site = document.createElement('span');
+        site.className = 'following-item-site';
+        site.translate = false;
+        site.textContent = subscriptionLinks.followSiteName(subscription);
+        const status = document.createElement('span');
+        status.className = 'following-item-status';
+        status.textContent = subscriptionLinks.followStatusText(subscription, Date.now(), t);
+        if (subscription.lastResult?.ok === false && subscription.lastResult.error) status.title = subscription.lastResult.error;
+        if (site.textContent) meta.append(site, document.createTextNode(' · '));
+        meta.append(status);
+        text.append(name, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'following-item-actions';
+        actions.append(
+            createFollowingButton('check', 'fa-rotate-right', t('Check for new videos now'), subscription.checking === true),
+            subscription.paused
+                ? createFollowingButton('resume', 'fa-play', t('Resume following'))
+                : createFollowingButton('pause', 'fa-pause', t('Pause following')),
+            createFollowingButton('unfollow', 'fa-xmark', t('Unfollow'))
+        );
+        row.append(text, actions);
+        return row;
+    }
+
+    function renderFollowingList() {
+        if (!followingPanel || !followingList || !subscriptionLinks) return;
+        const focused = document.activeElement?.closest?.('.following-item [data-action]');
+        const keepFocus = focused ? { id: focused.closest('.following-item').dataset.id, action: focused.dataset.action } : null;
+        followingPanel.hidden = followedChannels.length === 0;
+        followingList.replaceChildren(...followedChannels.map(buildFollowingRow));
+        if (keepFocus) {
+            const row = Array.from(followingList.children).find((item) => item.dataset.id === keepFocus.id);
+            const swapped = { pause: 'resume', resume: 'pause' }[keepFocus.action];
+            const target = row?.querySelector(`[data-action="${keepFocus.action}"]`) || row?.querySelector(`[data-action="${swapped}"]`);
+            if (target && !target.disabled) target.focus();
+            else if (row) row.querySelector('[data-action="unfollow"]')?.focus();
+        }
+    }
+
+    async function handleFollowingAction(id, action) {
+        const subscription = followedChannels.find((item) => item.id === id);
+        if (!subscription) return;
+        const title = subscription.title || subscription.url;
+        const path = `/api/subscriptions/${encodeURIComponent(id)}`;
+        try {
+            let response;
+            if (action === 'unfollow') {
+                const confirmed = await confirmDelete(
+                    t('Stop following {title}? Videos you already downloaded stay on your computer.', { title }),
+                    t('Unfollow?'),
+                    { always: true }
+                );
+                if (!confirmed) return;
+                response = await window.localApiAuth.authorizedFetch(path, { method: 'DELETE' });
+            } else if (action === 'check') {
+                subscription.checking = true;
+                renderFollowingList();
+                response = await window.localApiAuth.authorizedFetch(`${path}/check`, { method: 'POST' });
+            } else {
+                response = await window.localApiAuth.authorizedFetch(path, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ paused: action === 'pause' })
+                });
+            }
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(serverError(data, t('That did not work. Please try again.')));
+            if (action === 'unfollow') {
+                showStatus(t('You no longer follow {title}.', { title }), 'youtube', 'success');
+            } else if (action === 'check') {
+                const result = data.subscription?.lastResult || {};
+                const found = Number(result.newCount) || 0;
+                if (result.ok === false) showStatus(t('Could not check {title}. Trying again later.', { title }), 'youtube', 'error');
+                else if (found) showStatus(t.plural(found, '{count} new video from {title} is downloading.', '{count} new videos from {title} are downloading.', { title }), 'youtube', 'success');
+                else showStatus(t('No new videos from {title}.', { title }), 'youtube', 'info');
+            } else {
+                announceLiveMessage(action === 'pause' ? t('Paused {title}.', { title }) : t('Following {title} again.', { title }));
+            }
+        } catch (error) {
+            showStatus(error.message, 'youtube', 'error');
+        } finally {
+            await loadSubscriptions();
+        }
+    }
+
+    if (followingList) {
+        followingList.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-action]');
+            const row = button?.closest('.following-item');
+            if (!button || !row || button.disabled) return;
+            void handleFollowingAction(row.dataset.id, button.dataset.action);
+        });
+        // "Checked 2 minutes ago" stays true while the window is open.
+        window.setInterval(() => {
+            if (followedChannels.length) renderFollowingList();
+        }, 60 * 1000);
+        void loadSubscriptions();
     }
 
     // --- Quality Options & Playlist Detection ---
@@ -3418,6 +3683,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Several links at once have no playlist options: each link decides for itself.
         const isPlaylist = !getBatchUrls().length && isLikelyPlaylistUrl(url);
         playlistOptionsDiv.style.display = isPlaylist ? 'block' : 'none';
+        updateFollowControls();
         if (playlistOptionsDiv.style.display === 'block' && playlistActionSelect) {
             playlistActionSelect.dispatchEvent(new Event('change'));
         }
@@ -3444,6 +3710,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (playlistActionSelect) {
         playlistActionSelect.addEventListener('change', () => {
+            if (playlistActionSelect.value !== 'single') singleHiddenForChannel = false;
+            updateFollowControls();
             const concurrencyGroup = document.getElementById('concurrencyGroup');
             if (concurrencyGroup) {
                 concurrencyGroup.style.display = playlistActionSelect.value === 'full' ? 'block' : 'none';
@@ -4676,8 +4944,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Aceternity UI Custom Confirmation Modal
-    function confirmDelete(message, title = t('Confirm Deletion')) {
-        if (shouldSkipDeleteConfirmation()) {
+    function confirmDelete(message, title = t('Confirm Deletion'), options = {}) {
+        if (!options.always && shouldSkipDeleteConfirmation()) {
             return true;
         }
 
