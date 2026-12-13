@@ -1177,5 +1177,6 @@
   "Until browser closes": "براؤزر بند ہونے تک",
   "Which sites are you <span>signed in to?</span>": "آپ کن سائٹس میں <span>سائن اِن ہیں؟</span>",
   "Skip the files entirely": "فائلوں کی ضرورت ہی نہیں",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally ایکسٹینشن ان سائن اِنز کو خود ہی تازہ رکھتی ہے۔"
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally ایکسٹینشن ان سائن اِنز کو خود ہی تازہ رکھتی ہے۔",
+  "Sent from {browser}": "{browser} سے بھیجا گیا"
 }

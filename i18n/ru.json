@@ -1241,5 +1241,6 @@
   "Until browser closes": "Пока открыт браузер",
   "Which sites are you <span>signed in to?</span>": "На каких сайтах <span>вы вошли?</span>",
   "Skip the files entirely": "Совсем без файлов",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Расширение GetVideosLocally само поддерживает эти входы в актуальном состоянии."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Расширение GetVideosLocally само поддерживает эти входы в актуальном состоянии.",
+  "Sent from {browser}": "Отправлено из {browser}"
 }

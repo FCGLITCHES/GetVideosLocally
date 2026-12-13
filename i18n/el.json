@@ -1177,5 +1177,6 @@
   "Until browser closes": "Μέχρι να κλείσει το πρόγραμμα περιήγησης",
   "Which sites are you <span>signed in to?</span>": "Σε ποιους ιστότοπους <span>είστε συνδεδεμένοι;</span>",
   "Skip the files entirely": "Χωρίς κανένα αρχείο",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Η επέκταση GetVideosLocally διατηρεί αυτές τις συνδέσεις ενημερωμένες από μόνη της."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Η επέκταση GetVideosLocally διατηρεί αυτές τις συνδέσεις ενημερωμένες από μόνη της.",
+  "Sent from {browser}": "Στάλθηκε από {browser}"
 }

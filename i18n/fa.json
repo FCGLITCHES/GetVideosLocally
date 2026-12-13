@@ -1177,5 +1177,6 @@
   "Until browser closes": "تا بسته شدن مرورگر",
   "Which sites are you <span>signed in to?</span>": "به کدام سایت‌ها <span>وارد شده‌اید؟</span>",
   "Skip the files entirely": "کلاً بدون فایل",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "افزونهٔ GetVideosLocally این ورودها را خودش به‌روز نگه می‌دارد."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "افزونهٔ GetVideosLocally این ورودها را خودش به‌روز نگه می‌دارد.",
+  "Sent from {browser}": "ارسال‌شده از {browser}"
 }

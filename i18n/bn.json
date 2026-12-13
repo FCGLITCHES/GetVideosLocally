@@ -1177,5 +1177,6 @@
   "Until browser closes": "ব্রাউজার বন্ধ না হওয়া পর্যন্ত",
   "Which sites are you <span>signed in to?</span>": "কোন কোন সাইটে আপনি <span>সাইন ইন করে আছেন?</span>",
   "Skip the files entirely": "ফাইলের ঝামেলাই বাদ দিন",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally এক্সটেনশন এই সাইন-ইনগুলো নিজে থেকেই হালনাগাদ রাখে।"
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally এক্সটেনশন এই সাইন-ইনগুলো নিজে থেকেই হালনাগাদ রাখে।",
+  "Sent from {browser}": "{browser} থেকে পাঠানো"
 }

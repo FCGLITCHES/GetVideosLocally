@@ -1177,5 +1177,6 @@
   "Until browser closes": "До затваряне на браузъра",
   "Which sites are you <span>signed in to?</span>": "В кои сайтове <span>сте влезли?</span>",
   "Skip the files entirely": "Без никакви файлове",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Разширението GetVideosLocally поддържа тези вписвания актуални само."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Разширението GetVideosLocally поддържа тези вписвания актуални само.",
+  "Sent from {browser}": "Изпратено от {browser}"
 }

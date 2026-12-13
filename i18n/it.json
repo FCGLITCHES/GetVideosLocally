@@ -1209,5 +1209,6 @@
   "Until browser closes": "Fino alla chiusura del browser",
   "Which sites are you <span>signed in to?</span>": "Su quali siti hai <span>effettuato l’accesso?</span>",
   "Skip the files entirely": "Niente più file",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "L’estensione GetVideosLocally mantiene aggiornati questi accessi da sola."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "L’estensione GetVideosLocally mantiene aggiornati questi accessi da sola.",
+  "Sent from {browser}": "Inviato da {browser}"
 }

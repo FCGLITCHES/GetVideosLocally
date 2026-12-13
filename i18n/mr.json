@@ -1177,5 +1177,6 @@
   "Until browser closes": "ब्राउझर बंद होईपर्यंत",
   "Which sites are you <span>signed in to?</span>": "तुम्ही कोणत्या साइट्सवर <span>साइन इन आहात?</span>",
   "Skip the files entirely": "फाइल्सची गरजच नाही",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally एक्स्टेंशन ही साइन-इन आपोआप ताजी ठेवते."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally एक्स्टेंशन ही साइन-इन आपोआप ताजी ठेवते.",
+  "Sent from {browser}": "{browser} मधून पाठवले"
 }

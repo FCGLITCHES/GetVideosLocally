@@ -1146,7 +1146,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const playlistConcurrency = parseInt(playlistConcurrencySelect?.value || '1', 10) || 1;
         try {
             const accepted = await startDownloadCommon(url, format, quality, 'youtube', playlistAction,
-                playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency, { batch: true, previewTitle: url });
+                playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency,
+                { batch: true, previewTitle: url, fromBrowser: typeof link.browser === 'string' ? link.browser : '' });
             if (accepted) showStatus(t('Added a download from your browser.'), 'youtube', 'success');
         } catch (error) {
             showStatus(t('Could not start download: {error}', { error: error.displayMessage || error.message }), 'youtube', 'error');
@@ -1870,6 +1871,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (thumbnail) {
                     updateDownloadItemThumbnail(itemId, thumbnail);
                 }
+                if (data.fromBrowser) {
+                    markDownloadItemFromBrowser(itemId, data.fromBrowser);
+                }
                 updateDownloadItemStatus(itemId, shownMessage || t('Queued...'), source);
                 // Show pause/play button and remove button immediately for queued items
                 const queuedItemDiv = document.getElementById(`item-${itemId}`);
@@ -2261,6 +2265,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Downloads sent by the browser extension carry that browser's icon.
+    function markDownloadItemFromBrowser(itemId, browser) {
+        const tags = document.getElementById(`item-${itemId}`)?.querySelector('.item-tags-container');
+        if (!tags || tags.querySelector('.item-browser-tag')) return;
+        const tag = document.createElement('span');
+        tag.className = 'item-browser-tag';
+        const label = t('Sent from {browser}', { browser });
+        tag.title = label;
+        tag.setAttribute('aria-label', label);
+        tag.setAttribute('role', 'img');
+        const icon = document.createElement('i');
+        const iconName = browserIconClass(browser);
+        icon.className = (iconName === 'fa-globe' ? 'fas ' : 'fab ') + iconName;
+        icon.setAttribute('aria-hidden', 'true');
+        tag.append(icon);
+        tags.append(tag);
+    }
+
     function updateDownloadItemQuality(itemId, quality, source) {
         const itemDiv = document.getElementById(`item-${itemId}`);
         if (itemDiv && quality) {
@@ -2277,7 +2299,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     ['4k', '2160', '2160p'].includes(String(quality).toLowerCase())
                 ) {
                     qualityText = '4K';
-                } else if (!isNaN(parseInt(quality))) {
+                } else if (/^\d+$/.test(String(quality))) {
                     qualityText = `${quality}p`;
                 }
                 qualityTag.textContent = qualityText;
@@ -3074,6 +3096,7 @@ document.addEventListener('DOMContentLoaded', () => {
             selectedPlaylistItems: Array.isArray(options.selectedPlaylistItems) ? options.selectedPlaylistItems : [],
             ...userSettings,
             preferHdr,
+            ...(options.fromBrowser ? { fromBrowser: options.fromBrowser } : {}),
             downloadFolder: getDownloadFolder()
         };
         const scheduledFor = scheduleDownloadToggle?.checked ? scheduleDownloadAt?.value : '';

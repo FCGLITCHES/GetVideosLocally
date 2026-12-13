@@ -1081,5 +1081,6 @@
   "Until browser closes": "จนกว่าจะปิดเบราว์เซอร์",
   "Which sites are you <span>signed in to?</span>": "คุณลงชื่อเข้าใช้ <span>เว็บไซต์ไหนบ้าง</span>",
   "Skip the files entirely": "ไม่ต้องใช้ไฟล์เลย",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "ส่วนขยาย GetVideosLocally จะอัปเดตการลงชื่อเข้าใช้เหล่านี้ให้เองโดยอัตโนมัติ"
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "ส่วนขยาย GetVideosLocally จะอัปเดตการลงชื่อเข้าใช้เหล่านี้ให้เองโดยอัตโนมัติ",
+  "Sent from {browser}": "ส่งจาก {browser}"
 }

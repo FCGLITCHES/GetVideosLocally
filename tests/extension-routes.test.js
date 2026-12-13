@@ -104,7 +104,8 @@ test("a paired extension gets a proof only the app can make, and can send links"
 
   const sent = await request("POST", "/download", { key: KEY, body: { url: "https://www.youtube.com/watch?v=1", kind: "audio" } });
   assert.equal(sent.status, 200);
-  assert.deepEqual(delivered, [{ url: "https://www.youtube.com/watch?v=1", kind: "audio" }]);
+  // The browser name lets the app show which browser sent the download.
+  assert.deepEqual(delivered, [{ url: "https://www.youtube.com/watch?v=1", kind: "audio", browser: "Chrome" }]);
 
   assert.equal((await request("POST", "/download", { key: KEY, body: { url: "javascript:alert(1)" } })).status, 400);
   assert.equal((await request("POST", "/download", { key: KEY, body: { url: "https://blocked.example/v" } })).status, 403);

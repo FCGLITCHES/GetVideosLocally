@@ -1576,6 +1576,19 @@ body[data-ui-density="compact"] .settings-actions {
     line-height: 1rem;
 }
 
+/* The browser that sent this download through the extension */
+.item-browser-tag {
+    display: inline-grid;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 4px;
+    background-color: var(--card-bg, #ffffff);
+    color: var(--text-color);
+    font-size: 0.65rem;
+    line-height: 1;
+}
+
 .item-size {
     font-size: 0.8rem;
     opacity: 0.7;

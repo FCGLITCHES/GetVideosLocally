@@ -1081,5 +1081,6 @@
   "Until browser closes": "直到浏览器关闭",
   "Which sites are you <span>signed in to?</span>": "你登录了<span>哪些网站？</span>",
   "Skip the files entirely": "完全不用文件",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally 扩展会自动让这些登录保持最新。"
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally 扩展会自动让这些登录保持最新。",
+  "Sent from {browser}": "从 {browser} 发送"
 }

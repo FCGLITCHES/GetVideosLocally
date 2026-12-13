@@ -1177,5 +1177,6 @@
   "Until browser closes": "Hadi kivinjari kifungwe",
   "Which sites are you <span>signed in to?</span>": "Ni tovuti zipi <span>ulizoingia?</span>",
   "Skip the files entirely": "Achana na faili kabisa",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Kiendelezi cha GetVideosLocally huweka kuingia huku kukiwa kipya chenyewe."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Kiendelezi cha GetVideosLocally huweka kuingia huku kukiwa kipya chenyewe.",
+  "Sent from {browser}": "Imetumwa kutoka {browser}"
 }

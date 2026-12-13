@@ -1177,5 +1177,6 @@
   "Until browser closes": "Indtil browseren lukkes",
   "Which sites are you <span>signed in to?</span>": "Hvilke hjemmesider er du <span>logget ind på?</span>",
   "Skip the files entirely": "Spring filerne helt over",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally-udvidelsen holder selv disse logins opdaterede."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally-udvidelsen holder selv disse logins opdaterede.",
+  "Sent from {browser}": "Sendt fra {browser}"
 }

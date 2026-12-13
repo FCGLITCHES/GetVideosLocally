@@ -1177,5 +1177,6 @@
   "Until browser closes": "Tarayıcı kapanana kadar",
   "Which sites are you <span>signed in to?</span>": "Hangi sitelerde <span>oturumunuz açık?</span>",
   "Skip the files entirely": "Dosyalarla hiç uğraşmayın",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally uzantısı bu oturum açma bilgilerini kendiliğinden güncel tutar."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally uzantısı bu oturum açma bilgilerini kendiliğinden güncel tutar.",
+  "Sent from {browser}": "{browser} tarayıcısından gönderildi"
 }

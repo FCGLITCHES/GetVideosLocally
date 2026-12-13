@@ -1635,6 +1635,9 @@ const env = loadEnv(process.env);
       selectedPlaylistItems,
       ...settings
     } = requestData;
+    // Set when the link came from the browser extension; the card shows its icon.
+    const fromBrowser =
+      typeof settings.fromBrowser === "string" ? settings.fromBrowser.slice(0, 40) : "";
 
     if (!videoUrl) {
       return sendMessageToClient(clientId, {
@@ -1860,6 +1863,7 @@ const env = loadEnv(process.env);
             quality: quality,
             isPlaylistItem: itemData.isPlaylistItem || false,
             playlistIndex: itemData.playlistIndex || null,
+            fromBrowser,
           });
 
           if (index < prefetchBudget) {
@@ -1986,6 +1990,7 @@ const env = loadEnv(process.env);
         format: itemData.format || format,
         quality: quality,
         thumbnail: itemData.thumbnail || null,
+        fromBrowser,
       });
 
       // Fetch metadata immediately for single videos (not playlist items) so users can confirm it's the right video

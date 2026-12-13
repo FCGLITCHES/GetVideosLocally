@@ -1081,5 +1081,6 @@
   "Until browser closes": "Đến khi đóng trình duyệt",
   "Which sites are you <span>signed in to?</span>": "Bạn đang đăng nhập <span>những trang web nào?</span>",
   "Skip the files entirely": "Bỏ qua hẳn các tệp",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Tiện ích GetVideosLocally tự giữ cho các lần đăng nhập này luôn mới."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Tiện ích GetVideosLocally tự giữ cho các lần đăng nhập này luôn mới.",
+  "Sent from {browser}": "Gửi từ {browser}"
 }

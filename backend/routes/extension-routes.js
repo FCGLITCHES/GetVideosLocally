@@ -176,7 +176,8 @@ function createExtensionRouter({
   });
 
   router.use((req, res, next) => {
-    if (!findPairing(userDataPath, bearerKey(req))) {
+    req.pairing = findPairing(userDataPath, bearerKey(req));
+    if (!req.pairing) {
       return res.status(401).json({ error: "Not connected" });
     }
     return next();
@@ -187,7 +188,7 @@ function createExtensionRouter({
     if (!url) return res.status(400).json({ error: "This page cannot be downloaded." });
     if (isBlockedUrl(url)) return res.status(403).json({ error: "This site is blocked in the app." });
     const kind = req.body?.kind === "audio" ? "audio" : "video";
-    if (!deliverLink({ url, kind })) {
+    if (!deliverLink({ url, kind, browser: req.pairing.browser || "" })) {
       return res.status(503).json({ error: "The app window is not ready." });
     }
     logger.info?.(`[Extension] Received a ${kind} link from the browser extension.`);

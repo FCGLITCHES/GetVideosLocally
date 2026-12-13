@@ -1177,5 +1177,6 @@
   "Until browser closes": "Hanggang isara ang browser",
   "Which sites are you <span>signed in to?</span>": "Saang mga site ka <span>naka-sign in?</span>",
   "Skip the files entirely": "Laktawan na ang mga file",
-  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Kusang pinapanatiling bago ng GetVideosLocally extension ang mga sign-in na ito."
+  "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Kusang pinapanatiling bago ng GetVideosLocally extension ang mga sign-in na ito.",
+  "Sent from {browser}": "Ipinadala mula sa {browser}"
 }
