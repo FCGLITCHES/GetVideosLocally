@@ -1082,5 +1082,8 @@
   "Which sites are you <span>signed in to?</span>": "어떤 사이트에 <span>로그인되어 있나요?</span>",
   "Skip the files entirely": "파일 없이 간편하게",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally 확장 프로그램이 이 로그인 정보를 알아서 최신으로 유지합니다.",
-  "Sent from {browser}": "{browser}에서 보냄"
+  "Sent from {browser}": "{browser}에서 보냄",
+  "That video is already downloading.": "이 동영상은 이미 다운로드 중입니다.",
+  "Already downloading": "이미 다운로드 중",
+  "Download started": "다운로드 시작됨"
 }

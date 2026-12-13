@@ -1082,5 +1082,8 @@
   "Which sites are you <span>signed in to?</span>": "Bạn đang đăng nhập <span>những trang web nào?</span>",
   "Skip the files entirely": "Bỏ qua hẳn các tệp",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Tiện ích GetVideosLocally tự giữ cho các lần đăng nhập này luôn mới.",
-  "Sent from {browser}": "Gửi từ {browser}"
+  "Sent from {browser}": "Gửi từ {browser}",
+  "That video is already downloading.": "Video này đang được tải xuống.",
+  "Already downloading": "Đang được tải xuống",
+  "Download started": "Đã bắt đầu tải xuống"
 }

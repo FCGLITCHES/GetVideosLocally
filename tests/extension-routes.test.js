@@ -36,7 +36,8 @@ async function startApp(t, options = {}) {
     appVersion: "9.9.9",
     deliverLink: (link) => {
       delivered.push(link);
-      return options.windowReady !== false;
+      if (options.windowReady === false) return false;
+      return options.deliverResult || "started";
     },
     isBlockedUrl: (url) => url.includes("blocked.example"),
     logger: { info() {}, warn() {} },
@@ -115,6 +116,14 @@ test("a link waits for the app window: 503 tells the extension to open the app i
   const { request, userDataPath } = await startApp(t, { windowReady: false });
   addPairing(userDataPath, KEY, "Firefox");
   assert.equal((await request("POST", "/download", { key: KEY, body: { url: "https://vimeo.com/1" } })).status, 503);
+});
+
+test("a link that is already downloading is answered as a duplicate, not refused", async (t) => {
+  const { request, userDataPath } = await startApp(t, { deliverResult: "duplicate" });
+  addPairing(userDataPath, KEY, "Brave");
+  const sent = await request("POST", "/download", { key: KEY, body: { url: "https://www.youtube.com/watch?v=1" } });
+  assert.equal(sent.status, 200);
+  assert.deepEqual(sent.body, { ok: true, duplicate: true });
 });
 
 test("sign-in cookies replace only the page's own site and never another one", async (t) => {

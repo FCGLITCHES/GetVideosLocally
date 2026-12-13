@@ -1210,5 +1210,8 @@
   "Which sites are you <span>signed in to?</span>": "Sur quels sites êtes-vous <span>connecté ?</span>",
   "Skip the files entirely": "Oubliez les fichiers",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "L’extension GetVideosLocally garde ces connexions à jour toute seule.",
-  "Sent from {browser}": "Envoyé depuis {browser}"
+  "Sent from {browser}": "Envoyé depuis {browser}",
+  "That video is already downloading.": "Cette vidéo est déjà en cours de téléchargement.",
+  "Already downloading": "Déjà en cours de téléchargement",
+  "Download started": "Téléchargement lancé"
 }

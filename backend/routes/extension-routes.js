@@ -188,11 +188,19 @@ function createExtensionRouter({
     if (!url) return res.status(400).json({ error: "This page cannot be downloaded." });
     if (isBlockedUrl(url)) return res.status(403).json({ error: "This site is blocked in the app." });
     const kind = req.body?.kind === "audio" ? "audio" : "video";
-    if (!deliverLink({ url, kind, browser: req.pairing.browser || "" })) {
+    const delivered = deliverLink({ url, kind, browser: req.pairing.browser || "" });
+    if (!delivered) {
       return res.status(503).json({ error: "The app window is not ready." });
     }
-    logger.info?.(`[Extension] Received a ${kind} link from the browser extension.`);
-    return res.json({ ok: true });
+    // "duplicate": the same video is already queued or downloading, so the
+    // app shows that download instead of starting a second copy.
+    const duplicate = delivered === "duplicate";
+    logger.info?.(
+      duplicate
+        ? `[Extension] Received a ${kind} link that is already downloading.`
+        : `[Extension] Received a ${kind} link from the browser extension.`,
+    );
+    return res.json(duplicate ? { ok: true, duplicate: true } : { ok: true });
   });
 
   // Replaces the saved cookies of one site with the browser's current ones.

@@ -1144,5 +1144,8 @@
   "Which sites are you <span>signed in to?</span>": "Di tapak mana anda <span>sudah log masuk?</span>",
   "Skip the files entirely": "Langkau fail sepenuhnya",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Sambungan GetVideosLocally memastikan log masuk ini sentiasa terkini dengan sendirinya.",
-  "Sent from {browser}": "Dihantar dari {browser}"
+  "Sent from {browser}": "Dihantar dari {browser}",
+  "That video is already downloading.": "Video itu sedang dimuat turun.",
+  "Already downloading": "Sedang dimuat turun",
+  "Download started": "Muat turun bermula"
 }

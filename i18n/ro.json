@@ -1210,5 +1210,8 @@
   "Which sites are you <span>signed in to?</span>": "Pe ce site-uri sunteți <span>autentificat?</span>",
   "Skip the files entirely": "Renunță complet la fișiere",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Extensia GetVideosLocally păstrează singură aceste autentificări la zi.",
-  "Sent from {browser}": "Trimis din {browser}"
+  "Sent from {browser}": "Trimis din {browser}",
+  "That video is already downloading.": "Acest videoclip se descarcă deja.",
+  "Already downloading": "Se descarcă deja",
+  "Download started": "Descărcarea a început"
 }

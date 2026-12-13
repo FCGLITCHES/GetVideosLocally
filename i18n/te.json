@@ -1178,5 +1178,8 @@
   "Which sites are you <span>signed in to?</span>": "మీరు ఏ సైట్‌లలో <span>సైన్ ఇన్ అయ్యారు?</span>",
   "Skip the files entirely": "ఫైళ్ల అవసరమే లేదు",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally ఎక్స్‌టెన్షన్ ఈ సైన్-ఇన్‌లను తనంతట తానే తాజాగా ఉంచుతుంది.",
-  "Sent from {browser}": "{browser} నుండి పంపబడింది"
+  "Sent from {browser}": "{browser} నుండి పంపబడింది",
+  "That video is already downloading.": "ఈ వీడియో ఇప్పటికే డౌన్‌లోడ్ అవుతోంది.",
+  "Already downloading": "ఇప్పటికే డౌన్‌లోడ్ అవుతోంది",
+  "Download started": "డౌన్‌లోడ్ ప్రారంభమైంది"
 }

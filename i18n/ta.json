@@ -1178,5 +1178,8 @@
   "Which sites are you <span>signed in to?</span>": "நீங்கள் எந்தத் தளங்களில் <span>உள்நுழைந்துள்ளீர்கள்?</span>",
   "Skip the files entirely": "கோப்புகளே தேவையில்லை",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally நீட்டிப்பு இந்த உள்நுழைவுகளைத் தானாகவே புதுப்பித்து வைக்கிறது.",
-  "Sent from {browser}": "{browser} இலிருந்து அனுப்பப்பட்டது"
+  "Sent from {browser}": "{browser} இலிருந்து அனுப்பப்பட்டது",
+  "That video is already downloading.": "இந்த வீடியோ ஏற்கனவே பதிவிறக்கப்படுகிறது.",
+  "Already downloading": "ஏற்கனவே பதிவிறக்கப்படுகிறது",
+  "Download started": "பதிவிறக்கம் தொடங்கியது"
 }

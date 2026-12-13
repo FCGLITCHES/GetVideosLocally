@@ -1178,5 +1178,8 @@
   "Which sites are you <span>signed in to?</span>": "Mille sivustoille olet <span>kirjautunut?</span>",
   "Skip the files entirely": "Ohita tiedostot kokonaan",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally-laajennus pitää nämä kirjautumiset ajan tasalla itsestään.",
-  "Sent from {browser}": "Lähetetty selaimesta {browser}"
+  "Sent from {browser}": "Lähetetty selaimesta {browser}",
+  "That video is already downloading.": "Tätä videota ladataan jo.",
+  "Already downloading": "Ladataan jo",
+  "Download started": "Lataus alkoi"
 }

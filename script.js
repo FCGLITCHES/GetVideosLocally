@@ -1129,6 +1129,22 @@ document.addEventListener('DOMContentLoaded', () => {
         const format = keepsFormat ? formatSelect.value : (wantsAudio ? 'mp3' : 'mp4');
         const quality = keepsFormat ? qualitySelect.value : 'highest';
         const rightsConfirmed = localStorage.getItem('simplyytd_rights_confirmed') === 'true';
+        const browser = typeof link.browser === 'string' ? link.browser : '';
+
+        // The same video is already queued or downloading: point at it
+        // instead of starting a second copy that would fight over its files.
+        if (link.autoStart && link.duplicateOf) {
+            const existing = document.getElementById(`item-${link.duplicateOf}`);
+            const existingTitle = downloadItemsState.get(link.duplicateOf)?.title || url;
+            showStatus(t('That video is already downloading.'), 'youtube', 'info');
+            if (existing) {
+                existing.classList.add('onboarding-flash-highlight');
+                existing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => existing.classList.remove('onboarding-flash-highlight'), 1500);
+            }
+            notifyBrowserLink(t('Already downloading'), existingTitle);
+            return;
+        }
 
         if (!link.autoStart || !rightsConfirmed) {
             if (!keepsFormat) {
@@ -1147,11 +1163,21 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const accepted = await startDownloadCommon(url, format, quality, 'youtube', playlistAction,
                 playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency,
-                { batch: true, previewTitle: url, fromBrowser: typeof link.browser === 'string' ? link.browser : '' });
-            if (accepted) showStatus(t('Added a download from your browser.'), 'youtube', 'success');
+                { batch: true, previewTitle: url, fromBrowser: browser });
+            if (accepted) {
+                showStatus(t('Added a download from your browser.'), 'youtube', 'success');
+                notifyBrowserLink(t('Download started'), browser ? t('Sent from {browser}', { browser }) : url);
+            }
         } catch (error) {
             showStatus(t('Could not start download: {error}', { error: error.displayMessage || error.message }), 'youtube', 'error');
         }
+    }
+
+    // A download sent from the browser starts without the app in view, so a
+    // desktop notification confirms it arrived (unless the app is in front).
+    function notifyBrowserLink(title, body) {
+        if (!userSettings.notificationPopup || document.hasFocus()) return;
+        showDesktopNotification(title, body);
     }
 
     window.electronAPI?.onExternalLink?.(handleExternalLink)

@@ -1242,5 +1242,8 @@
   "Which sites are you <span>signed in to?</span>": "Na ktorých weboch <span>ste prihlásení?</span>",
   "Skip the files entirely": "Úplne bez súborov",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Rozšírenie GetVideosLocally udržiava tieto prihlásenia aktuálne samo.",
-  "Sent from {browser}": "Odoslané z {browser}"
+  "Sent from {browser}": "Odoslané z {browser}",
+  "That video is already downloading.": "Toto video sa už sťahuje.",
+  "Already downloading": "Už sa sťahuje",
+  "Download started": "Sťahovanie sa začalo"
 }

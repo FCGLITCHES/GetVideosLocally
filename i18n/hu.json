@@ -1178,5 +1178,8 @@
   "Which sites are you <span>signed in to?</span>": "Mely webhelyeken <span>van bejelentkezve?</span>",
   "Skip the files entirely": "Felejtsd el a fájlokat",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "A GetVideosLocally bővítmény magától naprakészen tartja ezeket a bejelentkezéseket.",
-  "Sent from {browser}": "Küldve innen: {browser}"
+  "Sent from {browser}": "Küldve innen: {browser}",
+  "That video is already downloading.": "Ez a videó már letöltés alatt áll.",
+  "Already downloading": "Már letöltés alatt",
+  "Download started": "A letöltés elindult"
 }

@@ -1210,5 +1210,8 @@
   "Which sites are you <span>signed in to?</span>": "Na koja ste web-mjesta <span>prijavljeni?</span>",
   "Skip the files entirely": "Bez ikakvih datoteka",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Proširenje GetVideosLocally samo održava ove prijave ažurnima.",
-  "Sent from {browser}": "Poslano iz preglednika {browser}"
+  "Sent from {browser}": "Poslano iz preglednika {browser}",
+  "That video is already downloading.": "Taj se videozapis već preuzima.",
+  "Already downloading": "Već se preuzima",
+  "Download started": "Preuzimanje je započelo"
 }

@@ -1178,5 +1178,8 @@
   "Which sites are you <span>signed in to?</span>": "Vilka webbplatser är du <span>inloggad på?</span>",
   "Skip the files entirely": "Hoppa över filerna helt",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Tillägget GetVideosLocally håller de här inloggningarna uppdaterade av sig självt.",
-  "Sent from {browser}": "Skickad från {browser}"
+  "Sent from {browser}": "Skickad från {browser}",
+  "That video is already downloading.": "Den videon laddas redan ned.",
+  "Already downloading": "Laddas redan ned",
+  "Download started": "Nedladdningen har startat"
 }

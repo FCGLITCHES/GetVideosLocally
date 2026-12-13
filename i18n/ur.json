@@ -1178,5 +1178,8 @@
   "Which sites are you <span>signed in to?</span>": "آپ کن سائٹس میں <span>سائن اِن ہیں؟</span>",
   "Skip the files entirely": "فائلوں کی ضرورت ہی نہیں",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally ایکسٹینشن ان سائن اِنز کو خود ہی تازہ رکھتی ہے۔",
-  "Sent from {browser}": "{browser} سے بھیجا گیا"
+  "Sent from {browser}": "{browser} سے بھیجا گیا",
+  "That video is already downloading.": "یہ ویڈیو پہلے ہی ڈاؤن لوڈ ہو رہی ہے۔",
+  "Already downloading": "پہلے ہی ڈاؤن لوڈ ہو رہی ہے",
+  "Download started": "ڈاؤن لوڈ شروع ہو گئی"
 }

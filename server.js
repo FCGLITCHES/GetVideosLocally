@@ -75,6 +75,10 @@ const {
   fileSize: usageTelemetryFileSize,
 } = require("./backend/services/usage-telemetry");
 const {
+  createOutputNameReservations,
+  findMatchingDownload,
+} = require("./backend/services/download-dedupe");
+const {
   createSiteRequestGuard,
 } = require("./backend/services/site-request-guard");
 const { sendProblemReport } = require("./backend/services/problem-report");
@@ -1393,14 +1397,24 @@ const env = loadEnv(process.env);
       limiter: createRateLimiter({ windowMs: 60000, maxRequests: 120 }),
       logger,
       // The newest open app window starts it, with that window's settings.
+      // A link already queued or downloading is not started a second time;
+      // the window points at the existing download instead.
       deliverLink: (link) => {
         const clientId = [...downloadState.clients.entries()]
           .filter(([, socket]) => socket.readyState === WebSocket.OPEN)
           .map(([id]) => id)
           .pop();
         if (!clientId) return false;
-        wsHub.sendMessageToClient(clientId, { type: "external_link", ...link, autoStart: true });
-        return true;
+        const existing =
+          findMatchingDownload(activeProcesses, link.url, link.kind) ||
+          findMatchingDownload(downloadQueue, link.url, link.kind);
+        wsHub.sendMessageToClient(clientId, {
+          type: "external_link",
+          ...link,
+          autoStart: true,
+          ...(existing ? { duplicateOf: existing.itemId } : {}),
+        });
+        return existing ? "duplicate" : "started";
       },
     }),
   );
@@ -2726,6 +2740,12 @@ const env = loadEnv(process.env);
     }
   }
 
+  // File names held by running and paused downloads; see download-dedupe.js.
+  const outputNameReservations = createOutputNameReservations({
+    isLive: (itemId) =>
+      activeProcesses.has(itemId) || pausedDownloads.has(itemId),
+  });
+
   // Unified video processor - supports all yt-dlp compatible sites
   async function processVideo(clientId, itemId, itemData) {
     const {
@@ -2850,39 +2870,32 @@ const env = loadEnv(process.env);
       const finalBaseFilename = sanitizeFilename(currentVideoTitle);
 
       // Helper to generate unique filename - ALWAYS ensures no file is overwritten
-      // Excludes temp files (.part, .ytdl, .temp, .f*.m4a, .f*.webm) from duplicate detection
+      // Excludes temp files (.part, .ytdl, .temp, .f*.m4a, .f*.webm) from duplicate detection,
+      // but a name another running download is writing to counts as taken.
       function getUniqueFilename(baseName, dir, targetExt) {
         const glob = require("glob");
-
-        // Get all files with this base name, but filter out temp/partial files
-        const allMatches = glob.sync(`${escapeGlob(baseName)}.*`, { cwd: dir });
         const tempExtensions = [".part", ".ytdl", ".temp"];
-        const existingFiles = allMatches.filter((f) => {
-          const ext = path.extname(f).toLowerCase();
-          // Exclude temp files and fragment files (like .f140.m4a)
-          return !tempExtensions.includes(ext) && !f.match(/\.f\d+\./);
-        });
-
-        if (existingFiles.length === 0) {
-          return baseName;
-        }
-
-        // Files exist - find unique name that doesn't conflict with completed downloads
-        let counter = 1;
-        let uniqueName = `${baseName} (${counter})`;
-        while (true) {
-          const matches = glob.sync(`${escapeGlob(uniqueName)}.*`, { cwd: dir });
-          const realFiles = matches.filter((f) => {
+        const isTaken = (name) => {
+          if (outputNameReservations.isTaken(dir, name, itemId)) return true;
+          return glob.sync(`${escapeGlob(name)}.*`, { cwd: dir }).some((f) => {
             const ext = path.extname(f).toLowerCase();
-            return !tempExtensions.includes(ext) && !f.match(/\.f\d+\./);
+            // Exclude temp files and fragment files (like .f140.m4a or .f251-19.webm)
+            return !tempExtensions.includes(ext) && !/\.f\d+(?:-\d+)?\./.test(f);
           });
-          if (realFiles.length === 0) break;
+        };
+
+        let uniqueName = baseName;
+        let counter = 0;
+        while (isTaken(uniqueName)) {
           counter++;
           uniqueName = `${baseName} (${counter})`;
         }
-        logger.info(
-          `[${itemId}] File exists with base name "${baseName}", using unique name: ${uniqueName}`,
-        );
+        if (counter > 0) {
+          logger.info(
+            `[${itemId}] File exists or is being downloaded with base name "${baseName}", using unique name: ${uniqueName}`,
+          );
+        }
+        outputNameReservations.reserve(dir, uniqueName, itemId);
         return uniqueName;
       }
 
@@ -3751,6 +3764,11 @@ const env = loadEnv(process.env);
 
       // Store output template in process info for potential re-pause
       itemProcInfo.outputTemplate = outputTemplate;
+      outputNameReservations.reserve(
+        path.dirname(outputTemplate),
+        path.basename(outputTemplate).replace(/\.%\(ext\)s$/, ""),
+        itemId,
+      );
       markDirty();
 
       logger.info(`[${itemId}] 📁 Resume output template: ${outputTemplate}`);

@@ -1210,5 +1210,8 @@
   "Which sites are you <span>signed in to?</span>": "לאילו אתרים <span>אתה מחובר?</span>",
   "Skip the files entirely": "בלי קבצים בכלל",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "התוסף של GetVideosLocally שומר על ההתחברויות האלה עדכניות בעצמו.",
-  "Sent from {browser}": "נשלח מ-{browser}"
+  "Sent from {browser}": "נשלח מ-{browser}",
+  "That video is already downloading.": "הסרטון הזה כבר בהורדה.",
+  "Already downloading": "כבר בהורדה",
+  "Download started": "ההורדה התחילה"
 }

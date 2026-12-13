@@ -1082,5 +1082,8 @@
   "Which sites are you <span>signed in to?</span>": "你登录了<span>哪些网站？</span>",
   "Skip the files entirely": "完全不用文件",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally 扩展会自动让这些登录保持最新。",
-  "Sent from {browser}": "从 {browser} 发送"
+  "Sent from {browser}": "从 {browser} 发送",
+  "That video is already downloading.": "该视频已在下载中。",
+  "Already downloading": "已在下载中",
+  "Download started": "已开始下载"
 }

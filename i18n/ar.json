@@ -1306,5 +1306,8 @@
   "Which sites are you <span>signed in to?</span>": "ما المواقع التي <span>سجّلت الدخول إليها؟</span>",
   "Skip the files entirely": "تخطَّ الملفات تمامًا",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "تُبقي إضافة GetVideosLocally عمليات تسجيل الدخول هذه محدّثة تلقائيًا.",
-  "Sent from {browser}": "أُرسل من {browser}"
+  "Sent from {browser}": "أُرسل من {browser}",
+  "That video is already downloading.": "هذا الفيديو قيد التنزيل بالفعل.",
+  "Already downloading": "قيد التنزيل بالفعل",
+  "Download started": "بدأ التنزيل"
 }

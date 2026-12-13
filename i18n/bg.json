@@ -1178,5 +1178,8 @@
   "Which sites are you <span>signed in to?</span>": "В кои сайтове <span>сте влезли?</span>",
   "Skip the files entirely": "Без никакви файлове",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Разширението GetVideosLocally поддържа тези вписвания актуални само.",
-  "Sent from {browser}": "Изпратено от {browser}"
+  "Sent from {browser}": "Изпратено от {browser}",
+  "That video is already downloading.": "Този клип вече се изтегля.",
+  "Already downloading": "Вече се изтегля",
+  "Download started": "Изтеглянето започна"
 }

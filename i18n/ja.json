@@ -1082,5 +1082,8 @@
   "Which sites are you <span>signed in to?</span>": "どのサイトに<span>サインインしていますか？</span>",
   "Skip the files entirely": "ファイルはもう不要",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "GetVideosLocally 拡張機能が、これらのログイン情報を自動で最新に保ちます。",
-  "Sent from {browser}": "{browser} から送信"
+  "Sent from {browser}": "{browser} から送信",
+  "That video is already downloading.": "この動画はすでにダウンロード中です。",
+  "Already downloading": "すでにダウンロード中",
+  "Download started": "ダウンロードを開始しました"
 }

@@ -1178,5 +1178,8 @@
   "Which sites are you <span>signed in to?</span>": "Bij welke sites ben je <span>aangemeld?</span>",
   "Skip the files entirely": "Helemaal zonder bestanden",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "De GetVideosLocally-extensie houdt deze aanmeldingen vanzelf actueel.",
-  "Sent from {browser}": "Verzonden vanuit {browser}"
+  "Sent from {browser}": "Verzonden vanuit {browser}",
+  "That video is already downloading.": "Die video wordt al gedownload.",
+  "Already downloading": "Wordt al gedownload",
+  "Download started": "Download gestart"
 }

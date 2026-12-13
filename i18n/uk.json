@@ -1242,5 +1242,8 @@
   "Which sites are you <span>signed in to?</span>": "На яких сайтах <span>ви ввійшли?</span>",
   "Skip the files entirely": "Зовсім без файлів",
   "The GetVideosLocally extension keeps these sign-ins fresh on its own.": "Розширення GetVideosLocally саме підтримує ці входи в актуальному стані.",
-  "Sent from {browser}": "Надіслано з {browser}"
+  "Sent from {browser}": "Надіслано з {browser}",
+  "That video is already downloading.": "Це відео вже завантажується.",
+  "Already downloading": "Уже завантажується",
+  "Download started": "Завантаження почалося"
 }
