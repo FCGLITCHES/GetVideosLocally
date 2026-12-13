@@ -4665,6 +4665,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (info) {
                 setText('aboutVersion', info.version);
                 setText('aboutEdition', info.edition);
+                // There are no public betas: the switch shows only on a beta build
+                // (internal testing), or for someone who already has it on.
+                const betaRow = document.getElementById('betaUpdatesRow');
+                if (betaRow) betaRow.hidden = !String(info.version || '').includes('-') && userSettings.betaUpdates !== true;
                 setText('aboutElectron', info.electron);
                 setText('aboutDataPath', info.userDataPath);
                 const dataPath = document.getElementById('aboutDataPath');
