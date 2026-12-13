@@ -57,6 +57,10 @@ function createDownloadState({
     "download-state.json",
   ),
   logger = require("../utils/logger").logger,
+  // The app version writing the state. Failed downloads saved by another
+  // version are not shown again after an update: they failed on the old
+  // version, and the update may well have fixed the cause.
+  appVersion = null,
 } = {}) {
   let suppressPersist = false;
   let persistPromise = Promise.resolve();
@@ -123,6 +127,7 @@ function createDownloadState({
     return {
       updatedAt: new Date().toISOString(),
       version: DOWNLOAD_STATE_VERSION,
+      appVersion,
       activeProcesses: Array.from(state.activeProcesses.entries()).map(
         ([itemId, value]) => serializeActiveItem(itemId, value),
       ).filter(entry => !entry.value.cancelled),
@@ -282,6 +287,8 @@ function createDownloadState({
   }
 
   async function loadPausedJobs() {
+    let clearedAfterUpdate = 0;
+    const droppedFailures = new Set();
     suppressPersist = true;
     try {
       const runtimeState = await readJsonFile(stateFile, null);
@@ -308,22 +315,31 @@ function createDownloadState({
           }
         }
 
+        const sameAppVersion = !appVersion || runtimeState.appVersion === appVersion;
         for (const entry of runtimeState.failedDownloads || []) {
           if (entry?.itemId) {
             state.pausedDownloads.delete(entry.itemId);
-            state.failedDownloads.set(entry.itemId, entry.value || {});
+            if (sameAppVersion) state.failedDownloads.set(entry.itemId, entry.value || {});
+            else droppedFailures.add(entry.itemId);
           }
+        }
+        if (!sameAppVersion && runtimeState.failedDownloads?.length) {
+          clearedAfterUpdate = runtimeState.failedDownloads.length;
+          logger.log(
+            `[DownloadState] Cleared ${clearedAfterUpdate} failed downloads from version ${runtimeState.appVersion || "unknown"} after updating to ${appVersion}`,
+          );
         }
 
         for (const entry of runtimeState.activeProcesses || []) {
-          if (entry?.itemId && !state.failedDownloads.has(entry.itemId) && !state.pausedDownloads.has(entry.itemId)) {
+          if (entry?.itemId && !droppedFailures.has(entry.itemId) && !state.failedDownloads.has(entry.itemId) && !state.pausedDownloads.has(entry.itemId)) {
             restoreInterruptedActiveEntry(entry.itemId, entry.value || {});
           }
         }
       } else {
         await loadLegacyPausedJobs();
         await loadLegacyNamedMap(scheduledJobsFile, state.scheduledDownloads);
-        await loadLegacyNamedMap(failedJobsFile, state.failedDownloads);
+        // Legacy files come from an older version, so their failures are not restored.
+        if (!appVersion) await loadLegacyNamedMap(failedJobsFile, state.failedDownloads);
       }
 
       logger.log(
