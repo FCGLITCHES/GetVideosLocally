@@ -10701,3 +10701,5 @@ html[data-script="urdu"] .gvl-select-option {
         animation: none;
     }
 }
+/* Beta updates row stays in the markup but is hidden while there are no public betas. */
+#betaUpdatesRow[hidden] { display: none; }
