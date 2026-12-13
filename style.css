@@ -10553,5 +10553,5 @@ html[data-script="urdu"] .gvl-select-option {
 .ext-step-body .ext-store-btn:hover:not(:disabled) { background: var(--btn-primary-hover); transform: none; box-shadow: none; }
 .ext-inline-link { display: inline; padding: 0; margin-inline-start: 0.25rem; color: var(--primary-color); font-size: inherit; text-decoration: underline; }
 
-/* Beta updates row stays in the markup but is hidden while there are no public betas. */
-#betaUpdatesRow[hidden] { display: none; }
+/* Settings rows marked hidden stay hidden (the beta updates row is, while there are no public betas). */
+#settingsModal .setting-item.checkbox-group[hidden] { display: none; }
