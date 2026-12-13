@@ -26,7 +26,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
   readSettingsBackup: () => ipcRenderer.sendSync("settings-backup:read"),
   writeSettingsBackup: (snapshot) => ipcRenderer.invoke("settings-backup:write", snapshot),
   getAppInfo: () => ipcRenderer.invoke("app-info"),
-  checkForAppUpdate: () => ipcRenderer.invoke("app-update:check"),
+  checkForAppUpdate: (options) => ipcRenderer.invoke("app-update:check", { beta: options?.beta === true }),
   getAppUpdateState: () => ipcRenderer.invoke("app-update:state"),
   installAppUpdate: () => ipcRenderer.invoke("app-update:install"),
   onAppUpdateStatus: (callback) => {

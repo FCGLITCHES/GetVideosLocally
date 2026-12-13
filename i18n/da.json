@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "Sendt fra {browser}",
   "That video is already downloading.": "Den video bliver allerede downloadet.",
   "Already downloading": "Downloades allerede",
-  "Download started": "Download startet"
+  "Download started": "Download startet",
+  "Get beta versions": "Få betaversioner",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Prøv nye funktioner før alle andre. Betaversioner kan have flere fejl. Slå dette fra for at gå tilbage til almindelige udgivelser med den næste."
 }

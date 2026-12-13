@@ -917,9 +917,9 @@ const appUpdater = createAppUpdater({
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('app-update-status', state);
   },
 });
-ipcMain.handle('app-update:check', (event) => {
+ipcMain.handle('app-update:check', (event, options) => {
   assertTrustedIpcSender(event);
-  return appUpdater.check();
+  return appUpdater.check({ beta: options?.beta === true });
 });
 ipcMain.handle('app-update:state', (event) => {
   assertTrustedIpcSender(event);

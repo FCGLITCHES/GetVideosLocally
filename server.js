@@ -84,6 +84,7 @@ const {
 const { sendProblemReport } = require("./backend/services/problem-report");
 const {
   installFfmpegRelease,
+  pickTrustedFfmpegUpdate,
   loadFfmpegChecksumManifest,
   readFfmpegVersion,
 } = require("./backend/services/ffmpeg-update-security");
@@ -710,13 +711,29 @@ const env = loadEnv(process.env);
       const currentVersionClean =
         (currentVersion.match(/ffmpeg version\s+n?(\d+(?:\.\d+)*)/i) || [])[1] ||
         "unknown";
-      const hasUpdate = compareVersions(currentVersionClean, latestVersion) < 0;
+      // Only releases whose checksum this app version has vetted are
+      // installed; a newer, not-yet-vetted release waits for an app update.
+      const pick = pickTrustedFfmpegUpdate({
+        currentVersion: currentVersionClean,
+        latestVersion,
+        latestUrl: downloadUrl,
+        manifest: ffmpegChecksums,
+      });
+      if (pick && pick.version !== latestVersion) {
+        logger.info(
+          `ℹ️ FFmpeg ${latestVersion} is not vetted by this app version yet; using ${pick.version}`,
+        );
+      } else if (!pick && compareVersions(currentVersionClean, latestVersion) < 0) {
+        logger.info(
+          `ℹ️ FFmpeg ${latestVersion} is not vetted by this app version yet; keeping ${currentVersionClean}`,
+        );
+      }
 
       return {
-        hasUpdate,
-        latestVersion,
+        hasUpdate: Boolean(pick),
+        latestVersion: pick ? pick.version : latestVersion,
         currentVersion: currentVersionClean,
-        downloadUrl,
+        downloadUrl: pick ? pick.downloadUrl : downloadUrl,
       };
     } catch (error) {
       logger.error("Error checking FFmpeg updates:", error);

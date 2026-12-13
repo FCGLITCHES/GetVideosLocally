@@ -1085,5 +1085,7 @@
   "Sent from {browser}": "从 {browser} 发送",
   "That video is already downloading.": "该视频已在下载中。",
   "Already downloading": "已在下载中",
-  "Download started": "已开始下载"
+  "Download started": "已开始下载",
+  "Get beta versions": "获取测试版",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "抢先体验新功能。测试版可能有更多错误。关闭此项后，将从下一个版本起恢复为正式版。"
 }

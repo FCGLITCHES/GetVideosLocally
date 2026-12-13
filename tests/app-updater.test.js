@@ -228,3 +228,67 @@ test("the app wires updates, settings backup and the About page", () => {
   // The page shows the running version, not a hard-coded one.
   assert.match(server, /data-app-version="\$\{version\}"/);
 });
+
+test("versions order like semver, betas before their release", () => {
+  const { isPrerelease } = require("../backend/services/app-updater");
+  assert.equal(compareVersions("3.3.0-beta.2", "3.2.13"), 1);
+  assert.equal(compareVersions("3.3.0", "3.3.0-beta.2"), 1);
+  assert.equal(compareVersions("3.3.0-beta.10", "3.3.0-beta.2"), 1);
+  assert.equal(compareVersions("v3.3.0-beta.2", "3.3.0-beta.2"), 0);
+  assert.equal(isPrerelease("3.3.0-beta.2"), true);
+  assert.equal(isPrerelease("3.3.0"), false);
+});
+
+test("betas are opt-in: installed copies only look at pre-releases when asked", async () => {
+  const seen = [];
+  const updater = fakeAutoUpdater({ onCheck: async (u) => { seen.push(u.allowPrerelease); u.emit("update-not-available"); } });
+  const app = createAppUpdater({
+    currentVersion: "3.3.0-beta.2",
+    canSelfUpdate: true,
+    getAutoUpdater: () => updater,
+    getActiveDownloadCount: () => 0,
+    logger: quietLogger,
+  });
+  await app.check();
+  await app.check({ beta: true });
+  await app.check({ beta: "yes" });
+  assert.deepEqual(seen, [false, true, false]);
+  assert.equal(updater.allowDowngrade, false, "turning betas off never installs an older version");
+  assert.equal(app.getState().beta, false);
+});
+
+test("betas are opt-in: a portable copy reads all releases only when asked", async () => {
+  const urls = [];
+  const releases = [
+    { tag_name: "v3.3.0-beta.2", prerelease: true },
+    { tag_name: "v3.3.0-beta.3", draft: true },
+    { tag_name: "v3.2.13" },
+  ];
+  const fetchImpl = async (url) => {
+    urls.push(url);
+    return { ok: true, json: async () => (url.endsWith("/latest") ? releases[2] : releases) };
+  };
+  const make = () => createAppUpdater({
+    currentVersion: "3.2.13",
+    canSelfUpdate: false,
+    getAutoUpdater: () => { throw new Error("portable"); },
+    getActiveDownloadCount: () => 0,
+    fetchImpl,
+    logger: quietLogger,
+  });
+  assert.equal((await make().check()).status, "up-to-date");
+  const beta = await make().check({ beta: true });
+  assert.equal(beta.status, "available-manual");
+  assert.equal(beta.latestVersion, "3.3.0-beta.2", "drafts are never offered");
+  assert.match(urls[0], /\/releases\/latest$/);
+  assert.match(urls[1], /\/releases\?per_page=20$/);
+});
+
+test("the beta setting is off by default and passed to every update check", () => {
+  const root = path.join(__dirname, "..");
+  const renderer = fs.readFileSync(path.join(root, "script.js"), "utf8");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(renderer, /betaUpdates: false/);
+  assert.match(renderer, /checkForAppUpdate\(\{ beta: userSettings\.betaUpdates === true \}\)/);
+  assert.match(html, /<input type="checkbox" id="betaUpdates" name="betaUpdates">/);
+});

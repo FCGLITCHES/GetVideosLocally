@@ -3581,6 +3581,7 @@ document.addEventListener('DOMContentLoaded', () => {
             uiScale: 1.0, // Add UI scale default
             autoUpdateTools: true, // Enable auto-updates by default
             autoCheckUpdates: true, // Look for new app versions on launch and every few hours
+            betaUpdates: false, // Opt-in: also offer beta versions (GitHub pre-releases)
             errorTelemetry: false, // Legacy key; mirrors usageStats (default: disabled for privacy)
             usageStats: false, // Opt-in anonymous usage statistics (default: disabled)
             startWithWindows: false, // Start app with Windows (default: disabled)
@@ -3610,6 +3611,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const autoUpdateToolsCheckbox = document.getElementById('autoUpdateTools');
+        const betaUpdatesCheckbox = document.getElementById('betaUpdates');
+        const newBetaUpdates = betaUpdatesCheckbox ? betaUpdatesCheckbox.checked : userSettings.betaUpdates === true;
+        const oldBetaUpdates = userSettings.betaUpdates === true;
         const usageStatsCheckbox = document.getElementById('usageStats');
         const newUsageStats = usageStatsCheckbox ? usageStatsCheckbox.checked : userSettings.usageStats === true;
         const oldUsageStats = userSettings.usageStats === true;
@@ -3643,6 +3647,7 @@ document.addEventListener('DOMContentLoaded', () => {
             autoCheckUpdates: document.getElementById('autoCheckUpdates')
                 ? document.getElementById('autoCheckUpdates').checked
                 : userSettings.autoCheckUpdates !== false,
+            betaUpdates: newBetaUpdates,
             errorTelemetry: newUsageStats,
             usageStats: newUsageStats,
             startWithWindows: newStartWithWindows,
@@ -3689,6 +3694,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         scheduleAppUpdateChecks();
+        // Turning betas on looks for one right away.
+        if (newBetaUpdates && !oldBetaUpdates) void checkForAppUpdate();
 
         // Handle Windows startup toggle if the setting changed
         if (newStartWithWindows !== oldStartWithWindows && window.electronAPI && window.electronAPI.toggleAutoLaunch) {
@@ -3851,6 +3858,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (autoUpdateToolsCheckbox) autoUpdateToolsCheckbox.checked = userSettings.autoUpdateTools !== false; // Default to true
         const autoCheckUpdatesCheckbox = document.getElementById('autoCheckUpdates');
         if (autoCheckUpdatesCheckbox) autoCheckUpdatesCheckbox.checked = userSettings.autoCheckUpdates !== false;
+        const betaUpdatesCheckbox = document.getElementById('betaUpdates');
+        if (betaUpdatesCheckbox) betaUpdatesCheckbox.checked = userSettings.betaUpdates === true;
         void refreshAboutPanel();
         const usageStatsCheckbox = document.getElementById('usageStats');
         if (usageStatsCheckbox) usageStatsCheckbox.checked = userSettings.usageStats === true;
@@ -4150,7 +4159,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!window.electronAPI?.checkForAppUpdate) return;
         appUpdateLastAttempt = Date.now();
         try {
-            renderAppUpdateState(await window.electronAPI.checkForAppUpdate());
+            renderAppUpdateState(await window.electronAPI.checkForAppUpdate({ beta: userSettings.betaUpdates === true }));
         } catch (error) {
             console.warn('App update check failed:', error);
         }

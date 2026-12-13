@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "Imetumwa kutoka {browser}",
   "That video is already downloading.": "Video hiyo tayari inapakuliwa.",
   "Already downloading": "Tayari inapakuliwa",
-  "Download started": "Upakuaji umeanza"
+  "Download started": "Upakuaji umeanza",
+  "Get beta versions": "Pata matoleo ya beta",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Jaribu vipengele vipya kabla ya wengine. Matoleo ya beta yanaweza kuwa na hitilafu zaidi. Zima hili ili urudi kwenye matoleo ya kawaida kuanzia linalofuata."
 }

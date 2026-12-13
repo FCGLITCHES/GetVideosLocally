@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "ارسال‌شده از {browser}",
   "That video is already downloading.": "این ویدیو در حال دانلود است.",
   "Already downloading": "در حال دانلود است",
-  "Download started": "دانلود شروع شد"
+  "Download started": "دانلود شروع شد",
+  "Get beta versions": "دریافت نسخه‌های بتا",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "ویژگی‌های جدید را زودتر از همه امتحان کنید. نسخه‌های بتا ممکن است اشکال‌های بیشتری داشته باشند. برای بازگشت به نسخه‌های عادی از نسخهٔ بعد، این گزینه را خاموش کنید."
 }

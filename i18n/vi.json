@@ -1085,5 +1085,7 @@
   "Sent from {browser}": "Gửi từ {browser}",
   "That video is already downloading.": "Video này đang được tải xuống.",
   "Already downloading": "Đang được tải xuống",
-  "Download started": "Đã bắt đầu tải xuống"
+  "Download started": "Đã bắt đầu tải xuống",
+  "Get beta versions": "Nhận phiên bản beta",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Dùng thử tính năng mới trước mọi người. Phiên bản beta có thể có nhiều lỗi hơn. Tắt tùy chọn này để quay lại các bản phát hành thông thường từ bản tiếp theo."
 }

@@ -1213,5 +1213,7 @@
   "Sent from {browser}": "Envoyé depuis {browser}",
   "That video is already downloading.": "Cette vidéo est déjà en cours de téléchargement.",
   "Already downloading": "Déjà en cours de téléchargement",
-  "Download started": "Téléchargement lancé"
+  "Download started": "Téléchargement lancé",
+  "Get beta versions": "Recevoir les versions bêta",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Essayez les nouveautés avant tout le monde. Les versions bêta peuvent contenir plus de bugs. Désactivez cette option pour revenir aux versions normales dès la prochaine."
 }

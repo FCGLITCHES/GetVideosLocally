@@ -1245,5 +1245,7 @@
   "Sent from {browser}": "Odoslané z {browser}",
   "That video is already downloading.": "Toto video sa už sťahuje.",
   "Already downloading": "Už sa sťahuje",
-  "Download started": "Sťahovanie sa začalo"
+  "Download started": "Sťahovanie sa začalo",
+  "Get beta versions": "Získavať beta verzie",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Vyskúšajte nové funkcie skôr ako ostatní. Beta verzie môžu mať viac chýb. Vypnutím sa s ďalšou verziou vrátite k bežným vydaniam."
 }

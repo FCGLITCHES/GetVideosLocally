@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "{browser} থেকে পাঠানো",
   "That video is already downloading.": "এই ভিডিওটি ইতিমধ্যে ডাউনলোড হচ্ছে।",
   "Already downloading": "ইতিমধ্যে ডাউনলোড হচ্ছে",
-  "Download started": "ডাউনলোড শুরু হয়েছে"
+  "Download started": "ডাউনলোড শুরু হয়েছে",
+  "Get beta versions": "বেটা সংস্করণ পান",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "সবার আগে নতুন ফিচার চালিয়ে দেখুন। বেটা সংস্করণে বেশি বাগ থাকতে পারে। পরের সংস্করণ থেকে সাধারণ রিলিজে ফিরতে এটি বন্ধ করুন।"
 }

@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "{browser} இலிருந்து அனுப்பப்பட்டது",
   "That video is already downloading.": "இந்த வீடியோ ஏற்கனவே பதிவிறக்கப்படுகிறது.",
   "Already downloading": "ஏற்கனவே பதிவிறக்கப்படுகிறது",
-  "Download started": "பதிவிறக்கம் தொடங்கியது"
+  "Download started": "பதிவிறக்கம் தொடங்கியது",
+  "Get beta versions": "பீட்டா பதிப்புகளைப் பெறு",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "அனைவருக்கும் முன்பே புதிய அம்சங்களை முயன்று பாருங்கள். பீட்டா பதிப்புகளில் அதிக பிழைகள் இருக்கலாம். அடுத்த பதிப்பிலிருந்து வழக்கமான வெளியீடுகளுக்குத் திரும்ப இதை அணைக்கவும்."
 }

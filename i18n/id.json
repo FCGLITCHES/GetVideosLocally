@@ -1085,5 +1085,7 @@
   "Sent from {browser}": "Dikirim dari {browser}",
   "That video is already downloading.": "Video itu sudah sedang diunduh.",
   "Already downloading": "Sudah sedang diunduh",
-  "Download started": "Unduhan dimulai"
+  "Download started": "Unduhan dimulai",
+  "Get beta versions": "Dapatkan versi beta",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Coba fitur baru lebih dulu dari yang lain. Versi beta bisa memiliki lebih banyak bug. Matikan ini untuk kembali ke rilis biasa mulai versi berikutnya."
 }

@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "{browser} سے بھیجا گیا",
   "That video is already downloading.": "یہ ویڈیو پہلے ہی ڈاؤن لوڈ ہو رہی ہے۔",
   "Already downloading": "پہلے ہی ڈاؤن لوڈ ہو رہی ہے",
-  "Download started": "ڈاؤن لوڈ شروع ہو گئی"
+  "Download started": "ڈاؤن لوڈ شروع ہو گئی",
+  "Get beta versions": "بیٹا ورژن حاصل کریں",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "نئی خصوصیات سب سے پہلے آزمائیں۔ بیٹا ورژن میں زیادہ خرابیاں ہو سکتی ہیں۔ اگلے ورژن سے عام ریلیز پر واپس جانے کے لیے اسے بند کریں۔"
 }

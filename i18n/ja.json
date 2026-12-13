@@ -1085,5 +1085,7 @@
   "Sent from {browser}": "{browser} から送信",
   "That video is already downloading.": "この動画はすでにダウンロード中です。",
   "Already downloading": "すでにダウンロード中",
-  "Download started": "ダウンロードを開始しました"
+  "Download started": "ダウンロードを開始しました",
+  "Get beta versions": "ベータ版を受け取る",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "新機能をいち早く試せます。ベータ版には不具合が多い場合があります。オフにすると、次のバージョンから通常のリリースに戻ります。"
 }

@@ -1085,5 +1085,7 @@
   "Sent from {browser}": "ส่งจาก {browser}",
   "That video is already downloading.": "วิดีโอนี้กำลังดาวน์โหลดอยู่แล้ว",
   "Already downloading": "กำลังดาวน์โหลดอยู่แล้ว",
-  "Download started": "เริ่มดาวน์โหลดแล้ว"
+  "Download started": "เริ่มดาวน์โหลดแล้ว",
+  "Get beta versions": "รับเวอร์ชันเบต้า",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "ลองฟีเจอร์ใหม่ก่อนใคร เวอร์ชันเบต้าอาจมีข้อบกพร่องมากกว่า ปิดตัวเลือกนี้เพื่อกลับไปใช้เวอร์ชันปกติตั้งแต่เวอร์ชันถัดไป"
 }

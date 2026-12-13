@@ -1309,5 +1309,7 @@
   "Sent from {browser}": "أُرسل من {browser}",
   "That video is already downloading.": "هذا الفيديو قيد التنزيل بالفعل.",
   "Already downloading": "قيد التنزيل بالفعل",
-  "Download started": "بدأ التنزيل"
+  "Download started": "بدأ التنزيل",
+  "Get beta versions": "الحصول على الإصدارات التجريبية",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "جرّب الميزات الجديدة قبل الجميع. قد تحتوي الإصدارات التجريبية على أخطاء أكثر. أوقف هذا الخيار للعودة إلى الإصدارات العادية بدءًا من الإصدار التالي."
 }

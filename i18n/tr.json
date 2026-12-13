@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "{browser} tarayıcısından gönderildi",
   "That video is already downloading.": "Bu video zaten indiriliyor.",
   "Already downloading": "Zaten indiriliyor",
-  "Download started": "İndirme başladı"
+  "Download started": "İndirme başladı",
+  "Get beta versions": "Beta sürümlerini al",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Yeni özellikleri herkesten önce deneyin. Beta sürümlerinde daha fazla hata olabilir. Bir sonraki sürümle normal sürümlere dönmek için bunu kapatın."
 }

@@ -1213,5 +1213,7 @@
   "Sent from {browser}": "Poslano iz preglednika {browser}",
   "That video is already downloading.": "Taj se videozapis već preuzima.",
   "Already downloading": "Već se preuzima",
-  "Download started": "Preuzimanje je započelo"
+  "Download started": "Preuzimanje je započelo",
+  "Get beta versions": "Primaj beta verzije",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Isprobajte nove značajke prije svih ostalih. Beta verzije mogu imati više pogrešaka. Isključite ovo kako biste se sa sljedećom verzijom vratili na redovna izdanja."
 }

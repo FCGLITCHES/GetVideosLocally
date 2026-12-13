@@ -1245,5 +1245,7 @@
   "Sent from {browser}": "Надіслано з {browser}",
   "That video is already downloading.": "Це відео вже завантажується.",
   "Already downloading": "Уже завантажується",
-  "Download started": "Завантаження почалося"
+  "Download started": "Завантаження почалося",
+  "Get beta versions": "Отримувати бета-версії",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Пробуйте нові функції раніше за всіх. У бета-версіях може бути більше помилок. Вимкніть, щоб із наступною версією повернутися до звичайних випусків."
 }

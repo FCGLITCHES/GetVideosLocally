@@ -1213,5 +1213,7 @@
   "Sent from {browser}": "נשלח מ-{browser}",
   "That video is already downloading.": "הסרטון הזה כבר בהורדה.",
   "Already downloading": "כבר בהורדה",
-  "Download started": "ההורדה התחילה"
+  "Download started": "ההורדה התחילה",
+  "Get beta versions": "קבלת גרסאות בטא",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "נסו תכונות חדשות לפני כולם. בגרסאות בטא עלולים להיות יותר באגים. כבו את האפשרות כדי לחזור לגרסאות הרגילות החל מהגרסה הבאה."
 }

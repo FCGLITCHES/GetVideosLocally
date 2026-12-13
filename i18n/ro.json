@@ -1213,5 +1213,7 @@
   "Sent from {browser}": "Trimis din {browser}",
   "That video is already downloading.": "Acest videoclip se descarcă deja.",
   "Already downloading": "Se descarcă deja",
-  "Download started": "Descărcarea a început"
+  "Download started": "Descărcarea a început",
+  "Get beta versions": "Primește versiunile beta",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Încearcă funcțiile noi înaintea tuturor. Versiunile beta pot avea mai multe erori. Dezactivează opțiunea pentru a reveni la versiunile obișnuite începând cu următoarea."
 }

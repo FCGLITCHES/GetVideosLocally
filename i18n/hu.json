@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "Küldve innen: {browser}",
   "That video is already downloading.": "Ez a videó már letöltés alatt áll.",
   "Already downloading": "Már letöltés alatt",
-  "Download started": "A letöltés elindult"
+  "Download started": "A letöltés elindult",
+  "Get beta versions": "Béta verziók kérése",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Próbálja ki az új funkciókat mindenki más előtt. A béta verziókban több hiba lehet. Kapcsolja ki, ha a következővel vissza szeretne térni a normál kiadásokhoz."
 }

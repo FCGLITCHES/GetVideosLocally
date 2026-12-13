@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "{browser} నుండి పంపబడింది",
   "That video is already downloading.": "ఈ వీడియో ఇప్పటికే డౌన్‌లోడ్ అవుతోంది.",
   "Already downloading": "ఇప్పటికే డౌన్‌లోడ్ అవుతోంది",
-  "Download started": "డౌన్‌లోడ్ ప్రారంభమైంది"
+  "Download started": "డౌన్‌లోడ్ ప్రారంభమైంది",
+  "Get beta versions": "బీటా వెర్షన్‌లు పొందండి",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "అందరికంటే ముందే కొత్త ఫీచర్‌లను ప్రయత్నించండి. బీటా వెర్షన్‌లలో ఎక్కువ లోపాలు ఉండవచ్చు. తదుపరి వెర్షన్ నుండి సాధారణ విడుదలలకు తిరిగి వెళ్లడానికి దీన్ని ఆఫ్ చేయండి."
 }

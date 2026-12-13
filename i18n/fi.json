@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "Lähetetty selaimesta {browser}",
   "That video is already downloading.": "Tätä videota ladataan jo.",
   "Already downloading": "Ladataan jo",
-  "Download started": "Lataus alkoi"
+  "Download started": "Lataus alkoi",
+  "Get beta versions": "Hae beetaversiot",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Kokeile uusia ominaisuuksia ennen muita. Beetaversioissa voi olla enemmän virheitä. Poista tämä käytöstä palataksesi tavallisiin versioihin seuraavasta alkaen."
 }

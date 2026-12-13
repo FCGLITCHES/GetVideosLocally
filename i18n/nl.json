@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "Verzonden vanuit {browser}",
   "That video is already downloading.": "Die video wordt al gedownload.",
   "Already downloading": "Wordt al gedownload",
-  "Download started": "Download gestart"
+  "Download started": "Download gestart",
+  "Get beta versions": "Bètaversies ontvangen",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Probeer nieuwe functies eerder dan iedereen. Bètaversies kunnen meer fouten bevatten. Zet dit uit om vanaf de volgende versie terug te gaan naar gewone versies."
 }

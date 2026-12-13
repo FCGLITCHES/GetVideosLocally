@@ -1181,5 +1181,7 @@
   "Sent from {browser}": "Στάλθηκε από {browser}",
   "That video is already downloading.": "Αυτό το βίντεο λαμβάνεται ήδη.",
   "Already downloading": "Λαμβάνεται ήδη",
-  "Download started": "Η λήψη ξεκίνησε"
+  "Download started": "Η λήψη ξεκίνησε",
+  "Get beta versions": "Λήψη εκδόσεων beta",
+  "Try new features before everyone else. Betas can have more bugs. Turn this off to go back to regular releases with the next one.": "Δοκιμάστε νέες λειτουργίες πριν από όλους. Οι εκδόσεις beta μπορεί να έχουν περισσότερα σφάλματα. Απενεργοποιήστε το για να επιστρέψετε στις κανονικές εκδόσεις με την επόμενη."
 }
