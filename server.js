@@ -212,6 +212,7 @@ const env = loadEnv(process.env);
     scheduledJobsFile: SCHEDULED_JOBS_FILE,
     failedJobsFile: FAILED_JOBS_FILE,
     logger: logger,
+    appVersion: require("./package.json").version,
   });
   const {
     clients,
