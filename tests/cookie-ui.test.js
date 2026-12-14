@@ -6,13 +6,15 @@ const path = require("node:path");
 const test = require("node:test");
 
 const projectRoot = path.join(__dirname, "..");
-const rendererSource = fs.readFileSync(path.join(projectRoot, "script.js"), "utf8");
-const cookiesHtml = fs.readFileSync(path.join(projectRoot, "public", "cookies.html"), "utf8");
+// Line endings depend on the checkout (CRLF on Windows, LF on Linux CI).
+const read = (...parts) => fs.readFileSync(path.join(projectRoot, ...parts), "utf8").replace(/\r\n/g, "\n");
+const rendererSource = read("script.js");
+const cookiesHtml = read("public", "cookies.html");
 
 function functionBody(source, signature) {
   const start = source.indexOf(signature);
   assert.ok(start >= 0, signature);
-  return source.slice(start, source.indexOf("\n    }\r\n", start) + 7);
+  return source.slice(start, source.indexOf("\n    }\n", start) + 6);
 }
 
 test("an unreadable cookies file is reported before the saved sites", () => {
