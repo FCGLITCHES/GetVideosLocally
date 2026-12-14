@@ -54,22 +54,13 @@ The bundle is a text file that can be attached to bug reports.
 
 All bug reports must include a diagnostics bundle. The template clearly indicates this requirement, and issues without diagnostics are automatically labeled and may be auto-closed.
 
-## 4. Opt-in Error Telemetry
+## 4. Error Telemetry (local only)
 
 **Location:** `script.js` (telemetry initialization)
 
-Privacy-respectful error telemetry that:
-- **Opt-in only** (disabled by default)
-- Collects only error messages and stack traces
-- Sanitizes all data (removes URLs, file paths, PII)
-- Uses anonymous IDs only
-- Does not collect personal data, URLs, or user content
+The window keeps a small in-memory list of its own errors while "Share anonymous usage statistics" is on. This list is never sent anywhere; it has no endpoint.
 
-### Configuration
-
-Users can opt-in via Settings → "Help improve app quality (opt-in error reporting)".
-
-**Note:** The telemetry system is implemented but requires a telemetry endpoint to be configured. By default, errors are queued but not sent unless `TELEMETRY_ENDPOINT` environment variable is set.
+The anonymous usage statistics that are sent live in `backend/services/usage-telemetry.js` and are described in the README ("Anonymous usage statistics"). They are on by default for new installs, shown in the first step of the setup guide, and can be turned off there or in Settings.
 
 ## 5. Triage Bot
 
@@ -99,7 +90,7 @@ These automation features provide:
 
 1. **Early breakage detection** - CI tests catch issues before users report them
 2. **Faster debugging** - Diagnostics bundles provide all necessary info upfront
-3. **Quality insights** - Error telemetry (opt-in) helps prioritize real-world issues
+3. **Quality insights** - Anonymous usage statistics (download outcomes by site family) help prioritize real-world issues
 4. **Cleaner issue backlog** - Auto-close policy prevents stale issues from accumulating
 
 ## Configuration
@@ -113,11 +104,11 @@ For smoke tests:
 
 ### Optional Configuration
 
-- `TELEMETRY_ENDPOINT`: Set to enable error telemetry sending (default: disabled, errors queued only)
+- `GVL_TELEMETRY=0`: Turns anonymous usage statistics off completely
 
 ## Privacy
 
-- **Telemetry**: Opt-in only, anonymous IDs, no PII
+- **Usage statistics**: On by default for new installs (switch in the setup guide and Settings), random install ID, no links, titles, file names or paths
 - **Diagnostics**: System info only, no personal data
 - **Smoke Tests**: Uses your own test URLs only
 

@@ -1269,5 +1269,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Bofya kulia video kwenye kivinjari chako na itapakuliwa hapa, kwa umbizo na ubora uliouchagua.",
   "Follow a channel or playlist": "Fuatilia chaneli au orodha ya kucheza",
   "New uploads download by themselves.": "Video mpya hupakuliwa zenyewe.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Hifadhi, weka alama au kata sehemu za wadhamini kwenye video za YouTube. Kuingia sasa kunafanya kazi kwa kila tovuti."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Hifadhi, weka alama au kata sehemu za wadhamini kwenye video za YouTube. Kuingia sasa kunafanya kazi kwa kila tovuti.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Hutuma hesabu za matumizi zisizo na jina, kama toleo la programu na kama upakuaji ulifanikiwa, kamwe si majina ya faili wala viungo. Anwani yako ya IP haihifadhiwi; inatumika tu kukadiria nchi na kusaidia kuzuia barua taka. Unaweza kuizima hapa au baadaye kwenye Mipangilio."
 }

@@ -122,6 +122,71 @@ function saveUserSettingsToStorage(settings = userSettings) {
     flushSettingsToDisk();
 }
 
+// Anonymous usage statistics. The backend owns the install ID and queue and
+// stays off until this window turns it on. The on/off rules (on by default for
+// new installs, decided in the setup guide) are in public/usage-stats-consent.js.
+async function setUsageStatsOnServer(enabled) {
+    try {
+        const response = await window.localApiAuth.authorizedFetch('/api/usage-stats', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ enabled: enabled === true })
+        });
+        return response.ok;
+    } catch (_) {
+        return false;
+    }
+}
+
+// Every request about statistics goes through this queue, so the backend gets
+// the user's answers in order and status checks cannot overtake them.
+const usageStatsSender = window.usageStatsConsent.createChoiceSender(
+    snapshot => setUsageStatsOnServer(snapshot.usageStats)
+);
+
+function usageStatsSnapshot(settings) {
+    return {
+        usageStats: settings?.usageStats === true,
+        errorTelemetry: settings?.errorTelemetry === true,
+        usageStatsDecided: settings?.usageStatsDecided === true
+    };
+}
+
+function showUsageStatsSetting() {
+    const enabled = userSettings?.usageStats === true;
+    const usageStatsCheckbox = document.getElementById('usageStats');
+    if (usageStatsCheckbox) usageStatsCheckbox.checked = enabled;
+    const errorTelemetry = window.GetVideosLocallyTelemetry;
+    if (errorTelemetry && errorTelemetry.enabled !== enabled) {
+        if (enabled) errorTelemetry.enable();
+        else errorTelemetry.disable();
+    }
+}
+
+// Sends the answer already saved in userSettings. If the backend could not
+// apply it, the previous answer is restored and the user is told. Resolves to
+// false in that case.
+async function sendUsageStatsChoice(previous) {
+    const restore = await usageStatsSender.send(usageStatsSnapshot(userSettings), previous);
+    if (!restore) return true;
+    userSettings = { ...userSettings, ...restore };
+    window.userSettings = userSettings;
+    saveUserSettingsToStorage();
+    showUsageStatsSetting();
+    window.dispatchEvent(new Event('gvl:usage-stats-not-applied'));
+    return false;
+}
+
+// Saves the user's answer (setup guide or Settings) and tells the backend.
+function applyUsageStatsChoice(enabled) {
+    const previous = usageStatsSnapshot(userSettings);
+    userSettings = window.usageStatsConsent.withUsageStatsChoice(userSettings, enabled === true);
+    window.userSettings = userSettings;
+    saveUserSettingsToStorage();
+    showUsageStatsSetting();
+    return sendUsageStatsChoice(previous);
+}
+
 function persistDownloadFolderPath(folderPath) {
     const normalizedFolderPath = normalizeDownloadFolderPath(folderPath);
     userSettings = {
@@ -3174,31 +3239,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Anonymous usage statistics are opt-in. The backend owns the install ID and
-    // queue; if it and this window disagree, "off" wins on both sides.
-    async function setUsageStatsOnServer(enabled) {
-        try {
-            const response = await window.localApiAuth.authorizedFetch('/api/usage-stats', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ enabled: enabled === true })
-            });
-            return response.ok ? await response.json() : null;
-        } catch (_) {
-            return null;
-        }
-    }
+    // A statistics answer the backend could not apply has been undone (see
+    // sendUsageStatsChoice); say so.
+    window.addEventListener('gvl:usage-stats-not-applied', () => {
+        showStatus(t('Could not update the usage statistics setting.'), 'youtube', 'error');
+    });
 
+    // If the backend and this window disagree about usage statistics, "off"
+    // wins on both sides. A new install's default "on" is left alone while it
+    // waits for the setup guide (the backend is off until then).
     async function reconcileUsageStats() {
         try {
-            const response = await window.localApiAuth.authorizedFetch('/api/usage-stats');
-            if (!response.ok) return;
-            const status = await response.json();
-            const localEnabled = userSettings.usageStats === true;
-            if (status.enabled === localEnabled) return;
-            if (status.enabled) {
-                await setUsageStatsOnServer(false);
-            } else {
+            // The check waits for answers already on their way, and is ignored
+            // if the user answers again before it comes back.
+            const revision = usageStatsSender.revision();
+            const status = await usageStatsSender.enqueue(async () => {
+                const response = await window.localApiAuth.authorizedFetch('/api/usage-stats');
+                return response.ok ? response.json() : null;
+            });
+            if (!status || usageStatsSender.revision() !== revision) return;
+            const action = window.usageStatsConsent.reconcileAction({
+                storage: localStorage,
+                settings: userSettings,
+                serverEnabled: status.enabled === true
+            });
+            if (action === 'turn-server-off') {
+                await usageStatsSender.enqueue(() => setUsageStatsOnServer(false));
+            } else if (action === 'turn-local-off') {
                 userSettings.usageStats = false;
                 userSettings.errorTelemetry = false;
                 saveUserSettingsToStorage();
@@ -4037,8 +4104,11 @@ document.addEventListener('DOMContentLoaded', () => {
             browserFormat: '', // '' = same as the main window
             browserQuality: 'highest',
             browserPlaylist: 'single',
-            errorTelemetry: false, // Legacy key; mirrors usageStats (default: disabled for privacy)
-            usageStats: false, // Opt-in anonymous usage statistics (default: disabled)
+            errorTelemetry: false, // Legacy key; mirrors usageStats once the user has answered (local only, never sent)
+            // Anonymous usage statistics: on for new installs, off for installs that
+            // already finished the setup guide. The backend stays off until the
+            // setup guide's first step is passed or skipped (usage-stats-consent.js).
+            usageStats: window.usageStatsConsent.defaultUsageStats(localStorage),
             startWithWindows: false, // Start app with Windows (default: disabled)
             supportPopupDisabled: false,
             preferHdr: false,
@@ -4073,6 +4143,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const usageStatsCheckbox = document.getElementById('usageStats');
         const newUsageStats = usageStatsCheckbox ? usageStatsCheckbox.checked : userSettings.usageStats === true;
         const oldUsageStats = userSettings.usageStats === true;
+        const previousUsageStats = usageStatsSnapshot(userSettings);
         const startWithWindowsCheckbox = document.getElementById('startWithWindows');
         const languageSelect = document.getElementById('languageSelect');
         const previousLanguage = userSettings.language || 'auto';
@@ -4107,6 +4178,9 @@ document.addEventListener('DOMContentLoaded', () => {
             ...readBrowserDownloadChoices(),
             errorTelemetry: newUsageStats,
             usageStats: newUsageStats,
+            // Changing the toggle here is an answer. Saving other settings while a
+            // new install still waits for the setup guide leaves that step to decide.
+            usageStatsDecided: userSettings.usageStatsDecided === true || newUsageStats !== oldUsageStats,
             startWithWindows: newStartWithWindows,
             supportPopupDisabled: userSettings.supportPopupDisabled === true,
             preferHdr: preferHdrCheckbox ? preferHdrCheckbox.checked : false,
@@ -4187,7 +4261,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (newUsageStats !== oldUsageStats) {
-            void setUsageStatsOnServer(newUsageStats);
+            void sendUsageStatsChoice(previousUsageStats);
         }
 
         if (settingsModal) settingsModal.style.display = 'none';
@@ -7482,6 +7556,9 @@ function initOnboarding() {
         format: userSettings?.defaultFormat || 'mp4',
         quality: userSettings?.defaultQuality || 'highest',
         rememberChoices: userSettings?.rememberDownloadChoices !== false,
+        // Anonymous usage statistics. New installs start with this on; the
+        // backend stays off until the first step is passed or skipped.
+        usageStats: userSettings?.usageStats === true,
         notifications: {
             sound: userSettings?.notificationSound ?? true,
             desktop: userSettings?.notificationPopup ?? false
@@ -7630,6 +7707,12 @@ function initOnboarding() {
                 <span><i class="fas fa-bolt"></i> ${escapeOnboardingText(t('Fast downloads with yt-dlp and FFmpeg'))}</span>
                 <span><i class="fas fa-shield-halved"></i> ${escapeOnboardingText(t('Private processing on your computer'))}</span>
                 <span><i class="fas fa-film"></i> ${escapeOnboardingText(t('Video, audio, playlists, and batch downloads'))}</span>
+            </div>
+            <div class="setup-toggle-list setup-usage-stats">
+                <label class="setup-toggle-row">
+                    <span class="setup-toggle-copy"><i class="fas fa-chart-simple"></i><span><strong>${escapeOnboardingText(t('Share anonymous usage statistics'))}</strong><small>${escapeOnboardingText(t('Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.'))}</small></span></span>
+                    <span class="setup-switch"><input type="checkbox" id="onboardingUsageStats" ${onboardingState.usageStats ? 'checked' : ''}><span></span></span>
+                </label>
             </div>`;
         const actions = `
             <button class="setup-btn setup-btn-ghost" data-action="skip">${escapeOnboardingText(t('Skip setup'))}</button>
@@ -7841,8 +7924,24 @@ function initOnboarding() {
         });
     }
 
+    // Sends the statistics answer to the backend. Before this runs on a new
+    // install the backend is off, so switching the toggle off in the setup
+    // guide means nothing is ever recorded or sent.
+    function commitUsageStatsChoice() {
+        const current = userSettings?.usageStats === true;
+        if (!window.usageStatsConsent.isChoicePending(localStorage, userSettings) && onboardingState.usageStats === current) return;
+        void applyUsageStatsChoice(onboardingState.usageStats).then(applied => {
+            if (applied) return;
+            // The answer did not reach the backend and was undone; show that.
+            onboardingState.usageStats = userSettings?.usageStats === true;
+            const toggle = document.getElementById('onboardingUsageStats');
+            if (toggle) toggle.checked = onboardingState.usageStats;
+        });
+    }
+
     function attachStepListeners(index) {
         content.querySelector('[data-action="next"]')?.addEventListener('click', () => {
+            if (index === 0) commitUsageStatsChoice();
             if (index === 1) applyLocationChoice();
             if (index === 2) applyFormatChoice();
             if (index === 3) applyNotificationChoices();
@@ -7938,6 +8037,14 @@ function initOnboarding() {
             });
         }
 
+        if (index === 0) {
+            document.getElementById('onboardingUsageStats')?.addEventListener('change', event => {
+                onboardingState.usageStats = event.target.checked;
+                // Once the step has been answered, a change applies at once.
+                if (!window.usageStatsConsent.isChoicePending(localStorage, userSettings)) commitUsageStatsChoice();
+            });
+        }
+
         if (index === 3) {
             const soundToggle = document.getElementById('onboardingSoundToggle');
             const desktopToggle = document.getElementById('onboardingDesktopToggle');
@@ -7965,6 +8072,7 @@ function initOnboarding() {
     }
 
     function openModal() {
+        onboardingState.usageStats = userSettings?.usageStats === true;
         currentStep = 0;
         renderStep(currentStep);
         modal.style.display = 'flex';
@@ -7976,6 +8084,9 @@ function initOnboarding() {
     function closeModal() {
         modal.style.display = 'none';
         document.body.style.overflow = '';
+        // Skipping or closing the guide answers the statistics step with what
+        // its toggle shows. This must run before the guide is marked as done.
+        commitUsageStatsChoice();
         localStorage.setItem('ytdTutorialCompleted', 'true');
         flushSettingsToDisk();
         applyNotificationChoices();

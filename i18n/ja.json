@@ -1164,5 +1164,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "ブラウザーで動画を右クリックすると、選んだ形式と画質でここにダウンロードされます。",
   "Follow a channel or playlist": "チャンネルや再生リストをフォロー",
   "New uploads download by themselves.": "新しい動画が自動でダウンロードされます。",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube 動画のスポンサー部分を残す・マークする・カットするを選べます。ログインはすべてのサイトで使えるようになりました。"
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube 動画のスポンサー部分を残す・マークする・カットするを選べます。ログインはすべてのサイトで使えるようになりました。",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "アプリのバージョンやダウンロードの成否などの匿名の利用回数を送信します。ファイル名やリンクは一切送信されません。IPアドレスは保存されず、おおよその国の判別とスパム対策にのみ使われます。ここまたは後から設定でオフにできます。"
 }

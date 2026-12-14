@@ -260,6 +260,12 @@ async function main() {
         { name: "extension-intro", open: async () => { await page.keyboard.press("Escape"); await page.evaluate(() => window.gvlOpenExtensionGuide({ intro: true })); await page.waitForSelector("#extensionIntroView", { state: "visible" }); } },
         { name: "extension-steps", open: async () => { await click("extension-steps", "#extensionIntroStartBtn"); await page.waitForSelector("#extensionStepsView", { state: "visible" }); } },
         { name: "extension-connect", open: async () => { await page.keyboard.press("Escape"); await page.evaluate(() => window.gvlQaConnectRequest({ requestId: "qa", browser: "Chrome" })); await page.waitForSelector("#extensionConnectModal", { state: "visible" }); } },
+        // The setup guide's first step, with the usage statistics switch.
+        { name: "setup-welcome", open: async () => {
+          await page.keyboard.press("Escape");
+          await page.evaluate(() => window.openOnboarding());
+          await page.waitForSelector("#onboardingUsageStats", { state: "attached" });
+        } },
       ];
       for (const screen of screens) {
         await screen.open();

@@ -1164,5 +1164,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "คลิกขวาที่วิดีโอในเบราว์เซอร์ แล้ววิดีโอจะดาวน์โหลดมาที่นี่ในรูปแบบและคุณภาพที่คุณเลือก",
   "Follow a channel or playlist": "ติดตามช่องหรือเพลย์ลิสต์",
   "New uploads download by themselves.": "วิดีโอใหม่ดาวน์โหลดเองโดยอัตโนมัติ",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "เก็บ ทำเครื่องหมาย หรือตัดช่วงผู้สนับสนุนในวิดีโอ YouTube การลงชื่อเข้าใช้ใช้ได้กับทุกเว็บไซต์แล้ว"
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "เก็บ ทำเครื่องหมาย หรือตัดช่วงผู้สนับสนุนในวิดีโอ YouTube การลงชื่อเข้าใช้ใช้ได้กับทุกเว็บไซต์แล้ว",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "ส่งตัวเลขการใช้งานแบบไม่ระบุตัวตน เช่น เวอร์ชันแอปและดาวน์โหลดสำเร็จหรือไม่ โดยไม่ส่งชื่อไฟล์หรือลิงก์ใด ๆ ระบบไม่เก็บที่อยู่ IP ของคุณ ใช้เพียงเพื่อระบุประเทศโดยประมาณและช่วยกันสแปม คุณปิดได้ที่นี่หรือภายหลังในการตั้งค่า"
 }

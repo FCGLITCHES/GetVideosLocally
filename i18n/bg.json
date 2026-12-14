@@ -1269,5 +1269,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Щракнете с десния бутон върху видеоклип в браузъра и той се изтегля тук във вашия формат и качество.",
   "Follow a channel or playlist": "Следвайте канал или плейлист",
   "New uploads download by themselves.": "Новите клипове се изтеглят сами.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Запазете, маркирайте или изрежете спонсорските части във видеоклиповете в YouTube. Вписванията вече работят за всеки сайт."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Запазете, маркирайте или изрежете спонсорските части във видеоклиповете в YouTube. Вписванията вече работят за всеки сайт.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Изпраща анонимни данни за използването, като версията на приложението и дали изтеглянията са успели, никога имена на файлове или връзки. Вашият IP адрес не се съхранява; от него се определя само приблизителната държава и той помага за спиране на спама. Можете да изключите това тук или по-късно в Настройки."
 }

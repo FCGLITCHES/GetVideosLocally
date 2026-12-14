@@ -1269,5 +1269,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Napsauta videota selaimessa hiiren kakkospainikkeella, niin se ladataan tänne valitsemassasi muodossa ja laadussa.",
   "Follow a channel or playlist": "Seuraa kanavaa tai soittolistaa",
   "New uploads download by themselves.": "Uudet videot latautuvat itsestään.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Säilytä, merkitse tai leikkaa sponsoriosuudet YouTube-videoista. Kirjautumiset toimivat nyt kaikilla sivustoilla."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Säilytä, merkitse tai leikkaa sponsoriosuudet YouTube-videoista. Kirjautumiset toimivat nyt kaikilla sivustoilla.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Lähettää nimettömiä käyttömääriä, kuten sovelluksen version ja sen, onnistuivatko lataukset, ei koskaan tiedostonimiä tai linkkejä. IP-osoitettasi ei tallenneta; siitä päätellään vain likimääräinen maa ja se auttaa estämään väärinkäyttöä. Voit poistaa tämän käytöstä tässä tai myöhemmin Asetuksissa."
 }
