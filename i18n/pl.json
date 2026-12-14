@@ -1260,5 +1260,7 @@
   "Video in a playlist": "Film z playlisty",
   "Whole playlist": "Cała playlista",
   "Off. Browser links wait until you press Start.": "Wyłączone. Linki z przeglądarki czekają, aż naciśniesz „Zacznij pobierać”.",
-  "Right-click a video in your browser and it downloads right away with these settings.": "Kliknij prawym przyciskiem film w przeglądarce, a pobierze się od razu z tymi ustawieniami."
+  "Right-click a video in your browser and it downloads right away with these settings.": "Kliknij prawym przyciskiem film w przeglądarce, a pobierze się od razu z tymi ustawieniami.",
+  "That page lists many videos. Right-click the video you want instead.": "Ta strona zawiera wiele filmów. Zamiast tego kliknij prawym przyciskiem myszy wybrany film.",
+  "Not a video": "To nie jest film"
 }

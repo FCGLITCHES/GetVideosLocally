@@ -1196,5 +1196,7 @@
   "Video in a playlist": "Βίντεο σε λίστα αναπαραγωγής",
   "Whole playlist": "Ολόκληρη η λίστα αναπαραγωγής",
   "Off. Browser links wait until you press Start.": "Ανενεργό. Οι σύνδεσμοι από το πρόγραμμα περιήγησης περιμένουν μέχρι να πατήσετε «Έναρξη λήψης».",
-  "Right-click a video in your browser and it downloads right away with these settings.": "Κάντε δεξί κλικ σε ένα βίντεο στο πρόγραμμα περιήγησης και η λήψη ξεκινά αμέσως με αυτές τις ρυθμίσεις."
+  "Right-click a video in your browser and it downloads right away with these settings.": "Κάντε δεξί κλικ σε ένα βίντεο στο πρόγραμμα περιήγησης και η λήψη ξεκινά αμέσως με αυτές τις ρυθμίσεις.",
+  "That page lists many videos. Right-click the video you want instead.": "Αυτή η σελίδα περιέχει πολλά βίντεο. Κάντε δεξί κλικ στο βίντεο που θέλετε.",
+  "Not a video": "Δεν είναι βίντεο"
 }

@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "클릭 한 번으로 브라우저에서 GetVideosLocally 앱으로 동영상을 보내고, 로그인을 최신 상태로 유지하세요." },
   "actionTitle": { "message": "GetVideosLocally로 다운로드" },
-  "menuDownloadLink": { "message": "GetVideosLocally로 링크 다운로드" },
-  "menuDownloadMedia": { "message": "GetVideosLocally로 이 동영상 다운로드" },
   "menuDownloadPage": { "message": "GetVideosLocally로 이 페이지 다운로드" },
   "downloadVideo": { "message": "동영상 다운로드" },
   "downloadAudio": { "message": "오디오만" },

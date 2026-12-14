@@ -1196,5 +1196,7 @@
   "Video in a playlist": "Video i en spellista",
   "Whole playlist": "Hela spellistan",
   "Off. Browser links wait until you press Start.": "Av. Länkar från webbläsaren väntar tills du trycker på ”Börja ladda ner”.",
-  "Right-click a video in your browser and it downloads right away with these settings.": "Högerklicka på en video i webbläsaren så laddas den ner direkt med de här inställningarna."
+  "Right-click a video in your browser and it downloads right away with these settings.": "Högerklicka på en video i webbläsaren så laddas den ner direkt med de här inställningarna.",
+  "That page lists many videos. Right-click the video you want instead.": "Sidan visar många videor. Högerklicka i stället på videon du vill ha.",
+  "Not a video": "Inte en video"
 }

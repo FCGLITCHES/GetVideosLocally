@@ -1196,5 +1196,7 @@
   "Video in a playlist": "প্লেলিস্টের ভিডিও",
   "Whole playlist": "পুরো প্লেলিস্ট",
   "Off. Browser links wait until you press Start.": "বন্ধ। “ডাউনলোড শুরু করুন” না চাপা পর্যন্ত ব্রাউজারের লিংক অপেক্ষা করবে।",
-  "Right-click a video in your browser and it downloads right away with these settings.": "ব্রাউজারে কোনো ভিডিওতে রাইট-ক্লিক করুন, এই সেটিংসে সঙ্গে সঙ্গে ডাউনলোড হবে।"
+  "Right-click a video in your browser and it downloads right away with these settings.": "ব্রাউজারে কোনো ভিডিওতে রাইট-ক্লিক করুন, এই সেটিংসে সঙ্গে সঙ্গে ডাউনলোড হবে।",
+  "That page lists many videos. Right-click the video you want instead.": "এই পেজে অনেক ভিডিও আছে। এর বদলে আপনি যে ভিডিওটি চান তাতে রাইট-ক্লিক করুন।",
+  "Not a video": "এটি ভিডিও নয়"
 }

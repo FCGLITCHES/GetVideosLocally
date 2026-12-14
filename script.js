@@ -535,7 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Several links pasted into the field at once are queued one by one.
-    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction } = window.downloadLinks;
+    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage } = window.downloadLinks;
     const batchLinksHint = document.getElementById('batchLinksHint');
 
     function getBatchUrls() {
@@ -1143,6 +1143,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const { format, quality } = browserLinkFormat(link.kind, smartDownload);
         const rightsConfirmed = localStorage.getItem('simplyytd_rights_confirmed') === 'true';
         const browser = typeof link.browser === 'string' ? link.browser : '';
+
+        // YouTube's home page or search results: there is no one video to get.
+        if (isYouTubeListingPage(url)) {
+            showStatus(t('That page lists many videos. Right-click the video you want instead.'), 'youtube', 'info');
+            notifyBrowserLink(t('Not a video'), t('That page lists many videos. Right-click the video you want instead.'));
+            return;
+        }
 
         // The same video is already queued or downloading: point at it
         // instead of starting a second copy that would fight over its files.

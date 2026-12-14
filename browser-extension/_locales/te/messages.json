@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "ఒకే క్లిక్‌తో మీ బ్రౌజర్ నుండి GetVideosLocally యాప్‌కు వీడియోలను పంపండి, మీ సైన్-ఇన్‌లను తాజాగా ఉంచండి." },
   "actionTitle": { "message": "GetVideosLocallyతో డౌన్‌లోడ్ చేయండి" },
-  "menuDownloadLink": { "message": "GetVideosLocallyతో లింక్‌ను డౌన్‌లోడ్ చేయండి" },
-  "menuDownloadMedia": { "message": "GetVideosLocallyతో ఈ వీడియోను డౌన్‌లోడ్ చేయండి" },
   "menuDownloadPage": { "message": "GetVideosLocallyతో ఈ పేజీని డౌన్‌లోడ్ చేయండి" },
   "downloadVideo": { "message": "వీడియోను డౌన్‌లోడ్ చేయండి" },
   "downloadAudio": { "message": "ఆడియో మాత్రమే" },

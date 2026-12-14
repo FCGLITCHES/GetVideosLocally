@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Gửi video từ trình duyệt đến ứng dụng GetVideosLocally chỉ với một cú nhấp và giữ đăng nhập của bạn luôn mới." },
   "actionTitle": { "message": "Tải xuống bằng GetVideosLocally" },
-  "menuDownloadLink": { "message": "Tải xuống liên kết bằng GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Tải xuống video này bằng GetVideosLocally" },
   "menuDownloadPage": { "message": "Tải xuống trang này bằng GetVideosLocally" },
   "downloadVideo": { "message": "Tải xuống video" },
   "downloadAudio": { "message": "Chỉ âm thanh" },

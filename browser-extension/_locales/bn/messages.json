@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "এক ক্লিকে আপনার ব্রাউজার থেকে GetVideosLocally অ্যাপে ভিডিও পাঠান, আর আপনার সাইন-ইন হালনাগাদ রাখুন।" },
   "actionTitle": { "message": "GetVideosLocally দিয়ে ডাউনলোড করুন" },
-  "menuDownloadLink": { "message": "GetVideosLocally দিয়ে লিংকটি ডাউনলোড করুন" },
-  "menuDownloadMedia": { "message": "GetVideosLocally দিয়ে এই ভিডিওটি ডাউনলোড করুন" },
   "menuDownloadPage": { "message": "GetVideosLocally দিয়ে এই পেজটি ডাউনলোড করুন" },
   "downloadVideo": { "message": "ভিডিও ডাউনলোড করুন" },
   "downloadAudio": { "message": "শুধু অডিও" },

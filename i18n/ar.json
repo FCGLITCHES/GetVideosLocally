@@ -1324,5 +1324,7 @@
   "Video in a playlist": "فيديو ضمن قائمة تشغيل",
   "Whole playlist": "قائمة التشغيل بالكامل",
   "Off. Browser links wait until you press Start.": "متوقف. تنتظر روابط المتصفح حتى تضغط «بدء التنزيل».",
-  "Right-click a video in your browser and it downloads right away with these settings.": "انقر بزر الماوس الأيمن على فيديو في متصفحك وسيُنزَّل فورًا بهذه الإعدادات."
+  "Right-click a video in your browser and it downloads right away with these settings.": "انقر بزر الماوس الأيمن على فيديو في متصفحك وسيُنزَّل فورًا بهذه الإعدادات.",
+  "That page lists many videos. Right-click the video you want instead.": "هذه الصفحة تعرض مقاطع فيديو كثيرة. انقر بزر الماوس الأيمن على الفيديو الذي تريده بدلاً من ذلك.",
+  "Not a video": "ليس فيديو"
 }

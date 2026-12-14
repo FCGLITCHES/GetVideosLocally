@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "GetVideosLocally ஆப்ஸுக்கு ஒரே கிளிக்கில் வீடியோக்களை அனுப்புங்கள், உள்நுழைவுகளைப் புதுப்பித்த நிலையில் வைத்திருங்கள்." },
   "actionTitle": { "message": "GetVideosLocally மூலம் பதிவிறக்கு" },
-  "menuDownloadLink": { "message": "GetVideosLocally மூலம் இணைப்பைப் பதிவிறக்கு" },
-  "menuDownloadMedia": { "message": "GetVideosLocally மூலம் இந்த வீடியோவைப் பதிவிறக்கு" },
   "menuDownloadPage": { "message": "GetVideosLocally மூலம் இந்தப் பக்கத்தைப் பதிவிறக்கு" },
   "downloadVideo": { "message": "வீடியோவைப் பதிவிறக்கு" },
   "downloadAudio": { "message": "ஆடியோ மட்டும்" },

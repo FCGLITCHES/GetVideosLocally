@@ -1196,5 +1196,7 @@
   "Video in a playlist": "प्लेलिस्टमधील व्हिडिओ",
   "Whole playlist": "संपूर्ण प्लेलिस्ट",
   "Off. Browser links wait until you press Start.": "बंद. \"डाउनलोड सुरू करा\" दाबेपर्यंत ब्राउझरमधील लिंक थांबून राहतात.",
-  "Right-click a video in your browser and it downloads right away with these settings.": "तुमच्या ब्राउझरमध्ये व्हिडिओवर राइट-क्लिक करा आणि तो या सेटिंग्जसह लगेच डाउनलोड होईल."
+  "Right-click a video in your browser and it downloads right away with these settings.": "तुमच्या ब्राउझरमध्ये व्हिडिओवर राइट-क्लिक करा आणि तो या सेटिंग्जसह लगेच डाउनलोड होईल.",
+  "That page lists many videos. Right-click the video you want instead.": "या पेजवर अनेक व्हिडिओ आहेत. त्याऐवजी हवा असलेल्या व्हिडिओवर राइट-क्लिक करा.",
+  "Not a video": "हा व्हिडिओ नाही"
 }

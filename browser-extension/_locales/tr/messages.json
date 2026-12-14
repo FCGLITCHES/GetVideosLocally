@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Videoları tarayıcınızdan GetVideosLocally uygulamasına tek tıkla gönderin ve oturumlarınızı güncel tutun." },
   "actionTitle": { "message": "GetVideosLocally ile indir" },
-  "menuDownloadLink": { "message": "Bağlantıyı GetVideosLocally ile indir" },
-  "menuDownloadMedia": { "message": "Bu videoyu GetVideosLocally ile indir" },
   "menuDownloadPage": { "message": "Bu sayfayı GetVideosLocally ile indir" },
   "downloadVideo": { "message": "Videoyu indir" },
   "downloadAudio": { "message": "Yalnızca ses" },

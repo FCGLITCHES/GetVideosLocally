@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Изпращайте видеа от браузъра към приложението GetVideosLocally с едно щракване и поддържайте входовете си актуални." },
   "actionTitle": { "message": "Изтегляне с GetVideosLocally" },
-  "menuDownloadLink": { "message": "Изтегляне на връзката с GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Изтегляне на това видео с GetVideosLocally" },
   "menuDownloadPage": { "message": "Изтегляне на тази страница с GetVideosLocally" },
   "downloadVideo": { "message": "Изтегляне на видеото" },
   "downloadAudio": { "message": "Само аудио" },

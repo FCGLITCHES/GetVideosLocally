@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "أرسل الفيديوهات من متصفحك إلى تطبيق GetVideosLocally بنقرة واحدة، وأبقِ تسجيلات دخولك محدّثة." },
   "actionTitle": { "message": "التنزيل باستخدام GetVideosLocally" },
-  "menuDownloadLink": { "message": "تنزيل الرابط باستخدام GetVideosLocally" },
-  "menuDownloadMedia": { "message": "تنزيل هذا الفيديو باستخدام GetVideosLocally" },
   "menuDownloadPage": { "message": "تنزيل هذه الصفحة باستخدام GetVideosLocally" },
   "downloadVideo": { "message": "تنزيل الفيديو" },
   "downloadAudio": { "message": "الصوت فقط" },

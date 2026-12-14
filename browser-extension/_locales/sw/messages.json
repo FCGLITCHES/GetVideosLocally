@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Tuma video kwenye programu ya GetVideosLocally kwa mbofyo mmoja, na uhakikishe kuingia kwako kunasasishwa." },
   "actionTitle": { "message": "Pakua kwa GetVideosLocally" },
-  "menuDownloadLink": { "message": "Pakua kiungo kwa GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Pakua video hii kwa GetVideosLocally" },
   "menuDownloadPage": { "message": "Pakua ukurasa huu kwa GetVideosLocally" },
   "downloadVideo": { "message": "Pakua video" },
   "downloadAudio": { "message": "Sauti pekee" },

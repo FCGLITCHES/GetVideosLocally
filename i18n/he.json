@@ -1228,5 +1228,7 @@
   "Video in a playlist": "סרטון ברשימת השמעה",
   "Whole playlist": "כל רשימת ההשמעה",
   "Off. Browser links wait until you press Start.": "כבוי. קישורים מהדפדפן ממתינים עד שתלחץ על \"התחל להוריד\".",
-  "Right-click a video in your browser and it downloads right away with these settings.": "לחץ לחיצה ימנית על סרטון בדפדפן והוא יורד מיד עם ההגדרות האלה."
+  "Right-click a video in your browser and it downloads right away with these settings.": "לחץ לחיצה ימנית על סרטון בדפדפן והוא יורד מיד עם ההגדרות האלה.",
+  "That page lists many videos. Right-click the video you want instead.": "בדף הזה יש סרטונים רבים. במקום זאת, יש ללחוץ לחיצה ימנית על הסרטון הרצוי.",
+  "Not a video": "זה לא סרטון"
 }

@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Šaljite videozapise iz preglednika u aplikaciju GetVideosLocally jednim klikom i održavajte prijave ažurnima." },
   "actionTitle": { "message": "Preuzmi pomoću GetVideosLocally" },
-  "menuDownloadLink": { "message": "Preuzmi poveznicu pomoću GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Preuzmi ovaj videozapis pomoću GetVideosLocally" },
   "menuDownloadPage": { "message": "Preuzmi ovu stranicu pomoću GetVideosLocally" },
   "downloadVideo": { "message": "Preuzmi videozapis" },
   "downloadAudio": { "message": "Samo zvuk" },

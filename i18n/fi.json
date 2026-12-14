@@ -1196,5 +1196,7 @@
   "Video in a playlist": "Video soittolistassa",
   "Whole playlist": "Koko soittolista",
   "Off. Browser links wait until you press Start.": "Pois. Selaimen linkit odottavat, kunnes painat ”Aloita lataus”.",
-  "Right-click a video in your browser and it downloads right away with these settings.": "Napsauta videota selaimessa hiiren kakkospainikkeella, niin se latautuu heti näillä asetuksilla."
+  "Right-click a video in your browser and it downloads right away with these settings.": "Napsauta videota selaimessa hiiren kakkospainikkeella, niin se latautuu heti näillä asetuksilla.",
+  "That page lists many videos. Right-click the video you want instead.": "Sivulla on monta videota. Napsauta sen sijaan haluamaasi videota hiiren kakkospainikkeella.",
+  "Not a video": "Ei video"
 }

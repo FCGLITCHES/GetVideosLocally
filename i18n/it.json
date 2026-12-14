@@ -1228,5 +1228,7 @@
   "Video in a playlist": "Video in una playlist",
   "Whole playlist": "Intera playlist",
   "Off. Browser links wait until you press Start.": "Disattivato. I link dal browser aspettano finché non premi «Avvia il download».",
-  "Right-click a video in your browser and it downloads right away with these settings.": "Fai clic destro su un video nel browser e si scarica subito con queste impostazioni."
+  "Right-click a video in your browser and it downloads right away with these settings.": "Fai clic destro su un video nel browser e si scarica subito con queste impostazioni.",
+  "That page lists many videos. Right-click the video you want instead.": "Quella pagina contiene molti video. Fai clic destro sul video che vuoi.",
+  "Not a video": "Non è un video"
 }

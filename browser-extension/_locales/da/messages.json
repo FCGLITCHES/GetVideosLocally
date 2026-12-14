@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Send videoer fra din browser til GetVideosLocally-appen med ét klik, og hold dine logins opdaterede." },
   "actionTitle": { "message": "Download med GetVideosLocally" },
-  "menuDownloadLink": { "message": "Download link med GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Download denne video med GetVideosLocally" },
   "menuDownloadPage": { "message": "Download denne side med GetVideosLocally" },
   "downloadVideo": { "message": "Download video" },
   "downloadAudio": { "message": "Kun lyd" },

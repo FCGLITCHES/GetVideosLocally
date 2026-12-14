@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Skicka videor från webbläsaren till GetVideosLocally-appen med ett klick och håll dina inloggningar uppdaterade." },
   "actionTitle": { "message": "Ladda ner med GetVideosLocally" },
-  "menuDownloadLink": { "message": "Ladda ner länken med GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Ladda ner den här videon med GetVideosLocally" },
   "menuDownloadPage": { "message": "Ladda ner den här sidan med GetVideosLocally" },
   "downloadVideo": { "message": "Ladda ner video" },
   "downloadAudio": { "message": "Bara ljud" },

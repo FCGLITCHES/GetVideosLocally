@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Hantar video daripada pelayar ke apl GetVideosLocally dengan satu klik, dan pastikan log masuk anda sentiasa terkini." },
   "actionTitle": { "message": "Muat turun dengan GetVideosLocally" },
-  "menuDownloadLink": { "message": "Muat turun pautan dengan GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Muat turun video ini dengan GetVideosLocally" },
   "menuDownloadPage": { "message": "Muat turun halaman ini dengan GetVideosLocally" },
   "downloadVideo": { "message": "Muat turun video" },
   "downloadAudio": { "message": "Audio sahaja" },

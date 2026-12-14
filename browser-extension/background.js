@@ -219,8 +219,10 @@ function connect(tabId) {
 function createMenus() {
   chrome.contextMenus.removeAll(() => {
     const pages = ["http://*/*", "https://*/*"];
-    chrome.contextMenus.create({ id: "gvl-link", title: msg("menuDownloadLink"), contexts: ["link"], targetUrlPatterns: pages });
-    chrome.contextMenus.create({ id: "gvl-media", title: msg("menuDownloadMedia"), contexts: ["video", "audio"], documentUrlPatterns: pages });
+    // One item for links and players together. A thumbnail that plays on
+    // hover (YouTube's home page) is both a link and a video, and two items
+    // there let people pick the one that sent the home page instead.
+    chrome.contextMenus.create({ id: "gvl-link", title: msg("actionTitle"), contexts: ["link", "video", "audio"], documentUrlPatterns: pages });
     chrome.contextMenus.create({ id: "gvl-page", title: msg("menuDownloadPage"), contexts: ["page"], documentUrlPatterns: pages });
   });
 }
@@ -233,9 +235,9 @@ chrome.runtime.onInstalled.addListener((details) => {
 chrome.runtime.onStartup?.addListener(createMenus);
 
 chrome.contextMenus.onClicked.addListener((info) => {
-  // A video element's own address is usually a stream piece or a blob; the
-  // page it plays on is what the app can download.
-  const url = info.menuItemId === "gvl-link" ? info.linkUrl : info.pageUrl;
+  // A video inside a link is that link's video. A video on its own is usually
+  // a stream piece or a blob, so the page it plays on is what the app can download.
+  const url = isWebPage(info.linkUrl) ? info.linkUrl : info.pageUrl;
   const kind = info.mediaType === "audio" ? "audio" : "video";
   void sendLink(url, kind).catch(() => {});
 });
