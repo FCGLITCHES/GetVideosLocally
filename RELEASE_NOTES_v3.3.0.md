@@ -13,7 +13,6 @@ Plus performance and quality fixes.
 - A keyboard shortcut to download the page you're on.
 - Links you send while the app is closed start by themselves once it opens.
 - The extension on the Firefox and Edge stores.
-- A label on videos that the creator or the site marked as made with AI.
 
 Tell us which one you want first on [r/GetVideosLocally](https://www.reddit.com/r/GetVideosLocally/).
 
