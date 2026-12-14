@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Wysyłaj filmy z przeglądarki do aplikacji GetVideosLocally jednym kliknięciem i miej zawsze aktualne logowania." },
   "actionTitle": { "message": "Pobierz za pomocą GetVideosLocally" },
-  "menuDownloadLink": { "message": "Pobierz link za pomocą GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Pobierz ten film za pomocą GetVideosLocally" },
   "menuDownloadPage": { "message": "Pobierz tę stronę za pomocą GetVideosLocally" },
   "downloadVideo": { "message": "Pobierz film" },
   "downloadAudio": { "message": "Tylko dźwięk" },

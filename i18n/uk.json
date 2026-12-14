@@ -1333,5 +1333,7 @@
   "Video in a playlist": "Відео в плейлисті",
   "Whole playlist": "Весь плейліст",
   "Off. Browser links wait until you press Start.": "Вимкнено. Посилання з браузера чекають, доки ви не натиснете «Почати завантаження».",
-  "Right-click a video in your browser and it downloads right away with these settings.": "Клацніть правою кнопкою відео в браузері, і воно одразу завантажиться з цими налаштуваннями."
+  "Right-click a video in your browser and it downloads right away with these settings.": "Клацніть правою кнопкою відео в браузері, і воно одразу завантажиться з цими налаштуваннями.",
+  "That page lists many videos. Right-click the video you want instead.": "На цій сторінці багато відео. Натомість клацніть правою кнопкою миші потрібне відео.",
+  "Not a video": "Це не відео"
 }

@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "ブラウザーからワンクリックでGetVideosLocallyアプリに動画を送信し、サインインを最新の状態に保てます。" },
   "actionTitle": { "message": "GetVideosLocallyでダウンロード" },
-  "menuDownloadLink": { "message": "リンクをGetVideosLocallyでダウンロード" },
-  "menuDownloadMedia": { "message": "この動画をGetVideosLocallyでダウンロード" },
   "menuDownloadPage": { "message": "このページをGetVideosLocallyでダウンロード" },
   "downloadVideo": { "message": "動画をダウンロード" },
   "downloadAudio": { "message": "音声のみ" },

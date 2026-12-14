@@ -1263,5 +1263,7 @@
   "Video in a playlist": "ప్లేలిస్ట్‌లోని వీడియో",
   "Whole playlist": "మొత్తం ప్లేలిస్ట్",
   "Off. Browser links wait until you press Start.": "ఆఫ్. \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కే వరకు బ్రౌజర్ లింక్‌లు వేచి ఉంటాయి.",
-  "Right-click a video in your browser and it downloads right away with these settings.": "మీ బ్రౌజర్‌లో వీడియోపై రైట్-క్లిక్ చేస్తే, ఈ సెట్టింగ్‌లతో వెంటనే డౌన్‌లోడ్ అవుతుంది."
+  "Right-click a video in your browser and it downloads right away with these settings.": "మీ బ్రౌజర్‌లో వీడియోపై రైట్-క్లిక్ చేస్తే, ఈ సెట్టింగ్‌లతో వెంటనే డౌన్‌లోడ్ అవుతుంది.",
+  "That page lists many videos. Right-click the video you want instead.": "ఈ పేజీలో చాలా వీడియోలు ఉన్నాయి. బదులుగా మీకు కావలసిన వీడియోపై రైట్-క్లిక్ చేయండి.",
+  "Not a video": "ఇది వీడియో కాదు"
 }

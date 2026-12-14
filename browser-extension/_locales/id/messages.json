@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Kirim video dari browser ke aplikasi GetVideosLocally dengan sekali klik, dan jaga login Anda tetap terbaru." },
   "actionTitle": { "message": "Unduh dengan GetVideosLocally" },
-  "menuDownloadLink": { "message": "Unduh tautan dengan GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Unduh video ini dengan GetVideosLocally" },
   "menuDownloadPage": { "message": "Unduh halaman ini dengan GetVideosLocally" },
   "downloadVideo": { "message": "Unduh video" },
   "downloadAudio": { "message": "Audio saja" },

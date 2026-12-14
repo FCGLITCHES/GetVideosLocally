@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Отправляйте видео из браузера в приложение GetVideosLocally в один клик, а вход на сайты будет всегда актуальным." },
   "actionTitle": { "message": "Загрузить через GetVideosLocally" },
-  "menuDownloadLink": { "message": "Загрузить ссылку через GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Загрузить это видео через GetVideosLocally" },
   "menuDownloadPage": { "message": "Загрузить эту страницу через GetVideosLocally" },
   "downloadVideo": { "message": "Загрузить видео" },
   "downloadAudio": { "message": "Только аудио" },

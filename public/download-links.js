@@ -65,7 +65,17 @@
         }
     }
 
-    const api = { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction };
+    // YouTube pages that only list videos: the home page, search results and
+    // feeds. Sent from the browser, they would download a whole feed, so the
+    // app asks for the video itself instead.
+    function isYouTubeListingPage(url) {
+        let parsed;
+        try { parsed = new URL(url); } catch (_) { return false; }
+        if (!/(^|\.)youtube\.com$/i.test(parsed.hostname) || parsed.searchParams.has('v')) return false;
+        return /^\/?$|^\/results\/?$|^\/feed(\/|$)/i.test(parsed.pathname);
+    }
+
+    const api = { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.downloadLinks = api;
 })(typeof window === 'undefined' ? globalThis : window);

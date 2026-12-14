@@ -7,6 +7,7 @@ const {
   mergePastedLinks,
   batchPlaylistAction,
   browserPlaylistAction,
+  isYouTubeListingPage,
 } = require("../public/download-links");
 
 test("links are read from any mix of lines, spaces and separators", () => {
@@ -92,4 +93,16 @@ test("a video in a playlist sent from the browser follows the playlist choice in
   assert.equal(browserPlaylistAction("https://www.youtube.com/watch?v=abc", "full"), "single");
   assert.equal(browserPlaylistAction("https://www.youtube.com/playlist?list=PL123", "single"), "full");
   assert.equal(browserPlaylistAction("not a link", "full"), "single");
+});
+
+test("YouTube's home page, search and feeds are not videos to download", () => {
+  for (const url of ["https://www.youtube.com/", "https://www.youtube.com", "https://m.youtube.com/?app=m",
+    "https://www.youtube.com/results?search_query=cats", "https://www.youtube.com/feed/subscriptions"]) {
+    assert.equal(isYouTubeListingPage(url), true, url);
+  }
+  for (const url of ["https://www.youtube.com/watch?v=abc", "https://www.youtube.com/shorts/abc",
+    "https://www.youtube.com/@channel", "https://www.youtube.com/playlist?list=PL1", "https://youtu.be/abc",
+    "https://vimeo.com/", "not a link"]) {
+    assert.equal(isYouTubeListingPage(url), false, url);
+  }
 });

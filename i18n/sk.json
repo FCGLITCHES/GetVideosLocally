@@ -1333,5 +1333,7 @@
   "Video in a playlist": "Video v playliste",
   "Whole playlist": "Celý playlist",
   "Off. Browser links wait until you press Start.": "Vypnuté. Odkazy z prehliadača počkajú, kým nestlačíte „Začať sťahovať“.",
-  "Right-click a video in your browser and it downloads right away with these settings.": "Kliknite pravým tlačidlom na video v prehliadači a hneď sa stiahne s týmito nastaveniami."
+  "Right-click a video in your browser and it downloads right away with these settings.": "Kliknite pravým tlačidlom na video v prehliadači a hneď sa stiahne s týmito nastaveniami.",
+  "That page lists many videos. Right-click the video you want instead.": "Táto stránka obsahuje veľa videí. Kliknite radšej pravým tlačidlom na video, ktoré chcete.",
+  "Not a video": "Nie je to video"
 }

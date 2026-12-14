@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Στείλτε βίντεο στην εφαρμογή GetVideosLocally με ένα κλικ και κρατήστε τις συνδέσεις σας ενημερωμένες." },
   "actionTitle": { "message": "Λήψη με το GetVideosLocally" },
-  "menuDownloadLink": { "message": "Λήψη συνδέσμου με το GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Λήψη αυτού του βίντεο με το GetVideosLocally" },
   "menuDownloadPage": { "message": "Λήψη αυτής της σελίδας με το GetVideosLocally" },
   "downloadVideo": { "message": "Λήψη βίντεο" },
   "downloadAudio": { "message": "Μόνο ήχος" },

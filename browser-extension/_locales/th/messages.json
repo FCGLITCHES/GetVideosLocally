@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "ส่งวิดีโอจากเบราว์เซอร์ไปยังแอป GetVideosLocally ได้ในคลิกเดียว และอัปเดตการลงชื่อเข้าใช้ให้เป็นปัจจุบันเสมอ" },
   "actionTitle": { "message": "ดาวน์โหลดด้วย GetVideosLocally" },
-  "menuDownloadLink": { "message": "ดาวน์โหลดลิงก์ด้วย GetVideosLocally" },
-  "menuDownloadMedia": { "message": "ดาวน์โหลดวิดีโอนี้ด้วย GetVideosLocally" },
   "menuDownloadPage": { "message": "ดาวน์โหลดหน้านี้ด้วย GetVideosLocally" },
   "downloadVideo": { "message": "ดาวน์โหลดวิดีโอ" },
   "downloadAudio": { "message": "เสียงเท่านั้น" },

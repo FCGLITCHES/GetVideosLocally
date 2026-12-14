@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Lähetä videoita selaimesta GetVideosLocally-sovellukseen yhdellä napsautuksella ja pidä kirjautumiset ajan tasalla." },
   "actionTitle": { "message": "Lataa GetVideosLocally-sovelluksella" },
-  "menuDownloadLink": { "message": "Lataa linkki GetVideosLocally-sovelluksella" },
-  "menuDownloadMedia": { "message": "Lataa tämä video GetVideosLocally-sovelluksella" },
   "menuDownloadPage": { "message": "Lataa tämä sivu GetVideosLocally-sovelluksella" },
   "downloadVideo": { "message": "Lataa video" },
   "downloadAudio": { "message": "Vain ääni" },

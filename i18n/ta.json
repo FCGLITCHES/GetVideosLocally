@@ -1263,5 +1263,7 @@
   "Video in a playlist": "பிளேலிஸ்ட்டில் உள்ள வீடியோ",
   "Whole playlist": "முழுப் பிளேலிஸ்ட்",
   "Off. Browser links wait until you press Start.": "அணைவு. “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தும் வரை உலாவி இணைப்புகள் காத்திருக்கும்.",
-  "Right-click a video in your browser and it downloads right away with these settings.": "உலாவியில் ஒரு வீடியோவை வலது கிளிக் செய்தால், இந்த அமைப்புகளுடன் உடனே பதிவிறக்கப்படும்."
+  "Right-click a video in your browser and it downloads right away with these settings.": "உலாவியில் ஒரு வீடியோவை வலது கிளிக் செய்தால், இந்த அமைப்புகளுடன் உடனே பதிவிறக்கப்படும்.",
+  "That page lists many videos. Right-click the video you want instead.": "இந்தப் பக்கத்தில் பல வீடியோக்கள் உள்ளன. அதற்குப் பதிலாக நீங்கள் விரும்பும் வீடியோவை ரைட்-கிளிக் செய்யவும்.",
+  "Not a video": "இது வீடியோ அல்ல"
 }

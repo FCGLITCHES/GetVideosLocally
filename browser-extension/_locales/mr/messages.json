@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "एका क्लिकमध्ये तुमच्या ब्राउझरमधून GetVideosLocally अॅपवर व्हिडिओ पाठवा, आणि तुमचे साइन-इन अद्ययावत ठेवा." },
   "actionTitle": { "message": "GetVideosLocally ने डाउनलोड करा" },
-  "menuDownloadLink": { "message": "GetVideosLocally ने लिंक डाउनलोड करा" },
-  "menuDownloadMedia": { "message": "GetVideosLocally ने हा व्हिडिओ डाउनलोड करा" },
   "menuDownloadPage": { "message": "GetVideosLocally ने हे पेज डाउनलोड करा" },
   "downloadVideo": { "message": "व्हिडिओ डाउनलोड करा" },
   "downloadAudio": { "message": "फक्त ऑडिओ" },

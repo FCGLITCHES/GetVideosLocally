@@ -1263,5 +1263,7 @@
   "Video in a playlist": "ویدیوی داخل فهرست پخش",
   "Whole playlist": "کل فهرست پخش",
   "Off. Browser links wait until you press Start.": "خاموش. پیوندهای مرورگر تا زدن «شروع دانلود» منتظر می‌مانند.",
-  "Right-click a video in your browser and it downloads right away with these settings.": "روی ویدیویی در مرورگرتان راست‌کلیک کنید تا بی‌درنگ با همین تنظیمات دانلود شود."
+  "Right-click a video in your browser and it downloads right away with these settings.": "روی ویدیویی در مرورگرتان راست‌کلیک کنید تا بی‌درنگ با همین تنظیمات دانلود شود.",
+  "That page lists many videos. Right-click the video you want instead.": "این صفحه ویدیوهای زیادی دارد. به‌جای آن روی ویدیویی که می‌خواهید راست‌کلیک کنید.",
+  "Not a video": "ویدیو نیست"
 }

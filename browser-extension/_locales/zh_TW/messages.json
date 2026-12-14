@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "一鍵將瀏覽器中的影片傳送到 GetVideosLocally 應用程式，並讓你的登入保持最新。" },
   "actionTitle": { "message": "用 GetVideosLocally 下載" },
-  "menuDownloadLink": { "message": "用 GetVideosLocally 下載連結" },
-  "menuDownloadMedia": { "message": "用 GetVideosLocally 下載這部影片" },
   "menuDownloadPage": { "message": "用 GetVideosLocally 下載這個頁面" },
   "downloadVideo": { "message": "下載影片" },
   "downloadAudio": { "message": "僅音訊" },

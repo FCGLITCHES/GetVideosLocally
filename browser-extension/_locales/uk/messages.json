@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Надсилайте відео з браузера в застосунок GetVideosLocally одним клацанням, а вхід на сайти завжди буде актуальним." },
   "actionTitle": { "message": "Завантажити через GetVideosLocally" },
-  "menuDownloadLink": { "message": "Завантажити посилання через GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Завантажити це відео через GetVideosLocally" },
   "menuDownloadPage": { "message": "Завантажити цю сторінку через GetVideosLocally" },
   "downloadVideo": { "message": "Завантажити відео" },
   "downloadAudio": { "message": "Лише аудіо" },

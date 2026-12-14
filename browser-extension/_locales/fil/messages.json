@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Ipadala ang mga video sa GetVideosLocally app sa isang click, at panatilihing updated ang mga pag-sign in mo." },
   "actionTitle": { "message": "I-download gamit ang GetVideosLocally" },
-  "menuDownloadLink": { "message": "I-download ang link gamit ang GetVideosLocally" },
-  "menuDownloadMedia": { "message": "I-download ang video na ito gamit ang GetVideosLocally" },
   "menuDownloadPage": { "message": "I-download ang page na ito gamit ang GetVideosLocally" },
   "downloadVideo": { "message": "I-download ang video" },
   "downloadAudio": { "message": "Audio lang" },

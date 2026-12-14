@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "שלח סרטונים מהדפדפן לאפליקציית GetVideosLocally בלחיצה אחת, ושמור על ההתחברויות שלך מעודכנות." },
   "actionTitle": { "message": "הורדה עם GetVideosLocally" },
-  "menuDownloadLink": { "message": "הורדת הקישור עם GetVideosLocally" },
-  "menuDownloadMedia": { "message": "הורדת הסרטון הזה עם GetVideosLocally" },
   "menuDownloadPage": { "message": "הורדת הדף הזה עם GetVideosLocally" },
   "downloadVideo": { "message": "הורדת סרטון" },
   "downloadAudio": { "message": "אודיו בלבד" },

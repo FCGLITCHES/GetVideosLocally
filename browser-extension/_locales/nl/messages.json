@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Stuur video’s met één klik vanuit je browser naar de GetVideosLocally-app en houd je aanmeldingen up-to-date." },
   "actionTitle": { "message": "Downloaden met GetVideosLocally" },
-  "menuDownloadLink": { "message": "Link downloaden met GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Deze video downloaden met GetVideosLocally" },
   "menuDownloadPage": { "message": "Deze pagina downloaden met GetVideosLocally" },
   "downloadVideo": { "message": "Video downloaden" },
   "downloadAudio": { "message": "Alleen audio" },

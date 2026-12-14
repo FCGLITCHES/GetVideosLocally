@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Invia video dal browser all’app GetVideosLocally con un clic e mantieni aggiornati i tuoi accessi." },
   "actionTitle": { "message": "Scarica con GetVideosLocally" },
-  "menuDownloadLink": { "message": "Scarica il link con GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Scarica questo video con GetVideosLocally" },
   "menuDownloadPage": { "message": "Scarica questa pagina con GetVideosLocally" },
   "downloadVideo": { "message": "Scarica video" },
   "downloadAudio": { "message": "Solo audio" },

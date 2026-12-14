@@ -1158,5 +1158,7 @@
   "Video in a playlist": "วิดีโอในเพลย์ลิสต์",
   "Whole playlist": "ทั้งเพลย์ลิสต์",
   "Off. Browser links wait until you press Start.": "ปิด ลิงก์จากเบราว์เซอร์จะรอจนกว่าคุณจะกด \"เริ่มดาวน์โหลด\"",
-  "Right-click a video in your browser and it downloads right away with these settings.": "คลิกขวาที่วิดีโอในเบราว์เซอร์ แล้ววิดีโอจะดาวน์โหลดทันทีด้วยการตั้งค่าเหล่านี้"
+  "Right-click a video in your browser and it downloads right away with these settings.": "คลิกขวาที่วิดีโอในเบราว์เซอร์ แล้ววิดีโอจะดาวน์โหลดทันทีด้วยการตั้งค่าเหล่านี้",
+  "That page lists many videos. Right-click the video you want instead.": "หน้านี้มีวิดีโอหลายรายการ ให้คลิกขวาที่วิดีโอที่คุณต้องการแทน",
+  "Not a video": "ไม่ใช่วิดีโอ"
 }

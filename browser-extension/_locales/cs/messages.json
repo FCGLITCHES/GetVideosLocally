@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Posílejte videa z prohlížeče do aplikace GetVideosLocally jedním kliknutím a udržujte svá přihlášení aktuální." },
   "actionTitle": { "message": "Stáhnout pomocí GetVideosLocally" },
-  "menuDownloadLink": { "message": "Stáhnout odkaz pomocí GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Stáhnout toto video pomocí GetVideosLocally" },
   "menuDownloadPage": { "message": "Stáhnout tuto stránku pomocí GetVideosLocally" },
   "downloadVideo": { "message": "Stáhnout video" },
   "downloadAudio": { "message": "Jen zvuk" },

@@ -1298,5 +1298,7 @@
   "Video in a playlist": "Videoclip dintr-un playlist",
   "Whole playlist": "Întregul playlist",
   "Off. Browser links wait until you press Start.": "Dezactivat. Linkurile din browser așteaptă până apăsați „Începeți descărcarea”.",
-  "Right-click a video in your browser and it downloads right away with these settings.": "Faceți clic dreapta pe un videoclip în browser și se descarcă imediat cu aceste setări."
+  "Right-click a video in your browser and it downloads right away with these settings.": "Faceți clic dreapta pe un videoclip în browser și se descarcă imediat cu aceste setări.",
+  "That page lists many videos. Right-click the video you want instead.": "Pagina conține multe videoclipuri. Faceți clic dreapta pe videoclipul dorit.",
+  "Not a video": "Nu este un videoclip"
 }

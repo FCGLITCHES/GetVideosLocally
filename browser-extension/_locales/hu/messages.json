@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Küldjön videókat a böngészőből a GetVideosLocally alkalmazásba egy kattintással, és tartsa naprakészen a bejelentkezéseit." },
   "actionTitle": { "message": "Letöltés a GetVideosLocally segítségével" },
-  "menuDownloadLink": { "message": "Hivatkozás letöltése a GetVideosLocally segítségével" },
-  "menuDownloadMedia": { "message": "A videó letöltése a GetVideosLocally segítségével" },
   "menuDownloadPage": { "message": "Az oldal letöltése a GetVideosLocally segítségével" },
   "downloadVideo": { "message": "Videó letöltése" },
   "downloadAudio": { "message": "Csak hang" },

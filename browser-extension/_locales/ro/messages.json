@@ -2,8 +2,6 @@
   "extName": { "message": "GetVideosLocally" },
   "extDescription": { "message": "Trimiteți videoclipuri din browser în aplicația GetVideosLocally cu un singur clic și păstrați-vă autentificările la zi." },
   "actionTitle": { "message": "Descărcați cu GetVideosLocally" },
-  "menuDownloadLink": { "message": "Descărcați linkul cu GetVideosLocally" },
-  "menuDownloadMedia": { "message": "Descărcați acest videoclip cu GetVideosLocally" },
   "menuDownloadPage": { "message": "Descărcați această pagină cu GetVideosLocally" },
   "downloadVideo": { "message": "Descărcați videoclipul" },
   "downloadAudio": { "message": "Doar audio" },
