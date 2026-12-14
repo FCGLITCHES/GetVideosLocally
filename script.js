@@ -683,6 +683,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const COOKIE_DEFAULT_DESC = t('Import cookies to download age-restricted or members-only videos');
     let cookieHealth = null;
     let cookieHealthCheckedAt = 0;
+    // The expiry warning on screen, so dismissing it never hides another one.
+    let shownCookieWarningKey = '';
 
     function formatCookieDate(timestamp) {
         return t.formatDate(new Date(timestamp), { day: 'numeric', month: 'short', year: 'numeric' });
@@ -714,11 +716,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function describeCookieHealth(health) {
         const sites = health?.sites || [];
-        if (!sites.length) {
-            return health?.status === 'invalid'
-                ? { text: t("The imported cookies file can't be read. Import it again"), tone: 'bad' }
-                : { text: COOKIE_DEFAULT_DESC, tone: 'none' };
+        // A damaged file can still hold readable rows; the damage comes first.
+        if (health?.status === 'invalid') {
+            return { text: t("The imported cookies file can't be read. Import it again"), tone: 'bad' };
         }
+        if (!sites.length) return { text: COOKIE_DEFAULT_DESC, tone: 'none' };
         const urgent = mostUrgentCookieSite(health);
         const site = urgent?.label;
         switch (urgent?.status) {
@@ -746,13 +748,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function cookieWarningKey(health) {
-        const site = mostUrgentCookieSite(health);
+    function cookieSiteWarningKey(site) {
         return site ? site.id + ':' + site.status + ':' + (site.expiresAt || '') : '';
     }
 
+    function cookieWarningKey(health) {
+        return cookieSiteWarningKey(mostUrgentCookieSite(health));
+    }
+
     function rememberCookieWarningDismissed() {
-        if (cookieHealth) localStorage.setItem(COOKIE_WARNING_DISMISSED_KEY, cookieWarningKey(cookieHealth));
+        if (shownCookieWarningKey) localStorage.setItem(COOKIE_WARNING_DISMISSED_KEY, shownCookieWarningKey);
     }
 
     function cookieExpiryTitle(site) {
@@ -793,6 +798,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showCookieExpiryHelp(site) {
+        shownCookieWarningKey = cookieSiteWarningKey(site);
         const expired = site.status === 'expired';
         const name = site.label;
         const title = cookieExpiryTitle(site);
