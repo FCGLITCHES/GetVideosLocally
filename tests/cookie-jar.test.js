@@ -116,3 +116,29 @@ test("a run never overwrites an import, a removed site or a cleared file", () =>
   // Nothing changed: nothing to write.
   assert.equal(mergeRunCookies(base, base, base), null);
 });
+
+test("IP address hosts keep their full address as the site", () => {
+  assert.equal(registrableDomain("192.168.1.5"), "192.168.1.5");
+  assert.equal(siteForUrl("http://10.0.1.5:8080/v").id, "10.0.1.5");
+  const first = file(row("192.168.1.5", "session", "a"));
+  const second = file(row("10.0.1.5", "session", "b"));
+  const { text } = mergeCookieImport(mergeCookieImport("", first).text, second);
+  assert.deepEqual(summarizeCookieSites(text, NOW).map((site) => site.id).sort(), ["10.0.1.5", "192.168.1.5"]);
+});
+
+test("an old run adds nothing to a site imported again while it ran", () => {
+  const base = mergeCookieImport(YOUTUBE, REDDIT).text;
+  const run = base + row(".youtube.com", "LOGIN_INFO", "old") + "\n" + row(".reddit.com", "NEW", "n") + "\n";
+  const imported = mergeCookieImport(base, file(row(".youtube.com", "SID", "fresh"))).text;
+  const merged = mergeRunCookies(base, run, imported);
+  assert.doesNotMatch(merged, /LOGIN_INFO/);
+  assert.match(merged, /\tSID\tfresh/);
+  assert.match(merged, /\tNEW\tn/);
+});
+
+test("a site without a known sign-in cookie is just saved, even when its cookies expired", () => {
+  const text = file(row(".vimeo.com", "vuid", "d", String(Math.floor(NOW / 1000) - DAY)));
+  const [vimeo] = summarizeCookieSites(text, NOW);
+  assert.equal(vimeo.status, "saved");
+  assert.equal(vimeo.expiresAt, undefined);
+});

@@ -1061,8 +1061,16 @@
             setSaveButtonState(true);
             const added = [];
             try {
-                for (const file of list) {
-                    const labels = await importCookies((await file.text()).trim());
+                const texts = [];
+                for (const file of list) texts.push((await file.text()).trim());
+                // An empty import would clear every saved site; only Remove all
+                // may do that, so an empty file stops the batch before it starts.
+                if (texts.some((text) => !text)) {
+                    showStatus(t('Import a valid Netscape cookies.txt file'), 'error');
+                    return;
+                }
+                for (const text of texts) {
+                    const labels = await importCookies(text);
                     if (!labels) return;
                     added.push(...labels.filter((label) => !added.includes(label)));
                 }

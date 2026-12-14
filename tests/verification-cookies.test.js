@@ -224,3 +224,13 @@ test("only cookies for the sites a verification window visited are exported", ()
   assert.equal(cookieMatchesHosts({ domain: "tube.com" }, hosts), false);
   assert.equal(cookieMatchesHosts({ domain: "" }, hosts), false);
 });
+
+test("removing a site stops a verification export from writing it back", () => {
+  const source = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "electron-main.js"), "utf8");
+  const start = source.indexOf("ipcMain.handle('remove-cookie-site'");
+  const handler = source.slice(start, source.indexOf("ipcMain.handle(", start + 1));
+  const marked = handler.indexOf("getVerificationCookieReset().markPending()");
+  const written = handler.indexOf("writeCookiesFile(");
+  const cleared = handler.indexOf("await getVerificationCookieReset().reset()");
+  assert.ok(marked > 0 && marked < written && written < cleared);
+});

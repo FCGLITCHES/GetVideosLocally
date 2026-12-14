@@ -103,6 +103,18 @@ function classifyRuntimeError({
   };
 
   if (sponsorBlockFailed) {
+    // A genuine rate limit from the site in the same run still needs its
+    // backoff, so it wins over the SponsorBlock-only result.
+    const siteResult = classifyRuntimeError({
+      message: withoutSponsorBlockLines(normalizedMessage),
+      stderr: withoutSponsorBlockLines(normalizedStderr),
+      code,
+      hasCookies,
+      siteKey,
+    });
+    if (siteResult.category === ERROR_CATEGORIES.rateLimit) {
+      return siteResult;
+    }
     return {
       ...baseResult,
       category: ERROR_CATEGORIES.network,

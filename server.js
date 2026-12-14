@@ -4084,6 +4084,12 @@ const env = loadEnv(process.env);
 
     let attempt = 0;
     let lastError = null;
+    // SponsorBlock's server could not be reached. yt-dlp saved the file but
+    // exited with an error, so the next run goes without SponsorBlock: it
+    // reuses what was downloaded ("has already been downloaded") and finishes
+    // the file with its sponsor segments kept. That run keeps the normal
+    // YouTube rate-limit retries.
+    let argsAfterSponsorBlock = baseArgs;
     while (attempt < maxAttempts) {
       attempt += 1;
       siteRequestGuard.assertRequestAllowed(siteKey);
@@ -4094,7 +4100,7 @@ const env = loadEnv(process.env);
       try {
         const result = await runSingleYtDlpCommand(
           clientId,
-          baseArgs,
+          argsAfterSponsorBlock,
           itemId,
           suppressProgress,
           itemProcInfoRef,
@@ -4117,6 +4123,29 @@ const env = loadEnv(process.env);
         error.classification = classification;
         lastError = error;
 
+        if (
+          classification.code === ERROR_CODES.sponsorBlockUnavailable &&
+          argsAfterSponsorBlock === baseArgs &&
+          hasSponsorBlockArgs(baseArgs) &&
+          !itemProcInfoRef?.cancelled &&
+          !itemProcInfoRef?.paused
+        ) {
+          argsAfterSponsorBlock = stripSponsorBlockArgs(baseArgs);
+          logger.warn(
+            `[${itemId}] SponsorBlock API unreachable. Finishing the download without SponsorBlock.`,
+          );
+          if (!suppressProgress) {
+            sendMessageToClient(clientId, {
+              type: "status",
+              itemId,
+              message: tr("Couldn't reach SponsorBlock, so this video keeps its sponsor segments."),
+            });
+          }
+          // Only SponsorBlock failed, so this rerun does not use up an attempt.
+          attempt -= 1;
+          continue;
+        }
+
         if (!classification.shouldBackoff || attempt >= maxAttempts) {
           break;
         }
@@ -4133,46 +4162,6 @@ const env = loadEnv(process.env);
                 })),
           });
         }
-      }
-    }
-
-    // SponsorBlock's server could not be reached. yt-dlp saved the file but
-    // exited with an error, so run once more without SponsorBlock: it reuses
-    // what was downloaded ("has already been downloaded") and finishes the
-    // file with its sponsor segments kept.
-    let argsAfterSponsorBlock = baseArgs;
-    if (
-      lastError?.classification?.code === ERROR_CODES.sponsorBlockUnavailable &&
-      hasSponsorBlockArgs(baseArgs) &&
-      !itemProcInfoRef?.cancelled &&
-      !itemProcInfoRef?.paused
-    ) {
-      argsAfterSponsorBlock = stripSponsorBlockArgs(baseArgs);
-      logger.warn(
-        `[${itemId}] SponsorBlock API unreachable. Finishing the download without SponsorBlock.`,
-      );
-      if (!suppressProgress) {
-        sendMessageToClient(clientId, {
-          type: "status",
-          itemId,
-          message: tr("Couldn't reach SponsorBlock, so this video keeps its sponsor segments."),
-        });
-      }
-      try {
-        const result = await runSingleYtDlpCommand(
-          clientId,
-          argsAfterSponsorBlock,
-          itemId,
-          suppressProgress,
-          itemProcInfoRef,
-        );
-        siteRequestGuard.recordSuccess(siteKey);
-        return result;
-      } catch (retryError) {
-        retryError.classification =
-          retryError.classification ||
-          classifyRuntimeError({ message: retryError.message, siteKey });
-        lastError = retryError;
       }
     }
 
@@ -4821,10 +4810,25 @@ const env = loadEnv(process.env);
         });
       });
 
+      // A data event can end mid-line, so stderr is inspected one complete
+      // line at a time; the rest waits for the next chunk or the stream end.
+      let stderrBuffer = "";
       ytdlpProc.stderr.on("data", (chunk) => {
         stderrData += chunk;
+        stderrBuffer += chunk;
+        const lines = stderrBuffer.split(/\r?\n/);
+        stderrBuffer = lines.pop() || "";
+        inspectStderrLines(lines.join("\n"));
+      });
+      ytdlpProc.stderr.on("end", () => {
+        const rest = stderrBuffer;
+        stderrBuffer = "";
+        inspectStderrLines(rest);
+      });
+
+      function inspectStderrLines(text) {
         // Warnings about SponsorBlock's own server are not about the site.
-        const data = withoutSponsorBlockLines(chunk);
+        const data = withoutSponsorBlockLines(text);
         if (!data.trim()) return;
 
         // Enhanced error detection
@@ -4869,7 +4873,7 @@ const env = loadEnv(process.env);
             `[${itemId}] ⚠️ Possible throttling detected: ${data.trim()}`,
           );
         }
-      });
+      }
 
       ytdlpProc.on("error", (error) => {
         logger.error(

@@ -158,7 +158,7 @@ test("every download path applies the setting, and SponsorBlock failures rerun w
   assert.match(serverSource, /audioArgs\.push\(\s*\.\.\.buildSponsorBlockArgs\(\{ settings, videoUrl, baseArgs: audioArgs \}\),/);
   assert.match(serverSource, /videoArgs\.push\(\s*\.\.\.buildSponsorBlockArgs\(\{ settings, videoUrl, baseArgs: videoArgs \}\),/);
   assert.match(serverSource, /ytdlpArgs\.push\(\s*\.\.\.buildSponsorBlockArgs\(\{\s*settings: settings \|\| \{\},\s*videoUrl,\s*baseArgs: ytdlpArgs,/);
-  assert.match(serverSource, /ERROR_CODES\.sponsorBlockUnavailable &&\s*hasSponsorBlockArgs\(baseArgs\)/);
+  assert.match(serverSource, /classification\.code === ERROR_CODES\.sponsorBlockUnavailable &&\s*argsAfterSponsorBlock === baseArgs &&\s*hasSponsorBlockArgs\(baseArgs\)/);
   assert.match(serverSource, /argsAfterSponsorBlock = stripSponsorBlockArgs\(baseArgs\);/);
   assert.match(serverSource, /buildYouTubeHlsFallbackArgs\(argsAfterSponsorBlock\)/);
 });
@@ -166,7 +166,7 @@ test("every download path applies the setting, and SponsorBlock failures rerun w
 test("SponsorBlock output lines become plain status, and cutting replaces the frozen 100%", () => {
   assert.match(serverSource, /\[SponsorBlock\] Fetching SponsorBlock segments[\s\S]{0,200}tr\("Checking SponsorBlock for sponsor segments\.\.\."\)/);
   assert.match(serverSource, /\[ModifyChapters\] Removing chapters from[\s\S]{0,400}tr\("Removing sponsor segments\.\.\."\)[\s\S]{0,300}type: "progress",\s*itemId,\s*message: stageMessage,/);
-  assert.match(serverSource, /const data = withoutSponsorBlockLines\(chunk\);/);
+  assert.match(serverSource, /const data = withoutSponsorBlockLines\(text\);/);
   assert.match(rendererSource, /if \(typeof percent !== 'number' && message\) \{\s*requestAnimationFrame/);
 });
 
@@ -183,4 +183,36 @@ test("the Sponsor segments setting is offered, saved and restored like other dow
   assert.match(rendererSource, /sponsorBlockModeSelect\.value = normalizeSponsorBlockMode\(userSettings\.sponsorBlockMode\);/);
   // The download request carries every saved setting.
   assert.match(rendererSource, /\.\.\.userSettings,\s*preferHdr,/);
+});
+
+test("a real YouTube 429 next to a SponsorBlock failure still backs off", () => {
+  const stderr = [
+    "WARNING: [youtube] jNQXAC9IVRw: HTTP Error 429: Too Many Requests",
+    ...UNREACHABLE_STDERR.split("\n"),
+  ].join("\n");
+  const classification = classifyRuntimeError({
+    message: "ERROR: Preprocessing: Unable to communicate with SponsorBlock API",
+    stderr,
+    siteKey: "youtube",
+  });
+  assert.equal(classification.code, ERROR_CODES.rateLimited);
+  assert.equal(classification.shouldBackoff, true);
+});
+
+test("the SponsorBlock-free rerun runs inside the YouTube retry loop", () => {
+  const runner = serverSource.slice(
+    serverSource.indexOf("async function runYtDlpCommand("),
+    serverSource.indexOf("function buildYouTubeHlsFallbackArgs("),
+  );
+  const loopStart = runner.indexOf("while (attempt < maxAttempts)");
+  const loopEnd = runner.indexOf("const fallbackArgs =");
+  const strip = runner.indexOf("argsAfterSponsorBlock = stripSponsorBlockArgs(baseArgs);");
+  assert.ok(loopStart > 0 && strip > loopStart && strip < loopEnd);
+  assert.match(runner, /runSingleYtDlpCommand\(\s*clientId,\s*argsAfterSponsorBlock,/);
+  assert.equal(runner.match(/runSingleYtDlpCommand\(/g).length, 2, "one loop run and the HLS fallback");
+});
+
+test("stderr is filtered one complete line at a time", () => {
+  assert.match(serverSource, /stderrBuffer \+= chunk;\s*const lines = stderrBuffer\.split\(\/\\r\?\\n\/\);\s*stderrBuffer = lines\.pop\(\) \|\| "";/);
+  assert.match(serverSource, /ytdlpProc\.stderr\.on\("end", \(\) => \{[\s\S]{0,120}inspectStderrLines\(rest\);/);
 });

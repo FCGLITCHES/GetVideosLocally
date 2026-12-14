@@ -1385,7 +1385,14 @@ ipcMain.handle('remove-cookie-site', async (event, siteId) => {
       throw new TypeError(tr('Choose a site to remove'));
     }
     const { text, removed } = removeCookieSite(readSavedCookies(), siteId);
-    if (removed) writeCookiesFile(path.join(resourcesCookiesPath, 'cookies.txt'), text);
+    if (removed) {
+      // Like an import: a verification export already reading its cookies is
+      // dropped, and the verification window's stored cookies are cleared, so
+      // neither can write the removed site back. Other saved sites stay.
+      getVerificationCookieReset().markPending();
+      writeCookiesFile(path.join(resourcesCookiesPath, 'cookies.txt'), text);
+      await getVerificationCookieReset().reset();
+    }
     return { success: true, removed, sites: summarizeCookieSites(text) };
   } catch (err) {
     return { success: false, error: err.message };

@@ -37,6 +37,8 @@ const SECOND_LEVEL = new Set(["co", "com", "net", "org", "gov", "edu", "ac", "ne
 function registrableDomain(host) {
   const labels = String(host || "").toLowerCase().replace(/^\.+|\.+$/g, "").split(".").filter(Boolean);
   if (labels.length <= 2) return labels.join(".");
+  // An IP address is its own site: 192.168.1.5 and 10.0.1.5 are different.
+  if (labels.every((label) => /^\d+$/.test(label))) return labels.join(".");
   const tld = labels[labels.length - 1];
   const second = labels[labels.length - 2];
   const take = tld.length === 2 && SECOND_LEVEL.has(second) ? 3 : 2;
@@ -122,26 +124,38 @@ function hasCookiesForUrl(text, url) {
   return Boolean(site) && parseCookieRows(text).some((row) => row.siteId === site.id);
 }
 
+// Each site's saved cookie lines, in a stable order, to tell whether a site
+// changed between two versions of the file.
+function siteSnapshots(rows) {
+  const bySite = new Map();
+  for (const row of rows) {
+    if (!bySite.has(row.siteId)) bySite.set(row.siteId, []);
+    bySite.get(row.siteId).push(row.line);
+  }
+  return new Map([...bySite].map(([id, lines]) => [id, lines.sort().join("\n")]));
+}
+
 // yt-dlp writes its cookie jar back when it exits. Each run gets its own copy
 // (base) of the saved file; afterwards the cookies yt-dlp changed in that copy
-// (run) are written to the saved file (current), but only where the saved
-// file still holds what the run started with. An import or another run that
-// changed the same cookie meanwhile wins. Returns null when nothing changes.
+// (run) are written to the saved file (current), but only for sites the saved
+// file still holds exactly as the run started with them. A site that was
+// imported again, removed or updated by another run meanwhile keeps what it
+// has now, so an old run never mixes its cookies into a newer sign-in.
+// Returns null when nothing changes.
 function mergeRunCookies(baseText, runText, currentText) {
   const baseRows = parseCookieRows(baseText);
   const base = new Map(baseRows.map((row) => [row.key, row.line]));
   const current = parseCookieRows(currentText);
   if (!current.length && baseRows.length) return null;
   const currentByKey = new Map(current.map((row) => [row.key, row]));
-  // A site removed (or everything cleared) while the run went on stays gone.
-  const baseSites = new Set(baseRows.map((row) => row.siteId));
-  const currentSites = new Set(current.map((row) => row.siteId));
+  const baseSites = siteSnapshots(baseRows);
+  const currentSites = siteSnapshots(current);
   let changed = false;
   const additions = [];
   for (const row of parseCookieRows(runText)) {
     const before = base.get(row.key);
     if (before === row.line) continue;
-    if (baseSites.has(row.siteId) && !currentSites.has(row.siteId)) continue;
+    if (baseSites.get(row.siteId) !== currentSites.get(row.siteId)) continue;
     const now = currentByKey.get(row.key);
     if ((now ? now.line : undefined) !== before) continue;
     if (now) {
@@ -196,7 +210,8 @@ function summarizeCookieSites(text, now = Date.now()) {
         entry.expiresAt = Math.max(...login.map((state) => state.expires)) * 1000;
       }
     } else {
-      entry.status = rows.every((row) => row.expires !== 0 && row.expires < nowSec) ? "expired" : "saved";
+      // Without a known sign-in cookie there is no expiry to report.
+      entry.status = "saved";
     }
     sites.push(entry);
   }
