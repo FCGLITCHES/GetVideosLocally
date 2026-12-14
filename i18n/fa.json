@@ -1265,5 +1265,9 @@
   "Off. Browser links wait until you press Start.": "خاموش. پیوندهای مرورگر تا زدن «شروع دانلود» منتظر می‌مانند.",
   "Right-click a video in your browser and it downloads right away with these settings.": "روی ویدیویی در مرورگرتان راست‌کلیک کنید تا بی‌درنگ با همین تنظیمات دانلود شود.",
   "That page lists many videos. Right-click the video you want instead.": "این صفحه ویدیوهای زیادی دارد. به‌جای آن روی ویدیویی که می‌خواهید راست‌کلیک کنید.",
-  "Not a video": "ویدیو نیست"
+  "Not a video": "ویدیو نیست",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "در مرورگر روی یک ویدیو راست‌کلیک کنید تا با قالب و کیفیت دلخواه شما اینجا دانلود شود.",
+  "Follow a channel or playlist": "دنبال کردن یک کانال یا فهرست پخش",
+  "New uploads download by themselves.": "ویدیوهای تازه خودکار دانلود می‌شوند.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "بخش‌های اسپانسری ویدیوهای YouTube را نگه دارید، علامت بزنید یا حذف کنید. ورود به حساب اکنون برای همهٔ سایت‌ها کار می‌کند."
 }

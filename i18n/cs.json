@@ -1335,5 +1335,9 @@
   "Off. Browser links wait until you press Start.": "Vypnuto. Odkazy z prohlížeče počkají, dokud nestisknete „Začít stahovat“.",
   "Right-click a video in your browser and it downloads right away with these settings.": "Klikněte pravým tlačítkem na video v prohlížeči a hned se stáhne s tímto nastavením.",
   "That page lists many videos. Right-click the video you want instead.": "Tato stránka obsahuje mnoho videí. Klikněte raději pravým tlačítkem na video, které chcete.",
-  "Not a video": "Není to video"
+  "Not a video": "Není to video",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Klikněte v prohlížeči pravým tlačítkem na video a stáhne se sem ve vašem formátu a kvalitě.",
+  "Follow a channel or playlist": "Sledujte kanál nebo playlist",
+  "New uploads download by themselves.": "Nová videa se stahují sama.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Ponechte, označte nebo vystřihněte sponzorované části videí na YouTube. Přihlášení nyní funguje pro každý web."
 }

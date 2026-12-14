@@ -1300,5 +1300,9 @@
   "Off. Browser links wait until you press Start.": "Dezactivat. Linkurile din browser așteaptă până apăsați „Începeți descărcarea”.",
   "Right-click a video in your browser and it downloads right away with these settings.": "Faceți clic dreapta pe un videoclip în browser și se descarcă imediat cu aceste setări.",
   "That page lists many videos. Right-click the video you want instead.": "Pagina conține multe videoclipuri. Faceți clic dreapta pe videoclipul dorit.",
-  "Not a video": "Nu este un videoclip"
+  "Not a video": "Nu este un videoclip",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Faceți clic dreapta pe un videoclip în browser și se descarcă aici, în formatul și calitatea alese.",
+  "Follow a channel or playlist": "Urmăriți un canal sau un playlist",
+  "New uploads download by themselves.": "Videoclipurile noi se descarcă singure.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Păstrați, marcați sau tăiați segmentele sponsorizate din videoclipurile YouTube. Autentificările funcționează acum pentru orice site."
 }

@@ -1160,5 +1160,9 @@
   "Off. Browser links wait until you press Start.": "끔. 브라우저에서 보낸 링크는 \"다운로드 시작\"을 누를 때까지 대기합니다.",
   "Right-click a video in your browser and it downloads right away with these settings.": "브라우저에서 동영상을 마우스 오른쪽 버튼으로 클릭하면 이 설정으로 바로 다운로드됩니다.",
   "That page lists many videos. Right-click the video you want instead.": "이 페이지에는 동영상이 많습니다. 대신 원하는 동영상을 마우스 오른쪽 버튼으로 클릭하세요.",
-  "Not a video": "동영상이 아님"
+  "Not a video": "동영상이 아님",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "브라우저에서 동영상을 마우스 오른쪽 버튼으로 클릭하면 선택한 형식과 화질로 여기에 다운로드됩니다.",
+  "Follow a channel or playlist": "채널 또는 재생목록 팔로우",
+  "New uploads download by themselves.": "새 업로드가 자동으로 다운로드됩니다.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube 동영상의 스폰서 구간을 유지하거나 표시하거나 잘라낼 수 있습니다. 이제 모든 사이트에서 로그인이 작동합니다."
 }

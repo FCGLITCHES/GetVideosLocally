@@ -1265,5 +1265,9 @@
   "Off. Browser links wait until you press Start.": "Изключено. Връзките от браузъра чакат, докато натиснете „Започване на изтеглянето“.",
   "Right-click a video in your browser and it downloads right away with these settings.": "Щракнете с десен бутон върху видео в браузъра и то се изтегля веднага с тези настройки.",
   "That page lists many videos. Right-click the video you want instead.": "Тази страница показва много видеоклипове. Вместо това щракнете с десния бутон върху видеоклипа, който искате.",
-  "Not a video": "Не е видеоклип"
+  "Not a video": "Не е видеоклип",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Щракнете с десния бутон върху видеоклип в браузъра и той се изтегля тук във вашия формат и качество.",
+  "Follow a channel or playlist": "Следвайте канал или плейлист",
+  "New uploads download by themselves.": "Новите клипове се изтеглят сами.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Запазете, маркирайте или изрежете спонсорските части във видеоклиповете в YouTube. Вписванията вече работят за всеки сайт."
 }

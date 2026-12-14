@@ -1160,5 +1160,9 @@
   "Off. Browser links wait until you press Start.": "オフ。ブラウザーからのリンクは「ダウンロードを開始」を押すまで待機します。",
   "Right-click a video in your browser and it downloads right away with these settings.": "ブラウザーで動画を右クリックすると、この設定ですぐにダウンロードされます。",
   "That page lists many videos. Right-click the video you want instead.": "このページには多くの動画が並んでいます。代わりに目的の動画を右クリックしてください。",
-  "Not a video": "動画ではありません"
+  "Not a video": "動画ではありません",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "ブラウザーで動画を右クリックすると、選んだ形式と画質でここにダウンロードされます。",
+  "Follow a channel or playlist": "チャンネルや再生リストをフォロー",
+  "New uploads download by themselves.": "新しい動画が自動でダウンロードされます。",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube 動画のスポンサー部分を残す・マークする・カットするを選べます。ログインはすべてのサイトで使えるようになりました。"
 }

@@ -1265,5 +1265,9 @@
   "Off. Browser links wait until you press Start.": "Av. Lenker fra nettleseren venter til du trykker på «Start nedlasting».",
   "Right-click a video in your browser and it downloads right away with these settings.": "Høyreklikk på en video i nettleseren, så lastes den ned med en gang med disse innstillingene.",
   "That page lists many videos. Right-click the video you want instead.": "Siden viser mange videoer. Høyreklikk heller på videoen du vil ha.",
-  "Not a video": "Ikke en video"
+  "Not a video": "Ikke en video",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Høyreklikk på en video i nettleseren, så lastes den ned her i ditt format og din kvalitet.",
+  "Follow a channel or playlist": "Følg en kanal eller spilleliste",
+  "New uploads download by themselves.": "Nye opplastinger lastes ned av seg selv.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Behold, merk eller klipp bort sponsordeler i YouTube-videoer. Pålogging fungerer nå for alle nettsteder."
 }

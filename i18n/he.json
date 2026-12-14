@@ -1300,5 +1300,9 @@
   "Off. Browser links wait until you press Start.": "כבוי. קישורים מהדפדפן ממתינים עד שתלחץ על \"התחל להוריד\".",
   "Right-click a video in your browser and it downloads right away with these settings.": "לחץ לחיצה ימנית על סרטון בדפדפן והוא יורד מיד עם ההגדרות האלה.",
   "That page lists many videos. Right-click the video you want instead.": "בדף הזה יש סרטונים רבים. במקום זאת, יש ללחוץ לחיצה ימנית על הסרטון הרצוי.",
-  "Not a video": "זה לא סרטון"
+  "Not a video": "זה לא סרטון",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "לחיצה ימנית על סרטון בדפדפן מורידה אותו לכאן, בפורמט ובאיכות שבחרת.",
+  "Follow a channel or playlist": "מעקב אחר ערוץ או פלייליסט",
+  "New uploads download by themselves.": "העלאות חדשות יורדות מעצמן.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "אפשר להשאיר, לסמן או לחתוך קטעי חסות בסרטוני YouTube. ההתחברות פועלת עכשיו בכל אתר."
 }

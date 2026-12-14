@@ -1265,5 +1265,9 @@
   "Off. Browser links wait until you press Start.": "Ki. A böngészőből érkező hivatkozások várnak, amíg meg nem nyomja a „Letöltés indítása” gombot.",
   "Right-click a video in your browser and it downloads right away with these settings.": "Kattintson jobb gombbal egy videóra a böngészőben, és azonnal letöltődik ezekkel a beállításokkal.",
   "That page lists many videos. Right-click the video you want instead.": "Ez az oldal sok videót tartalmaz. Kattintson inkább jobb gombbal a kívánt videóra.",
-  "Not a video": "Ez nem videó"
+  "Not a video": "Ez nem videó",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Kattintson jobb gombbal egy videóra a böngészőben, és az itt töltődik le a választott formátumban és minőségben.",
+  "Follow a channel or playlist": "Csatorna vagy lejátszási lista követése",
+  "New uploads download by themselves.": "Az új feltöltések maguktól letöltődnek.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "A YouTube-videók szponzorált részeit megtarthatja, megjelölheti vagy kivághatja. A bejelentkezés most minden oldalon működik."
 }

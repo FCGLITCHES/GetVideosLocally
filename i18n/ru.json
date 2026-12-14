@@ -1335,5 +1335,9 @@
   "Off. Browser links wait until you press Start.": "Выключено. Ссылки из браузера ждут, пока вы не нажмёте «Начать загрузку».",
   "Right-click a video in your browser and it downloads right away with these settings.": "Нажмите правой кнопкой на видео в браузере, и оно сразу загрузится с этими настройками.",
   "That page lists many videos. Right-click the video you want instead.": "На этой странице много видео. Щёлкните правой кнопкой мыши по нужному видео.",
-  "Not a video": "Это не видео"
+  "Not a video": "Это не видео",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Щёлкните правой кнопкой мыши по видео в браузере, и оно скачается сюда в выбранном формате и качестве.",
+  "Follow a channel or playlist": "Подписка на канал или плейлист",
+  "New uploads download by themselves.": "Новые видео скачиваются сами.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Оставляйте, отмечайте или вырезайте спонсорские фрагменты в видео YouTube. Вход теперь работает для любого сайта."
 }

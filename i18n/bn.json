@@ -1265,5 +1265,9 @@
   "Off. Browser links wait until you press Start.": "বন্ধ। “ডাউনলোড শুরু করুন” না চাপা পর্যন্ত ব্রাউজারের লিংক অপেক্ষা করবে।",
   "Right-click a video in your browser and it downloads right away with these settings.": "ব্রাউজারে কোনো ভিডিওতে রাইট-ক্লিক করুন, এই সেটিংসে সঙ্গে সঙ্গে ডাউনলোড হবে।",
   "That page lists many videos. Right-click the video you want instead.": "এই পেজে অনেক ভিডিও আছে। এর বদলে আপনি যে ভিডিওটি চান তাতে রাইট-ক্লিক করুন।",
-  "Not a video": "এটি ভিডিও নয়"
+  "Not a video": "এটি ভিডিও নয়",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "ব্রাউজারে কোনো ভিডিওতে রাইট-ক্লিক করুন, আপনার ফরম্যাট ও কোয়ালিটিতে সেটি এখানে ডাউনলোড হবে।",
+  "Follow a channel or playlist": "কোনো চ্যানেল বা প্লেলিস্ট ফলো করুন",
+  "New uploads download by themselves.": "নতুন আপলোড নিজে থেকেই ডাউনলোড হয়।",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube ভিডিওর স্পনসর অংশ রাখুন, চিহ্নিত করুন বা কেটে দিন। সাইন-ইন এখন প্রতিটি সাইটে কাজ করে।"
 }

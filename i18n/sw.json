@@ -1265,5 +1265,9 @@
   "Off. Browser links wait until you press Start.": "Imezimwa. Viungo kutoka kwenye kivinjari vinasubiri hadi ubonyeze \"Anza Kupakua\".",
   "Right-click a video in your browser and it downloads right away with these settings.": "Bofya kulia video kwenye kivinjari chako na itapakuliwa mara moja kwa mipangilio hii.",
   "That page lists many videos. Right-click the video you want instead.": "Ukurasa huo una video nyingi. Badala yake bofya kulia video unayotaka.",
-  "Not a video": "Si video"
+  "Not a video": "Si video",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Bofya kulia video kwenye kivinjari chako na itapakuliwa hapa, kwa umbizo na ubora uliouchagua.",
+  "Follow a channel or playlist": "Fuatilia chaneli au orodha ya kucheza",
+  "New uploads download by themselves.": "Video mpya hupakuliwa zenyewe.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Hifadhi, weka alama au kata sehemu za wadhamini kwenye video za YouTube. Kuingia sasa kunafanya kazi kwa kila tovuti."
 }

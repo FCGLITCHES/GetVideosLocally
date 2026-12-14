@@ -1405,5 +1405,9 @@
   "Off. Browser links wait until you press Start.": "متوقف. تنتظر روابط المتصفح حتى تضغط «بدء التنزيل».",
   "Right-click a video in your browser and it downloads right away with these settings.": "انقر بزر الماوس الأيمن على فيديو في متصفحك وسيُنزَّل فورًا بهذه الإعدادات.",
   "That page lists many videos. Right-click the video you want instead.": "هذه الصفحة تعرض مقاطع فيديو كثيرة. انقر بزر الماوس الأيمن على الفيديو الذي تريده بدلاً من ذلك.",
-  "Not a video": "ليس فيديو"
+  "Not a video": "ليس فيديو",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "انقر بزر الماوس الأيمن على فيديو في متصفحك وسيتم تنزيله هنا بالصيغة والجودة اللتين اخترتهما.",
+  "Follow a channel or playlist": "تابِع قناة أو قائمة تشغيل",
+  "New uploads download by themselves.": "تُنزَّل المقاطع الجديدة تلقائيًا.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "احتفظ بمقاطع الرعاية في فيديوهات YouTube أو ميّزها أو احذفها. تسجيلات الدخول تعمل الآن لكل المواقع."
 }

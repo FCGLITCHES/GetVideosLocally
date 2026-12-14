@@ -1300,5 +1300,9 @@
   "Off. Browser links wait until you press Start.": "Isključeno. Poveznice iz preglednika čekaju dok ne pritisnete „Započni preuzimanje“.",
   "Right-click a video in your browser and it downloads right away with these settings.": "Desnom tipkom kliknite videozapis u pregledniku i odmah će se preuzeti s ovim postavkama.",
   "That page lists many videos. Right-click the video you want instead.": "Ta stranica prikazuje mnogo videozapisa. Umjesto toga desnom tipkom kliknite željeni videozapis.",
-  "Not a video": "Nije videozapis"
+  "Not a video": "Nije videozapis",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Desnom tipkom kliknite videozapis u pregledniku i preuzet će se ovdje u vašem formatu i kvaliteti.",
+  "Follow a channel or playlist": "Pratite kanal ili popis za reprodukciju",
+  "New uploads download by themselves.": "Novi videozapisi preuzimaju se sami.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Zadržite, označite ili izrežite sponzorske dijelove YouTube videozapisa. Prijave sada rade za svaku stranicu."
 }

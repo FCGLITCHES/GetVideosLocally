@@ -1265,5 +1265,9 @@
   "Off. Browser links wait until you press Start.": "Naka-off. Maghihintay ang mga link mula sa browser hanggang pindutin mo ang \"Simulang Mag-download\".",
   "Right-click a video in your browser and it downloads right away with these settings.": "I-right-click ang video sa browser mo at agad itong mada-download gamit ang mga setting na ito.",
   "That page lists many videos. Right-click the video you want instead.": "Maraming video sa page na iyon. I-right-click na lang ang video na gusto mo.",
-  "Not a video": "Hindi video"
+  "Not a video": "Hindi video",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "I-right-click ang isang video sa browser mo at dito ito mada-download, sa format at kalidad na pinili mo.",
+  "Follow a channel or playlist": "Mag-follow ng channel o playlist",
+  "New uploads download by themselves.": "Kusang nada-download ang mga bagong upload.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Panatilihin, markahan o putulin ang mga sponsor segment sa mga YouTube video. Gumagana na ang mga sign-in sa bawat site."
 }

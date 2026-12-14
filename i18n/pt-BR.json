@@ -1300,5 +1300,9 @@
   "Off. Browser links wait until you press Start.": "Desativado. Links do navegador esperam até você clicar em “Começar a baixar”.",
   "Right-click a video in your browser and it downloads right away with these settings.": "Clique com o botão direito em um vídeo no navegador e ele é baixado na hora com estas configurações.",
   "That page lists many videos. Right-click the video you want instead.": "Essa página lista muitos vídeos. Clique com o botão direito no vídeo que você quer.",
-  "Not a video": "Não é um vídeo"
+  "Not a video": "Não é um vídeo",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Clique com o botão direito em um vídeo no navegador e ele será baixado aqui, no seu formato e qualidade.",
+  "Follow a channel or playlist": "Siga um canal ou playlist",
+  "New uploads download by themselves.": "Os novos envios são baixados sozinhos.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Mantenha, marque ou corte os trechos patrocinados dos vídeos do YouTube. Os logins agora funcionam em todos os sites."
 }

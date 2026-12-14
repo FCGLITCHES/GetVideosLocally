@@ -1300,5 +1300,9 @@
   "Off. Browser links wait until you press Start.": "Disattivato. I link dal browser aspettano finché non premi «Avvia il download».",
   "Right-click a video in your browser and it downloads right away with these settings.": "Fai clic destro su un video nel browser e si scarica subito con queste impostazioni.",
   "That page lists many videos. Right-click the video you want instead.": "Quella pagina contiene molti video. Fai clic destro sul video che vuoi.",
-  "Not a video": "Non è un video"
+  "Not a video": "Non è un video",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "Fai clic destro su un video nel browser e verrà scaricato qui, nel formato e nella qualità che preferisci.",
+  "Follow a channel or playlist": "Segui un canale o una playlist",
+  "New uploads download by themselves.": "I nuovi video si scaricano da soli.",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Mantieni, segna o taglia i segmenti sponsorizzati nei video di YouTube. Gli accessi ora funzionano per ogni sito."
 }

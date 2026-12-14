@@ -7256,18 +7256,18 @@ const UPDATE_LAST_SEEN_KEY = 'gvl_lastSeenVersion';
 const UPDATE_POPUP_DELAY_MS = 2500;
 // The server stamps the running version into <html data-app-version>; this is
 // only a fallback. Keep the changelog below in step with each release.
-const DEFAULT_APP_VERSION = '3.2.14';
+const DEFAULT_APP_VERSION = '3.3.0';
 const FALLBACK_APP_CHANGELOG = {
-    version: '3.2.14',
-    title: t("What's new in {version}", { version: '3.2.14' }),
+    version: '3.3.0',
+    title: t("What's new in {version}", { version: '3.3.0' }),
     date: 'December 2026',
     required: false,
     badge: '',
     summary: '',
     items: [
-        { icon: 'fa-list-check', title: t("Menus that match your theme"), desc: t("Dropdown lists are now drawn in the app's own style, with rounded corners.") },
-        { icon: 'fa-arrow-down-wide-short', title: t("History sorts correctly"), desc: t("Sorting by size uses the real file size, and playlists stay in order.") },
-        { icon: 'fa-wand-magic-sparkles', title: t("Fixes and polish"), desc: t("Text is easier to read in every language, plus performance and quality fixes.") }
+        { icon: 'fa-puzzle-piece', title: t("Browser extension"), desc: t("Right-click a video in your browser and it downloads here, with your format and quality.") },
+        { icon: 'fa-bell', title: t("Follow a channel or playlist"), desc: t("New uploads download by themselves.") },
+        { icon: 'fa-forward', title: t("Sponsor segments"), desc: t("Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.") }
     ]
 };
 let updatePopupTimer = null;

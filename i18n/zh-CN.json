@@ -1160,5 +1160,9 @@
   "Off. Browser links wait until you press Start.": "已关闭。浏览器发来的链接会等你按“开始下载”。",
   "Right-click a video in your browser and it downloads right away with these settings.": "在浏览器中右键点击视频，即可按这些设置立即下载。",
   "That page lists many videos. Right-click the video you want instead.": "该页面列出了许多视频。请改为右键点击你想要的视频。",
-  "Not a video": "不是视频"
+  "Not a video": "不是视频",
+  "Right-click a video in your browser and it downloads here, with your format and quality.": "在浏览器中右键点击视频，它就会按你选的格式和画质下载到这里。",
+  "Follow a channel or playlist": "关注频道或播放列表",
+  "New uploads download by themselves.": "新上传的视频会自动下载。",
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "保留、标记或剪掉 YouTube 视频中的赞助片段。登录现在适用于所有网站。"
 }

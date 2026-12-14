@@ -18,7 +18,7 @@ test("package versions agree and the in-app changelog matches the release", () =
     "utf8",
   );
 
-  assert.match(packageManifest.version, /^3\.2\.\d+$/);
+  assert.match(packageManifest.version, /^3\.\d+\.\d+$/);
   assert.equal(packageLock.version, packageManifest.version);
   assert.equal(packageLock.packages[""].version, packageManifest.version);
   const version = packageManifest.version;
