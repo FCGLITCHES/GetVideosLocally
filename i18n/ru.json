@@ -765,7 +765,6 @@
   "Send us an Email": "Напишите нам на почту",
   "Sending timed out. Check your connection and try again.": "Превышено время отправки. Проверьте подключение и повторите попытку.",
   "Sending...": "Отправка...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Отправляет анонимные данные об использовании, например версию приложения и успешность загрузок, но никогда ничего личного, имён файлов или ссылок. Отключить это можно здесь или позже в Настройках.",
   "Server disconnected": "Сервер отключён",
   "Server Error": "Ошибка сервера",
   "Server is shutting down...": "Сервер завершает работу...",
@@ -1340,5 +1339,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Щёлкните правой кнопкой мыши по видео в браузере, и оно скачается сюда в выбранном формате и качестве.",
   "Follow a channel or playlist": "Подписка на канал или плейлист",
   "New uploads download by themselves.": "Новые видео скачиваются сами.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Оставляйте, отмечайте или вырезайте спонсорские фрагменты в видео YouTube. Вход теперь работает для любого сайта."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Оставляйте, отмечайте или вырезайте спонсорские фрагменты в видео YouTube. Вход теперь работает для любого сайта.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Отправляет анонимные данные об использовании, например версию приложения и успешность загрузок, но никогда имена файлов или ссылки. Ваш IP-адрес не сохраняется; по нему определяется только примерная страна, и он помогает блокировать спам. Отключить это можно здесь или позже в Настройках."
 }

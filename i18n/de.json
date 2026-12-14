@@ -733,7 +733,6 @@
   "Send us an Email": "Senden Sie uns eine E-Mail",
   "Sending timed out. Check your connection and try again.": "Zeitüberschreitung beim Senden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "Sending...": "Wird gesendet ...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Sendet anonyme Nutzungszahlen wie die App-Version und ob Downloads funktioniert haben, niemals etwas Persönliches, Dateinamen oder Links, und du kannst es hier oder später in den Einstellungen ausschalten.",
   "Server disconnected": "Server getrennt",
   "Server Error": "Serverfehler",
   "Server is shutting down...": "Der Server wird heruntergefahren ...",
@@ -1270,5 +1269,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Klicken Sie im Browser mit der rechten Maustaste auf ein Video, und es wird hier in Ihrem Format und Ihrer Qualität heruntergeladen.",
   "Follow a channel or playlist": "Einem Kanal oder einer Playlist folgen",
   "New uploads download by themselves.": "Neue Uploads werden von selbst heruntergeladen.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Sponsorenabschnitte in YouTube-Videos behalten, markieren oder herausschneiden. Anmeldungen funktionieren jetzt für jede Website."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Sponsorenabschnitte in YouTube-Videos behalten, markieren oder herausschneiden. Anmeldungen funktionieren jetzt für jede Website.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Sendet anonyme Nutzungszahlen wie die App-Version und ob Downloads funktioniert haben, niemals Dateinamen oder Links. Ihre IP-Adresse wird nicht gespeichert; sie ergibt nur ein ungefähres Land und hilft, Spam abzuwehren. Sie können dies hier oder später in den Einstellungen ausschalten."
 }

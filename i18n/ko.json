@@ -685,7 +685,6 @@
   "Send us an Email": "이메일 보내기",
   "Sending timed out. Check your connection and try again.": "전송 시간이 초과되었습니다. 연결을 확인하고 다시 시도하세요.",
   "Sending...": "보내는 중...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "앱 버전, 다운로드 성공 여부 같은 익명 사용 집계를 보내며 개인 정보, 파일 이름, 링크는 절대 보내지 않습니다. 여기서 또는 나중에 설정에서 끌 수 있습니다.",
   "Server disconnected": "서버 연결이 끊어졌습니다",
   "Server Error": "서버 오류",
   "Server is shutting down...": "서버를 종료하는 중...",
@@ -1165,5 +1164,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "브라우저에서 동영상을 마우스 오른쪽 버튼으로 클릭하면 선택한 형식과 화질로 여기에 다운로드됩니다.",
   "Follow a channel or playlist": "채널 또는 재생목록 팔로우",
   "New uploads download by themselves.": "새 업로드가 자동으로 다운로드됩니다.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube 동영상의 스폰서 구간을 유지하거나 표시하거나 잘라낼 수 있습니다. 이제 모든 사이트에서 로그인이 작동합니다."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube 동영상의 스폰서 구간을 유지하거나 표시하거나 잘라낼 수 있습니다. 이제 모든 사이트에서 로그인이 작동합니다.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "앱 버전, 다운로드 성공 여부 같은 익명 사용 집계를 보내며 파일 이름이나 링크는 절대 보내지 않습니다. IP 주소는 저장되지 않으며 대략적인 국가 확인과 스팸 차단에만 쓰입니다. 여기서 또는 나중에 설정에서 끌 수 있습니다."
 }

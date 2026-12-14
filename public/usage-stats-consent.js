@@ -53,7 +53,53 @@
         return 'none';
     }
 
-    const api = { defaultUsageStats, isChoicePending, isNewInstall, reconcileAction, withUsageStatsChoice };
+    // Sends the user's answers to the backend one at a time, in the order they
+    // were given, so a quick on-then-off cannot arrive as off-then-on.
+    //   post(next)            sends one answer; resolves true when the backend took it
+    //   send(next, previous)  next/previous are what the window shows after and
+    //                         before the answer. Resolves to null when nothing
+    //                         needs undoing, or to the state to show again when
+    //                         the newest answer failed: the last one the backend
+    //                         took, or what was shown before the unsent answers.
+    //   enqueue(work)         runs work (for example a status check) after the
+    //                         answers sent before it
+    //   revision()            changes with every answer, so a status read before
+    //                         an answer can be recognised as out of date
+    function createChoiceSender(post) {
+        let queue = Promise.resolve();
+        let revision = 0;
+        let unsent = 0;
+        let fallback = null;
+
+        function enqueue(work) {
+            const run = queue.then(work);
+            queue = run.then(() => {}, () => {});
+            return run;
+        }
+
+        function send(next, previous) {
+            const mine = ++revision;
+            if (unsent === 0) fallback = previous;
+            unsent++;
+            return enqueue(async () => {
+                let ok = false;
+                try {
+                    ok = (await post(next)) === true;
+                } catch (_) {
+                    ok = false;
+                }
+                unsent--;
+                if (ok) fallback = next;
+                // A newer answer is waiting; it decides what the window shows.
+                if (mine !== revision) return null;
+                return ok ? null : fallback;
+            });
+        }
+
+        return { enqueue, revision: () => revision, send };
+    }
+
+    const api = { createChoiceSender, defaultUsageStats, isChoicePending, isNewInstall, reconcileAction, withUsageStatsChoice };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.usageStatsConsent = api;
 })(typeof window === 'undefined' ? globalThis : window);

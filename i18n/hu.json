@@ -733,7 +733,6 @@
   "Send us an Email": "Írjon nekünk e-mailt",
   "Sending timed out. Check your connection and try again.": "A küldés időtúllépés miatt megszakadt. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "Sending...": "Küldés...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Névtelen használati adatokat küld, például az alkalmazás verzióját és azt, hogy sikerültek-e a letöltések, soha semmi személyeset, fájlnevet vagy hivatkozást, és itt vagy később a Beállításokban kikapcsolhatod.",
   "Server disconnected": "A szerver kapcsolata megszakadt",
   "Server Error": "Szerverhiba",
   "Server is shutting down...": "A szerver leáll...",
@@ -1270,5 +1269,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Kattintson jobb gombbal egy videóra a böngészőben, és az itt töltődik le a választott formátumban és minőségben.",
   "Follow a channel or playlist": "Csatorna vagy lejátszási lista követése",
   "New uploads download by themselves.": "Az új feltöltések maguktól letöltődnek.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "A YouTube-videók szponzorált részeit megtarthatja, megjelölheti vagy kivághatja. A bejelentkezés most minden oldalon működik."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "A YouTube-videók szponzorált részeit megtarthatja, megjelölheti vagy kivághatja. A bejelentkezés most minden oldalon működik.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Névtelen használati adatokat küld, például az alkalmazás verzióját és azt, hogy sikerültek-e a letöltések, de fájlneveket vagy hivatkozásokat soha. Az IP-címét nem tároljuk; csak a hozzávetőleges ország megállapítására szolgál, és segít kiszűrni a kéretlen forgalmat. Itt vagy később a Beállításokban kikapcsolhatja."
 }

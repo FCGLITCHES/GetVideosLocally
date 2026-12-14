@@ -749,7 +749,6 @@
   "Send us an Email": "Envíanos un correo",
   "Sending timed out. Check your connection and try again.": "Se agotó el tiempo de envío. Revisa tu conexión e inténtalo de nuevo.",
   "Sending...": "Enviando...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Envía recuentos de uso anónimos, como la versión de la app y si las descargas funcionaron, nunca nada personal, nombres de archivo ni enlaces, y puedes desactivarlo aquí o más tarde en Configuración.",
   "Server disconnected": "Servidor desconectado",
   "Server Error": "Error del servidor",
   "Server is shutting down...": "El servidor se está cerrando...",
@@ -1305,5 +1304,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Haz clic derecho en un vídeo en tu navegador y se descargará aquí, con tu formato y calidad.",
   "Follow a channel or playlist": "Sigue un canal o una lista",
   "New uploads download by themselves.": "Los vídeos nuevos se descargan solos.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Conserva, marca o recorta los segmentos patrocinados en los vídeos de YouTube. Los inicios de sesión ahora funcionan en todos los sitios."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Conserva, marca o recorta los segmentos patrocinados en los vídeos de YouTube. Los inicios de sesión ahora funcionan en todos los sitios.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Envía recuentos de uso anónimos, como la versión de la app y si las descargas funcionaron, nunca nombres de archivo ni enlaces. Su dirección IP no se guarda; solo indica un país aproximado y ayuda a bloquear el spam. Puede desactivarlo aquí o más tarde en Configuración."
 }

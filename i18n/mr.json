@@ -733,7 +733,6 @@
   "Send us an Email": "आम्हाला ईमेल पाठवा",
   "Sending timed out. Check your connection and try again.": "पाठवायला खूप वेळ लागला. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
   "Sending...": "पाठवत आहे...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "अॅपची आवृत्ती आणि डाउनलोड यशस्वी झाले की नाही यासारखी अनामिक वापराची आकडेवारी पाठवते, कधीही वैयक्तिक माहिती, फाइलची नावे किंवा लिंक नाहीत, आणि तुम्ही हे इथे किंवा नंतर सेटिंग्जमध्ये बंद करू शकता.",
   "Server disconnected": "सर्व्हरशी कनेक्शन तुटले",
   "Server Error": "सर्व्हर त्रुटी",
   "Server is shutting down...": "सर्व्हर बंद होत आहे...",
@@ -1270,5 +1269,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "ब्राउझरमध्ये एखाद्या व्हिडिओवर राइट-क्लिक करा आणि तो तुमच्या फॉरमॅट व क्वालिटीमध्ये इथे डाउनलोड होईल.",
   "Follow a channel or playlist": "चॅनेल किंवा प्लेलिस्ट फॉलो करा",
   "New uploads download by themselves.": "नवीन अपलोड आपोआप डाउनलोड होतात.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube व्हिडिओमधील स्पॉन्सर भाग ठेवा, चिन्हांकित करा किंवा कापा. साइन-इन आता प्रत्येक साइटसाठी चालते."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube व्हिडिओमधील स्पॉन्सर भाग ठेवा, चिन्हांकित करा किंवा कापा. साइन-इन आता प्रत्येक साइटसाठी चालते.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "अॅपची आवृत्ती आणि डाउनलोड यशस्वी झाले की नाही यासारखी अनामिक वापराची आकडेवारी पाठवते, कधीही फाइलची नावे किंवा लिंक नाहीत. तुमचा IP पत्ता साठवला जात नाही; त्यावरून फक्त अंदाजे देश कळतो आणि स्पॅम रोखण्यास मदत होते. तुम्ही हे इथे किंवा नंतर सेटिंग्जमध्ये बंद करू शकता."
 }

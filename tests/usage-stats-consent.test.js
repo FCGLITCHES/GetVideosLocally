@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const {
+  createChoiceSender,
   defaultUsageStats,
   isChoicePending,
   reconcileAction,
@@ -87,16 +88,20 @@ test("the setup guide's first step shows the statistics switch with its note", (
   );
   assert.match(welcome, /id="onboardingUsageStats" \$\{onboardingState\.usageStats \? 'checked' : ''\}/);
   assert.match(welcome, /t\('Share anonymous usage statistics'\)/);
-  assert.match(welcome, /never anything personal, file names or links, and you can turn it off here or later in Settings\./);
+  assert.match(welcome, /never file names or links\. Your IP address is not stored; it only gives a rough country and helps block spam\./);
+  assert.doesNotMatch(welcome, /never anything personal/);
   assert.match(onboardingSource, /usageStats: userSettings\?\.usageStats === true/);
 });
 
 test("the backend is told only after the first step is passed, skipped or closed", () => {
   // Every call that turns the backend on goes through one of these paths.
   const serverCalls = rendererSource.match(/setUsageStatsOnServer\(/g) || [];
-  assert.equal(serverCalls.length, 4, "the definition, applyUsageStatsChoice, saveSettings and reconcile (off only)");
-  assert.match(rendererSource, /if \(newUsageStats !== oldUsageStats\) \{\s*void setUsageStatsOnServer\(newUsageStats\);/);
-  assert.match(rendererSource, /if \(action === 'turn-server-off'\) \{\s*await setUsageStatsOnServer\(false\);/);
+  assert.equal(serverCalls.length, 3, "the definition, the ordered sender and reconcile (off only)");
+  assert.match(rendererSource, /createChoiceSender\(\s*snapshot => setUsageStatsOnServer\(snapshot\.usageStats\)/);
+  assert.match(rendererSource, /if \(newUsageStats !== oldUsageStats\) \{\s*void sendUsageStatsChoice\(previousUsageStats\);/);
+  assert.match(rendererSource, /if \(action === 'turn-server-off'\) \{\s*await usageStatsSender\.enqueue\(\(\) => setUsageStatsOnServer\(false\)\);/);
+  // A status read is dropped when the user answered while it was on its way.
+  assert.match(rendererSource, /if \(!status \|\| usageStatsSender\.revision\(\) !== revision\) return;/);
 
   assert.match(onboardingSource, /if \(index === 0\) commitUsageStatsChoice\(\);/);
   const closeModal = onboardingSource.slice(onboardingSource.indexOf("function closeModal()"));
@@ -156,4 +161,77 @@ test("leaving the switch on starts statistics only after the step is answered", 
   assert.deepEqual(calls[0].events.map((event) => event.name), ["app_open"]);
   await backend.setEnabled(false);
   await backend.shutdown();
+});
+
+function deferred() {
+  let resolve;
+  const promise = new Promise((done) => { resolve = done; });
+  return { promise, resolve };
+}
+
+const flushMicrotasks = () => new Promise((done) => setImmediate(done));
+
+test("answers reach the backend one at a time, in the order they were given", async () => {
+  const sent = [];
+  const replies = [];
+  const sender = createChoiceSender((next) => {
+    sent.push(next.usageStats);
+    const reply = deferred();
+    replies.push(reply);
+    return reply.promise;
+  });
+  const on = sender.send({ usageStats: true }, { usageStats: false });
+  const off = sender.send({ usageStats: false }, { usageStats: true });
+  await flushMicrotasks();
+  assert.deepEqual(sent, [true], "the second answer waits for the first");
+  replies[0].resolve(true);
+  await flushMicrotasks();
+  assert.deepEqual(sent, [true, false]);
+  replies[1].resolve(true);
+  assert.equal(await on, null);
+  assert.equal(await off, null);
+});
+
+test("a failed answer restores the last state the backend took", async () => {
+  const results = [true, false];
+  const sender = createChoiceSender(async () => results.shift());
+  const before = { usageStats: true, usageStatsDecided: true };
+  const off = sender.send({ usageStats: false, usageStatsDecided: true }, before);
+  const on = sender.send({ usageStats: true, usageStatsDecided: true }, { usageStats: false, usageStatsDecided: true });
+  assert.equal(await off, null, "an answer with a newer one behind it never undoes anything");
+  assert.deepEqual(await on, { usageStats: false, usageStatsDecided: true }, "back to the answer the backend took");
+
+  const failing = createChoiceSender(async () => { throw new Error("offline"); });
+  const first = failing.send({ usageStats: false }, before);
+  const second = failing.send({ usageStats: true }, { usageStats: false });
+  assert.equal(await first, null);
+  assert.deepEqual(await second, before, "nothing was taken, so the state before both answers comes back");
+  assert.deepEqual(await failing.send({ usageStats: false }, before), before, "a later answer starts from what is shown again");
+});
+
+test("status checks wait for answers in flight and can tell they are out of date", async () => {
+  const order = [];
+  const reply = deferred();
+  const sender = createChoiceSender(async () => { order.push("post"); return reply.promise; });
+  const revision = sender.revision();
+  const answer = sender.send({ usageStats: true }, { usageStats: false });
+  assert.notEqual(sender.revision(), revision, "every answer changes the revision");
+  const check = sender.enqueue(async () => { order.push("get"); return { enabled: true }; });
+  await flushMicrotasks();
+  assert.deepEqual(order, ["post"], "the check waits for the answer");
+  reply.resolve(true);
+  assert.deepEqual(await check, { enabled: true });
+  assert.deepEqual(order, ["post", "get"]);
+  assert.equal(await answer, null);
+
+  const broken = sender.enqueue(async () => { throw new Error("boom"); });
+  await assert.rejects(broken);
+  assert.equal(await sender.enqueue(async () => "still running"), "still running", "a failed step does not block the queue");
+});
+
+test("a failed answer is undone in the window and the user is told", () => {
+  assert.match(rendererSource, /const restore = await usageStatsSender\.send\(usageStatsSnapshot\(userSettings\), previous\);/);
+  assert.match(rendererSource, /window\.dispatchEvent\(new Event\('gvl:usage-stats-not-applied'\)\)/);
+  assert.match(rendererSource, /addEventListener\('gvl:usage-stats-not-applied', \(\) => \{\s*showStatus\(t\('Could not update the usage statistics setting\.'\), 'youtube', 'error'\);/);
+  assert.match(onboardingSource, /applyUsageStatsChoice\(onboardingState\.usageStats\)\.then\(applied => \{/);
 });

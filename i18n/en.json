@@ -879,7 +879,7 @@
   "Send videos from your browser in one click, and keep sign-ins up to date without exporting files": "Send videos from your browser in one click, and keep sign-ins up to date without exporting files",
   "Sending timed out. Check your connection and try again.": "Sending timed out. Check your connection and try again.",
   "Sending...": "Sending...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.",
   "Sends videos here in one click": "Sends videos here in one click",
   "Sent from {browser}": "Sent from {browser}",
   "Server disconnected": "Server disconnected",

@@ -733,7 +733,6 @@
   "Send us an Email": "எங்களுக்கு மின்னஞ்சல் அனுப்புங்கள்",
   "Sending timed out. Check your connection and try again.": "அனுப்புவது காலாவதியானது. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
   "Sending...": "அனுப்புகிறது...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "ஆப்ஸ் பதிப்பு, பதிவிறக்கங்கள் வெற்றிபெற்றனவா போன்ற பெயரில்லாப் பயன்பாட்டு எண்ணிக்கைகளை அனுப்புகிறது, தனிப்பட்ட தகவல், கோப்புப் பெயர்கள் அல்லது இணைப்புகள் ஒருபோதும் இல்லை, இதை இங்கே அல்லது பின்னர் அமைப்புகளில் அணைக்கலாம்.",
   "Server disconnected": "சேவையகம் துண்டிக்கப்பட்டது",
   "Server Error": "சேவையகப் பிழை",
   "Server is shutting down...": "சேவையகம் நிறுத்தப்படுகிறது...",
@@ -1270,5 +1269,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "உலாவியில் ஒரு வீடியோவை ரைட்-கிளிக் செய்தால், நீங்கள் தேர்ந்தெடுத்த வடிவம் மற்றும் தரத்தில் இங்கே பதிவிறக்கப்படும்.",
   "Follow a channel or playlist": "சேனல் அல்லது பிளேலிஸ்ட்டைப் பின்தொடருங்கள்",
   "New uploads download by themselves.": "புதிய பதிவேற்றங்கள் தானாகவே பதிவிறக்கப்படும்.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube வீடியோக்களின் ஸ்பான்சர் பகுதிகளை வைத்திருங்கள், குறியிடுங்கள் அல்லது வெட்டுங்கள். உள்நுழைவு இப்போது எல்லா தளங்களிலும் வேலை செய்யும்."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube வீடியோக்களின் ஸ்பான்சர் பகுதிகளை வைத்திருங்கள், குறியிடுங்கள் அல்லது வெட்டுங்கள். உள்நுழைவு இப்போது எல்லா தளங்களிலும் வேலை செய்யும்.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "ஆப்ஸ் பதிப்பு, பதிவிறக்கங்கள் வெற்றிபெற்றனவா போன்ற பெயரில்லாப் பயன்பாட்டு எண்ணிக்கைகளை அனுப்புகிறது, கோப்புப் பெயர்கள் அல்லது இணைப்புகள் ஒருபோதும் இல்லை. உங்கள் IP முகவரி சேமிக்கப்படாது; அது தோராயமான நாட்டைக் காட்டவும் ஸ்பேமைத் தடுக்கவும் மட்டுமே உதவுகிறது. இதை இங்கே அல்லது பின்னர் அமைப்புகளில் அணைக்கலாம்."
 }

@@ -685,7 +685,6 @@
   "Send us an Email": "给我们发送电子邮件",
   "Sending timed out. Check your connection and try again.": "发送超时。请检查网络连接后重试。",
   "Sending...": "正在发送……",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "发送匿名使用计数，例如应用版本和下载是否成功，绝不包含任何个人信息、文件名或链接，你可以在这里或稍后在设置中关闭。",
   "Server disconnected": "服务器已断开连接",
   "Server Error": "服务器错误",
   "Server is shutting down...": "服务器正在关闭……",
@@ -1165,5 +1164,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "在浏览器中右键点击视频，它就会按你选的格式和画质下载到这里。",
   "Follow a channel or playlist": "关注频道或播放列表",
   "New uploads download by themselves.": "新上传的视频会自动下载。",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "保留、标记或剪掉 YouTube 视频中的赞助片段。登录现在适用于所有网站。"
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "保留、标记或剪掉 YouTube 视频中的赞助片段。登录现在适用于所有网站。",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "发送匿名使用计数，例如应用版本和下载是否成功，绝不包含文件名或链接。您的 IP 地址不会被保存，仅用于估算大致的国家/地区并帮助拦截垃圾请求。您可以在这里或稍后在设置中关闭。"
 }

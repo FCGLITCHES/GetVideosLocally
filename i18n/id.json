@@ -685,7 +685,6 @@
   "Send us an Email": "Kirim email kepada kami",
   "Sending timed out. Check your connection and try again.": "Waktu pengiriman habis. Periksa koneksi Anda lalu coba lagi.",
   "Sending...": "Mengirim...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Mengirim hitungan penggunaan anonim, seperti versi aplikasi dan apakah unduhan berhasil, tidak pernah data pribadi, nama file, atau tautan, dan Anda bisa mematikannya di sini atau nanti di Pengaturan.",
   "Server disconnected": "Server terputus",
   "Server Error": "Kesalahan server",
   "Server is shutting down...": "Server sedang dimatikan...",
@@ -1165,5 +1164,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Klik kanan video di browser Anda dan video akan diunduh di sini, dengan format dan kualitas pilihan Anda.",
   "Follow a channel or playlist": "Ikuti channel atau playlist",
   "New uploads download by themselves.": "Unggahan baru terunduh dengan sendirinya.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Simpan, tandai, atau potong segmen sponsor di video YouTube. Login kini berfungsi untuk setiap situs."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Simpan, tandai, atau potong segmen sponsor di video YouTube. Login kini berfungsi untuk setiap situs.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Mengirim hitungan penggunaan anonim, seperti versi aplikasi dan apakah unduhan berhasil, tidak pernah nama file atau tautan. Alamat IP Anda tidak disimpan; alamat itu hanya memberi perkiraan negara dan membantu memblokir spam. Anda bisa mematikannya di sini atau nanti di Pengaturan."
 }

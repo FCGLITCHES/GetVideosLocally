@@ -749,7 +749,6 @@
   "Send us an Email": "Envoyez-nous un e-mail",
   "Sending timed out. Check your connection and try again.": "Délai d’envoi dépassé. Vérifiez votre connexion et réessayez.",
   "Sending...": "Envoi...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Envoie des statistiques d’utilisation anonymes, comme la version de l’application et la réussite des téléchargements, jamais rien de personnel, ni noms de fichiers ni liens, et vous pouvez le désactiver ici ou plus tard dans les Paramètres.",
   "Server disconnected": "Serveur déconnecté",
   "Server Error": "Erreur du serveur",
   "Server is shutting down...": "Le serveur s’arrête...",
@@ -1305,5 +1304,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Faites un clic droit sur une vidéo dans votre navigateur : elle se télécharge ici, dans votre format et votre qualité.",
   "Follow a channel or playlist": "Suivre une chaîne ou une playlist",
   "New uploads download by themselves.": "Les nouvelles vidéos se téléchargent toutes seules.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Gardez, signalez ou coupez les passages sponsorisés des vidéos YouTube. Les connexions fonctionnent désormais pour tous les sites."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Gardez, signalez ou coupez les passages sponsorisés des vidéos YouTube. Les connexions fonctionnent désormais pour tous les sites.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Envoie des statistiques d’utilisation anonymes, comme la version de l’application et la réussite des téléchargements, jamais de noms de fichiers ni de liens. Votre adresse IP n’est pas enregistrée ; elle sert seulement à déduire un pays approximatif et à bloquer le spam. Vous pouvez le désactiver ici ou plus tard dans les Paramètres."
 }

@@ -749,7 +749,6 @@
   "Send us an Email": "שלח לנו אימייל",
   "Sending timed out. Check your connection and try again.": "זמן השליחה פג. בדוק את החיבור ונסה שוב.",
   "Sending...": "שולח...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "שולח נתוני שימוש אנונימיים, כמו גרסת האפליקציה והאם ההורדות הצליחו, אף פעם לא מידע אישי, שמות קבצים או קישורים, ואפשר לכבות את זה כאן או מאוחר יותר בהגדרות.",
   "Server disconnected": "השרת התנתק",
   "Server Error": "שגיאת שרת",
   "Server is shutting down...": "השרת נסגר...",
@@ -1305,5 +1304,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "לחיצה ימנית על סרטון בדפדפן מורידה אותו לכאן, בפורמט ובאיכות שבחרת.",
   "Follow a channel or playlist": "מעקב אחר ערוץ או פלייליסט",
   "New uploads download by themselves.": "העלאות חדשות יורדות מעצמן.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "אפשר להשאיר, לסמן או לחתוך קטעי חסות בסרטוני YouTube. ההתחברות פועלת עכשיו בכל אתר."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "אפשר להשאיר, לסמן או לחתוך קטעי חסות בסרטוני YouTube. ההתחברות פועלת עכשיו בכל אתר.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "שולח נתוני שימוש אנונימיים, כמו גרסת האפליקציה והאם ההורדות הצליחו, אף פעם לא שמות קבצים או קישורים. כתובת ה-IP שלך לא נשמרת; היא משמשת רק לזיהוי משוער של המדינה ועוזרת לחסום ספאם. אפשר לכבות את זה כאן או מאוחר יותר בהגדרות."
 }

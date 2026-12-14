@@ -765,7 +765,6 @@
   "Send us an Email": "Wyślij nam e-mail",
   "Sending timed out. Check your connection and try again.": "Przekroczono czas wysyłania. Sprawdź połączenie i spróbuj ponownie.",
   "Sending...": "Wysyłanie...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Wysyła anonimowe dane o użyciu, takie jak wersja aplikacji i to, czy pobieranie się udało, nigdy nic osobistego, nazw plików ani linków, a możesz to wyłączyć tutaj lub później w Ustawieniach.",
   "Server disconnected": "Serwer rozłączony",
   "Server Error": "Błąd serwera",
   "Server is shutting down...": "Serwer się zamyka...",
@@ -1340,5 +1339,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Kliknij prawym przyciskiem myszy film w przeglądarce, a pobierze się tutaj w wybranym formacie i jakości.",
   "Follow a channel or playlist": "Obserwuj kanał lub playlistę",
   "New uploads download by themselves.": "Nowe filmy pobierają się same.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Zachowaj, oznacz lub wytnij fragmenty sponsorowane w filmach z YouTube. Logowanie działa teraz dla każdej witryny."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Zachowaj, oznacz lub wytnij fragmenty sponsorowane w filmach z YouTube. Logowanie działa teraz dla każdej witryny.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Wysyła anonimowe dane o użyciu, takie jak wersja aplikacji i to, czy pobieranie się udało, nigdy nazw plików ani linków. Adres IP nie jest zapisywany; służy tylko do określenia przybliżonego kraju i pomaga blokować spam. Można to wyłączyć tutaj lub później w Ustawieniach."
 }

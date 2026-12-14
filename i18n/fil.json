@@ -733,7 +733,6 @@
   "Send us an Email": "Padalhan Kami ng Email",
   "Sending timed out. Check your connection and try again.": "Nag-time out ang pagpapadala. Tingnan ang koneksyon at subukan ulit.",
   "Sending...": "Ipinapadala...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Nagpapadala ng anonymous na bilang ng paggamit, gaya ng bersyon ng app at kung gumana ang mga download, hindi kailanman anumang personal, pangalan ng file o link, at maaari mo itong i-off dito o mamaya sa Mga Setting.",
   "Server disconnected": "Nadiskonekta ang server",
   "Server Error": "Error sa Server",
   "Server is shutting down...": "Nagsasara ang server...",
@@ -1270,5 +1269,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "I-right-click ang isang video sa browser mo at dito ito mada-download, sa format at kalidad na pinili mo.",
   "Follow a channel or playlist": "Mag-follow ng channel o playlist",
   "New uploads download by themselves.": "Kusang nada-download ang mga bagong upload.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Panatilihin, markahan o putulin ang mga sponsor segment sa mga YouTube video. Gumagana na ang mga sign-in sa bawat site."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Panatilihin, markahan o putulin ang mga sponsor segment sa mga YouTube video. Gumagana na ang mga sign-in sa bawat site.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Nagpapadala ng anonymous na bilang ng paggamit, gaya ng bersyon ng app at kung gumana ang mga download, hindi kailanman pangalan ng file o link. Hindi sine-save ang inyong IP address; nagbibigay lang ito ng tinatayang bansa at tumutulong humarang ng spam. Maaari ninyo itong i-off dito o mamaya sa Mga Setting."
 }

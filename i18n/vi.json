@@ -685,7 +685,6 @@
   "Send us an Email": "Gửi email cho chúng tôi",
   "Sending timed out. Check your connection and try again.": "Gửi quá thời gian chờ. Hãy kiểm tra kết nối rồi thử lại.",
   "Sending...": "Đang gửi...",
-  "Sends anonymous usage counts like app version and whether downloads worked, never anything personal, file names or links, and you can turn it off here or later in Settings.": "Gửi số liệu sử dụng ẩn danh, như phiên bản ứng dụng và việc tải xuống có thành công không, không bao giờ gửi thông tin cá nhân, tên tệp hay liên kết, và bạn có thể tắt tại đây hoặc sau này trong Cài đặt.",
   "Server disconnected": "Máy chủ đã ngắt kết nối",
   "Server Error": "Lỗi máy chủ",
   "Server is shutting down...": "Máy chủ đang tắt...",
@@ -1165,5 +1164,6 @@
   "Right-click a video in your browser and it downloads here, with your format and quality.": "Nhấp chuột phải vào video trong trình duyệt và video sẽ được tải về đây, theo định dạng và chất lượng bạn chọn.",
   "Follow a channel or playlist": "Theo dõi kênh hoặc danh sách phát",
   "New uploads download by themselves.": "Video mới tự động được tải về.",
-  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Giữ, đánh dấu hoặc cắt các đoạn tài trợ trong video YouTube. Đăng nhập giờ đã dùng được cho mọi trang."
+  "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Giữ, đánh dấu hoặc cắt các đoạn tài trợ trong video YouTube. Đăng nhập giờ đã dùng được cho mọi trang.",
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Gửi số liệu sử dụng ẩn danh, như phiên bản ứng dụng và việc tải xuống có thành công không, không bao giờ gửi tên tệp hay liên kết. Địa chỉ IP của bạn không được lưu; nó chỉ cho biết quốc gia gần đúng và giúp chặn spam. Bạn có thể tắt tại đây hoặc sau này trong Cài đặt."
 }
