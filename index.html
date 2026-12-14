@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app-version="3.2.14">
+<html lang="en" data-app-version="3.3.0">
 
 <head>
     <meta charset="UTF-8">
@@ -93,13 +93,14 @@
                     <!-- 1. Universal URL input with paste button inside (input adornment) -->
                     <div class="form-group with-paste-btn">
                         <label for="youtubeUrl" class="visually-hidden">Video URL</label>
-                        <input type="url" id="youtubeUrl" placeholder="Paste a video URL"
-                            class="input-field with-paste-btn" />
+                        <input type="text" inputmode="url" id="youtubeUrl" placeholder="Paste a link, or several at once"
+                            class="input-field with-paste-btn" spellcheck="false" autocomplete="off" autocapitalize="off" />
                         <button id="pasteYoutubeUrlBtn" class="input-adornment-btn" type="button"
                             title="Paste from clipboard">
                             <i class="fas fa-paste"></i>
                         </button>
                     </div>
+                    <p id="batchLinksHint" class="batch-links-hint" role="status" hidden></p>
 
                     <div class="options-grid">
                         <div class="form-group">
@@ -134,7 +135,33 @@
                             <select id="playlistAction" class="select-field" aria-label="Playlist download action">
                                 <option value="single">Download Only This Video</option>
                                 <option value="full">Download Entire Playlist</option>
+                                <option value="follow" id="playlistActionFollow" hidden>Follow: get new videos automatically</option>
                             </select>
+                        </div>
+                        <div id="followOptionsGroup" class="follow-options is-hidden-initial">
+                            <div class="form-group">
+                                <label for="followDownloadLatest">Also download now</label>
+                                <select id="followDownloadLatest" class="select-field">
+                                    <option value="0" selected>Nothing, only new videos</option>
+                                    <option value="3">The latest 3</option>
+                                    <option value="10">The latest 10</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="followCheckEvery">Look for new videos</label>
+                                <select id="followCheckEvery" class="select-field">
+                                    <option value="1">Every hour</option>
+                                    <option value="3">Every 3 hours</option>
+                                    <option value="6" selected>Every 6 hours</option>
+                                    <option value="12">Every 12 hours</option>
+                                    <option value="24">Once a day</option>
+                                </select>
+                            </div>
+                            <label id="followShortsLabel" class="checkbox-label follow-shorts-label" for="followIncludeShorts">
+                                <input type="checkbox" id="followIncludeShorts" name="followIncludeShorts">
+                                <span>Include Shorts</span>
+                            </label>
+                            <p class="follow-options-note">New videos download in the format and quality above while the app is open.</p>
                         </div>
                         <div class="form-group is-hidden-initial" id="concurrencyGroup">
                             <label for="concurrency">Concurrent downloads</label>
@@ -235,6 +262,13 @@
                         <div id="failureHelpActions" class="failure-help-actions is-hidden-initial">
                             <button id="failureHelpPrimaryBtn" class="action-btn secondary" type="button"></button>
                         </div>
+                    </section>
+
+                    <section id="followingPanel" class="following-panel" aria-labelledby="followingTitle" hidden>
+                        <div class="following-header">
+                            <h3 id="followingTitle"><i class="fas fa-rss" aria-hidden="true"></i> <span>Following</span></h3>
+                        </div>
+                        <ul id="followingList" class="following-list"></ul>
                     </section>
 
                 </div>
@@ -521,6 +555,16 @@
                                         video</span></label>
                                 <input type="checkbox" id="preferHdr" name="preferHdr">
                             </div>
+                            <div class="setting-item setting-row">
+                                <label for="sponsorBlockMode"><span class="setting-label">Sponsor
+                                        segments</span><span class="setting-desc">Skip the sponsor reads in YouTube
+                                        videos, using SponsorBlock's community list.</span></label>
+                                <select id="sponsorBlockMode" class="select-field">
+                                    <option value="keep">Keep</option>
+                                    <option value="mark">Mark as chapters</option>
+                                    <option value="remove">Cut out</option>
+                                </select>
+                            </div>
                         </div>
 
                         <div id="subtitleSettingsGroup" class="settings-section subtitle-settings-group">
@@ -577,6 +621,56 @@
                                         class="tip-link-bold">Media Player Classic</a>.</small>
                             </p>
                         </div>
+
+                        <!-- Smart download: what a link sent from the browser extension downloads as. -->
+                        <div id="browserDownloadsSection" class="settings-section browser-downloads-section">
+                            <h3>Downloads from your browser</h3>
+                            <div class="smart-dl-card">
+                                <div class="setting-item checkbox-group smart-dl-head">
+                                    <span class="smart-dl-icon" aria-hidden="true"><i class="fas fa-bolt"></i></span>
+                                    <label for="browserSmartDownload"><span class="setting-label">Smart
+                                            download</span><span class="setting-desc">Right-click a video in your browser and it
+                                            downloads right away with these settings.</span></label>
+                                    <input type="checkbox" id="browserSmartDownload" name="browserSmartDownload">
+                                </div>
+                                <div id="browserDownloadChoices" class="smart-dl-choices">
+                                    <label class="smart-dl-choice" for="browserFormat">
+                                        <span class="smart-dl-choice-label"><i class="fas fa-film"
+                                                aria-hidden="true"></i> <span>Format</span></span>
+                                        <select id="browserFormat" class="select-field">
+                                            <option value="">Same as the main window</option>
+                                            <optgroup label="Video">
+                                                <option value="mp4">MP4</option>
+                                                <option value="mkv">MKV</option>
+                                                <option value="mov">MOV</option>
+                                                <option value="webm">WEBM</option>
+                                            </optgroup>
+                                            <optgroup label="Audio">
+                                                <option value="mp3">MP3</option>
+                                                <option value="wav">WAV</option>
+                                                <option value="m4a">M4A</option>
+                                                <option value="opus">OPUS</option>
+                                                <option value="flac">FLAC</option>
+                                            </optgroup>
+                                        </select>
+                                    </label>
+                                    <label class="smart-dl-choice" for="browserQuality">
+                                        <span class="smart-dl-choice-label"><i class="fas fa-signal"
+                                                aria-hidden="true"></i> <span>Quality</span></span>
+                                        <select id="browserQuality" class="select-field"></select>
+                                    </label>
+                                    <label class="smart-dl-choice smart-dl-choice-wide" for="browserPlaylist">
+                                        <span class="smart-dl-choice-label"><i class="fas fa-list-ul"
+                                                aria-hidden="true"></i> <span>Video in a playlist</span></span>
+                                        <select id="browserPlaylist" class="select-field">
+                                            <option value="single">Just that video</option>
+                                            <option value="full">Whole playlist</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <p id="browserDownloadSummary" class="smart-dl-preview" aria-live="polite"></p>
+                            </div>
+                        </div>
                     </section>
 
                     <!-- Network -->
@@ -604,6 +698,15 @@
                                         age-restricted or members-only videos</span></span>
                                 <button id="importCookiesBtn" class="action-btn secondary" type="button">
                                     <i class="fas fa-cookie-bite"></i> Import
+                                </button>
+                            </div>
+                            <div class="setting-item setting-row">
+                                <span class="setting-row-copy"><span class="setting-label">Browser
+                                        extension</span><span id="extensionStatusDesc" class="setting-desc">Send videos
+                                        from your browser in one click, and keep sign-ins up to date without exporting
+                                        files</span></span>
+                                <button id="extensionActionBtn" class="action-btn secondary" type="button">
+                                    <i class="fas fa-puzzle-piece"></i> Get the extension
                                 </button>
                             </div>
                         </div>
@@ -720,6 +823,14 @@
                                         opens and every few hours</span></label>
                                 <input type="checkbox" id="autoCheckUpdates" name="autoCheckUpdates">
                             </div>
+                            <!-- No public betas: hidden, except on beta builds for internal testing (see refreshAboutPanel). -->
+                            <div class="setting-item checkbox-group" id="betaUpdatesRow" hidden>
+                                <label for="betaUpdates"><span class="setting-label">Get beta versions</span><span
+                                        class="setting-desc">Try new features before everyone else. Betas can have
+                                        more bugs. Turn this off to go back to regular releases with the next
+                                        one.</span></label>
+                                <input type="checkbox" id="betaUpdates" name="betaUpdates">
+                            </div>
                         </div>
 
                         <div class="settings-section">
@@ -743,6 +854,9 @@
                                 <a class="action-btn secondary" href="https://github.com/FCGLITCHES/GetVideosLocally"
                                     target="_blank" rel="noopener noreferrer"><i class="fab fa-github"
                                         aria-hidden="true"></i> GitHub</a>
+                                <a class="action-btn secondary" href="https://www.reddit.com/r/GetVideosLocally/"
+                                    target="_blank" rel="noopener noreferrer"><i class="fab fa-reddit-alien"
+                                        aria-hidden="true"></i> Reddit</a>
                                 <a class="action-btn secondary" href="https://getvideoslocally.com/privacy"
                                     target="_blank" rel="noopener noreferrer"><i class="fas fa-user-shield"
                                         aria-hidden="true"></i> Privacy</a>
@@ -860,6 +974,168 @@
         </div>
     </div>
 
+    <div id="extensionGuideModal" class="modal ext-layer is-hidden-initial" role="dialog" aria-modal="true"
+        aria-labelledby="extensionGuideTitle" aria-hidden="true">
+        <div class="modal-content ext-modal ext-guide-modal">
+            <button id="closeExtensionGuideBtn" class="modal-close-btn" type="button" aria-label="Close"
+                title="Close">&times;</button>
+
+            <div id="extensionIntroView" class="ext-intro">
+                <div class="ext-band">
+                    <span class="ext-pill">Recommended</span>
+                    <div class="ext-browser-mock" aria-hidden="true">
+                        <span class="ext-mock-bar"><span class="ext-mock-url"></span><img src="./assets/Logo 1.png"
+                                alt="" width="20" height="20"></span>
+                        <span class="ext-mock-popup">
+                            <span class="ext-mock-host" data-i18n-skip>youtube.com</span>
+                            <span class="ext-mock-btn"><i class="fas fa-download"></i> Download video</span>
+                        </span>
+                    </div>
+                </div>
+                <h2 id="extensionGuideTitle">Download straight from your browser</h2>
+                <ul class="ext-benefits">
+                    <li><i class="fas fa-hand-pointer" aria-hidden="true"></i><span data-i18n-key="&lt;strong&gt;One click on any video page&lt;/strong&gt; sends it here and starts the download."><strong>One click on any video page</strong> sends it here and starts the download.</span></li>
+                    <li><i class="fas fa-computer-mouse" aria-hidden="true"></i><span data-i18n-key="&lt;strong&gt;Right-click any link&lt;/strong&gt; and choose Download with GetVideosLocally."><strong>Right-click any link</strong> and choose Download with GetVideosLocally.</span></li>
+                    <li><i class="fas fa-cookie-bite" aria-hidden="true"></i><span data-i18n-key="&lt;strong&gt;No more cookie files.&lt;/strong&gt; It keeps your sign-ins fresh for the sites you choose."><strong>No more cookie files.</strong> It keeps your sign-ins fresh for the sites you choose.</span></li>
+                    <li><i class="fas fa-sliders" aria-hidden="true"></i><span data-i18n-key="&lt;strong&gt;Set it once.&lt;/strong&gt; Pick the format and quality, and every download from your browser uses them.">
+                            <strong>Set it once.</strong> Pick the format and quality, and every download from your browser uses them.</span></li>
+                </ul>
+                <div class="ext-actions">
+                    <button id="extensionIntroStartBtn" class="action-btn primary" type="button">Set it up · about 2
+                        minutes</button>
+                    <button id="extensionIntroLaterBtn" class="ext-later" type="button">Maybe later</button>
+                </div>
+                <p class="ext-fineprint">Optional. Everything in the app works without it.</p>
+            </div>
+
+            <div id="extensionStepsView" class="ext-steps-view" hidden>
+                <p class="ext-eyebrow">Browser extension</p>
+                <h2 id="extensionStepsTitle">Add the extension to your browser</h2>
+                <div id="extensionBrowserPicker" class="ext-browser-picker" role="radiogroup"
+                    aria-label="Your browser"></div>
+                <p id="extensionNoBrowser" class="ext-note" hidden>No supported browser found. Install Chrome, Edge
+                    or Brave, then open this again. Firefox is not supported yet.</p>
+
+                <ol id="extensionStoreSteps" class="ext-steps" hidden>
+                    <li class="ext-step is-current" data-step="1">
+                        <span class="ext-step-num"><span>1</span><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <div class="ext-step-body">
+                            <strong>Add it from the Chrome Web Store</strong>
+                            <p data-i18n-key="Click &lt;b&gt;Add to Chrome&lt;/b&gt; (in Edge, &lt;b&gt;Get&lt;/b&gt;), then &lt;b&gt;Add extension&lt;/b&gt;.">Click <b>Add to Chrome</b> (in Edge, <b>Get</b>), then <b>Add extension</b>.</p>
+                            <button id="extensionStoreBtn" class="action-btn primary ext-store-btn" type="button"><i
+                                    class="fab fa-chrome"></i> Open the Chrome Web Store</button>
+                            <p id="extensionEdgeHint" class="ext-hint" hidden><span
+                                    data-i18n-key="In Edge, click &lt;b&gt;Allow extensions from other stores&lt;/b&gt; if the store page asks. If it still won't install, use the manual steps.">In
+                                    Edge, click <b>Allow extensions from other stores</b> if the store page asks. If it
+                                    still won't install, use the manual steps.</span>
+                                <button id="extensionEdgeManualBtn" class="ext-later ext-inline-link" type="button">Install
+                                    it manually instead</button></p>
+                        </div>
+                    </li>
+                    <li class="ext-step" data-step="3">
+                        <span class="ext-step-num"><span>2</span><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <div class="ext-step-body">
+                            <strong>Connect it</strong>
+                            <p data-i18n-key="When it is added, a setup page opens. Click &lt;b&gt;Connect to GetVideosLocally&lt;/b&gt; there, then confirm here.">When it is added, a setup page opens. Click <b>Connect to GetVideosLocally</b> there, then confirm here.</p>
+                            <p class="ext-waiting"><span class="ext-spinner" aria-hidden="true"></span>
+                                <span>Waiting for the extension…</span></p>
+                            <p class="ext-connected" role="status" hidden><i class="fas fa-circle-check"></i> <span
+                                    class="ext-connected-text"></span></p>
+                        </div>
+                    </li>
+                    <li class="ext-step ext-step-smart" data-step="4">
+                        <span class="ext-step-num"><span>3</span><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <div class="ext-step-body">
+                            <strong>Choose how it downloads</strong>
+                            <p data-i18n-key="Pick the format and quality once. Then right-click any video page and choose &lt;b&gt;Download this page with GetVideosLocally&lt;/b&gt;. It starts right away. You don't need to open the extension.">Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.</p>
+                            <p class="ext-smart-now smart-dl-preview" aria-live="polite"></p>
+                            <button class="action-btn secondary ext-smart-btn" type="button"><i
+                                    class="fas fa-sliders"></i> Choose format and quality</button>
+                        </div>
+                    </li>
+                </ol>
+
+                <ol id="extensionManualSteps" class="ext-steps">
+                    <li class="ext-step is-current" data-step="1">
+                        <span class="ext-step-num"><span>1</span><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <div class="ext-step-body">
+                            <strong id="extensionStep1Title">Open the extensions page</strong>
+                            <p data-i18n-key="Then turn on &lt;b&gt;Developer mode&lt;/b&gt;. Its switch is in a top corner of that page.">Then turn on <b>Developer mode</b>. Its switch is in a top corner of that page.</p>
+                            <button id="extensionOpenPageBtn" class="action-btn secondary" type="button"><i
+                                    class="fas fa-arrow-up-right-from-square"></i> <span
+                                    id="extensionOpenPageLabel">Open extensions page</span></button>
+                            <p id="extensionPageHint" class="ext-hint" hidden></p>
+                        </div>
+                    </li>
+                    <li class="ext-step" data-step="2">
+                        <span class="ext-step-num"><span>2</span><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <div class="ext-step-body">
+                            <strong>Add the extension</strong>
+                            <p data-i18n-key="Drag the highlighted &lt;b&gt;browser-extension&lt;/b&gt; folder onto the extensions page. Or click &lt;b&gt;Load unpacked&lt;/b&gt; and paste its location, which is already copied.">Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.</p>
+                            <button id="extensionRevealBtn" class="action-btn secondary" type="button"><i
+                                    class="fas fa-folder-open"></i> Show the extension folder</button>
+                            <p id="extensionFolderHint" class="ext-hint" hidden></p>
+                        </div>
+                    </li>
+                    <li class="ext-step" data-step="3">
+                        <span class="ext-step-num"><span>3</span><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <div class="ext-step-body">
+                            <strong>Connect it</strong>
+                            <p data-i18n-key="A setup page opens in your browser. Click &lt;b&gt;Connect to GetVideosLocally&lt;/b&gt; there, then confirm here.">A setup page opens in your browser. Click <b>Connect to GetVideosLocally</b> there, then confirm here.</p>
+                            <p class="ext-waiting"><span class="ext-spinner" aria-hidden="true"></span>
+                                <span>Waiting for the extension…</span></p>
+                            <p class="ext-connected" role="status" hidden><i class="fas fa-circle-check"></i> <span
+                                    class="ext-connected-text"></span></p>
+                        </div>
+                    </li>
+                    <li class="ext-step ext-step-smart" data-step="4">
+                        <span class="ext-step-num"><span>4</span><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <div class="ext-step-body">
+                            <strong>Choose how it downloads</strong>
+                            <p data-i18n-key="Pick the format and quality once. Then right-click any video page and choose &lt;b&gt;Download this page with GetVideosLocally&lt;/b&gt;. It starts right away. You don't need to open the extension.">Pick the format and quality once. Then right-click any video page and choose <b>Download this page with GetVideosLocally</b>. It starts right away. You don't need to open the extension.</p>
+                            <p class="ext-smart-now smart-dl-preview" aria-live="polite"></p>
+                            <button class="action-btn secondary ext-smart-btn" type="button"><i
+                                    class="fas fa-sliders"></i> Choose format and quality</button>
+                        </div>
+                    </li>
+                </ol>
+                <div class="ext-actions ext-actions-split">
+                    <button id="extensionSwitchModeBtn" class="ext-later" type="button" hidden></button>
+                    <button id="extensionGuideDoneBtn" class="action-btn secondary" type="button">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="extensionConnectModal" class="modal ext-layer ext-connect-layer is-hidden-initial" role="alertdialog"
+        aria-modal="true" aria-labelledby="extensionConnectTitle" aria-describedby="extensionConnectText"
+        aria-hidden="true">
+        <div class="modal-content ext-modal ext-connect-modal">
+            <div class="ext-band ext-connect-band" aria-hidden="true">
+                <span class="ext-tile"><i id="extensionConnectBrowserIcon" class="fab fa-chrome"></i></span>
+                <span class="ext-link-line"><i class="fas fa-link"></i></span>
+                <span class="ext-tile"><img src="./assets/Logo 1.png" alt="" width="40" height="40"></span>
+            </div>
+            <p class="ext-eyebrow">Browser extension</p>
+            <h2 id="extensionConnectTitle">Connect your browser?</h2>
+            <p id="extensionConnectText" class="ext-lede"></p>
+            <ul class="ext-benefits ext-benefits-compact">
+                <li><i class="fas fa-paper-plane" aria-hidden="true"></i><span>Sends videos here in one click</span>
+                </li>
+                <li><i class="fas fa-cookie-bite" aria-hidden="true"></i><span>Keeps sign-ins fresh for the sites
+                        you turn on</span></li>
+                <li><i class="fas fa-lock" aria-hidden="true"></i><span>Stays on this computer. Nothing goes
+                        online</span></li>
+            </ul>
+            <div class="ext-actions">
+                <button id="extensionConnectAcceptBtn" class="action-btn primary" type="button"><i
+                        class="fas fa-link"></i> Connect</button>
+                <button id="extensionConnectRejectBtn" class="ext-later" type="button">Not now</button>
+            </div>
+            <p class="ext-fineprint">Only connect if you just clicked Connect in your browser.</p>
+        </div>
+    </div>
+
     <div id="reportProblemModal" class="modal report-problem-layer is-hidden-initial" role="dialog"
         aria-modal="true" aria-labelledby="reportProblemTitle" aria-hidden="true">
         <form id="reportProblemForm" class="modal-content report-problem-modal" novalidate>
@@ -891,6 +1167,12 @@
             <button id="reportProblemPreviewBtn" class="report-preview-link" type="button">
                 <i class="fas fa-eye" aria-hidden="true"></i> Save a copy to see exactly what is attached
             </button>
+            <p class="report-problem-community">
+                <i class="fab fa-reddit-alien" aria-hidden="true"></i>
+                <small data-i18n-key="Prefer to ask in public? Post in &lt;a&gt;r/GetVideosLocally&lt;/a&gt;, where the developer answers.">Prefer to ask in public? Post in
+                    <a href="https://www.reddit.com/r/GetVideosLocally/" target="_blank" rel="noopener noreferrer"
+                        class="tip-link-bold">r/GetVideosLocally</a>, where the developer answers.</small>
+            </p>
             <p id="reportProblemStatus" class="report-problem-status" role="status" aria-live="polite"></p>
             <div class="report-problem-actions">
                 <button id="cancelReportProblemBtn" class="action-btn secondary" type="button">Cancel</button>
@@ -978,6 +1260,8 @@
     <script src="/public/local-api-auth.js"></script>
     <script src="/public/download-dismissals.js"></script>
     <script src="/public/usage-stats-consent.js"></script>
+    <script src="/public/download-links.js"></script>
+    <script src="/public/subscription-links.js"></script>
     <script src="/public/support-prompt.js"></script>
     <script src="/public/content-filter-client.js"></script>
     <script src="/public/custom-select.js"></script>

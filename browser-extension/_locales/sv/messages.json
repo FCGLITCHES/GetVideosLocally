@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Skicka videor från webbläsaren till GetVideosLocally-appen med ett klick och håll dina inloggningar uppdaterade." },
+  "actionTitle": { "message": "Ladda ner med GetVideosLocally" },
+  "menuDownloadPage": { "message": "Ladda ner den här sidan med GetVideosLocally" },
+  "downloadVideo": { "message": "Ladda ner video" },
+  "downloadAudio": { "message": "Bara ljud" },
+  "notAPage": { "message": "Öppna en sida med en video för att ladda ner den." },
+  "sent": { "message": "Skickat till GetVideosLocally." },
+  "openedApp": { "message": "Öppnar GetVideosLocally med den här länken…" },
+  "blocked": { "message": "Den här webbplatsen är blockerad i appen." },
+  "failed": { "message": "Det gick inte att nå GetVideosLocally. Kontrollera att appen är installerad och öppen." },
+  "syncLabel": {
+    "message": "Håll min inloggning på $SITE$ uppdaterad i appen",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "För privata videor, videor bara för medlemmar eller med åldersgräns. Bara cookies från $SITE$ skickas, och bara till appen på den här datorn.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Din inloggning på $SITE$ finns nu i appen och hålls uppdaterad.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Anslut till appen först. Ditt val är sparat och gäller när anslutningen är klar." },
+  "syncNoCookies": {
+    "message": "Ingen inloggning på $SITE$ hittades i den här webbläsaren. Logga in på webbplatsen och försök igen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Väntar på att du bekräftar i GetVideosLocally-fönstret…" },
+  "connect": { "message": "Anslut" },
+  "thisPage": { "message": "Den här sidan" },
+  "sending": { "message": "Skickar…" },
+  "connectedShort": { "message": "Ansluten" },
+  "connectingShort": { "message": "Ansluter" },
+  "notConnectedShort": { "message": "Inte ansluten" },
+  "appClosedShort": { "message": "Appen är stängd" },
+  "setupKicker": { "message": "Ett sista steg" },
+  "setupConnectTitle": { "message": "Anslut till appen" },
+  "setupConnectText": { "message": "Sedan går videorna du väljer här direkt till GetVideosLocally." },
+  "setupStartTitle": { "message": "Nu sätter vi igång" },
+  "setupStartText": { "message": "Det tar ungefär en minut. GetVideosLocally måste vara installerat på den här datorn." },
+  "setupButton": { "message": "Konfigurera tillägget" },
+  "showSteps": { "message": "Visa stegen" },
+  "closedTitle": { "message": "GetVideosLocally är stängt" },
+  "closedText": { "message": "Öppna appen för att skicka videor, eller tryck på Ladda ner så öppnas den med videon redo." },
+  "openApp": { "message": "Öppna appen" },
+  "getApp": { "message": "Har du inte appen än? Hämta den gratis" },
+  "rightClickTip": { "message": "Tips: högerklicka på en videolänk och välj Ladda ner med GetVideosLocally." },
+  "syncNeedsPermission": {
+    "message": "Tillåt åtkomst till $SITE$ när webbläsaren frågar, så att tillägget kan läsa inloggningen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Konfigurera GetVideosLocally" },
+  "welcomeKicker": { "message": "Tillägget är installerat" },
+  "welcomeHeadlineA": { "message": "Installerat." },
+  "welcomeHeadlineB": { "message": "Två snabba steg kvar." },
+  "stepPinTitle": { "message": "Fäst det i verktygsfältet" },
+  "stepPinText": { "message": "Klicka på pusselbiten uppe till höger i webbläsaren och sedan på nålen bredvid GetVideosLocally. Då syns knappen på alla sidor." },
+  "stepConnectTitle": { "message": "Anslut till appen" },
+  "stepConnectText": { "message": "Kontrollera att GetVideosLocally är installerat på den här datorn och klicka sedan på knappen." },
+  "connectBig": { "message": "Anslut till GetVideosLocally" },
+  "connectWaitBrowser": { "message": "Om webbläsaren frågar om GetVideosLocally ska öppnas klickar du på Öppna." },
+  "connectWaitApp": { "message": "Klicka sedan på Anslut i GetVideosLocally-fönstret." },
+  "connectTimeout": { "message": "Det tog för lång tid. Kontrollera att GetVideosLocally är installerat och öppet och försök igen." },
+  "connectDone": { "message": "Anslutet! Allt är klart." },
+  "tryAgain": { "message": "Försök igen" },
+  "stepUseTitle": { "message": "Ladda ner från vilken sida som helst" },
+  "stepUseClick": { "message": "På en sida med en video klickar du på GetVideosLocally-knappen och väljer Ladda ner video eller Bara ljud." },
+  "stepUseRightClick": { "message": "Eller högerklicka på en videolänk och välj Ladda ner med GetVideosLocally." },
+  "stepUseSignIn": { "message": "För privata videor eller videor bara för medlemmar slår du på ”Håll min inloggning uppdaterad” i samma meny. Inga fler cookie-filer." }
+}

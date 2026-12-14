@@ -11,6 +11,55 @@ const { assertMediaUrl } = require("../utils/media-url");
 
 const CACHE_VERSION = 1;
 
+// "?" keeps entries whose live status the flat listing does not know.
+const RECENT_ENTRIES_MATCH_FILTER =
+  "live_status!=?is_live & live_status!=?is_upcoming & live_status!=?post_live";
+// Title comes last: it is the only field that may hold a tab.
+const RECENT_ENTRIES_TEMPLATE = [
+  "%(id)s",
+  "%(webpage_url,url|)s",
+  "%(live_status|)s",
+  "%(playlist_id|)s",
+  "%(playlist_uploader,playlist_channel,channel,uploader|)s",
+  "%(playlist_title|)s",
+  "%(title|)s",
+].join("\t");
+
+function cleanField(value) {
+  const text = String(value || "").trim();
+  return text === "NA" ? "" : text;
+}
+
+// Reads the lines printed with RECENT_ENTRIES_TEMPLATE.
+// -> { entries: [{ id, url, liveStatus, title }], title, isCollection }
+function parseRecentEntries(stdout, collectionUrl) {
+  const isYouTube = detectSiteKeyFromUrl(collectionUrl) === "youtube";
+  const entries = [];
+  let uploader = "";
+  let playlistTitle = "";
+  let isCollection = false;
+  for (const line of String(stdout || "").split(/\r?\n/)) {
+    if (!line.includes("\t")) continue;
+    const [rawId, rawUrl, liveStatus, playlistId, rawUploader, rawPlaylistTitle, ...titleParts] = line.split("\t");
+    const id = cleanField(rawId);
+    if (!id || /\s/.test(id)) continue;
+    if (cleanField(playlistId)) isCollection = true;
+    uploader = uploader || cleanField(rawUploader);
+    playlistTitle = playlistTitle || cleanField(rawPlaylistTitle);
+    const listedUrl = cleanField(rawUrl);
+    const url = /^https?:\/\//i.test(listedUrl)
+      ? listedUrl
+      : isYouTube && /^[\w-]{11}$/.test(id)
+        ? `https://www.youtube.com/watch?v=${id}`
+        : null;
+    entries.push({ id, url, liveStatus: cleanField(liveStatus) || null, title: cleanField(titleParts.join("\t")) || null });
+  }
+  const isChannel = isYouTube && /\/(?:@[^/]+|channel\/[^/]+|c\/[^/]+|user\/[^/]+)\/(?:videos|shorts|streams)$/i.test(collectionUrl);
+  // A channel tab's playlist title reads "Name - Videos"; the channel name is better.
+  const title = isChannel ? uploader || playlistTitle.replace(/\s+-\s+(Videos|Shorts|Live)$/i, "") : playlistTitle || uploader;
+  return { entries, title: title || null, isCollection };
+}
+
 function createPlaylistService({
   runYtDlpCommand,
   sendMessageToClient,
@@ -316,6 +365,30 @@ function createPlaylistService({
     return requestPromise;
   }
 
+  // The newest entries of a channel or playlist for a followed link. Never
+  // cached: a check must see an upload made a minute ago. Live and upcoming
+  // streams are left out by yt-dlp's match filter.
+  async function listRecentEntries(clientId, collectionUrl, { limit = 30, itemId = null } = {}) {
+    assertMediaUrl(collectionUrl);
+    await ready;
+    const { stdout } = await runYtDlpCommand(
+      clientId,
+      [
+        "--flat-playlist",
+        "--playlist-end",
+        String(Math.max(1, Math.floor(Number(limit) || 30))),
+        "--match-filter",
+        RECENT_ENTRIES_MATCH_FILTER,
+        "--print",
+        RECENT_ENTRIES_TEMPLATE,
+        collectionUrl,
+      ],
+      itemId || `subscription_list_${Date.now()}`,
+      true,
+    );
+    return parseRecentEntries(stdout, collectionUrl);
+  }
+
   async function getPlaylistItems(clientId, playlistUrl, playlistMetaId) {
     const context = await fetchPlaylistContext(clientId, playlistUrl, playlistMetaId);
     return context.items;
@@ -330,6 +403,7 @@ function createPlaylistService({
     fetchPlaylistContext,
     getPlaylistItems,
     getPlaylistTitle,
+    listRecentEntries,
     probeCollection,
     ready,
   };
@@ -337,4 +411,5 @@ function createPlaylistService({
 
 module.exports = {
   createPlaylistService,
+  parseRecentEntries,
 };

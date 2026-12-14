@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Posielajte videá z prehliadača do aplikácie GetVideosLocally jedným kliknutím a udržiavajte prihlásenia aktuálne." },
+  "actionTitle": { "message": "Stiahnuť pomocou GetVideosLocally" },
+  "menuDownloadPage": { "message": "Stiahnuť túto stránku pomocou GetVideosLocally" },
+  "downloadVideo": { "message": "Stiahnuť video" },
+  "downloadAudio": { "message": "Iba zvuk" },
+  "notAPage": { "message": "Otvorte stránku s videom, ktoré chcete stiahnuť." },
+  "sent": { "message": "Odoslané do GetVideosLocally." },
+  "openedApp": { "message": "Otvára sa GetVideosLocally s týmto odkazom…" },
+  "blocked": { "message": "Tento web je v aplikácii zablokovaný." },
+  "failed": { "message": "GetVideosLocally nie je dostupná. Skontrolujte, či je aplikácia nainštalovaná a otvorená." },
+  "syncLabel": {
+    "message": "Udržiavať moje prihlásenie do $SITE$ v aplikácii aktuálne",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Pre súkromné videá, videá len pre členov alebo s vekovým obmedzením. Odosielajú sa len súbory cookie z $SITE$, a to len do aplikácie v tomto počítači.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Vaše prihlásenie do $SITE$ je teraz v aplikácii a zostane aktuálne.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Najprv sa pripojte k aplikácii. Vaša voľba je uložená a použije sa po pripojení." },
+  "syncNoCookies": {
+    "message": "V tomto prehliadači sa nenašlo prihlásenie do $SITE$. Prihláste sa na web a skúste to znova.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Čaká sa, kým potvrdíte v okne GetVideosLocally…" },
+  "connect": { "message": "Pripojiť" },
+  "thisPage": { "message": "Táto stránka" },
+  "sending": { "message": "Odosiela sa…" },
+  "connectedShort": { "message": "Pripojené" },
+  "connectingShort": { "message": "Pripája sa" },
+  "notConnectedShort": { "message": "Nepripojené" },
+  "appClosedShort": { "message": "Aplikácia je zatvorená" },
+  "setupKicker": { "message": "Posledný krok" },
+  "setupConnectTitle": { "message": "Pripojte sa k aplikácii" },
+  "setupConnectText": { "message": "Potom videá, ktoré tu vyberiete, pôjdu priamo do GetVideosLocally." },
+  "setupStartTitle": { "message": "Poďme to nastaviť" },
+  "setupStartText": { "message": "Trvá to asi minútu. GetVideosLocally musí byť nainštalovaná v tomto počítači." },
+  "setupButton": { "message": "Nastaviť rozšírenie" },
+  "showSteps": { "message": "Ukázať postup" },
+  "closedTitle": { "message": "GetVideosLocally je zatvorená" },
+  "closedText": { "message": "Otvorte aplikáciu na posielanie videí alebo stlačte Stiahnuť a otvorí sa s pripraveným videom." },
+  "openApp": { "message": "Otvoriť aplikáciu" },
+  "getApp": { "message": "Ešte nemáte aplikáciu? Získajte ju zadarmo" },
+  "rightClickTip": { "message": "Tip: kliknite pravým tlačidlom na odkaz na video a vyberte Stiahnuť pomocou GetVideosLocally." },
+  "syncNeedsPermission": {
+    "message": "Keď sa prehliadač opýta, povoľte prístup k $SITE$, aby rozšírenie mohlo načítať prihlásenie.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Nastavenie GetVideosLocally" },
+  "welcomeKicker": { "message": "Rozšírenie je nainštalované" },
+  "welcomeHeadlineA": { "message": "Nainštalované." },
+  "welcomeHeadlineB": { "message": "Zostávajú dva rýchle kroky." },
+  "stepPinTitle": { "message": "Pripnite ho na panel s nástrojmi" },
+  "stepPinText": { "message": "Kliknite na dielik skladačky vpravo hore v prehliadači a potom na špendlík vedľa GetVideosLocally. Tlačidlo potom zostane viditeľné na každej stránke." },
+  "stepConnectTitle": { "message": "Pripojte sa k aplikácii" },
+  "stepConnectText": { "message": "Uistite sa, že GetVideosLocally je nainštalovaná v tomto počítači, a potom kliknite na tlačidlo." },
+  "connectBig": { "message": "Pripojiť ku GetVideosLocally" },
+  "connectWaitBrowser": { "message": "Ak sa prehliadač opýta, či otvoriť GetVideosLocally, kliknite na Otvoriť." },
+  "connectWaitApp": { "message": "Potom kliknite na Pripojiť v okne GetVideosLocally." },
+  "connectTimeout": { "message": "Trvalo to príliš dlho. Uistite sa, že GetVideosLocally je nainštalovaná a otvorená, a skúste to znova." },
+  "connectDone": { "message": "Pripojené! Všetko je pripravené." },
+  "tryAgain": { "message": "Skúsiť znova" },
+  "stepUseTitle": { "message": "Sťahujte z ľubovoľnej stránky" },
+  "stepUseClick": { "message": "Na stránke s videom kliknite na tlačidlo GetVideosLocally a vyberte Stiahnuť video alebo Iba zvuk." },
+  "stepUseRightClick": { "message": "Alebo kliknite pravým tlačidlom na odkaz na video a vyberte Stiahnuť pomocou GetVideosLocally." },
+  "stepUseSignIn": { "message": "Pri súkromných videách alebo videách len pre členov zapnite v tom istom menu „Udržiavať moje prihlásenie aktuálne“. Koniec so súbormi cookie." }
+}

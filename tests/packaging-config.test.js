@@ -18,7 +18,7 @@ test("package versions agree and the in-app changelog matches the release", () =
     "utf8",
   );
 
-  assert.match(packageManifest.version, /^3\.2\.\d+$/);
+  assert.match(packageManifest.version, /^3\.\d+\.\d+$/);
   assert.equal(packageLock.version, packageManifest.version);
   assert.equal(packageLock.packages[""].version, packageManifest.version);
   const version = packageManifest.version;
@@ -48,7 +48,9 @@ test("installer packages each resource family exactly once", () => {
   assert.equal(packagedFiles.includes("public/**/*"), true);
   assert.equal(packagedFiles.includes("!bin/**"), true);
   assert.equal(packagedFiles.includes("!assets/**"), true);
-  assert.deepEqual(extraResourceNames, ["bin", "assets"]);
+  assert.deepEqual(extraResourceNames, ["bin", "assets", "browser-extension"]);
+  // The extension ships beside the app (not inside app.asar), so the browser can load its folder.
+  assert.equal(packagedFiles.some((pattern) => pattern.startsWith("browser-extension")), false);
 });
 
 test("Windows brand icon owns executable, installer, window, and tray surfaces", () => {
@@ -103,9 +105,10 @@ test("Windows brand icon owns executable, installer, window, and tray surfaces",
     electronMain,
     /const APP_ICON_PATH = process\.platform === 'win32'\s*\? WINDOWS_BRAND_ICON_PATH/,
   );
+  // Main window, cookies helper and verification window.
   assert.equal(
     (electronMain.match(/icon: APP_ICON_PATH/g) || []).length,
-    2,
+    3,
   );
   assert.match(windowsBranding, /"public",\s*"Logo1\.ico"/);
   assert.match(windowsBranding, /["']product-version["']: version/);

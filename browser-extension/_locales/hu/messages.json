@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Küldjön videókat a böngészőből a GetVideosLocally alkalmazásba egy kattintással, és tartsa naprakészen a bejelentkezéseit." },
+  "actionTitle": { "message": "Letöltés a GetVideosLocally segítségével" },
+  "menuDownloadPage": { "message": "Az oldal letöltése a GetVideosLocally segítségével" },
+  "downloadVideo": { "message": "Videó letöltése" },
+  "downloadAudio": { "message": "Csak hang" },
+  "notAPage": { "message": "Nyisson meg egy videót tartalmazó oldalt a letöltéshez." },
+  "sent": { "message": "Elküldve a GetVideosLocally alkalmazásnak." },
+  "openedApp": { "message": "A GetVideosLocally megnyitása ezzel a hivatkozással…" },
+  "blocked": { "message": "Ez a webhely le van tiltva az alkalmazásban." },
+  "failed": { "message": "A GetVideosLocally nem érhető el. Ellenőrizze, hogy az alkalmazás telepítve van és meg van nyitva." },
+  "syncLabel": {
+    "message": "A $SITE$ bejelentkezésem maradjon naprakész az alkalmazásban",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Privát, csak tagoknak szóló vagy korhatáros videókhoz. Csak a(z) $SITE$ sütijei kerülnek elküldésre, és csak az ezen a számítógépen lévő alkalmazásnak.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "A(z) $SITE$ bejelentkezése most már az alkalmazásban van, és naprakész marad.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Először csatlakozzon az alkalmazáshoz. A választását mentettük, és a csatlakozás után érvénybe lép." },
+  "syncNoCookies": {
+    "message": "Ebben a böngészőben nem található $SITE$ bejelentkezés. Jelentkezzen be a webhelyre, majd próbálja újra.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Várakozás a megerősítésre a GetVideosLocally ablakában…" },
+  "connect": { "message": "Csatlakoztatás" },
+  "thisPage": { "message": "Ez az oldal" },
+  "sending": { "message": "Küldés…" },
+  "connectedShort": { "message": "Csatlakoztatva" },
+  "connectingShort": { "message": "Csatlakozás" },
+  "notConnectedShort": { "message": "Nincs csatlakoztatva" },
+  "appClosedShort": { "message": "Alkalmazás bezárva" },
+  "setupKicker": { "message": "Még egy lépés" },
+  "setupConnectTitle": { "message": "Csatlakozás az alkalmazáshoz" },
+  "setupConnectText": { "message": "Így az itt kiválasztott videók egyenesen a GetVideosLocally alkalmazásba kerülnek." },
+  "setupStartTitle": { "message": "Állítsuk be" },
+  "setupStartText": { "message": "Körülbelül egy percet vesz igénybe. A GetVideosLocally alkalmazásnak telepítve kell lennie ezen a számítógépen." },
+  "setupButton": { "message": "Bővítmény beállítása" },
+  "showSteps": { "message": "Lépések megjelenítése" },
+  "closedTitle": { "message": "A GetVideosLocally be van zárva" },
+  "closedText": { "message": "Nyissa meg a videók küldéséhez, vagy nyomja meg a Letöltés gombot, és a videóval együtt nyílik meg." },
+  "openApp": { "message": "Alkalmazás megnyitása" },
+  "getApp": { "message": "Még nincs meg az alkalmazás? Szerezze be ingyen" },
+  "rightClickTip": { "message": "Tipp: kattintson jobb gombbal egy videóhivatkozásra, és válassza a Letöltés a GetVideosLocally segítségével lehetőséget." },
+  "syncNeedsPermission": {
+    "message": "Engedélyezze a hozzáférést ehhez: $SITE$, amikor a böngésző kéri, hogy a bővítmény beolvashassa a bejelentkezést.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "A GetVideosLocally beállítása" },
+  "welcomeKicker": { "message": "Bővítmény telepítve" },
+  "welcomeHeadlineA": { "message": "Telepítve." },
+  "welcomeHeadlineB": { "message": "Még két gyors lépés." },
+  "stepPinTitle": { "message": "Rögzítse az eszköztáron" },
+  "stepPinText": { "message": "Kattintson a puzzle ikonra a böngésző jobb felső sarkában, majd a GetVideosLocally melletti gombostűre. Így a gombja minden oldalon látható marad." },
+  "stepConnectTitle": { "message": "Csatlakozás az alkalmazáshoz" },
+  "stepConnectText": { "message": "Győződjön meg róla, hogy a GetVideosLocally telepítve van ezen a számítógépen, majd kattintson a gombra." },
+  "connectBig": { "message": "Csatlakozás a GetVideosLocally alkalmazáshoz" },
+  "connectWaitBrowser": { "message": "Ha a böngésző rákérdez a GetVideosLocally megnyitására, kattintson a Megnyitás gombra." },
+  "connectWaitApp": { "message": "Ezután kattintson a Csatlakoztatás gombra a GetVideosLocally ablakában." },
+  "connectTimeout": { "message": "Ez túl sokáig tartott. Ellenőrizze, hogy a GetVideosLocally telepítve van és meg van nyitva, majd próbálja újra." },
+  "connectDone": { "message": "Csatlakoztatva! Minden kész." },
+  "tryAgain": { "message": "Próbálja újra" },
+  "stepUseTitle": { "message": "Letöltés bármely oldalról" },
+  "stepUseClick": { "message": "Egy videót tartalmazó oldalon kattintson a GetVideosLocally gombra, és válassza a Videó letöltése vagy a Csak hang lehetőséget." },
+  "stepUseRightClick": { "message": "Vagy kattintson jobb gombbal egy videóhivatkozásra, és válassza a Letöltés a GetVideosLocally segítségével lehetőséget." },
+  "stepUseSignIn": { "message": "Privát vagy csak tagoknak szóló videókhoz kapcsolja be ugyanebben a menüben a „Bejelentkezésem maradjon naprakész” opciót. Nincs több sütifájl." }
+}

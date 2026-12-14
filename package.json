@@ -1,6 +1,6 @@
 {
   "name": "getvideoslocally",
-  "version": "3.2.14",
+  "version": "3.3.0",
   "description": "GetVideosLocally - Desktop app for downloading and converting videos from 1000+ supported sites",
   "main": "electron-main.js",
   "scripts": {
@@ -24,7 +24,9 @@
     "icon:verify": "node check-icon-format.js",
     "icon:verify-exe": "node verify-icon.js",
     "demo-videos:sync": "node scripts/sync-demo-videos.js",
-    "check:rtl": "node scripts/pseudo-rtl-check.js"
+    "check:rtl": "node scripts/pseudo-rtl-check.js",
+    "check:i18n-layout": "node scripts/i18n-layout-check.js",
+    "extension:build": "node scripts/build-extension.js"
   },
   "keywords": [
     "getvideoslocally",

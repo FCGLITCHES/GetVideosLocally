@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Send videoer fra nettleseren til GetVideosLocally-appen med ett klikk, og hold påloggingene dine oppdatert." },
+  "actionTitle": { "message": "Last ned med GetVideosLocally" },
+  "menuDownloadPage": { "message": "Last ned denne siden med GetVideosLocally" },
+  "downloadVideo": { "message": "Last ned video" },
+  "downloadAudio": { "message": "Bare lyd" },
+  "notAPage": { "message": "Åpne en side med en video for å laste den ned." },
+  "sent": { "message": "Sendt til GetVideosLocally." },
+  "openedApp": { "message": "Åpner GetVideosLocally med denne lenken…" },
+  "blocked": { "message": "Dette nettstedet er blokkert i appen." },
+  "failed": { "message": "Får ikke kontakt med GetVideosLocally. Kontroller at appen er installert og åpen." },
+  "syncLabel": {
+    "message": "Hold påloggingen min på $SITE$ oppdatert i appen",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "For private videoer, videoer kun for medlemmer eller med aldersgrense. Bare informasjonskapsler fra $SITE$ sendes, og bare til appen på denne datamaskinen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Påloggingen din på $SITE$ er nå i appen og holdes oppdatert.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Koble til appen først. Valget ditt er lagret og gjelder når tilkoblingen er på plass." },
+  "syncNoCookies": {
+    "message": "Fant ingen pålogging på $SITE$ i denne nettleseren. Logg på nettstedet, og prøv igjen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Venter på at du bekrefter i GetVideosLocally-vinduet…" },
+  "connect": { "message": "Koble til" },
+  "thisPage": { "message": "Denne siden" },
+  "sending": { "message": "Sender…" },
+  "connectedShort": { "message": "Tilkoblet" },
+  "connectingShort": { "message": "Kobler til" },
+  "notConnectedShort": { "message": "Ikke tilkoblet" },
+  "appClosedShort": { "message": "Appen er lukket" },
+  "setupKicker": { "message": "Ett siste steg" },
+  "setupConnectTitle": { "message": "Koble til appen" },
+  "setupConnectText": { "message": "Da går videoene du velger her, rett til GetVideosLocally." },
+  "setupStartTitle": { "message": "La oss sette det opp" },
+  "setupStartText": { "message": "Det tar omtrent ett minutt. GetVideosLocally må være installert på denne datamaskinen." },
+  "setupButton": { "message": "Sett opp utvidelsen" },
+  "showSteps": { "message": "Vis meg trinnene" },
+  "closedTitle": { "message": "GetVideosLocally er lukket" },
+  "closedText": { "message": "Åpne appen for å sende videoer, eller trykk på Last ned, så åpnes den med videoen klar." },
+  "openApp": { "message": "Åpne appen" },
+  "getApp": { "message": "Har du ikke appen ennå? Last den ned gratis" },
+  "rightClickTip": { "message": "Tips: høyreklikk på en videolenke og velg Last ned med GetVideosLocally." },
+  "syncNeedsPermission": {
+    "message": "Gi tilgang til $SITE$ når nettleseren spør, så utvidelsen kan lese påloggingen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Sett opp GetVideosLocally" },
+  "welcomeKicker": { "message": "Utvidelsen er installert" },
+  "welcomeHeadlineA": { "message": "Installert." },
+  "welcomeHeadlineB": { "message": "To raske trinn igjen." },
+  "stepPinTitle": { "message": "Fest den til verktøylinjen" },
+  "stepPinText": { "message": "Klikk på puslespillbiten øverst til høyre i nettleseren, og deretter på nålen ved siden av GetVideosLocally. Da er knappen synlig på alle sider." },
+  "stepConnectTitle": { "message": "Koble til appen" },
+  "stepConnectText": { "message": "Kontroller at GetVideosLocally er installert på denne datamaskinen, og klikk deretter på knappen." },
+  "connectBig": { "message": "Koble til GetVideosLocally" },
+  "connectWaitBrowser": { "message": "Hvis nettleseren spør om å åpne GetVideosLocally, klikker du på Åpne." },
+  "connectWaitApp": { "message": "Klikk deretter på Koble til i GetVideosLocally-vinduet." },
+  "connectTimeout": { "message": "Det tok for lang tid. Kontroller at GetVideosLocally er installert og åpent, og prøv igjen." },
+  "connectDone": { "message": "Tilkoblet! Alt er klart." },
+  "tryAgain": { "message": "Prøv igjen" },
+  "stepUseTitle": { "message": "Last ned fra hvilken som helst side" },
+  "stepUseClick": { "message": "På en side med en video klikker du på GetVideosLocally-knappen og velger Last ned video eller Bare lyd." },
+  "stepUseRightClick": { "message": "Eller høyreklikk på en videolenke og velg Last ned med GetVideosLocally." },
+  "stepUseSignIn": { "message": "For private videoer eller videoer kun for medlemmer slår du på «Hold påloggingen min oppdatert» i samme meny. Slutt på filer med informasjonskapsler." }
+}

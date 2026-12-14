@@ -1,0 +1,118 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const test = require("node:test");
+const {
+  hasCookiesForUrl,
+  mergeCookieImport,
+  mergeRunCookies,
+  parseCookieRows,
+  registrableDomain,
+  removeCookieSite,
+  siteForUrl,
+  summarizeCookieSites,
+} = require("../backend/utils/cookie-jar");
+
+const NOW = Date.UTC(2026, 11, 12);
+const DAY = 24 * 60 * 60;
+const future = (days) => String(Math.floor(NOW / 1000) + days * DAY);
+const row = (domain, name, value, expires = future(300)) =>
+  [domain, "TRUE", "/", "TRUE", expires, name, value].join("\t");
+const file = (...rows) => `# Netscape HTTP Cookie File\n${rows.join("\n")}\n`;
+
+const YOUTUBE = file(row(".youtube.com", "SID", "yt1"), row(".google.com", "SID", "g1"), row(".youtube.com", "PREF", "p"));
+const REDDIT = file(row(".reddit.com", "reddit_session", "r1"), row(".reddit.com", "token_v2", "t"));
+
+test("sites are grouped by family and registrable domain", () => {
+  assert.equal(siteForUrl("https://www.youtube.com/watch?v=x").id, "youtube");
+  assert.equal(siteForUrl("https://accounts.google.com/").id, "youtube");
+  assert.equal(siteForUrl("https://old.reddit.com/r/videos").id, "reddit");
+  assert.equal(siteForUrl("https://v.redd.it/abc").id, "reddit");
+  assert.equal(siteForUrl("https://twitter.com/a").id, "x");
+  assert.equal(registrableDomain("player.bbc.co.uk"), "bbc.co.uk");
+  assert.equal(siteForUrl("https://media.example.org/v").id, "example.org");
+  assert.equal(siteForUrl("not a url"), null);
+});
+
+test("importing Reddit cookies keeps the saved YouTube sign-in", () => {
+  const { text, sites } = mergeCookieImport(YOUTUBE, REDDIT);
+  assert.deepEqual(sites, ["reddit"]);
+  const names = parseCookieRows(text).map((entry) => `${entry.siteId}:${entry.name}`);
+  assert.deepEqual(names.sort(), ["reddit:reddit_session", "reddit:token_v2", "youtube:PREF", "youtube:SID", "youtube:SID"].sort());
+  assert.ok(text.startsWith("# Netscape HTTP Cookie File\n"));
+});
+
+test("importing a site again replaces only that site, including its google.com cookies", () => {
+  const saved = mergeCookieImport(YOUTUBE, REDDIT).text;
+  const fresh = file(row(".youtube.com", "SID", "yt2"));
+  const { text } = mergeCookieImport(saved, fresh);
+  const rows = parseCookieRows(text);
+  assert.deepEqual(rows.filter((entry) => entry.siteId === "youtube").map((entry) => entry.line.split("\t")[6]), ["yt2"]);
+  assert.equal(rows.filter((entry) => entry.siteId === "reddit").length, 2);
+});
+
+test("removing a site keeps the others; removing the last leaves an empty file", () => {
+  const saved = mergeCookieImport(YOUTUBE, REDDIT).text;
+  const withoutYoutube = removeCookieSite(saved, "youtube");
+  assert.equal(withoutYoutube.removed, 3);
+  assert.deepEqual(summarizeCookieSites(withoutYoutube.text, NOW).map((site) => site.id), ["reddit"]);
+  assert.equal(removeCookieSite(withoutYoutube.text, "reddit").text, "");
+});
+
+test("hasCookiesForUrl matches the site being downloaded", () => {
+  assert.equal(hasCookiesForUrl(REDDIT, "https://www.reddit.com/r/x/comments/1"), true);
+  assert.equal(hasCookiesForUrl(REDDIT, "https://www.youtube.com/watch?v=1"), false);
+});
+
+test("each site reports its own sign-in state", () => {
+  const text = [
+    file(row(".youtube.com", "SID", "a", future(1))),
+    file(row(".reddit.com", "reddit_session", "b", future(60))),
+    file(row(".instagram.com", "csrftoken", "c")),
+    file(row(".vimeo.com", "vuid", "d")),
+    file(row(".x.com", "auth_token", "e", String(Math.floor(NOW / 1000) - DAY))),
+    file(row(".tiktok.com", "sessionid", "f", "0")),
+  ].reduce((saved, next) => mergeCookieImport(saved, next).text, "");
+  const byId = Object.fromEntries(summarizeCookieSites(text, NOW).map((site) => [site.id, site]));
+  assert.equal(byId.youtube.status, "expiring");
+  assert.equal(byId.reddit.status, "valid");
+  assert.equal(byId.reddit.expiresAt, (Math.floor(NOW / 1000) + 60 * DAY) * 1000);
+  assert.equal(byId.instagram.status, "no-login");
+  assert.equal(byId.vimeo.status, "saved");
+  assert.equal(byId.vimeo.count, 1);
+  assert.equal(byId.x.status, "expired");
+  assert.equal(byId.tiktok.status, "session");
+  // Names and values never leave the module.
+  assert.doesNotMatch(JSON.stringify(byId), /auth_token|reddit_session|"a"|vuid/);
+});
+
+test("cookies yt-dlp changed during a run are carried back", () => {
+  const base = mergeCookieImport(YOUTUBE, REDDIT).text;
+  const run = base.replace("yt1", "yt1-rotated") + row(".youtube.com", "NEW", "n") + "\n";
+  const merged = mergeRunCookies(base, run, base);
+  assert.match(merged, /yt1-rotated/);
+  assert.match(merged, /\tNEW\tn/);
+  assert.match(merged, /reddit_session\tr1/);
+});
+
+test("a run never overwrites an import, a removed site or a cleared file", () => {
+  const base = mergeCookieImport(YOUTUBE, REDDIT).text;
+  const run = base.replace("yt1", "stale-rotation").replace("r1", "r1-rotated");
+
+  // A fresh YouTube import landed while the run went on: the import wins.
+  const imported = mergeCookieImport(base, file(row(".youtube.com", "SID", "fresh"))).text;
+  const afterImport = mergeRunCookies(base, run, imported);
+  assert.doesNotMatch(afterImport, /stale-rotation/);
+  assert.match(afterImport, /\tSID\tfresh/);
+  assert.match(afterImport, /r1-rotated/);
+
+  // Reddit was removed meanwhile: it stays removed.
+  const removed = removeCookieSite(base, "reddit").text;
+  assert.doesNotMatch(mergeRunCookies(base, run, removed) || "", /reddit/);
+
+  // Everything was cleared: nothing comes back.
+  assert.equal(mergeRunCookies(base, run + row(".vimeo.com", "x", "y") + "\n", ""), null);
+
+  // Nothing changed: nothing to write.
+  assert.equal(mergeRunCookies(base, base, base), null);
+});

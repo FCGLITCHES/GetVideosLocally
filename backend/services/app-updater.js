@@ -11,19 +11,44 @@ const { tr } = require("../utils/ui-message");
 //
 // Portable copies cannot replace themselves, so they only compare against the
 // latest GitHub release and point the user to the download page.
+//
+// Betas are opt-in ("Get beta versions" in Settings > About). They are GitHub
+// pre-releases: with the setting off, only the "latest" release counts, and
+// GitHub never marks a pre-release as latest, so a beta cannot reach anyone
+// who did not ask for it.
 
 const RELEASES_PAGE_URL = "https://getvideoslocally.com/#download";
 const LATEST_RELEASE_API =
   "https://api.github.com/repos/FCGLITCHES/GetVideosLocally/releases/latest";
+const RELEASES_API =
+  "https://api.github.com/repos/FCGLITCHES/GetVideosLocally/releases?per_page=20";
 
+// Orders versions like semver: 3.3.0-beta.2 < 3.3.0-beta.10 < 3.3.0.
 function compareVersions(a, b) {
-  const pa = String(a || "").replace(/^v/, "").split(".").map((n) => parseInt(n, 10) || 0);
-  const pb = String(b || "").replace(/^v/, "").split(".").map((n) => parseInt(n, 10) || 0);
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const diff = (pa[i] || 0) - (pb[i] || 0);
+  const split = (value) => {
+    const [main, pre = ""] = String(value || "").replace(/^v/, "").split("-", 2);
+    return { main: main.split(".").map((n) => parseInt(n, 10) || 0), pre: pre ? pre.split(".") : [] };
+  };
+  const va = split(a);
+  const vb = split(b);
+  for (let i = 0; i < Math.max(va.main.length, vb.main.length); i++) {
+    const diff = (va.main[i] || 0) - (vb.main[i] || 0);
+    if (diff !== 0) return diff > 0 ? 1 : -1;
+  }
+  if (!va.pre.length || !vb.pre.length) return Math.sign(vb.pre.length - va.pre.length);
+  for (let i = 0; i < Math.max(va.pre.length, vb.pre.length); i++) {
+    const x = va.pre[i];
+    const y = vb.pre[i];
+    if (x === undefined || y === undefined) return x === undefined ? -1 : 1;
+    const bothNumbers = /^\d+$/.test(x) && /^\d+$/.test(y);
+    const diff = bothNumbers ? Number(x) - Number(y) : x.localeCompare(y);
     if (diff !== 0) return diff > 0 ? 1 : -1;
   }
   return 0;
+}
+
+function isPrerelease(version) {
+  return /-/.test(String(version || "").replace(/^v/, ""));
 }
 
 function createAppUpdater({
@@ -45,6 +70,7 @@ function createAppUpdater({
     downloadUrl: RELEASES_PAGE_URL,
     lastChecked: null,
     error: null,
+    beta: false,
   };
   let updater = null;
   let checking = null;
@@ -86,17 +112,23 @@ function createAppUpdater({
     return updater;
   }
 
-  async function checkPortable() {
+  async function checkPortable(beta) {
     // Once a newer version has been found, a later check must not hide it: the
     // header button and the update card stay up while the copy looks again.
     const foundEarlier = state.status === "available-manual";
     if (!foundEarlier) setState({ status: "checking", error: null });
     try {
-      const response = await fetchImpl(LATEST_RELEASE_API, {
+      const response = await fetchImpl(beta ? RELEASES_API : LATEST_RELEASE_API, {
         headers: { Accept: "application/vnd.github+json", "User-Agent": "GetVideosLocally-App" },
       });
       if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
-      const release = await response.json();
+      const answer = await response.json();
+      // With betas on, the newest published release counts, beta or not.
+      const release = beta
+        ? (Array.isArray(answer) ? answer : [])
+            .filter((entry) => entry && !entry.draft && entry.tag_name)
+            .sort((x, y) => compareVersions(y.tag_name, x.tag_name))[0] || {}
+        : answer;
       const latestVersion = String(release.tag_name || "").replace(/^v/, "");
       const newer = latestVersion && compareVersions(latestVersion, currentVersion) > 0;
       setState({
@@ -110,16 +142,23 @@ function createAppUpdater({
     }
   }
 
-  async function check() {
+  async function check({ beta = false } = {}) {
     if (state.status === "ready" || state.status === "downloading") return { ...state };
     if (checking) return checking;
+    const wantsBeta = beta === true;
+    if (state.beta !== wantsBeta) setState({ beta: wantsBeta });
     checking = (async () => {
       try {
         if (!state.canSelfUpdate) {
-          await checkPortable();
+          await checkPortable(wantsBeta);
         } else {
           setState({ status: "checking", error: null });
-          await getUpdater().checkForUpdates();
+          const autoUpdater = getUpdater();
+          // Off: only the "latest" (stable) release. A beta copy then moves to
+          // the next stable release and never back to an older one.
+          autoUpdater.allowPrerelease = wantsBeta;
+          autoUpdater.allowDowngrade = false;
+          await autoUpdater.checkForUpdates();
         }
       } catch (error) {
         logger.warn?.("Update check failed:", error?.message || error);
@@ -158,4 +197,4 @@ function createAppUpdater({
   };
 }
 
-module.exports = { createAppUpdater, compareVersions, RELEASES_PAGE_URL };
+module.exports = { createAppUpdater, compareVersions, isPrerelease, RELEASES_PAGE_URL };

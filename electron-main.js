@@ -108,6 +108,11 @@ const { validateDownloadPath, isDownloadsRoot } = require('./backend/utils/path-
 const { createDesktopFileActions } = require('./backend/services/desktop-file-actions');
 const desktopFileActions = createDesktopFileActions({ shell });
 const { getCookiesFilePath, isValidCookiesText } = require('./backend/utils/cookie-storage');
+const { browserUserAgent, cookieMatchesHosts, createCookieReset, mergeCookiesText, normalizeVerificationUrl } =require('./backend/utils/verification-cookies');
+const { mergeCookieImport, removeCookieSite, summarizeCookieSites } = require('./backend/utils/cookie-jar');
+const { addPairing, isValidKey: isValidExtensionKey, listPairings, removePairing } = require('./backend/routes/extension-routes');
+const { STORE_URL: EXTENSION_STORE_URL, detectBrowsers, openExtensionsPage, prepareExtensionFolder } = require('./backend/utils/extension-install');
+const { contentFilter_isBlockedUrl } = require('./backend/shared/content-filter');
 const { matchLanguage, matchFirstLanguage } = require('./public/i18n/languages.js');
 const { tr, fillUiText } = require('./backend/utils/ui-message');
 
@@ -799,7 +804,18 @@ function startServer() {
 app.on('ready', async () => {
   try {
     migrateLegacyChromiumCookiesDirectory();
+    registerAppProtocol();
     await createWindow();
+    // Started by a getvideoslocally:// link (the browser extension).
+    const launchLink = findProtocolUrl(process.argv);
+    if (launchLink) void handleProtocolUrl(launchLink);
+    // An extension loaded from the app's folder updates with the app: the
+    // browser reads the new files the next time it starts.
+    if (fs.existsSync(installedExtensionDir())) {
+      setTimeout(() => {
+        try { prepareExtensionFolder(bundledExtensionDir(), installedExtensionDir()); } catch (error) { console.warn('Could not update the browser extension folder:', error.message); }
+      }, 5000);
+    }
   } catch (error) {
     console.error('Failed to start application:', error);
     app.quit();
@@ -901,9 +917,9 @@ const appUpdater = createAppUpdater({
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('app-update-status', state);
   },
 });
-ipcMain.handle('app-update:check', (event) => {
+ipcMain.handle('app-update:check', (event, options) => {
   assertTrustedIpcSender(event);
-  return appUpdater.check();
+  return appUpdater.check({ beta: options?.beta === true });
 });
 ipcMain.handle('app-update:state', (event) => {
   assertTrustedIpcSender(event);
@@ -976,13 +992,248 @@ app.on('activate', () => {
   }
 });
 
-app.on('second-instance', () => {
-  if (!mainWindow) return;
-  if (mainWindow.isMinimized()) {
-    mainWindow.restore();
+app.on('second-instance', (_event, argv) => {
+  const link = findProtocolUrl(argv);
+  if (link) {
+    void handleProtocolUrl(link);
+    return;
   }
+  showMainWindow();
+});
+
+app.on('open-url', (event, link) => {
+  event.preventDefault();
+  if (app.isReady() && mainWindow) void handleProtocolUrl(link);
+  else app.once('browser-window-created', () => setTimeout(() => void handleProtocolUrl(link), 500));
+});
+
+function showMainWindow() {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  if (mainWindow.isMinimized()) mainWindow.restore();
   mainWindow.show();
   mainWindow.focus();
+}
+
+// --- Browser extension and getvideoslocally:// links ---
+// getvideoslocally://download?url=...&kind=audio opens the app with a link
+// filled in (the extension uses it when the app is closed or not connected).
+// getvideoslocally://connect?key=...&browser=Chrome connects the extension
+// after the person confirms. See backend/routes/extension-routes.js.
+const APP_PROTOCOL = 'getvideoslocally';
+const pendingExternalLinks = [];
+let externalLinkListenerReady = false;
+
+function registerAppProtocol() {
+  try {
+    if (process.defaultApp && process.argv.length >= 2) {
+      app.setAsDefaultProtocolClient(APP_PROTOCOL, process.execPath, [path.resolve(process.argv[1])]);
+    } else {
+      app.setAsDefaultProtocolClient(APP_PROTOCOL);
+    }
+  } catch (error) {
+    console.warn('Could not register getvideoslocally:// links:', error.message);
+  }
+}
+
+function findProtocolUrl(argv) {
+  return (argv || []).find((arg) => typeof arg === 'string' && arg.toLowerCase().startsWith(`${APP_PROTOCOL}://`)) || null;
+}
+
+function deliverExternalLink(link) {
+  if (externalLinkListenerReady && mainWindow && !mainWindow.isDestroyed() && !mainWindow.webContents.isLoading()) {
+    mainWindow.webContents.send('external-link', link);
+  } else if (pendingExternalLinks.length < 20) {
+    pendingExternalLinks.push(link);
+  }
+}
+
+let connectPromptOpen = false;
+async function handleProtocolUrl(raw) {
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch (_) {
+    return;
+  }
+  if (parsed.protocol !== `${APP_PROTOCOL}:`) return;
+  const action = (parsed.hostname || parsed.pathname.replace(/^\/+/, '')).toLowerCase();
+
+  if (action === 'download') {
+    const url = normalizeVerificationUrl(parsed.searchParams.get('url') || '');
+    showMainWindow();
+    if (!url || contentFilter_isBlockedUrl(url).blocked) return;
+    deliverExternalLink({ url, kind: parsed.searchParams.get('kind') === 'audio' ? 'audio' : 'video', autoStart: false });
+    return;
+  }
+
+  if (action === 'open') {
+    showMainWindow();
+    return;
+  }
+
+  if (action === 'connect') {
+    const key = parsed.searchParams.get('key');
+    if (!isValidExtensionKey(key) || connectPromptOpen) return;
+    showMainWindow();
+    connectPromptOpen = true;
+    try {
+      const browser = (parsed.searchParams.get('browser') || 'Browser').replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 40) || 'Browser';
+      if (!(await askToConnectExtension(browser))) return;
+      addPairing(app.getPath('userData'), key, browser);
+      if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('extension-pairings-changed', { browser });
+    } catch (error) {
+      console.error('Could not connect the browser extension:', error);
+    } finally {
+      connectPromptOpen = false;
+    }
+  }
+}
+
+// Asks in the app's own window, styled like the rest of the app. Falls back to
+// a system dialog only when the window never finishes loading.
+const pendingConnectAnswers = new Map();
+
+function waitForRenderer(timeoutMs) {
+  return new Promise((resolve) => {
+    const started = Date.now();
+    const check = () => {
+      if (externalLinkListenerReady && mainWindow && !mainWindow.isDestroyed() && !mainWindow.webContents.isLoading()) return resolve(true);
+      if (Date.now() - started > timeoutMs) return resolve(false);
+      setTimeout(check, 200);
+    };
+    check();
+  });
+}
+
+async function askToConnectExtension(browser) {
+  if (await waitForRenderer(20000)) {
+    const requestId = require('crypto').randomBytes(16).toString('hex');
+    const answer = new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        pendingConnectAnswers.delete(requestId);
+        if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('extension-connect-cancel', { requestId });
+        resolve(false);
+      }, 2 * 60 * 1000);
+      pendingConnectAnswers.set(requestId, (accepted) => {
+        clearTimeout(timer);
+        pendingConnectAnswers.delete(requestId);
+        resolve(accepted === true);
+      });
+    });
+    showMainWindow();
+    mainWindow.webContents.send('extension-connect-request', { requestId, browser });
+    return answer;
+  }
+  const { response } = await dialog.showMessageBox(mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined, {
+    type: 'question',
+    buttons: [mainT('Connect'), mainT('Cancel')],
+    defaultId: 0,
+    cancelId: 1,
+    noLink: true,
+    title: mainT('Connect browser extension'),
+    message: mainT('Connect the GetVideosLocally extension in {browser}?', { browser }),
+    detail: mainT('It can send links to this app. For sites you turn on in the extension, it also keeps your sign-in up to date. Everything stays on this computer.')
+  });
+  return response === 0;
+}
+
+ipcMain.handle('answer-extension-connect', (event, requestId, accepted) => {
+  assertTrustedIpcSender(event);
+  const resolve = typeof requestId === 'string' ? pendingConnectAnswers.get(requestId) : null;
+  if (resolve) resolve(accepted === true);
+  return Boolean(resolve);
+});
+
+// --- Installing the bundled extension ---
+function bundledExtensionDir() {
+  return app.isPackaged ? path.join(process.resourcesPath, 'browser-extension') : path.join(__dirname, 'browser-extension');
+}
+
+function installedExtensionDir() {
+  return path.join(app.getPath('userData'), 'browser-extension');
+}
+
+let detectedBrowsers = null;
+function getDetectedBrowsers() {
+  if (!detectedBrowsers) detectedBrowsers = detectBrowsers();
+  return detectedBrowsers;
+}
+
+ipcMain.handle('extension-install-info', (event) => {
+  assertTrustedIpcSender(event);
+  return {
+    browsers: getDetectedBrowsers().map(({ id, name, page }) => ({ id, name, page })),
+    folder: installedExtensionDir(),
+    storeUrl: EXTENSION_STORE_URL,
+    platform: process.platform
+  };
+});
+
+// The store page, in the browser the person picked (or their default one).
+ipcMain.handle('open-extension-store', async (event, browserId) => {
+  assertTrustedIpcSender(event);
+  if (!EXTENSION_STORE_URL) return { success: false };
+  const browser = getDetectedBrowsers().find((entry) => entry.id === browserId);
+  if (browser && await openExtensionsPage(browser, EXTENSION_STORE_URL)) return { success: true };
+  await shell.openExternal(EXTENSION_STORE_URL);
+  return { success: true };
+});
+
+ipcMain.handle('open-browser-extensions-page', async (event, browserId) => {
+  assertTrustedIpcSender(event);
+  const browser = getDetectedBrowsers().find((entry) => entry.id === browserId);
+  if (!browser) return { success: false };
+  clipboard.writeText(browser.page);
+  return { success: await openExtensionsPage(browser), page: browser.page };
+});
+
+// Copies the extension where the browser loads it from, shows that folder and
+// puts its location on the clipboard for the browser's folder picker.
+ipcMain.handle('reveal-extension-folder', async (event) => {
+  assertTrustedIpcSender(event);
+  try {
+    const folder = prepareExtensionFolder(bundledExtensionDir(), installedExtensionDir());
+    clipboard.writeText(folder);
+    shell.showItemInFolder(folder);
+    return { success: true, folder };
+  } catch (error) {
+    console.error('Could not prepare the browser extension folder:', error);
+    return { success: false, error: error.message };
+  }
+});
+
+// The renderer is listening: hand over links that arrived before it was.
+ipcMain.handle('take-external-links', (event) => {
+  assertTrustedIpcSender(event);
+  externalLinkListenerReady = true;
+  return pendingExternalLinks.splice(0);
+});
+
+ipcMain.handle('show-main-window', (event) => {
+  assertTrustedIpcSender(event);
+  showMainWindow();
+});
+
+// The cookie window's "Get the extension" button: close it and show the
+// extension guide in the main window.
+ipcMain.handle('open-extension-guide', (event) => {
+  assertTrustedIpcSender(event);
+  if (!mainWindow || mainWindow.isDestroyed()) return false;
+  if (cookieWindow && !cookieWindow.isDestroyed()) cookieWindow.close();
+  showMainWindow();
+  mainWindow.webContents.send('open-extension-guide');
+  return true;
+});
+
+ipcMain.handle('list-extension-pairings', (event) => {
+  assertTrustedIpcSender(event);
+  return listPairings(app.getPath('userData'));
+});
+
+ipcMain.handle('remove-extension-pairing', (event, id) => {
+  assertTrustedIpcSender(event);
+  if (typeof id !== 'string' || !/^[0-9a-f]{16}$/.test(id)) return { success: false };
+  return { success: removePairing(app.getPath('userData'), id) > 0 };
 });
 
 function assertTrustedIpcSender(event) {
@@ -1069,10 +1320,74 @@ ipcMain.handle('save-cookies-txt', async (event, content) => {
       fs.mkdirSync(cookiesDir, { recursive: true });
     }
 
-    fs.writeFileSync(cookiesPath, content, 'utf8');
-    return { success: true, path: cookiesPath };
+    // An import adds its sites to the saved ones and replaces only those sites,
+    // so Reddit cookies imported after YouTube ones keep both. Empty text
+    // clears every site.
+    let text = '';
+    let importedSites = [];
+    if (content.trim()) {
+      let existing = '';
+      try { existing = fs.readFileSync(cookiesPath, 'utf8'); } catch (_) { /* first import */ }
+      ({ text, sites: importedSites } = mergeCookieImport(existing, content));
+    }
+
+    // Record that the verification cookies must be cleared before the import is
+    // written, so a crash after the write still leaves the clear pending. If the
+    // marker cannot be recorded, the import stops here.
+    getVerificationCookieReset().markPending();
+    writeCookiesFile(cookiesPath, text);
+    // The imported file is now the session to use. Forget what the verification
+    // window stored, so an older session from it cannot replace the import later.
+    // If that fails, verification stays blocked until a retry clears it.
+    const verificationCleared = await getVerificationCookieReset().reset();
+    const sites = summarizeCookieSites(text);
+    return {
+      success: true,
+      path: cookiesPath,
+      verificationCleared,
+      sites,
+      importedSites: sites.filter((site) => importedSites.includes(site.id)).map((site) => site.label),
+    };
   } catch (err) {
     console.error('Failed to save cookies.txt:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+// Written to a temporary file and renamed into place, so a download starting
+// at the same moment never reads half a file.
+function writeCookiesFile(cookiesPath, text) {
+  fs.mkdirSync(path.dirname(cookiesPath), { recursive: true });
+  const tempPath = `${cookiesPath}.${process.pid}.tmp`;
+  fs.writeFileSync(tempPath, text, { encoding: 'utf8', mode: 0o600 });
+  fs.renameSync(tempPath, cookiesPath);
+}
+
+function readSavedCookies() {
+  try {
+    return fs.readFileSync(path.join(resourcesCookiesPath, 'cookies.txt'), 'utf8');
+  } catch (_) {
+    return '';
+  }
+}
+
+// The saved sites with their sign-in state. Never cookie names or values.
+ipcMain.handle('list-cookie-sites', async (event) => {
+  assertTrustedIpcSender(event);
+  return { success: true, sites: summarizeCookieSites(readSavedCookies()) };
+});
+
+// Forget one site's cookies and keep the rest.
+ipcMain.handle('remove-cookie-site', async (event, siteId) => {
+  assertTrustedIpcSender(event);
+  try {
+    if (typeof siteId !== 'string' || !siteId || siteId.length > 253) {
+      throw new TypeError(tr('Choose a site to remove'));
+    }
+    const { text, removed } = removeCookieSite(readSavedCookies(), siteId);
+    if (removed) writeCookiesFile(path.join(resourcesCookiesPath, 'cookies.txt'), text);
+    return { success: true, removed, sites: summarizeCookieSites(text) };
+  } catch (err) {
     return { success: false, error: err.message };
   }
 });
@@ -1186,6 +1501,173 @@ ipcMain.handle('close-cookie-window', async (event) => {
     return { success: true };
   }
   return { success: false, error: tr('Cookie window not found') };
+});
+
+// --- Verification window ---
+// Some sites answer a download with their own bot check or sign-in page. This
+// window shows that page so the user can complete it by hand. When the window
+// closes, its cookies are added to cookies.txt and the download can be retried
+// with that session. Nothing is solved or skipped automatically.
+const VERIFICATION_PARTITION = 'persist:site-verification';
+let verificationWindow = null;
+let verificationWindowUrl = null;
+let verificationResult = null;
+let verificationSessionReady = false;
+
+function getVerificationSession() {
+  const verificationSession = session.fromPartition(VERIFICATION_PARTITION);
+  if (!verificationSessionReady) {
+    verificationSessionReady = true;
+    // The page is only there to be looked at and clicked through.
+    verificationSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
+    verificationSession.on('will-download', (downloadEvent) => downloadEvent.preventDefault());
+  }
+  return verificationSession;
+}
+
+let verificationCookieReset = null;
+
+function getVerificationCookieReset() {
+  if (!verificationCookieReset) {
+    // A marker file keeps a failed clear pending across restarts.
+    const marker = path.join(app.getPath('userData'), 'verification-cookies-reset-pending');
+    verificationCookieReset = createCookieReset(
+      () => getVerificationSession().clearStorageData({ storages: ['cookies'] }),
+      {
+        read: () => fs.existsSync(marker),
+        write: (pending) => (pending ? fs.writeFileSync(marker, '') : fs.rmSync(marker, { force: true }))
+      }
+    );
+  }
+  return verificationCookieReset;
+}
+
+function isAllowedVerificationUrl(value) {
+  const url = normalizeVerificationUrl(value);
+  return Boolean(url) && !contentFilter_isBlockedUrl(url).blocked;
+}
+
+function verificationCookieKey(cookie) {
+  return [String(cookie?.domain || '').replace(/^\./, '').toLowerCase(), cookie?.path || '/', cookie?.name || ''].join('\t');
+}
+
+// Only the sites opened in this window, plus cookies set or changed while it
+// was open, go to cookies.txt. Sites from earlier checks are left alone.
+async function saveVerificationCookies(verificationSession, visitedHosts, changedCookies) {
+  const exportRun = getVerificationCookieReset().beginExport();
+  const storedCookies = await verificationSession.cookies.get({});
+  // An import finished during the read: what was read is older than it.
+  // Everything below is synchronous, so nothing can slip in after this check.
+  if (!exportRun.isCurrent()) {
+    throw new Error('Cookies were imported while the verification session was being read');
+  }
+  const cookies = storedCookies
+    .filter((cookie) => cookieMatchesHosts(cookie, visitedHosts) || changedCookies.has(verificationCookieKey(cookie)));
+  const cookiesPath = path.join(resourcesCookiesPath, 'cookies.txt');
+  let existing = '';
+  try { existing = fs.readFileSync(cookiesPath, 'utf8'); } catch (_) { /* No cookies imported yet. */ }
+  const { added, text } = mergeCookiesText(existing, cookies);
+  if (!added) return 0;
+  fs.mkdirSync(resourcesCookiesPath, { recursive: true });
+  fs.writeFileSync(cookiesPath, text, 'utf8');
+  return added;
+}
+
+ipcMain.handle('open-verification-window', async (event, targetUrl) => {
+  assertTrustedIpcSender(event);
+  const requestedUrl = isAllowedVerificationUrl(targetUrl) ? normalizeVerificationUrl(targetUrl) : null;
+  // Cookies left over from before the last import must be gone first, or a new
+  // window could export them over the imported session. Checked before the
+  // open-window test so nothing awaits between that test and opening a window.
+  if (!(await getVerificationCookieReset().ensureReset())) {
+    return { success: false, error: tr('The verification window could not be opened.') };
+  }
+  if (verificationWindow && !verificationWindow.isDestroyed()) {
+    verificationWindow.focus();
+    // A window opened for another link says nothing about this one.
+    if (requestedUrl !== verificationWindowUrl) {
+      return { success: false, error: tr('Close the open verification window first.') };
+    }
+    return verificationResult;
+  }
+  if (!requestedUrl) {
+    return { success: false, error: tr('This link cannot be opened for verification.') };
+  }
+  const url = requestedUrl;
+  const verificationSession = getVerificationSession();
+  const visitedHosts = new Set([new URL(url).hostname]);
+  const changedCookies = new Set();
+  const onCookieChanged = (_changeEvent, cookie, _cause, removed) => {
+    if (!removed) changedCookies.add(verificationCookieKey(cookie));
+  };
+  verificationSession.cookies.on('changed', onCookieChanged);
+  const win = new BrowserWindow({
+    width: 1040,
+    height: 780,
+    minWidth: 480,
+    minHeight: 420,
+    parent: mainWindow,
+    modal: false,
+    show: true,
+    title: mainT('Complete the check, then close this window'),
+    icon: APP_ICON_PATH,
+    webPreferences: {
+      // A remote page: no preload, no Node, and its own storage.
+      session: verificationSession,
+      nodeIntegration: false,
+      contextIsolation: true,
+      sandbox: true
+    }
+  });
+  verificationWindow = win;
+  verificationWindowUrl = url;
+  win.setMenuBarVisibility(false);
+  win.webContents.setUserAgent(browserUserAgent(win.webContents.getUserAgent(), app.getName()));
+  // Keep the instruction in the title bar instead of the page's own title.
+  win.on('page-title-updated', (titleEvent) => titleEvent.preventDefault());
+  for (const eventName of ['will-navigate', 'will-redirect']) {
+    win.webContents.on(eventName, (navigationEvent, value) => {
+      if (!isAllowedVerificationUrl(value)) navigationEvent.preventDefault();
+    });
+  }
+  for (const eventName of ['did-navigate', 'did-redirect-navigation']) {
+    win.webContents.on(eventName, (_navigationEvent, value) => {
+      try { visitedHosts.add(new URL(value).hostname); } catch (_) { /* Not a web page. */ }
+    });
+  }
+  win.webContents.on('will-attach-webview', (attachEvent) => attachEvent.preventDefault());
+  // Sign-in pages that ask for a new window continue in this one.
+  win.webContents.setWindowOpenHandler(({ url: nextUrl }) => {
+    if (isAllowedVerificationUrl(nextUrl)) win.loadURL(normalizeVerificationUrl(nextUrl)).catch(() => {});
+    return { action: 'deny' };
+  });
+
+  verificationResult = new Promise((resolve) => {
+    win.on('closed', async () => {
+      verificationWindow = null;
+      verificationWindowUrl = null;
+      verificationSession.cookies.removeListener('changed', onCookieChanged);
+      let result;
+      try {
+        // An import while this window was open may have failed to clear the old
+        // cookies. Never export from the store until that clear has gone through.
+        if (!(await getVerificationCookieReset().ensureReset())) {
+          throw new Error('Verification cookies from before the last import are still stored');
+        }
+        result = { success: true, saved: await saveVerificationCookies(verificationSession, visitedHosts, changedCookies) };
+      } catch (error) {
+        console.error('Failed to save verification cookies:', error);
+        result = { success: false, error: tr('The session from the verification window could not be saved.') };
+      }
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.show();
+        mainWindow.focus();
+      }
+      resolve(result);
+    });
+  });
+  win.loadURL(url).catch((error) => console.warn('Verification page did not load:', error.message));
+  return verificationResult;
 });
 
 // Add file upload handler for cookies

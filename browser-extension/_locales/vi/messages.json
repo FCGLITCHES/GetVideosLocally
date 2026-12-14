@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Gửi video từ trình duyệt đến ứng dụng GetVideosLocally chỉ với một cú nhấp và giữ đăng nhập của bạn luôn mới." },
+  "actionTitle": { "message": "Tải xuống bằng GetVideosLocally" },
+  "menuDownloadPage": { "message": "Tải xuống trang này bằng GetVideosLocally" },
+  "downloadVideo": { "message": "Tải xuống video" },
+  "downloadAudio": { "message": "Chỉ âm thanh" },
+  "notAPage": { "message": "Mở một trang có video để tải xuống." },
+  "sent": { "message": "Đã gửi đến GetVideosLocally." },
+  "openedApp": { "message": "Đang mở GetVideosLocally với liên kết này…" },
+  "blocked": { "message": "Trang web này bị chặn trong ứng dụng." },
+  "failed": { "message": "Không kết nối được với GetVideosLocally. Hãy đảm bảo ứng dụng đã được cài đặt và đang mở." },
+  "syncLabel": {
+    "message": "Giữ đăng nhập $SITE$ của tôi luôn mới trong ứng dụng",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Dành cho video riêng tư, chỉ dành cho thành viên hoặc giới hạn độ tuổi. Chỉ cookie của $SITE$ được gửi, và chỉ gửi đến ứng dụng trên máy tính này.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Đăng nhập $SITE$ của bạn giờ đã có trong ứng dụng và luôn được cập nhật.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Hãy kết nối với ứng dụng trước. Lựa chọn của bạn đã được lưu và sẽ áp dụng khi kết nối." },
+  "syncNoCookies": {
+    "message": "Không tìm thấy đăng nhập $SITE$ trong trình duyệt này. Hãy đăng nhập vào trang web rồi thử lại.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Đang chờ bạn xác nhận trong cửa sổ GetVideosLocally…" },
+  "connect": { "message": "Kết nối" },
+  "thisPage": { "message": "Trang này" },
+  "sending": { "message": "Đang gửi…" },
+  "connectedShort": { "message": "Đã kết nối" },
+  "connectingShort": { "message": "Đang kết nối" },
+  "notConnectedShort": { "message": "Chưa kết nối" },
+  "appClosedShort": { "message": "Ứng dụng đã đóng" },
+  "setupKicker": { "message": "Còn một bước cuối" },
+  "setupConnectTitle": { "message": "Kết nối với ứng dụng" },
+  "setupConnectText": { "message": "Sau đó, video bạn chọn ở đây sẽ được gửi thẳng đến GetVideosLocally." },
+  "setupStartTitle": { "message": "Hãy bắt đầu thiết lập" },
+  "setupStartText": { "message": "Chỉ mất khoảng một phút. Máy tính này cần cài đặt GetVideosLocally." },
+  "setupButton": { "message": "Thiết lập tiện ích" },
+  "showSteps": { "message": "Xem các bước" },
+  "closedTitle": { "message": "GetVideosLocally đang đóng" },
+  "closedText": { "message": "Mở ứng dụng để gửi video, hoặc nhấn Tải xuống và ứng dụng sẽ mở với video sẵn sàng." },
+  "openApp": { "message": "Mở ứng dụng" },
+  "getApp": { "message": "Chưa có ứng dụng? Tải miễn phí" },
+  "rightClickTip": { "message": "Mẹo: nhấp chuột phải vào liên kết video bất kỳ rồi chọn Tải xuống bằng GetVideosLocally." },
+  "syncNeedsPermission": {
+    "message": "Cho phép truy cập $SITE$ khi trình duyệt hỏi để tiện ích có thể đọc thông tin đăng nhập.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Thiết lập GetVideosLocally" },
+  "welcomeKicker": { "message": "Đã cài đặt tiện ích" },
+  "welcomeHeadlineA": { "message": "Đã cài đặt." },
+  "welcomeHeadlineB": { "message": "Còn hai bước nhanh." },
+  "stepPinTitle": { "message": "Ghim vào thanh công cụ" },
+  "stepPinText": { "message": "Nhấp vào biểu tượng mảnh ghép ở góc trên bên phải trình duyệt, rồi nhấp vào ghim cạnh GetVideosLocally. Nút của tiện ích sẽ luôn hiển thị trên mọi trang." },
+  "stepConnectTitle": { "message": "Kết nối với ứng dụng" },
+  "stepConnectText": { "message": "Hãy đảm bảo GetVideosLocally đã được cài đặt trên máy tính này, rồi nhấp vào nút." },
+  "connectBig": { "message": "Kết nối với GetVideosLocally" },
+  "connectWaitBrowser": { "message": "Nếu trình duyệt hỏi có mở GetVideosLocally không, hãy nhấp Mở." },
+  "connectWaitApp": { "message": "Sau đó nhấp Kết nối trong cửa sổ GetVideosLocally." },
+  "connectTimeout": { "message": "Mất quá nhiều thời gian. Hãy đảm bảo GetVideosLocally đã được cài đặt và đang mở, rồi thử lại." },
+  "connectDone": { "message": "Đã kết nối! Mọi thứ đã sẵn sàng." },
+  "tryAgain": { "message": "Thử lại" },
+  "stepUseTitle": { "message": "Tải xuống từ mọi trang" },
+  "stepUseClick": { "message": "Trên trang có video, nhấp vào nút GetVideosLocally rồi chọn Tải xuống video hoặc Chỉ âm thanh." },
+  "stepUseRightClick": { "message": "Hoặc nhấp chuột phải vào liên kết video rồi chọn Tải xuống bằng GetVideosLocally." },
+  "stepUseSignIn": { "message": "Với video riêng tư hoặc chỉ dành cho thành viên, hãy bật “Giữ đăng nhập của tôi luôn mới” trong cùng menu đó. Không cần tệp cookie nữa." }
+}

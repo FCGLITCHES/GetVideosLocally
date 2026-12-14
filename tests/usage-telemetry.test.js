@@ -13,6 +13,7 @@ const {
   createUsageTelemetry,
   describeSystem,
   durationBucket,
+  extensionBrowserBucket,
   platformFromUrl,
   resolveEndpoint,
   sizeBucket,
@@ -203,7 +204,7 @@ test("opting in records a launch and sends a minimal payload", async () => {
   assert.equal(body.app_version, "3.3.0");
   assert.equal(body.channel, "installer");
   assert.deepEqual(body.events.map((event) => event.name), ["app_open", "download_finished"]);
-  assert.deepEqual(body.events[0].props, SYSTEM);
+  assert.deepEqual(body.events[0].props, { ...SYSTEM, extension: "none" });
   assert.deepEqual(body.events[1].props, {
     result: "failed",
     media: "video",
@@ -339,4 +340,27 @@ test("a corrupt or foreign state file is treated as opted out", async () => {
   const foreign = createClient({ userDataPath });
   await foreign.client.init();
   assert.equal(foreign.client.getStatus().enabled, false);
+});
+
+test("launches say whether the extension is connected, by browser family only", async () => {
+  assert.equal(extensionBrowserBucket([]), null);
+  assert.equal(extensionBrowserBucket(["Chrome"]), "chrome");
+  assert.equal(extensionBrowserBucket(["Microsoft Edge"]), "edge");
+  assert.equal(extensionBrowserBucket(["Edge", "edge"]), "edge");
+  assert.equal(extensionBrowserBucket(["Brave", "Chrome"]), "multiple");
+  assert.equal(extensionBrowserBucket(["Someone's Laptop Browser"]), "other");
+
+  const { client, fetchImpl } = createClient({ getExtensionBrowsers: () => ["Brave"] });
+  await client.init();
+  await client.setEnabled(true);
+  await client.flush();
+  const { body } = fetchImpl.calls[0];
+  assert.deepEqual(body.events[0].props, { ...SYSTEM, extension: "connected", extension_browser: "brave" });
+
+  // A failing lookup never stops the launch from being recorded.
+  const broken = createClient({ getExtensionBrowsers: () => { throw new Error("unreadable"); } });
+  await broken.client.init();
+  await broken.client.setEnabled(true);
+  await broken.client.flush();
+  assert.deepEqual(broken.fetchImpl.calls[0].body.events[0].props, { ...SYSTEM, extension: "none" });
 });

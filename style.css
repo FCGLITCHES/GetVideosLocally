@@ -249,6 +249,49 @@ html[data-script="urdu"] :is(button, select, input, textarea, option, .btn, [cla
 }
 html:is([data-script="japanese"], [data-script="han-sc"], [data-script="han-tc"]) body { line-break: strict; }
 html[data-script="korean"] body { word-break: keep-all; }
+/* Arabic, Hebrew, Indic, Thai and CJK letters read about a size smaller than Latin
+   ones at the same font size: the smallest labels stay at 12.5px or more. */
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="hebrew"],
+    [data-script="devanagari"], [data-script="bengali"], [data-script="tamil"], [data-script="telugu"],
+    [data-script="thai"], [data-script="japanese"], [data-script="korean"], [data-script="han-sc"], [data-script="han-tc"])
+    :is(.advanced-options-title small, .setup-toggle-copy small, .status-pill-label, .footer a, .footer p, .legal-disclaimer small,
+        .setup-footer-note, #historyPanel .history-meta, #settingsModal .settings-section h3, #settingsModal .settings-subsection-heading) {
+    font-size: 0.78rem;
+}
+/* Text that wraps keeps room between lines for marks above and below the letters
+   (Arabic, Indic and Thai); several rules below set tight Latin leading. */
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"])
+    :is(#settingsModal .setting-desc, #settingsModal .setting-label, .setting-desc, .setting-label, .status-pill-title,
+        #historyPanel .history-title, .history-title, .item-title, .setup-subtitle) {
+    line-height: 1.5;
+}
+/* Kept apart: the extra "button" in this selector would out-rank the Urdu rule below. */
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"]) #settingsModal .settings-actions button {
+    line-height: 1.5;
+}
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"]) .setup-title {
+    line-height: 1.35;
+}
+/* The browser extension dialogs. */
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"])
+    :is(.ext-benefits li > span, .ext-step-body p, .ext-lede) {
+    line-height: 1.7;
+}
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"]) .ext-modal h2 {
+    line-height: 1.4;
+}
+html[data-script="urdu"] :is(.ext-benefits li > span, .ext-step-body p, .ext-lede) { line-height: 1.9; }
+html[data-script="urdu"] .ext-modal h2 { line-height: 1.7; }
+/* Nastaliq (Urdu) needs the most room; its compact controls use Naskh instead. */
+html[data-script="urdu"] :is(#settingsModal .setting-desc, .setting-desc, #historyPanel .history-title, .history-title,
+    .item-title, .setup-subtitle, .setup-title) {
+    line-height: 1.8;
+}
 
 /* Right-to-left. Layout uses logical properties; mirror what CSS cannot. */
 [dir="rtl"] :is(.fa-arrow-right, .fa-arrow-left, .fa-chevron-right, .fa-chevron-left, .fa-angle-right, .fa-angle-left,
@@ -259,8 +302,14 @@ html[data-script="korean"] body { word-break: keep-all; }
 [dir="rtl"] .onboarding-toggle-switch input:checked + .onboarding-toggle-slider::before { transform: translateX(-20px); }
 [dir="rtl"] .setup-switch input:checked + span::after { transform: translateX(-16px); }
 [dir="rtl"] #settingsModal .setting-item.checkbox-group input[type="checkbox"]:checked::before { transform: translateX(-1rem); }
+/* A video or file name reads in its own direction (from its first letter) in any
+   app language, so "تقرير (2026)-v2.mp4" looks the same in English and Arabic.
+   It still lines up with the rest of its card. */
+:is(.item-title, .history-title, .playlist-selection-title) { unicode-bidi: plaintext; }
+[dir="ltr"] :is(.item-title, .history-title, .playlist-selection-title) { text-align: left; }
+[dir="rtl"] :is(.item-title, .history-title, .playlist-selection-title) { text-align: right; }
 /* Links, paths and file names stay left-to-right inside RTL text. */
-[dir="rtl"] :is(input[type="url"], input[type="email"]):not(:placeholder-shown),
+[dir="rtl"] :is(input[type="url"], input[type="email"], #youtubeUrl):not(:placeholder-shown),
 [dir="rtl"] :is(code, kbd) { direction: ltr; text-align: end; }
 
 .settings-help-text {
@@ -849,6 +898,10 @@ body[data-ui-density="compact"] .settings-actions {
     padding: 0.7rem;
 }
 
+/* The list scrolls; its cards and the Delete All button keep their full height
+   instead of being squeezed (buttons hide overflow, so they would cut their label). */
+.download-links-container > * { flex-shrink: 0; }
+
 .download-links-container {
     display: flex;
     flex-direction: column;
@@ -865,6 +918,19 @@ body[data-ui-density="compact"] .settings-actions {
     .download-links-container .item-thumbnail {
         width: 96px;
         height: 54px;
+    }
+
+    /* No room for a third tag under a small thumbnail: the browser that sent
+       the download sits on the thumbnail's corner instead. */
+    .download-links-container .item-thumbnail-container {
+        position: relative;
+    }
+
+    .download-links-container .item-browser-tag {
+        position: absolute;
+        top: 4px;
+        inset-inline-start: 4px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
     }
 
     .download-links-container .item-buttons {
@@ -981,7 +1047,8 @@ body[data-ui-density="compact"] .settings-actions {
 
 .options-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* Format names are short codes (MP4, MP3); quality names are sentences, so quality gets the wider column. */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 1.2rem;
     /* Adjusted */
     margin: 1.5rem 0;
@@ -999,6 +1066,13 @@ body[data-ui-density="compact"] .settings-actions {
     margin-bottom: 0.4rem;
     font-weight: 500;
     color: var(--text-color);
+}
+
+.batch-links-hint {
+    margin: -0.35rem 0 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
 }
 
 .form-group.with-paste-btn {
@@ -1229,9 +1303,10 @@ body[data-ui-density="compact"] .settings-actions {
     background: var(--card-bg);
 }
 
+/* A hint still has to be readable: the muted text colour, not faded text. */
 .input-field::placeholder {
-    color: var(--text-color);
-    opacity: 0.5;
+    color: var(--text-muted);
+    opacity: 1;
 }
 
 .input-field:focus {
@@ -1473,7 +1548,7 @@ body[data-ui-density="compact"] .settings-actions {
 
 .item-tags-container {
     display: flex;
-    gap: 0.3rem;
+    gap: 0.4rem;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
@@ -1501,17 +1576,30 @@ body[data-ui-density="compact"] .settings-actions {
 .item-format-tag,
 .item-quality-tag {
     display: inline-block;
-    padding: 0.05rem 0.3rem;
-    font-size: 0.6rem;
-    font-weight: 600;
-    border-radius: 4px;
+    padding: 0 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 5px;
     background-color: var(--primary-color);
     color: var(--header-text);
     text-transform: uppercase;
     letter-spacing: 0.3px;
     white-space: nowrap;
-    height: 1rem;
-    line-height: 1rem;
+    height: 1.35rem;
+    line-height: 1.35rem;
+}
+
+/* The browser that sent this download through the extension */
+.item-browser-tag {
+    display: inline-grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 5px;
+    background-color: var(--card-bg, #ffffff);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    line-height: 1;
 }
 
 .item-size {
@@ -1965,11 +2053,13 @@ body[data-ui-density="compact"] .settings-actions {
 
 .status-pill-label {
     margin-top: 1px;
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--pill-tone);
+    /* Small caps text: blend the tone toward the body text so it stays readable
+       (pure green on the light pill is only ~2.3:1). */
+    color: color-mix(in srgb, var(--pill-tone) 60%, var(--text-color));
 }
 
 .status-pill.is-info .status-pill-label,
@@ -6455,7 +6545,7 @@ body {
 
 /* ===== LIGHT RED SETUP EXPERIENCE ===== */
 #onboardingModal {
-    --setup-red: #ed1736;
+    --setup-red: #e11d2e;
     --setup-red-dark: #cf0829;
     --setup-ink: #101522;
     --setup-muted: #626977;
@@ -6529,7 +6619,7 @@ body {
     padding: 0;
     border: 1px solid var(--setup-line);
     border-radius: 15px;
-    color: #858b96;
+    color: #6b717c;
     background: #fff;
     font: 700 0.9rem 'Manrope', 'Segoe UI Variable Text', sans-serif;
     cursor: pointer;
@@ -6593,7 +6683,7 @@ body {
     font-size: clamp(2.15rem, 4.5vw, 3.5rem);
     font-weight: 800;
     letter-spacing: -0.045em;
-    line-height: 1.04;
+    line-height: 1.12;
 }
 
 .setup-subtitle {
@@ -6689,7 +6779,7 @@ body {
     display: block;
     margin-bottom: 0.55rem;
     color: var(--setup-red);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -6805,8 +6895,8 @@ body {
 }
 
 .setup-format-option small {
-    color: #747b87;
-    font-size: 0.7rem;
+    color: #5f6672;
+    font-size: 0.76rem;
 }
 
 .setup-option-check {
@@ -6989,7 +7079,7 @@ body {
 
 .setup-footer-note {
     color: #8a909a;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
 }
 
 .setup-actions {
@@ -7452,6 +7542,8 @@ body {
     color: var(--text-color);
     opacity: 0.7;
 }
+
+.legal-disclaimer small { font-size: 0.75rem; }
 
 .legal-disclaimer a {
     color: var(--primary-color);
@@ -8734,6 +8826,10 @@ button.history-action-btn[class]:active:not(:disabled),
     border-radius: var(--radius-sm);
 }
 
+#settingsModal .playback-tip small {
+    font-size: 0.78rem;
+}
+
 #settingsModal .playback-tip i {
     margin-top: 0.15rem;
     color: #f59e0b;
@@ -8794,15 +8890,21 @@ button.history-action-btn[class]:active:not(:disabled),
         grid-template-rows: auto minmax(0, 1fr);
     }
 
+    /* Tabs wrap onto a second row instead of scrolling sideways, so every
+       tab stays visible however long its translated label is. */
     #settingsModal .settings-nav {
         flex-direction: row;
-        overflow-x: auto;
+        flex-wrap: wrap;
         border-inline-end: 0;
         border-bottom: 1px solid var(--border-color);
     }
 
     #settingsModal .settings-nav-item {
-        flex-shrink: 0;
+        flex: 1 1 auto;
+        justify-content: center;
+        height: auto;
+        min-height: 2.25rem;
+        padding-block: 0.35rem;
     }
 
     #settingsModal .settings-panels {
@@ -9176,6 +9278,20 @@ button.history-action-btn[class]:active:not(:disabled),
 #historyPanel .history-meta-dot {
     opacity: 0.7;
 }
+
+/* Date and size are never cut: in a narrow card the buttons move below them,
+   and the size goes under the date if even that does not fit. */
+#historyPanel .history-info > .history-meta-row {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+}
+#historyPanel .history-info > .history-meta-row > .history-meta {
+    flex: 1 0 auto;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+}
+#historyPanel .history-info > .history-meta-row > .history-actions { margin-inline-start: auto; }
 
 #historyPanel .history-missing-badge {
     padding: 0.05rem 0.4rem;
@@ -9613,6 +9729,19 @@ button.history-action-btn[class]:active:not(:disabled),
 
 .report-preview-link:hover,
 .report-preview-link:focus-visible {
+    color: var(--primary-color);
+}
+
+.report-problem-community {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.report-problem-community .tip-link-bold {
     color: var(--primary-color);
 }
 
@@ -10191,3 +10320,524 @@ html[data-script="urdu"] .gvl-select-option {
     overflow-x: clip;
     overflow-y: visible;
 }
+
+/* ===== Browser extension: setup guide and connect prompt ===== */
+.modal.ext-layer { z-index: 1003; }
+.modal.ext-connect-layer { z-index: 1004; }
+
+.modal-content.ext-modal {
+    width: min(92vw, 30rem);
+    padding: 1.6rem 1.7rem 1.5rem;
+    text-align: start;
+    border: 1px solid color-mix(in srgb, var(--primary-color) 25%, var(--border-color));
+    border-radius: 18px;
+    box-shadow: none;
+}
+
+.modal-content.ext-modal::before { display: none; }
+.modal-content.ext-guide-modal { width: min(94vw, 34rem); }
+
+.ext-modal h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    text-align: start;
+    text-wrap: balance;
+}
+
+.ext-eyebrow {
+    margin: 0 0 0.3rem;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.ext-lede { margin: 0 0 1rem; color: var(--text-muted); line-height: 1.5; }
+
+/* Solid accent band across the top, edge to edge. */
+.ext-band {
+    position: relative;
+    margin: -1.6rem -1.7rem 1.3rem;
+    padding: 1.3rem 1.7rem;
+    background: var(--primary-color);
+    color: #ffffff;
+    border-radius: 17px 17px 0 0;
+}
+
+.ext-guide-modal .modal-close-btn { z-index: 2; color: #ffffff; opacity: 0.85; }
+.ext-guide-modal.is-steps .modal-close-btn { color: var(--text-color); }
+
+.ext-pill {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* A small drawing of the extension in a browser toolbar. */
+.ext-browser-mock { display: grid; justify-items: end; gap: 0.45rem; margin-top: 0.9rem; }
+.ext-mock-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 0.4rem 0.5rem 0.4rem 0.6rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+}
+.ext-mock-url { flex: 1; height: 0.9rem; border-radius: 999px; background: rgba(255, 255, 255, 0.22); }
+.ext-mock-bar img { border-radius: 5px; box-shadow: 0 0 0 2px #ffffff; }
+.ext-mock-popup {
+    display: grid;
+    gap: 0.35rem;
+    width: 12.5rem;
+    padding: 0.6rem;
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+.ext-mock-host { color: var(--text-muted); font-weight: 700; }
+.ext-mock-btn {
+    padding: 0.35rem 0.5rem;
+    border-radius: 7px;
+    background: var(--primary-color);
+    color: #ffffff;
+    text-align: center;
+}
+
+.ext-benefits { display: grid; gap: 0.7rem; margin: 0.4rem 0 1.3rem; padding: 0; list-style: none; }
+.ext-benefits li { display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.75rem; align-items: center; line-height: 1.45; }
+.ext-benefits li > i {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    color: var(--primary-color);
+    font-size: 0.95rem;
+}
+.ext-benefits-compact { gap: 0.55rem; margin-bottom: 1.2rem; font-size: 0.93rem; }
+.ext-benefits-compact li { grid-template-columns: 1.9rem 1fr; }
+.ext-benefits-compact li > i { width: 1.9rem; height: 1.9rem; border-radius: 9px; font-size: 0.85rem; }
+
+.ext-actions { display: grid; justify-items: center; gap: 0.75rem; }
+.ext-actions .action-btn.primary {
+    width: 100%;
+    min-height: 2.9rem;
+    margin: 0;
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    background: var(--primary-color);
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+    font-weight: 700;
+}
+.ext-actions .action-btn.primary:hover:not(:disabled) { box-shadow: none; transform: none; background: var(--btn-primary-hover); }
+.ext-actions-end { justify-items: end; margin-top: 1rem; }
+.ext-actions-end .action-btn { margin: 0; }
+
+.ext-later {
+    padding: 0.25rem 0.5rem;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ext-later:hover { color: var(--text-color); text-decoration: underline; }
+
+.ext-fineprint { margin: 0.9rem 0 0; color: var(--text-muted); font-size: 0.78rem; text-align: center; }
+
+/* Connect prompt: browser and app, linked. */
+.ext-connect-band { display: flex; align-items: center; justify-content: center; gap: 0.8rem; padding-block: 1.5rem; }
+.ext-tile {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 16px;
+    background: #ffffff;
+    color: var(--primary-color);
+    font-size: 1.9rem;
+}
+.ext-tile img { border-radius: 9px; }
+.ext-link-line { display: flex; align-items: center; gap: 0.45rem; color: rgba(255, 255, 255, 0.9); }
+.ext-link-line::before, .ext-link-line::after { content: ''; width: 1.6rem; border-top: 2px dashed rgba(255, 255, 255, 0.6); }
+
+/* Setup steps */
+.ext-browser-picker { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.3rem 0 1rem; }
+.ext-browser-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ext-browser-chip[aria-checked="true"] {
+    border-color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 12%, var(--card-bg));
+    color: var(--primary-color);
+}
+.ext-browser-chip:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.ext-note { margin: 0 0 1rem; color: var(--text-muted); font-size: 0.88rem; }
+
+.ext-steps { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.ext-step {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--card-bg);
+}
+.ext-step.is-current {
+    border-color: color-mix(in srgb, var(--primary-color) 45%, var(--border-color));
+    background: color-mix(in srgb, var(--primary-color) 6%, var(--card-bg));
+    opacity: 1;
+}
+.ext-step.is-done { border-color: color-mix(in srgb, var(--success-color) 35%, var(--border-color)); }
+.ext-steps[hidden] { display: none; }
+.ext-step-num {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-color) 10%, transparent);
+    font-weight: 800;
+}
+.ext-step.is-current .ext-step-num { background: var(--primary-color); color: #ffffff; }
+.ext-step.is-done .ext-step-num { background: var(--success-color); color: #ffffff; }
+.ext-step-num i { display: none; font-size: 0.85rem; }
+.ext-step.is-done .ext-step-num span { display: none; }
+.ext-step.is-done .ext-step-num i { display: inline-block; }
+.ext-step-body strong { display: block; margin-top: 0.2rem; font-size: 1rem; }
+.ext-step-body p { margin: 0.25rem 0 0; color: var(--text-muted); font-size: 0.88rem; line-height: 1.45; }
+.ext-step-body .action-btn { margin: 0.65rem 0 0; }
+.ext-step-body .ext-hint { padding: 0.45rem 0.6rem; border-radius: 8px; background: color-mix(in srgb, var(--text-color) 6%, transparent); font-size: 0.82rem; overflow-wrap: anywhere; }
+.ext-waiting { display: flex; align-items: center; gap: 0.5rem; color: var(--text-color) !important; font-weight: 700; }
+.ext-spinner {
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 2px solid var(--primary-color);
+    border-inline-end-color: transparent;
+    border-radius: 999px;
+    animation: ext-spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+@keyframes ext-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ext-spinner { animation-duration: 2.4s; } }
+.ext-waiting[hidden], .ext-connected[hidden] { display: none; }
+.ext-connected { display: flex; align-items: center; gap: 0.45rem; color: var(--success-color) !important; font-weight: 800; }
+.ext-actions-split { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+.ext-actions-split .action-btn { margin: 0 0 0 auto; }
+.ext-step-body .ext-store-btn {
+    border: 1px solid var(--primary-color);
+    background: var(--primary-color);
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+}
+.ext-step-body .ext-store-btn:hover:not(:disabled) { background: var(--btn-primary-hover); transform: none; box-shadow: none; }
+.ext-inline-link { display: inline; padding: 0; margin-inline-start: 0.25rem; color: var(--primary-color); font-size: inherit; text-decoration: underline; }
+
+/* =========================================================================
+   Follow a channel: options under the playlist choices, and the Following
+   list under the download button.
+   ========================================================================= */
+.playlist-options .follow-options {
+    margin-top: 0.25rem;
+}
+
+.playlist-options .follow-shorts-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.playlist-options .follow-shorts-label.is-hidden-initial {
+    display: none;
+}
+
+.playlist-options .follow-options-note {
+    margin: 0;
+    text-align: start;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.following-panel {
+    /* A long channel name wraps instead of widening the card. */
+    contain: inline-size;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    text-align: start;
+}
+
+.following-panel[hidden] {
+    display: none;
+}
+
+.following-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.6rem;
+    font-size: 1rem;
+}
+
+.following-header h3 i {
+    color: #e11d2e;
+}
+
+.following-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.following-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--card-bg);
+}
+
+.following-item-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.following-item-title {
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+.following-item-meta {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.following-item.is-paused .following-item-status {
+    font-style: italic;
+}
+
+.following-item-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.3rem;
+}
+
+.following-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.following-action:hover:not(:disabled) {
+    border-color: #e11d2e;
+    color: #e11d2e;
+}
+
+.following-action:focus-visible {
+    outline: 2px solid #e11d2e;
+    outline-offset: 2px;
+}
+
+.following-action:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.following-action-check:disabled i {
+    animation: following-spin 1s linear infinite;
+}
+
+@keyframes following-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .following-action-check:disabled i {
+        animation: none;
+    }
+}
+/* Settings rows marked hidden stay hidden (the beta updates row is, while there are no public betas). */
+#settingsModal .setting-item.checkbox-group[hidden] { display: none; }
+
+/* ===== Smart download: Settings > Downloads > Downloads from your browser ===== */
+#settingsModal .smart-dl-card {
+    container-type: inline-size;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--text-color) 3%, transparent);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+#settingsModal .smart-dl-card.is-on { border-color: color-mix(in srgb, var(--primary-color) 45%, var(--border-color)); }
+#settingsModal .setting-item.checkbox-group.smart-dl-head {
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0.95rem 1rem;
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
+}
+#settingsModal .smart-dl-head label { flex: 1 1 auto; }
+#settingsModal .smart-dl-head .setting-label { font-size: 1rem; font-weight: 800; }
+.smart-dl-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 12px;
+    /* Gold marks Smart download as the special one among the settings. */
+    background: #e8b10e;
+    color: #2b1d00;
+    font-size: 1.15rem;
+    transition: background-color 0.2s ease;
+}
+#settingsModal .smart-dl-card:not(.is-on) .smart-dl-icon { background: color-mix(in srgb, var(--text-color) 22%, transparent); }
+
+#settingsModal .smart-dl-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem 0.2rem;
+    transition: opacity 0.2s ease;
+}
+#settingsModal .smart-dl-card:not(.is-on) .smart-dl-choices { opacity: 0.5; }
+#settingsModal .smart-dl-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+    padding: 0.7rem 0.75rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+#settingsModal .smart-dl-card.is-on .smart-dl-choice:hover,
+#settingsModal .smart-dl-card.is-on .smart-dl-choice:focus-within { border-color: var(--primary-color); }
+#settingsModal .smart-dl-choice-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+}
+.smart-dl-choice-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.smart-dl-choice-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [data-script="devanagari"],
+    [data-script="bengali"], [data-script="tamil"], [data-script="telugu"], [data-script="thai"]) .smart-dl-choice-label {
+    letter-spacing: 0;
+    font-size: 0.85rem;
+}
+.smart-dl-choice-label i { color: var(--primary-color); font-size: 0.85rem; }
+.smart-dl-choice-hint { color: var(--text-muted); font-size: 0.82rem; line-height: 1.4; }
+#settingsModal .smart-dl-choice .select-field { width: 100%; min-width: 0; font-weight: 600; }
+#settingsModal .smart-dl-choice-wide .select-field { width: auto; min-width: 15.5rem; max-width: 100%; flex: 0 1 auto; }
+
+.smart-dl-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--text-color);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+#settingsModal .smart-dl-preview { margin: 0.8rem 1rem 1rem; padding: 0.65rem 0.8rem; border-radius: 10px; background: color-mix(in srgb, var(--primary-color) 8%, transparent); }
+#settingsModal .smart-dl-preview.is-off { background: color-mix(in srgb, var(--text-color) 6%, transparent); color: var(--text-muted); }
+.smart-dl-preview-icon { color: var(--primary-color); }
+.smart-dl-preview.is-off .smart-dl-preview-icon { color: var(--text-muted); }
+.smart-dl-tags { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.smart-dl-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding: 0 0.5rem;
+    border-radius: 5px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.smart-dl-tag.is-format,
+.smart-dl-tag.is-quality { background: var(--primary-color); color: #ffffff; letter-spacing: 0.3px; }
+.smart-dl-tag.is-format { text-transform: uppercase; }
+.smart-dl-tag.is-plain { border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); white-space: normal; height: auto; min-height: 1.5rem; }
+
+@container (max-width: 420px) {
+    #settingsModal .smart-dl-choices { grid-template-columns: 1fr; }
+    #settingsModal .smart-dl-choice-wide .select-field { width: 100%; }
+}
+
+/* The same preview inside the extension guide's last step. */
+.ext-step-body .ext-smart-now { margin-top: 0.55rem; padding: 0.5rem 0.65rem; border-radius: 8px; background: color-mix(in srgb, var(--primary-color) 8%, transparent); color: var(--text-color); font-size: 0.85rem; }
+.smart-dl-preview-text { flex: 1 1 12rem; min-width: 0; }
+.smart-dl-preview { flex-wrap: nowrap; }
+.smart-dl-preview .smart-dl-tags { flex: 1 1 auto; min-width: 0; }
+.smart-dl-preview-lead { flex: 0 0 auto; }

@@ -63,3 +63,20 @@ test("a yt-dlp binary swapped mid-run is a retryable tooling error", () => {
   assert.equal(result.category, "tooling");
   assert.equal(result.retryable, true);
 });
+
+test("the bot-check help opens the verification window before generic login help", () => {
+  const renderer = fs.readFileSync(path.join(__dirname, "..", "script.js"), "utf8");
+  const start = renderer.indexOf("    function buildFailureHelpConfig(");
+  const end = renderer.indexOf("    function showFailureHelp(", start);
+  const context = {};
+  vm.runInNewContext(`${renderer.slice(start, end)}; this.build = buildFailureHelpConfig;`, context);
+  const { userMessage } = classifyRuntimeError({
+    message: "Sign in to confirm you're not a bot",
+    hasCookies: false,
+    siteKey: "youtube",
+  });
+  const help = context.build(userMessage);
+  assert.equal(help.id, "bot_check");
+  assert.equal(typeof help.action, "function");
+  assert.equal(context.build("This video is private").id, "private_video");
+});

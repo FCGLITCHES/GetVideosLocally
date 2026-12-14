@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Lähetä videoita selaimesta GetVideosLocally-sovellukseen yhdellä napsautuksella ja pidä kirjautumiset ajan tasalla." },
+  "actionTitle": { "message": "Lataa GetVideosLocally-sovelluksella" },
+  "menuDownloadPage": { "message": "Lataa tämä sivu GetVideosLocally-sovelluksella" },
+  "downloadVideo": { "message": "Lataa video" },
+  "downloadAudio": { "message": "Vain ääni" },
+  "notAPage": { "message": "Avaa sivu, jolla on video, niin voit ladata sen." },
+  "sent": { "message": "Lähetetty GetVideosLocally-sovellukseen." },
+  "openedApp": { "message": "Avataan GetVideosLocally tällä linkillä…" },
+  "blocked": { "message": "Tämä sivusto on estetty sovelluksessa." },
+  "failed": { "message": "GetVideosLocally-sovellukseen ei saatu yhteyttä. Varmista, että sovellus on asennettu ja auki." },
+  "syncLabel": {
+    "message": "Pidä $SITE$-kirjautumiseni ajan tasalla sovelluksessa",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Yksityisille, vain jäsenille tarkoitetuille tai ikärajoitetuille videoille. Vain sivuston $SITE$ evästeet lähetetään, ja vain tämän tietokoneen sovellukseen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "$SITE$-kirjautumisesi on nyt sovelluksessa ja pysyy ajan tasalla.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Yhdistä ensin sovellukseen. Valintasi on tallennettu ja tulee voimaan, kun yhteys on muodostettu." },
+  "syncNoCookies": {
+    "message": "Tästä selaimesta ei löytynyt kirjautumista sivustolle $SITE$. Kirjaudu sivustolle ja yritä uudelleen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Odotetaan vahvistustasi GetVideosLocally-ikkunassa…" },
+  "connect": { "message": "Yhdistä" },
+  "thisPage": { "message": "Tämä sivu" },
+  "sending": { "message": "Lähetetään…" },
+  "connectedShort": { "message": "Yhdistetty" },
+  "connectingShort": { "message": "Yhdistetään" },
+  "notConnectedShort": { "message": "Ei yhdistetty" },
+  "appClosedShort": { "message": "Sovellus suljettu" },
+  "setupKicker": { "message": "Vielä yksi vaihe" },
+  "setupConnectTitle": { "message": "Yhdistä sovellukseen" },
+  "setupConnectText": { "message": "Sen jälkeen täällä valitsemasi videot menevät suoraan GetVideosLocally-sovellukseen." },
+  "setupStartTitle": { "message": "Otetaan laajennus käyttöön" },
+  "setupStartText": { "message": "Se vie noin minuutin. GetVideosLocally-sovelluksen on oltava asennettuna tälle tietokoneelle." },
+  "setupButton": { "message": "Ota laajennus käyttöön" },
+  "showSteps": { "message": "Näytä vaiheet" },
+  "closedTitle": { "message": "GetVideosLocally on suljettu" },
+  "closedText": { "message": "Avaa se lähettääksesi videoita, tai paina Lataa, niin se avautuu video valmiina." },
+  "openApp": { "message": "Avaa sovellus" },
+  "getApp": { "message": "Eikö sinulla ole vielä sovellusta? Hanki se ilmaiseksi" },
+  "rightClickTip": { "message": "Vinkki: napsauta videolinkkiä hiiren kakkospainikkeella ja valitse Lataa GetVideosLocally-sovelluksella." },
+  "syncNeedsPermission": {
+    "message": "Salli pääsy sivustolle $SITE$, kun selain kysyy, jotta laajennus voi lukea sen kirjautumisen.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "GetVideosLocally-sovelluksen käyttöönotto" },
+  "welcomeKicker": { "message": "Laajennus asennettu" },
+  "welcomeHeadlineA": { "message": "Asennettu." },
+  "welcomeHeadlineB": { "message": "Vielä kaksi nopeaa vaihetta." },
+  "stepPinTitle": { "message": "Kiinnitä se työkalupalkkiin" },
+  "stepPinText": { "message": "Napsauta selaimen oikeassa yläkulmassa olevaa palapelin palaa ja sitten nastaa GetVideosLocally-kohdan vieressä. Painike pysyy sitten näkyvissä joka sivulla." },
+  "stepConnectTitle": { "message": "Yhdistä sovellukseen" },
+  "stepConnectText": { "message": "Varmista, että GetVideosLocally on asennettu tälle tietokoneelle, ja napsauta sitten painiketta." },
+  "connectBig": { "message": "Yhdistä GetVideosLocally-sovellukseen" },
+  "connectWaitBrowser": { "message": "Jos selain kysyy, avataanko GetVideosLocally, napsauta Avaa." },
+  "connectWaitApp": { "message": "Napsauta sitten Yhdistä GetVideosLocally-ikkunassa." },
+  "connectTimeout": { "message": "Se kesti liian kauan. Varmista, että GetVideosLocally on asennettu ja auki, ja yritä uudelleen." },
+  "connectDone": { "message": "Yhdistetty! Kaikki valmista." },
+  "tryAgain": { "message": "Yritä uudelleen" },
+  "stepUseTitle": { "message": "Lataa miltä tahansa sivulta" },
+  "stepUseClick": { "message": "Napsauta videosivulla GetVideosLocally-painiketta ja valitse Lataa video tai Vain ääni." },
+  "stepUseRightClick": { "message": "Tai napsauta videolinkkiä hiiren kakkospainikkeella ja valitse Lataa GetVideosLocally-sovelluksella." },
+  "stepUseSignIn": { "message": "Yksityisiä tai vain jäsenille tarkoitettuja videoita varten ota samasta valikosta käyttöön ”Pidä kirjautumiseni ajan tasalla”. Ei enää evästetiedostoja." }
+}

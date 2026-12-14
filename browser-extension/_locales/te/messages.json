@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "ఒకే క్లిక్‌తో మీ బ్రౌజర్ నుండి GetVideosLocally యాప్‌కు వీడియోలను పంపండి, మీ సైన్-ఇన్‌లను తాజాగా ఉంచండి." },
+  "actionTitle": { "message": "GetVideosLocallyతో డౌన్‌లోడ్ చేయండి" },
+  "menuDownloadPage": { "message": "GetVideosLocallyతో ఈ పేజీని డౌన్‌లోడ్ చేయండి" },
+  "downloadVideo": { "message": "వీడియోను డౌన్‌లోడ్ చేయండి" },
+  "downloadAudio": { "message": "ఆడియో మాత్రమే" },
+  "notAPage": { "message": "డౌన్‌లోడ్ చేయడానికి వీడియో ఉన్న పేజీని తెరవండి." },
+  "sent": { "message": "GetVideosLocallyకు పంపబడింది." },
+  "openedApp": { "message": "ఈ లింక్‌తో GetVideosLocally తెరవబడుతోంది…" },
+  "blocked": { "message": "ఈ సైట్ యాప్‌లో బ్లాక్ చేయబడింది." },
+  "failed": { "message": "GetVideosLocallyని చేరుకోలేకపోయాం. యాప్ ఇన్‌స్టాల్ చేసి, తెరిచి ఉందని నిర్ధారించుకోండి." },
+  "syncLabel": {
+    "message": "యాప్‌లో నా $SITE$ సైన్-ఇన్‌ను తాజాగా ఉంచు",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "ప్రైవేట్, సభ్యులకు మాత్రమే లేదా వయస్సు పరిమితి ఉన్న వీడియోల కోసం. $SITE$ కుకీలు మాత్రమే పంపబడతాయి, అది కూడా ఈ కంప్యూటర్‌లోని యాప్‌కు మాత్రమే.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "మీ $SITE$ సైన్-ఇన్ ఇప్పుడు యాప్‌లో ఉంది, తాజాగా ఉంటుంది.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "ముందుగా యాప్‌కు కనెక్ట్ చేయండి. మీ ఎంపిక సేవ్ చేయబడింది, కనెక్ట్ అయ్యాక వర్తిస్తుంది." },
+  "syncNoCookies": {
+    "message": "ఈ బ్రౌజర్‌లో $SITE$ సైన్-ఇన్ కనిపించలేదు. సైట్‌కు సైన్ ఇన్ చేసి, మళ్లీ ప్రయత్నించండి.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "GetVideosLocally విండోలో మీరు నిర్ధారించే వరకు వేచి ఉంది…" },
+  "connect": { "message": "కనెక్ట్ చేయండి" },
+  "thisPage": { "message": "ఈ పేజీ" },
+  "sending": { "message": "పంపుతోంది…" },
+  "connectedShort": { "message": "కనెక్ట్ అయింది" },
+  "connectingShort": { "message": "కనెక్ట్ అవుతోంది" },
+  "notConnectedShort": { "message": "కనెక్ట్ కాలేదు" },
+  "appClosedShort": { "message": "యాప్ మూసి ఉంది" },
+  "setupKicker": { "message": "చివరి ఒక్క దశ" },
+  "setupConnectTitle": { "message": "యాప్‌కు కనెక్ట్ చేయండి" },
+  "setupConnectText": { "message": "అప్పుడు మీరు ఇక్కడ ఎంచుకునే వీడియోలు నేరుగా GetVideosLocallyకు వెళ్తాయి." },
+  "setupStartTitle": { "message": "సెటప్ చేద్దాం" },
+  "setupStartText": { "message": "దీనికి సుమారు ఒక నిమిషం పడుతుంది. ఈ కంప్యూటర్‌లో GetVideosLocally ఇన్‌స్టాల్ చేసి ఉండాలి." },
+  "setupButton": { "message": "ఎక్స్‌టెన్షన్‌ను సెటప్ చేయండి" },
+  "showSteps": { "message": "దశలను చూపించు" },
+  "closedTitle": { "message": "GetVideosLocally మూసి ఉంది" },
+  "closedText": { "message": "వీడియోలను పంపడానికి దాన్ని తెరవండి, లేదా డౌన్‌లోడ్ నొక్కితే వీడియోతో సహా అది తెరుచుకుంటుంది." },
+  "openApp": { "message": "యాప్‌ను తెరవండి" },
+  "getApp": { "message": "ఇంకా యాప్ లేదా? ఉచితంగా పొందండి" },
+  "rightClickTip": { "message": "చిట్కా: ఏ వీడియో లింక్‌పైనైనా రైట్-క్లిక్ చేసి GetVideosLocallyతో డౌన్‌లోడ్ చేయండి ఎంచుకోండి." },
+  "syncNeedsPermission": {
+    "message": "మీ బ్రౌజర్ అడిగినప్పుడు $SITE$కు యాక్సెస్ అనుమతించండి, అప్పుడు ఎక్స్‌టెన్షన్ దాని సైన్-ఇన్‌ను చదవగలదు.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "GetVideosLocallyని సెటప్ చేయండి" },
+  "welcomeKicker": { "message": "ఎక్స్‌టెన్షన్ ఇన్‌స్టాల్ అయింది" },
+  "welcomeHeadlineA": { "message": "ఇన్‌స్టాల్ అయింది." },
+  "welcomeHeadlineB": { "message": "ఇంకా రెండు చిన్న దశలు." },
+  "stepPinTitle": { "message": "టూల్‌బార్‌కు పిన్ చేయండి" },
+  "stepPinText": { "message": "మీ బ్రౌజర్ పై కుడి వైపున ఉన్న పజిల్ ముక్కను క్లిక్ చేసి, ఆపై GetVideosLocally పక్కన ఉన్న పిన్‌ను క్లిక్ చేయండి. దాని బటన్ ప్రతి పేజీలో కనిపిస్తూ ఉంటుంది." },
+  "stepConnectTitle": { "message": "యాప్‌కు కనెక్ట్ చేయండి" },
+  "stepConnectText": { "message": "ఈ కంప్యూటర్‌లో GetVideosLocally ఇన్‌స్టాల్ చేసి ఉందని నిర్ధారించుకుని, బటన్‌ను క్లిక్ చేయండి." },
+  "connectBig": { "message": "GetVideosLocallyకు కనెక్ట్ చేయండి" },
+  "connectWaitBrowser": { "message": "GetVideosLocallyని తెరవాలా అని మీ బ్రౌజర్ అడిగితే, తెరువు క్లిక్ చేయండి." },
+  "connectWaitApp": { "message": "ఆపై GetVideosLocally విండోలో కనెక్ట్ క్లిక్ చేయండి." },
+  "connectTimeout": { "message": "చాలా సమయం పట్టింది. GetVideosLocally ఇన్‌స్టాల్ చేసి, తెరిచి ఉందని నిర్ధారించుకుని, మళ్లీ ప్రయత్నించండి." },
+  "connectDone": { "message": "కనెక్ట్ అయింది! అంతా సిద్ధం." },
+  "tryAgain": { "message": "మళ్లీ ప్రయత్నించండి" },
+  "stepUseTitle": { "message": "ఏ పేజీ నుండైనా డౌన్‌లోడ్ చేయండి" },
+  "stepUseClick": { "message": "వీడియో ఉన్న పేజీలో, GetVideosLocally బటన్‌ను క్లిక్ చేసి వీడియోను డౌన్‌లోడ్ చేయండి లేదా ఆడియో మాత్రమే ఎంచుకోండి." },
+  "stepUseRightClick": { "message": "లేదా వీడియో లింక్‌పై రైట్-క్లిక్ చేసి GetVideosLocallyతో డౌన్‌లోడ్ చేయండి ఎంచుకోండి." },
+  "stepUseSignIn": { "message": "ప్రైవేట్ లేదా సభ్యులకు మాత్రమే ఉన్న వీడియోల కోసం, అదే మెనూలో “నా సైన్-ఇన్‌ను తాజాగా ఉంచు”ని ఆన్ చేయండి. ఇక కుకీ ఫైళ్లు అవసరం లేదు." }
+}

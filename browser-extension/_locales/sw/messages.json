@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Tuma video kwenye programu ya GetVideosLocally kwa mbofyo mmoja, na uhakikishe kuingia kwako kunasasishwa." },
+  "actionTitle": { "message": "Pakua kwa GetVideosLocally" },
+  "menuDownloadPage": { "message": "Pakua ukurasa huu kwa GetVideosLocally" },
+  "downloadVideo": { "message": "Pakua video" },
+  "downloadAudio": { "message": "Sauti pekee" },
+  "notAPage": { "message": "Fungua ukurasa wenye video ili kuipakua." },
+  "sent": { "message": "Imetumwa kwa GetVideosLocally." },
+  "openedApp": { "message": "Inafungua GetVideosLocally kwa kiungo hiki…" },
+  "blocked": { "message": "Tovuti hii imezuiwa kwenye programu." },
+  "failed": { "message": "Imeshindwa kufikia GetVideosLocally. Hakikisha programu imesakinishwa na iko wazi." },
+  "syncLabel": {
+    "message": "Hakikisha kuingia kwangu kwenye $SITE$ kunasasishwa kwenye programu",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Kwa video za faragha, za wanachama pekee au zenye vikwazo vya umri. Vidakuzi vya $SITE$ pekee ndivyo hutumwa, na kwa programu iliyo kwenye kompyuta hii pekee.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Kuingia kwako kwenye $SITE$ sasa kuko kwenye programu na kutaendelea kusasishwa.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Unganisha na programu kwanza. Chaguo lako limehifadhiwa na litatumika ukishaunganisha." },
+  "syncNoCookies": {
+    "message": "Hakuna kuingia kwenye $SITE$ kulikopatikana katika kivinjari hiki. Ingia kwenye tovuti, kisha ujaribu tena.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Inasubiri uthibitishe kwenye dirisha la GetVideosLocally…" },
+  "connect": { "message": "Unganisha" },
+  "thisPage": { "message": "Ukurasa huu" },
+  "sending": { "message": "Inatuma…" },
+  "connectedShort": { "message": "Imeunganishwa" },
+  "connectingShort": { "message": "Inaunganisha" },
+  "notConnectedShort": { "message": "Haijaunganishwa" },
+  "appClosedShort": { "message": "Programu imefungwa" },
+  "setupKicker": { "message": "Hatua moja ya mwisho" },
+  "setupConnectTitle": { "message": "Unganisha na programu" },
+  "setupConnectText": { "message": "Kisha video unazochagua hapa zitaenda moja kwa moja kwenye GetVideosLocally." },
+  "setupStartTitle": { "message": "Tuanze kuweka mipangilio" },
+  "setupStartText": { "message": "Inachukua takriban dakika moja. GetVideosLocally inahitaji kusakinishwa kwenye kompyuta hii." },
+  "setupButton": { "message": "Weka mipangilio ya kiendelezi" },
+  "showSteps": { "message": "Nionyeshe hatua" },
+  "closedTitle": { "message": "GetVideosLocally imefungwa" },
+  "closedText": { "message": "Ifungue ili kutuma video, au bonyeza Pakua nayo itafunguka video ikiwa tayari." },
+  "openApp": { "message": "Fungua programu" },
+  "getApp": { "message": "Bado huna programu? Ipate bure" },
+  "rightClickTip": { "message": "Kidokezo: bofya kulia kiungo chochote cha video kisha uchague Pakua kwa GetVideosLocally." },
+  "syncNeedsPermission": {
+    "message": "Ruhusu ufikiaji wa $SITE$ kivinjari chako kinapouliza, ili kiendelezi kisome kuingia kwake.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Weka mipangilio ya GetVideosLocally" },
+  "welcomeKicker": { "message": "Kiendelezi kimesakinishwa" },
+  "welcomeHeadlineA": { "message": "Kimesakinishwa." },
+  "welcomeHeadlineB": { "message": "Zimebaki hatua mbili fupi." },
+  "stepPinTitle": { "message": "Kibandike kwenye upau wa zana" },
+  "stepPinText": { "message": "Bofya kipande cha fumbo kilicho juu kulia mwa kivinjari chako, kisha pini iliyo karibu na GetVideosLocally. Kitufe chake kitaonekana kwenye kila ukurasa." },
+  "stepConnectTitle": { "message": "Unganisha na programu" },
+  "stepConnectText": { "message": "Hakikisha GetVideosLocally imesakinishwa kwenye kompyuta hii, kisha ubofye kitufe." },
+  "connectBig": { "message": "Unganisha na GetVideosLocally" },
+  "connectWaitBrowser": { "message": "Kivinjari chako kikiuliza kufungua GetVideosLocally, bofya Fungua." },
+  "connectWaitApp": { "message": "Kisha bofya Unganisha kwenye dirisha la GetVideosLocally." },
+  "connectTimeout": { "message": "Imechukua muda mrefu mno. Hakikisha GetVideosLocally imesakinishwa na iko wazi, kisha ujaribu tena." },
+  "connectDone": { "message": "Imeunganishwa! Uko tayari." },
+  "tryAgain": { "message": "Jaribu tena" },
+  "stepUseTitle": { "message": "Pakua kutoka ukurasa wowote" },
+  "stepUseClick": { "message": "Kwenye ukurasa wenye video, bofya kitufe cha GetVideosLocally kisha uchague Pakua video au Sauti pekee." },
+  "stepUseRightClick": { "message": "Au bofya kulia kiungo cha video kisha uchague Pakua kwa GetVideosLocally." },
+  "stepUseSignIn": { "message": "Kwa video za faragha au za wanachama pekee, washa “Hakikisha kuingia kwangu kunasasishwa” kwenye menyu hiyo hiyo. Hakuna tena faili za vidakuzi." }
+}

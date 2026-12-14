@@ -60,6 +60,11 @@ function serverText(data, fallback) {
     return fallback ?? '';
 }
 
+// "Sponsor segments" setting: keep (default), mark as chapters, or cut out.
+function normalizeSponsorBlockMode(value) {
+    return ['keep', 'mark', 'remove'].includes(value) ? value : 'keep';
+}
+
 function serverError(data, fallback) {
     if (data && data.errorKey) return t(data.errorKey, data.errorVars);
     if (data && data.error) return t(String(data.error));
@@ -316,6 +321,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const hdrModeOverrideSelect = document.getElementById('hdrModeOverride');
     const scheduleDownloadToggle = document.getElementById('scheduleDownloadToggle');
     const scheduleDownloadAt = document.getElementById('scheduleDownloadAt');
+    const followOptionsGroup = document.getElementById('followOptionsGroup');
+    const playlistActionFollowOption = document.getElementById('playlistActionFollow');
+    const followDownloadLatestSelect = document.getElementById('followDownloadLatest');
+    const followCheckEverySelect = document.getElementById('followCheckEvery');
+    const followIncludeShorts = document.getElementById('followIncludeShorts');
+    const followShortsLabel = document.getElementById('followShortsLabel');
+    const followingPanel = document.getElementById('followingPanel');
+    const followingList = document.getElementById('followingList');
     const startYoutubeDownloadBtn = document.getElementById('startYoutubeDownloadBtn');
     const youtubeStatusDiv = document.getElementById('status');
     const failureHelpPanel = document.getElementById('failureHelpPanel');
@@ -374,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const keepPcAwakeCheckbox = document.getElementById('keepPcAwake');
     const preferHdrCheckbox = document.getElementById('preferHdr');
     const subtitleModeSelect = document.getElementById('subtitleMode');
+    const sponsorBlockModeSelect = document.getElementById('sponsorBlockMode');
     const subtitleLanguagesInput = document.getElementById('subtitleLanguages');
     const includeAutoCaptionsCheckbox = document.getElementById('includeAutoCaptions');
     const speedUnitDisplaySelect = document.getElementById('speedUnitDisplay');
@@ -563,7 +577,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function isLikelyPlaylistUrl(url) {
-        return url.includes('list=') || url.includes('/playlist') || url.includes('/videos') || url.includes('/channel/') || url.includes('/user/');
+        return url.includes('list=') || url.includes('/playlist') || url.includes('/videos') || url.includes('/channel/') || url.includes('/user/')
+            || window.subscriptionLinks?.followTarget(url)?.kind === 'channel';
+    }
+
+    // Several links pasted into the field at once are queued one by one.
+    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage } = window.downloadLinks;
+    const batchLinksHint = document.getElementById('batchLinksHint');
+
+    function getBatchUrls() {
+        const urls = youtubeUrlInput ? extractDownloadUrls(youtubeUrlInput.value) : [];
+        return urls.length > 1 ? urls : [];
+    }
+
+    function updateBatchLinksHint() {
+        if (!batchLinksHint) return;
+        const count = getBatchUrls().length;
+        batchLinksHint.hidden = count === 0;
+        batchLinksHint.textContent = count
+            ? t.plural(count, '{count} link ready. Each one is added to the queue.', '{count} links ready. Each one is added to the queue.')
+            : '';
+    }
+
+    function setUrlFieldText(text) {
+        youtubeUrlInput.value = normalizeUrlFieldText(text);
+        // The input event runs playlist detection and the batch hint.
+        youtubeUrlInput.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
     function getCachedPreviewInfo(url) {
@@ -602,7 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const normalizedUrl = normalizePreviewUrl(youtubeUrlInput.value);
 
         window.clearTimeout(scheduleYoutubePreview._timer);
-        if (!normalizedUrl || !isPreviewableUrl(normalizedUrl) || isLikelyPlaylistUrl(normalizedUrl) || navigator.onLine === false) {
+        if (!normalizedUrl || getBatchUrls().length || !isPreviewableUrl(normalizedUrl) || isLikelyPlaylistUrl(normalizedUrl) || navigator.onLine === false) {
             return;
         }
 
@@ -689,59 +728,114 @@ document.addEventListener('DOMContentLoaded', () => {
         return { unit: 'days', count: Math.round(hours / 24) };
     }
 
+    // The saved site that most needs attention, or null when all are fine.
+    const COOKIE_URGENCY = { expired: 0, expiring: 1, session: 2, 'no-login': 3 };
+    function mostUrgentCookieSite(health) {
+        const sites = (health?.sites || []).filter((site) => site.status in COOKIE_URGENCY);
+        sites.sort((a, b) => COOKIE_URGENCY[a.status] - COOKIE_URGENCY[b.status] || (a.expiresAt || 0) - (b.expiresAt || 0));
+        return sites[0] || null;
+    }
+
+    function formatSiteList(labels) {
+        try {
+            return new Intl.ListFormat(t.lang, { style: 'short', type: 'conjunction' }).format(labels);
+        } catch (_) {
+            return labels.join(', ');
+        }
+    }
+
     function describeCookieHealth(health) {
-        switch (health?.status) {
-            case 'valid':
-                return { text: t('Signed in to YouTube. Login lasts until {date}', { date: formatCookieDate(health.expiresAt) }), tone: 'ok' };
+        const sites = health?.sites || [];
+        if (!sites.length) {
+            return health?.status === 'invalid'
+                ? { text: t("The imported cookies file can't be read. Import it again"), tone: 'bad' }
+                : { text: COOKIE_DEFAULT_DESC, tone: 'none' };
+        }
+        const urgent = mostUrgentCookieSite(health);
+        const site = urgent?.label;
+        switch (urgent?.status) {
             case 'expiring': {
-                const left = getCookieCountdown(health.expiresAt);
+                const left = getCookieCountdown(urgent.expiresAt);
                 const text = left.unit === 'soon'
-                    ? t('YouTube login expires within the hour. Import fresh cookies to keep signed-in downloads working')
+                    ? t('{site} sign-in expires within the hour. Import fresh cookies to keep signed-in downloads working', { site })
                     : left.unit === 'hours'
-                        ? t.plural(left.count, 'YouTube login expires in {count} hour. Import fresh cookies to keep signed-in downloads working', 'YouTube login expires in {count} hours. Import fresh cookies to keep signed-in downloads working')
-                        : t.plural(left.count, 'YouTube login expires in {count} day. Import fresh cookies to keep signed-in downloads working', 'YouTube login expires in {count} days. Import fresh cookies to keep signed-in downloads working');
+                        ? t.plural(left.count, '{site} sign-in expires in {count} hour. Import fresh cookies to keep signed-in downloads working', '{site} sign-in expires in {count} hours. Import fresh cookies to keep signed-in downloads working', { site })
+                        : t.plural(left.count, '{site} sign-in expires in {count} day. Import fresh cookies to keep signed-in downloads working', '{site} sign-in expires in {count} days. Import fresh cookies to keep signed-in downloads working', { site });
                 return { text, tone: 'warn' };
             }
             case 'expired':
-                return { text: t('YouTube login expired on {date}. Import fresh cookies', { date: formatCookieDate(health.expiresAt) }), tone: 'bad' };
+                return { text: t('{site} sign-in expired on {date}. Import fresh cookies', { site, date: formatCookieDate(urgent.expiresAt) }), tone: 'bad' };
             case 'session':
-                return { text: t('Imported a browser-session login, which YouTube ends when that browser closes. Import again if downloads ask you to sign in'), tone: 'warn' };
+                return { text: t('{site} sign-in ends when that browser closes. Import again if downloads ask you to sign in', { site }), tone: 'warn' };
             case 'no-login':
-                return { text: t('Cookies imported, but no YouTube sign-in was found in them. Export again while signed in'), tone: 'warn' };
-            case 'invalid':
-                return { text: t("The imported cookies file can't be read. Import it again"), tone: 'bad' };
-            default:
-                return { text: COOKIE_DEFAULT_DESC, tone: 'none' };
+                return { text: t('Cookies saved for {site}, but no sign-in was found in them. Export again while signed in', { site }), tone: 'warn' };
+            default: {
+                const only = sites.length === 1 ? sites[0] : null;
+                return only?.expiresAt
+                    ? { text: t('{site} sign-in saved. It lasts until {date}', { site: only.label, date: formatCookieDate(only.expiresAt) }), tone: 'ok' }
+                    : { text: t('Sign-ins saved for {sites}', { sites: formatSiteList(sites.map((entry) => entry.label)) }), tone: 'ok' };
+            }
         }
     }
 
     function cookieWarningKey(health) {
-        return `${health.status}:${health.expiresAt || ''}`;
+        const site = mostUrgentCookieSite(health);
+        return site ? site.id + ':' + site.status + ':' + (site.expiresAt || '') : '';
     }
 
     function rememberCookieWarningDismissed() {
         if (cookieHealth) localStorage.setItem(COOKIE_WARNING_DISMISSED_KEY, cookieWarningKey(cookieHealth));
     }
 
-    function showCookieExpiryHelp(health) {
-        const expired = health.status === 'expired';
-        let title = t('Your YouTube login has expired.');
-        if (!expired) {
-            const left = getCookieCountdown(health.expiresAt);
-            title = left.unit === 'soon'
-                ? t('Your YouTube login expires within the hour.')
-                : left.unit === 'hours'
-                    ? t.plural(left.count, 'Your YouTube login expires in {count} hour.', 'Your YouTube login expires in {count} hours.')
-                    : t.plural(left.count, 'Your YouTube login expires in {count} day.', 'Your YouTube login expires in {count} days.');
-        }
+    function cookieExpiryTitle(site) {
+        const name = site.label;
+        if (site.status === 'expired') return t('Your {site} sign-in has expired.', { site: name });
+        const left = getCookieCountdown(site.expiresAt);
+        return left.unit === 'soon'
+            ? t('Your {site} sign-in expires within the hour.', { site: name })
+            : left.unit === 'hours'
+                ? t.plural(left.count, 'Your {site} sign-in expires in {count} hour.', 'Your {site} sign-in expires in {count} hours.', { site: name })
+                : t.plural(left.count, 'Your {site} sign-in expires in {count} day.', 'Your {site} sign-in expires in {count} days.', { site: name });
+    }
+
+    // A system notification too, once per sign-in and state (expiring, then
+    // expired), so it reaches people while the app sits in the tray.
+    const COOKIE_EXPIRY_NOTIFIED_KEY = 'gvl.cookieExpiryNotified';
+    function notifyCookieExpiry(site) {
+        const key = site.id + ':' + site.status + ':' + (site.expiresAt || '');
+        if (localStorage.getItem(COOKIE_EXPIRY_NOTIFIED_KEY) === key) return;
+        if (!('Notification' in window) || Notification.permission === 'denied') return;
+        const send = () => {
+            localStorage.setItem(COOKIE_EXPIRY_NOTIFIED_KEY, key);
+            const notification = new Notification(cookieExpiryTitle(site), {
+                body: extensionPairings.length
+                    ? t('Open {site} in your browser while signed in, and the extension sends a fresh sign-in. Click here for help.', { site: site.label })
+                    : t('Import fresh cookies so signed-in downloads keep working. Click here to do it now.'),
+                icon: './assets/Logo 1.png',
+                tag: 'gvl-cookie-expiry'
+            });
+            notification.onclick = () => {
+                window.electronAPI?.showMainWindow?.();
+                window.focus();
+                showCookieExpiryHelp(site);
+            };
+        };
+        if (Notification.permission === 'granted') send();
+        else Notification.requestPermission().then((permission) => { if (permission === 'granted') send(); });
+    }
+
+    function showCookieExpiryHelp(site) {
+        const expired = site.status === 'expired';
+        const name = site.label;
+        const title = cookieExpiryTitle(site);
         renderHelpPanel({
             title,
             description: expired
                 ? t('Downloads that need a signed-in account (age-restricted, members-only, private) will fail until you import fresh cookies.')
                 : t('Import fresh cookies now so age-restricted and members-only downloads keep working.'),
             steps: [
-                t('Open YouTube in your browser and make sure you are signed in.'),
-                t('Export cookies with the helper and import them here.')
+                t('Open {site} in your browser and make sure you are signed in.', { site: name }),
+                t('Export cookies for {site} and import them here. Your other sites stay saved.', { site: name })
             ],
             actionLabel: t('Import fresh cookies'),
             action: () => openCookiesHelperFlow()
@@ -767,12 +861,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (importCookiesBtn) {
             const needsFresh = tone === 'warn' || tone === 'bad';
-            importCookiesBtn.innerHTML = `<i class="fas fa-cookie-bite"></i> ${escapeHtml(needsFresh ? t('Import fresh') : t('Import'))}`;
+            const label = needsFresh ? t('Import fresh') : cookieHealth.sites?.length ? t('Manage') : t('Import');
+            importCookiesBtn.innerHTML = `<i class="fas fa-cookie-bite"></i> ${escapeHtml(label)}`;
         }
 
-        const needsWarning = cookieHealth.status === 'expiring' || cookieHealth.status === 'expired';
+        const urgentSite = mostUrgentCookieSite(cookieHealth);
+        const needsWarning = urgentSite?.status === 'expiring' || urgentSite?.status === 'expired';
+        if (needsWarning) notifyCookieExpiry(urgentSite);
         if (needsWarning && warn && localStorage.getItem(COOKIE_WARNING_DISMISSED_KEY) !== cookieWarningKey(cookieHealth)) {
-            showCookieExpiryHelp(cookieHealth);
+            showCookieExpiryHelp(urgentSite);
         } else if (!needsWarning && failureHelpKind === 'cookies') {
             // Fresh cookies were imported; the warning has done its job.
             failureHelpKind = null;
@@ -785,7 +882,522 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('focus', () => {
         if (Date.now() - cookieHealthCheckedAt > 10000) void refreshCookieHealth({ warn: true });
     });
-    window.setInterval(() => void refreshCookieHealth({ warn: true }), 6 * 60 * 60 * 1000);
+    // Hourly, so the "expires soon" notification arrives in time.
+    window.setInterval(() => void refreshCookieHealth({ warn: true }), 60 * 60 * 1000);
+
+    // ===== BROWSER EXTENSION =====
+    // The extension sends links here and, for sites the person turns on,
+    // keeps their sign-in cookies current (backend/routes/extension-routes.js).
+    // It ships inside the app: the guide below copies it to a folder and walks
+    // through loading it, since it is not in the browser stores yet.
+    const EXTENSION_INTRO_SEEN_KEY = 'gvl.extensionIntroSeen';
+    const BROWSER_ICONS = { chrome: 'fa-chrome', edge: 'fa-edge', brave: 'fa-brave', opera: 'fa-opera', vivaldi: 'fa-globe', firefox: 'fa-firefox-browser' };
+    const extensionStatusDesc = document.getElementById('extensionStatusDesc');
+    const extensionActionBtn = document.getElementById('extensionActionBtn');
+    const extensionGuideModal = document.getElementById('extensionGuideModal');
+    const extensionConnectModal = document.getElementById('extensionConnectModal');
+    let extensionPairings = [];
+    let extensionInstallInfo = null;
+    let extensionGuideBrowser = null;
+    let extensionGuideMode = 'manual';
+    let extensionConnectRequest = null;
+
+    function browserIconClass(name) {
+        const id = String(name || '').toLowerCase().split(/\s+/)[0];
+        return BROWSER_ICONS[id] || 'fa-globe';
+    }
+
+    async function refreshExtensionStatus() {
+        if (!extensionActionBtn || !window.electronAPI?.listExtensionPairings) return;
+        try {
+            extensionPairings = (await window.electronAPI.listExtensionPairings()) || [];
+        } catch (_) {
+            extensionPairings = [];
+        }
+        const browsers = [...new Set(extensionPairings.map((pairing) => pairing.browser))];
+        if (browsers.length) {
+            extensionStatusDesc.textContent = t('Connected in {browsers}. Use its toolbar button, or right-click a video, to send it here', { browsers: formatSiteList(browsers) });
+            extensionStatusDesc.dataset.tone = 'ok';
+            extensionActionBtn.innerHTML = '<i class="fas fa-link-slash"></i> ' + escapeHtml(t('Disconnect'));
+        } else {
+            extensionStatusDesc.textContent = t('Send videos from your browser in one click, and keep sign-ins up to date without exporting files');
+            delete extensionStatusDesc.dataset.tone;
+            extensionActionBtn.innerHTML = '<i class="fas fa-puzzle-piece"></i> ' + escapeHtml(t('Get the extension'));
+        }
+    }
+
+    // --- Setup guide ---
+    function setExtensionGuideStep(step) {
+        extensionGuideModal?.querySelectorAll('.ext-step').forEach((element) => {
+            const number = Number(element.dataset.step);
+            element.classList.toggle('is-done', number < step || (number === 3 && step > 3));
+            element.classList.toggle('is-current', number === step);
+        });
+    }
+
+    function renderExtensionBrowserPicker() {
+        const picker = document.getElementById('extensionBrowserPicker');
+        const browsers = extensionInstallInfo?.browsers || [];
+        document.getElementById('extensionNoBrowser').hidden = browsers.length > 0 || extensionGuideMode === 'store';
+        document.getElementById('extensionOpenPageBtn').disabled = browsers.length === 0;
+        picker.hidden = browsers.length < 2;
+        picker.innerHTML = browsers.map((browser) => `
+            <button type="button" class="ext-browser-chip" role="radio" data-browser="${escapeHtml(browser.id)}"
+                aria-checked="${browser.id === extensionGuideBrowser?.id}">
+                <i class="fab ${browserIconClass(browser.id)}" aria-hidden="true"></i><bdi>${escapeHtml(browser.name)}</bdi>
+            </button>`).join('');
+        picker.querySelectorAll('.ext-browser-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                extensionGuideBrowser = browsers.find((browser) => browser.id === chip.dataset.browser) || extensionGuideBrowser;
+                renderExtensionBrowserPicker();
+            });
+        });
+        const name = extensionGuideBrowser?.name;
+        document.getElementById('extensionStepsTitle').textContent = name
+            ? t('Add the extension to {browser}', { browser: name })
+            : t('Add the extension to your browser');
+        document.getElementById('extensionOpenPageLabel').textContent = name
+            ? t('Open {browser} extensions', { browser: name })
+            : t('Open extensions page');
+        // Edge installs from the Chrome Web Store after a prompt; when that
+        // fails, the manual route still works.
+        document.getElementById('extensionEdgeHint').hidden = extensionGuideMode !== 'store' || extensionGuideBrowser?.id !== 'edge';
+    }
+
+    function showExtensionGuideView(view) {
+        document.getElementById('extensionIntroView').hidden = view !== 'intro';
+        document.getElementById('extensionStepsView').hidden = view !== 'steps';
+        extensionGuideModal.querySelector('.ext-guide-modal').classList.toggle('is-steps', view === 'steps');
+        const title = view === 'intro' ? 'extensionGuideTitle' : 'extensionStepsTitle';
+        extensionGuideModal.setAttribute('aria-labelledby', title);
+    }
+
+    function setExtensionWaiting(waiting, browser) {
+        if (!extensionGuideModal) return;
+        const text = browser ? t('Connected in {browser}. You are all set!', { browser }) : t('Connected. You are all set!');
+        extensionGuideModal.querySelectorAll('.ext-waiting').forEach((element) => { element.hidden = !waiting; });
+        extensionGuideModal.querySelectorAll('.ext-connected').forEach((element) => { element.hidden = waiting; });
+        extensionGuideModal.querySelectorAll('.ext-connected-text').forEach((element) => { element.textContent = waiting ? '' : text; });
+    }
+
+    // The store is one click; the manual install stays for when it is not
+    // listed yet or the store is blocked.
+    function setExtensionGuideMode(mode) {
+        const storeUrl = extensionInstallInfo?.storeUrl;
+        extensionGuideMode = storeUrl ? mode : 'manual';
+        document.getElementById('extensionStoreSteps').hidden = extensionGuideMode !== 'store';
+        document.getElementById('extensionManualSteps').hidden = extensionGuideMode !== 'manual';
+        const switcher = document.getElementById('extensionSwitchModeBtn');
+        switcher.hidden = !storeUrl;
+        switcher.textContent = extensionGuideMode === 'store' ? t('Install it manually instead') : t('Use the Chrome Web Store instead');
+        setExtensionGuideStep(1);
+        renderExtensionBrowserPicker();
+    }
+
+    // The guide's last step: what a right-click will download, and a way to change it.
+    function refreshExtensionSmartStep() {
+        const choices = savedBrowserDownloadChoices();
+        extensionGuideModal?.querySelectorAll('.ext-smart-now').forEach((element) => renderBrowserDownloadPreview(element, choices));
+    }
+
+    extensionGuideModal?.querySelectorAll('.ext-smart-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+            closeExtensionGuide();
+            openSettingsWithSection(browserDownloadsSection);
+            window.setTimeout(() => browserFormatSelect?.focus(), 120);
+        });
+    });
+
+    function showExtensionConnected(browser) {
+        if (!extensionGuideModal) return;
+        setExtensionWaiting(false, browser);
+        setExtensionGuideStep(4);
+        if (extensionGuideModal?.style.display === 'flex' && !document.getElementById('extensionStepsView').hidden) {
+            document.getElementById('extensionGuideDoneBtn')?.focus();
+        }
+    }
+
+    async function openExtensionGuide({ intro = false } = {}) {
+        if (!extensionGuideModal) return;
+        localStorage.setItem(EXTENSION_INTRO_SEEN_KEY, 'true');
+        if (!extensionInstallInfo && window.electronAPI?.getExtensionInstallInfo) {
+            try {
+                extensionInstallInfo = await window.electronAPI.getExtensionInstallInfo();
+            } catch (_) {
+                extensionInstallInfo = { browsers: [] };
+            }
+        }
+        extensionGuideBrowser = extensionGuideBrowser || extensionInstallInfo?.browsers?.[0] || null;
+        document.getElementById('extensionPageHint').hidden = true;
+        document.getElementById('extensionFolderHint').hidden = true;
+        setExtensionWaiting(true);
+        refreshExtensionSmartStep();
+        setExtensionGuideMode(extensionInstallInfo?.storeUrl ? 'store' : 'manual');
+        showExtensionGuideView(intro ? 'intro' : 'steps');
+        openModalWithFocus(extensionGuideModal, document.getElementById(intro ? 'extensionIntroStartBtn' : firstExtensionStepButton()));
+    }
+
+    window.electronAPI?.onOpenExtensionGuide?.(() => openExtensionGuide());
+
+    function closeExtensionGuide() {
+        if (extensionGuideModal?.style.display === 'flex') closeModalWithFocusRestore(extensionGuideModal);
+    }
+
+    function firstExtensionStepButton() {
+        return extensionGuideMode === 'store' ? 'extensionStoreBtn' : 'extensionOpenPageBtn';
+    }
+
+    document.getElementById('extensionIntroStartBtn')?.addEventListener('click', () => {
+        showExtensionGuideView('steps');
+        document.getElementById(firstExtensionStepButton())?.focus();
+    });
+    document.getElementById('extensionSwitchModeBtn')?.addEventListener('click', () => {
+        setExtensionGuideMode(extensionGuideMode === 'store' ? 'manual' : 'store');
+        document.getElementById(firstExtensionStepButton())?.focus();
+    });
+    document.getElementById('extensionEdgeManualBtn')?.addEventListener('click', () => {
+        setExtensionGuideMode('manual');
+        document.getElementById('extensionOpenPageBtn')?.focus();
+    });
+    document.getElementById('extensionStoreBtn')?.addEventListener('click', async () => {
+        await window.electronAPI.openExtensionStore(extensionGuideBrowser?.id || '');
+        setExtensionGuideStep(3);
+    });
+    document.getElementById('extensionIntroLaterBtn')?.addEventListener('click', closeExtensionGuide);
+    document.getElementById('closeExtensionGuideBtn')?.addEventListener('click', closeExtensionGuide);
+    document.getElementById('extensionGuideDoneBtn')?.addEventListener('click', closeExtensionGuide);
+
+    document.getElementById('extensionOpenPageBtn')?.addEventListener('click', async () => {
+        if (!extensionGuideBrowser) return;
+        const result = await window.electronAPI.openBrowserExtensionsPage(extensionGuideBrowser.id);
+        const hint = document.getElementById('extensionPageHint');
+        hint.textContent = result?.success
+            ? t('Didn\'t open? Paste {page} into the address bar. It is already copied.', { page: extensionGuideBrowser.page })
+            : t('Could not open {browser}. Open it yourself and paste {page} into the address bar. It is already copied.', { browser: extensionGuideBrowser.name, page: extensionGuideBrowser.page });
+        hint.hidden = false;
+        setExtensionGuideStep(2);
+    });
+
+    document.getElementById('extensionRevealBtn')?.addEventListener('click', async () => {
+        const result = await window.electronAPI.revealExtensionFolder();
+        const hint = document.getElementById('extensionFolderHint');
+        if (!result?.success) {
+            hint.textContent = t('Could not prepare the extension folder: {error}', { error: result?.error || t('Unknown error') });
+            hint.hidden = false;
+            return;
+        }
+        hint.textContent = t('Folder location copied: {folder}', { folder: result.folder });
+        hint.hidden = false;
+        setExtensionGuideStep(3);
+    });
+
+    extensionActionBtn?.addEventListener('click', async () => {
+        if (!extensionPairings.length) {
+            void openExtensionGuide();
+            return;
+        }
+        if (!confirm(t('Disconnect the browser extension? It stops sending links and sign-ins until you connect it again.'))) return;
+        for (const pairing of extensionPairings) await window.electronAPI.removeExtensionPairing(pairing.id);
+        await refreshExtensionStatus();
+    });
+
+    window.electronAPI?.onExtensionPairingsChanged?.(async (detail) => {
+        await refreshExtensionStatus();
+        showExtensionConnected(detail?.browser);
+        showStatus(t('Browser extension connected.'), 'youtube', 'success');
+    });
+
+    // --- Connect prompt: the extension asks to connect ---
+    function answerExtensionConnect(accepted) {
+        const request = extensionConnectRequest;
+        extensionConnectRequest = null;
+        if (extensionConnectModal?.style.display === 'flex') closeModalWithFocusRestore(extensionConnectModal);
+        if (request) void window.electronAPI.answerExtensionConnect(request.requestId, accepted);
+    }
+
+    window.electronAPI?.onExtensionConnectRequest?.((request) => {
+        if (!extensionConnectModal || !request?.requestId) return;
+        if (extensionConnectRequest) answerExtensionConnect(false);
+        extensionConnectRequest = request;
+        const browser = request.browser || t('your browser');
+        document.getElementById('extensionConnectTitle').textContent = t('Connect {browser}?', { browser });
+        document.getElementById('extensionConnectText').textContent = t('The GetVideosLocally extension in {browser} wants to connect to this app.', { browser });
+        document.getElementById('extensionConnectBrowserIcon').className = 'fab ' + browserIconClass(request.browser);
+        openModalWithFocus(extensionConnectModal, document.getElementById('extensionConnectAcceptBtn'));
+    });
+
+    window.electronAPI?.onExtensionConnectCancel?.((request) => {
+        if (extensionConnectRequest?.requestId === request?.requestId) {
+            extensionConnectRequest = null;
+            closeModalWithFocusRestore(extensionConnectModal);
+        }
+    });
+
+    document.getElementById('extensionConnectAcceptBtn')?.addEventListener('click', () => answerExtensionConnect(true));
+    document.getElementById('extensionConnectRejectBtn')?.addEventListener('click', () => answerExtensionConnect(false));
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        if (extensionConnectModal?.style.display === 'flex') {
+            event.stopImmediatePropagation();
+            answerExtensionConnect(false);
+        } else if (extensionGuideModal?.style.display === 'flex') {
+            event.stopImmediatePropagation();
+            closeExtensionGuide();
+        }
+    }, true);
+
+    // --- First time: introduce the extension once ---
+    function anyModalOpen() {
+        return Array.from(document.querySelectorAll('.modal, #onboardingModal')).some(
+            (modal) => getComputedStyle(modal).display !== 'none'
+        );
+    }
+
+    function scheduleExtensionIntro(delay) {
+        if (localStorage.getItem(EXTENSION_INTRO_SEEN_KEY) === 'true' || !extensionGuideModal) return;
+        window.setTimeout(async () => {
+            if (localStorage.getItem(EXTENSION_INTRO_SEEN_KEY) === 'true') return;
+            await refreshExtensionStatus();
+            if (extensionPairings.length) {
+                localStorage.setItem(EXTENSION_INTRO_SEEN_KEY, 'true');
+                return;
+            }
+            // Wait for a quiet moment: not during setup or another dialog.
+            if (!localStorage.getItem('ytdTutorialCompleted') || anyModalOpen() || !document.hasFocus()) {
+                scheduleExtensionIntro(15000);
+                return;
+            }
+            void openExtensionGuide({ intro: true });
+        }, delay);
+    }
+
+    window.addEventListener('gvl:onboarding-finished', () => scheduleExtensionIntro(1500));
+    // The layout and right-to-left checks open the guide like the intro does.
+    window.gvlOpenExtensionGuide = openExtensionGuide;
+    scheduleExtensionIntro(4000);
+    void refreshExtensionStatus();
+
+    const EXTERNAL_AUDIO_FORMATS = ['mp3', 'wav', 'm4a', 'opus', 'flac'];
+
+    // A link from the browser extension (autoStart) or a getvideoslocally://
+    // link (filled in for the person to start). Downloads use the formats and
+    // quality currently chosen in the app; "audio" picks an audio format.
+    async function handleExternalLink(link) {
+        const url = typeof link?.url === 'string' ? link.url : '';
+        if (!url || !formatSelect || !qualitySelect) return;
+        const smartDownload = userSettings.browserSmartDownload !== false;
+        const { format, quality } = browserLinkFormat(link.kind, smartDownload);
+        const rightsConfirmed = localStorage.getItem('simplyytd_rights_confirmed') === 'true';
+        const browser = typeof link.browser === 'string' ? link.browser : '';
+
+        // YouTube's home page or search results: there is no one video to get.
+        if (isYouTubeListingPage(url)) {
+            showStatus(t('That page lists many videos. Right-click the video you want instead.'), 'youtube', 'info');
+            notifyBrowserLink(t('Not a video'), t('That page lists many videos. Right-click the video you want instead.'));
+            return;
+        }
+
+        // The same video is already queued or downloading: point at it
+        // instead of starting a second copy that would fight over its files.
+        if (link.autoStart && link.duplicateOf) {
+            const existing = document.getElementById(`item-${link.duplicateOf}`);
+            const existingTitle = downloadItemsState.get(link.duplicateOf)?.title || url;
+            showStatus(t('That video is already downloading.'), 'youtube', 'info');
+            if (existing) {
+                existing.classList.add('onboarding-flash-highlight');
+                existing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => existing.classList.remove('onboarding-flash-highlight'), 1500);
+            }
+            notifyBrowserLink(t('Already downloading'), existingTitle);
+            return;
+        }
+
+        if (!link.autoStart || !rightsConfirmed || !smartDownload) {
+            if (formatSelect.value !== format) {
+                formatSelect.value = format;
+                formatSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            if (selectHasValue(qualitySelect, quality)) qualitySelect.value = quality;
+            setUrlFieldText(url);
+            window.electronAPI?.showMainWindow?.();
+            showStatus(t('Link from your browser is ready. Press Start to download it.'), 'youtube', 'info');
+            return;
+        }
+
+        const playlistAction = browserPlaylistAction(url, userSettings.browserPlaylist);
+        const singleConcurrency = parseInt(document.getElementById('singleConcurrencySelect')?.value || '1', 10) || 1;
+        const playlistConcurrency = parseInt(playlistConcurrencySelect?.value || '1', 10) || 1;
+        try {
+            const accepted = await startDownloadCommon(url, format, quality, 'youtube', playlistAction,
+                playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency,
+                { batch: true, previewTitle: url, fromBrowser: browser });
+            if (accepted) {
+                showStatus(t('Added a download from your browser.'), 'youtube', 'success');
+                notifyBrowserLink(t('Download started'), browser ? t('Sent from {browser}', { browser }) : url);
+            }
+        } catch (error) {
+            showStatus(t('Could not start download: {error}', { error: error.displayMessage || error.message }), 'youtube', 'error');
+        }
+    }
+
+    // A download sent from the browser starts without the app in view, so a
+    // desktop notification confirms it arrived (unless the app is in front).
+    function notifyBrowserLink(title, body) {
+        if (!userSettings.notificationPopup || document.hasFocus()) return;
+        showDesktopNotification(title, body);
+    }
+
+    // ----- Smart download: what a link from the browser downloads as -----
+    // Settings > Downloads > Downloads from your browser. With no format
+    // chosen, the main window's format and quality are used, as before.
+    // An audio request (the extension's Audio only button, or right-clicking
+    // an audio player) always saves audio.
+    function browserLinkFormat(kind, useChoices) {
+        const wantsAudio = kind === 'audio';
+        const chosen = useChoices ? (userSettings.browserFormat || '') : '';
+        const baseFormat = chosen || formatSelect.value;
+        const baseQuality = chosen ? (userSettings.browserQuality || 'highest') : qualitySelect.value;
+        const isAudio = EXTERNAL_AUDIO_FORMATS.includes(baseFormat);
+        // A format picked here is used for every video request, even an audio format.
+        const keepsFormat = wantsAudio ? isAudio : (Boolean(chosen) || !isAudio);
+        return keepsFormat
+            ? { format: baseFormat, quality: baseQuality }
+            : { format: wantsAudio ? 'mp3' : 'mp4', quality: 'highest' };
+    }
+
+    const browserDownloadsSection = document.getElementById('browserDownloadsSection');
+    const browserSmartDownloadCheckbox = document.getElementById('browserSmartDownload');
+    const browserFormatSelect = document.getElementById('browserFormat');
+    const browserQualitySelect = document.getElementById('browserQuality');
+    const browserPlaylistSelect = document.getElementById('browserPlaylist');
+
+    function fillBrowserQualityOptions(format, quality) {
+        if (!browserQualitySelect) return;
+        if (!format) {
+            browserQualitySelect.innerHTML = '';
+            const option = document.createElement('option');
+            option.value = '';
+            option.textContent = t('Same as the main window');
+            browserQualitySelect.appendChild(option);
+            browserQualitySelect.disabled = true;
+            return;
+        }
+        populateQualityOptions(browserQualitySelect, format, 'youtube');
+        browserQualitySelect.disabled = browserSmartDownloadCheckbox ? !browserSmartDownloadCheckbox.checked : false;
+        browserQualitySelect.value = selectHasValue(browserQualitySelect, quality) ? quality : 'highest';
+    }
+
+    // What the next right-click will download, as tags: [MKV] [1080p] [Just that video].
+    function browserDownloadTags(choices) {
+        const tags = [];
+        if (choices.browserFormat) {
+            tags.push({ text: choices.browserFormat.toUpperCase(), kind: 'format' });
+            const probe = document.createElement('select');
+            populateQualityOptions(probe, choices.browserFormat, 'youtube');
+            const quality = Array.from(probe.options).find((option) => option.value === choices.browserQuality) || probe.options[0];
+            if (quality) tags.push({ text: quality.textContent, kind: 'quality' });
+        } else {
+            tags.push({ text: t('Same as the main window'), kind: 'plain' });
+        }
+        tags.push({ text: choices.browserPlaylist === 'full' ? t('Whole playlist') : t('Just that video'), kind: 'plain' });
+        return tags;
+    }
+
+    function describeBrowserDownloads(choices) {
+        if (choices.browserSmartDownload === false) {
+            return t('Off. Browser links wait until you press Start.');
+        }
+        return t('Right now: {choices}', { choices: browserDownloadTags(choices).map((tag) => tag.text).join(' · ') });
+    }
+
+    // Fills a preview line: a mouse icon, "Right now:" and the tags. The
+    // sentence is split around its placeholder so every language keeps its own order.
+    function renderBrowserDownloadPreview(container, choices) {
+        if (!container) return;
+        container.textContent = '';
+        container.classList.toggle('is-off', choices.browserSmartDownload === false);
+        const icon = document.createElement('i');
+        icon.className = `fas ${choices.browserSmartDownload === false ? 'fa-hand' : 'fa-computer-mouse'} smart-dl-preview-icon`;
+        icon.setAttribute('aria-hidden', 'true');
+        container.appendChild(icon);
+        if (choices.browserSmartDownload === false) {
+            const text = document.createElement('span');
+            text.className = 'smart-dl-preview-text';
+            text.textContent = describeBrowserDownloads(choices);
+            container.appendChild(text);
+            container.removeAttribute('aria-label');
+            return;
+        }
+        const marker = '\u0001';
+        const [before = '', after = ''] = t('Right now: {choices}', { choices: marker }).split(marker);
+        if (before.trim()) {
+            const lead = document.createElement('span');
+            lead.className = 'smart-dl-preview-lead';
+            lead.textContent = before.trim();
+            container.appendChild(lead);
+        }
+        const tags = document.createElement('span');
+        tags.className = 'smart-dl-tags';
+        browserDownloadTags(choices).forEach((tag) => {
+            const chip = document.createElement('span');
+            chip.className = `smart-dl-tag is-${tag.kind}`;
+            chip.textContent = tag.text;
+            tags.appendChild(chip);
+        });
+        container.appendChild(tags);
+        if (after.trim()) container.appendChild(document.createTextNode(after.trim()));
+        container.setAttribute('aria-label', describeBrowserDownloads(choices));
+    }
+
+    function savedBrowserDownloadChoices() {
+        return {
+            browserSmartDownload: userSettings.browserSmartDownload !== false,
+            browserFormat: userSettings.browserFormat || '',
+            browserQuality: userSettings.browserQuality || 'highest',
+            browserPlaylist: userSettings.browserPlaylist === 'full' ? 'full' : 'single',
+        };
+    }
+
+    function readBrowserDownloadChoices() {
+        if (!browserFormatSelect) return savedBrowserDownloadChoices();
+        return {
+            browserSmartDownload: browserSmartDownloadCheckbox ? browserSmartDownloadCheckbox.checked : true,
+            browserFormat: browserFormatSelect.value,
+            browserQuality: browserFormatSelect.value ? (browserQualitySelect?.value || 'highest') : 'highest',
+            browserPlaylist: browserPlaylistSelect?.value === 'full' ? 'full' : 'single',
+        };
+    }
+
+    function refreshBrowserDownloadSummary() {
+        const smartOn = browserSmartDownloadCheckbox ? browserSmartDownloadCheckbox.checked : true;
+        [browserFormatSelect, browserPlaylistSelect].forEach((select) => { if (select) select.disabled = !smartOn; });
+        if (browserQualitySelect) browserQualitySelect.disabled = !smartOn || !browserFormatSelect?.value;
+        document.querySelector('#browserDownloadsSection .smart-dl-card')?.classList.toggle('is-on', smartOn);
+        renderBrowserDownloadPreview(document.getElementById('browserDownloadSummary'), readBrowserDownloadChoices());
+    }
+
+    function showBrowserDownloadChoices() {
+        if (!browserFormatSelect) return;
+        if (browserSmartDownloadCheckbox) browserSmartDownloadCheckbox.checked = userSettings.browserSmartDownload !== false;
+        const format = selectHasValue(browserFormatSelect, userSettings.browserFormat) ? userSettings.browserFormat : '';
+        browserFormatSelect.value = format;
+        fillBrowserQualityOptions(format, userSettings.browserQuality || 'highest');
+        if (browserPlaylistSelect) browserPlaylistSelect.value = userSettings.browserPlaylist === 'full' ? 'full' : 'single';
+        refreshBrowserDownloadSummary();
+    }
+
+    browserFormatSelect?.addEventListener('change', () => {
+        fillBrowserQualityOptions(browserFormatSelect.value, browserQualitySelect?.value || 'highest');
+        refreshBrowserDownloadSummary();
+    });
+    [browserQualitySelect, browserPlaylistSelect, browserSmartDownloadCheckbox].forEach((control) => {
+        control?.addEventListener('change', refreshBrowserDownloadSummary);
+    });
+
+    window.electronAPI?.onExternalLink?.(handleExternalLink)
+        ?.then((links) => (links || []).forEach((link) => void handleExternalLink(link)))
+        .catch((error) => console.warn('Could not read links from the browser:', error));
 
     async function openCookiesHelperFlow() {
         if (window.electronAPI && window.electronAPI.openCookiesHelper) {
@@ -793,6 +1405,43 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         window.open('public/cookies.html', 'ImportCookies', 'width=600,height=500');
+    }
+
+    // Shows the failed page in its own window so the user can pass the site's
+    // check. The main process saves that window's session when it closes.
+    async function openVerificationFlow() {
+        const pageUrl = failureHelpUrl || extractDownloadUrls(youtubeUrlInput?.value || '')[0] || '';
+        if (!pageUrl || !window.electronAPI?.openVerificationWindow) {
+            return openCookiesHelperFlow();
+        }
+        showStatus(t('Complete the check in the window that opened, then close it.'), 'youtube', 'info');
+        // The help panel this check was opened from; a later failure may replace it.
+        const helpRevision = failureHelpRevision;
+        const result = await window.electronAPI.openVerificationWindow(pageUrl);
+        if (!result?.success) {
+            showStatus(serverError(result, t('The verification window could not be opened.')), 'youtube', 'error');
+            return;
+        }
+        if (!result.saved) {
+            showStatus(t('The verification window did not leave a session to save. Try again, or import cookies instead.'), 'youtube', 'error');
+            return;
+        }
+        refreshCookieHealth();
+        const waiting = [...downloadItemsState]
+            .filter(([, state]) => state.status === 'error' && state.retryable && state.failureKind === 'bot_check')
+            .map(([itemId]) => itemId);
+        let retried = 0;
+        for (const itemId of waiting) {
+            if (await handleRetryDownload(itemId)) retried += 1;
+        }
+        showStatus(
+            retried
+                ? t.plural(retried, 'Session saved. Retrying {count} download.', 'Session saved. Retrying {count} downloads.')
+                : t('Session saved. Start the download again.'),
+            'youtube',
+            'success'
+        );
+        if (retried && failureHelpRevision === helpRevision) setElementHiddenState(failureHelpPanel, true);
     }
 
     async function getSavedCookiesInfo() {
@@ -884,6 +1533,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 ],
                 actionLabel: tr('Import Fresh Cookies'),
                 action: () => openCookiesHelperFlow()
+            },
+            {
+                id: 'bot_check',
+                pattern: /(not a bot|not a robot|captcha|anti-bot challenge)/i,
+                title: tr('The site wants to check you are a person.'),
+                description: tr('The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.'),
+                steps: [
+                    tr('Open the verification window and complete the check, or sign in if the site asks.'),
+                    tr('Close the window when the page shows the video normally.'),
+                    tr('The app keeps that session and retries the download.')
+                ],
+                actionLabel: tr('Open Verification Window'),
+                action: () => openVerificationFlow()
             },
             {
                 id: 'private_video',
@@ -996,14 +1658,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 'failure' after a failed download, 'cookies' for the login expiry warning.
     let failureHelpKind = null;
+    // The page behind the failure the help panel is currently explaining.
+    let failureHelpUrl = '';
+    // Counts every time the panel shows something new.
+    let failureHelpRevision = 0;
 
-    function showFailureHelp(errorMessage) {
+    function showFailureHelp(errorMessage, pageUrl = '') {
         if (!failureHelpPanel || !errorMessage) return;
+        failureHelpUrl = pageUrl || '';
         renderHelpPanel(buildFailureHelpConfig(errorMessage), t('Why did this fail?'), 'failure');
     }
 
     function renderHelpPanel(config, eyebrow, kind) {
         failureHelpKind = kind;
+        failureHelpRevision += 1;
         if (failureHelpEyebrow) {
             failureHelpEyebrow.textContent = eyebrow;
         }
@@ -1391,27 +2059,34 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
+    // True when the message went out.
     function sendMessageToServer(type, payload) {
         if (ws && ws.readyState === WebSocket.OPEN) {
             const message = JSON.stringify({ type, ...payload });
             ws.send(message);
             console.log('WebSocket message sent:', message);
-        } else {
-            console.error('WebSocket is not connected.');
-            const currentStatusDiv = youtubeStatusDiv;
-            if (currentStatusDiv) {
-                showStatus(t('Not connected to server yet.'), 'youtube', 'error', t('Not connected'));
-            }
+            return true;
         }
+        console.error('WebSocket is not connected.');
+        const currentStatusDiv = youtubeStatusDiv;
+        if (currentStatusDiv) {
+            showStatus(t('Not connected to server yet.'), 'youtube', 'error', t('Not connected'));
+        }
+        return false;
     }
 
     // --- Message Handling ---
     function handleWebSocketMessage(data) {
-        const { type, message, itemId, downloadUrl, filename, title, actualSize, percent, rawSpeed, speedBytesPerSec, source = activeDownloader, isPlaylistItem, playlistIndex, playlistId, playlistTitle, thumbnail, fullPath, downloadFolder, format, quality } = data;
+        const { type, message, itemId, downloadUrl, filename, title, actualSize, percent, rawSpeed, speedBytesPerSec, source = activeDownloader, isPlaylistItem, playlistIndex, playlistId, playlistTitle, thumbnail, fullPath, downloadFolder, format, quality, videoUrl } = data;
         if (itemId && (dismissedDownloadItems.has(itemId))) return;
         const currentItemState = downloadItemsState.get(itemId);
         // `message` stays English for the checks below; `shownMessage` is what the user reads.
         const shownMessage = serverText(data);
+
+        if (type === 'external_link') {
+            void handleExternalLink(data);
+            return;
+        }
 
         // Hide playlist meta items (e.g., 'Fetching playlist: ...')
         if (type === 'queued' && title && title.startsWith('Fetching playlist:')) {
@@ -1436,6 +2111,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 if (thumbnail) {
                     updateDownloadItemThumbnail(itemId, thumbnail);
+                }
+                if (data.fromBrowser) {
+                    markDownloadItemFromBrowser(itemId, data.fromBrowser);
                 }
                 updateDownloadItemStatus(itemId, shownMessage || t('Queued...'), source);
                 // Show pause/play button and remove button immediately for queued items
@@ -1485,8 +2163,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 break;
             case 'progress':
                 updateDownloadItemProgress(itemId, shownMessage, percent, rawSpeed, source, speedBytesPerSec);
-                if (currentItemState) currentItemState.status = 'downloading';
-                updateDownloadStats();
+                // Progress arrives several times a second per download. The
+                // counters only change when an item starts downloading.
+                if (currentItemState && currentItemState.status !== 'downloading') {
+                    currentItemState.status = 'downloading';
+                    updateDownloadStats();
+                }
                 break;
             case 'complete':
                 // Read before the item is marked complete: a repeated message is not a second download.
@@ -1548,7 +2230,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     break;
                 }
                 createDownloadItemStructure(itemId, title || t('Download failed'), source, isPlaylistItem);
-                updateDownloadItemError(itemId, message, source, { displayMessage: shownMessage });
+                updateDownloadItemError(itemId, message, source, { displayMessage: shownMessage, videoUrl });
                 break;
             case 'cancel_confirm':
                 dismissedDownloadItems.add(itemId);
@@ -1606,6 +2288,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (removeBtn) removeBtn.style.display = 'inline-flex';
                     }
                 }
+                break;
+            case 'subscriptions_changed':
+                scheduleSubscriptionsRefresh();
                 break;
             case 'playlist_complete':
                 const statusDivForPlaylist = youtubeStatusDiv;
@@ -1824,6 +2509,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Downloads sent by the browser extension carry that browser's icon.
+    function markDownloadItemFromBrowser(itemId, browser) {
+        const tags = document.getElementById(`item-${itemId}`)?.querySelector('.item-tags-container');
+        if (!tags || tags.querySelector('.item-browser-tag')) return;
+        const tag = document.createElement('span');
+        tag.className = 'item-browser-tag';
+        const label = t('Sent from {browser}', { browser });
+        tag.title = label;
+        tag.setAttribute('aria-label', label);
+        tag.setAttribute('role', 'img');
+        const icon = document.createElement('i');
+        const iconName = browserIconClass(browser);
+        icon.className = (iconName === 'fa-globe' ? 'fas ' : 'fab ') + iconName;
+        icon.setAttribute('aria-hidden', 'true');
+        tag.append(icon);
+        tags.append(tag);
+    }
+
     function updateDownloadItemQuality(itemId, quality, source) {
         const itemDiv = document.getElementById(`item-${itemId}`);
         if (itemDiv && quality) {
@@ -1840,7 +2543,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     ['4k', '2160', '2160p'].includes(String(quality).toLowerCase())
                 ) {
                     qualityText = '4K';
-                } else if (!isNaN(parseInt(quality))) {
+                } else if (/^\d+$/.test(String(quality))) {
                     qualityText = `${quality}p`;
                 }
                 qualityTag.textContent = qualityText;
@@ -1894,6 +2597,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 100); // Update max every 100ms
 
     function updateDownloadItemProgress(itemId, message, percent, rawSpeed, source, speedBytesPerSec) {
+        // A stage message without a percent ("Removing sponsor segments...") is
+        // sent once, so it skips the throttle that would drop it.
+        if (typeof percent !== 'number' && message) {
+            requestAnimationFrame(() => {
+                updateDownloadItemProgressInternal(itemId, { message, percent, rawSpeed, speedBytesPerSec });
+            });
+            return;
+        }
         throttledProgressUpdate(itemId, { message, percent, rawSpeed, speedBytesPerSec });
     }
 
@@ -2074,11 +2785,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // errorMessage is the server's English text (matched against known causes);
     // displayMessage is its translation when the server sent a message key.
-    function updateDownloadItemError(itemId, errorMessage, source, { restored = false, displayMessage = '' } = {}) {
+    function updateDownloadItemError(itemId, errorMessage, source, { restored = false, displayMessage = '', videoUrl = '' } = {}) {
         const itemDiv = document.getElementById(`item-${itemId}`);
         const itemState = downloadItemsState.get(itemId);
         if (itemDiv) {
             const help = buildFailureHelpConfig(errorMessage);
+            if (itemState) {
+                itemState.failureKind = help.id;
+                itemState.videoUrl = videoUrl || itemState.videoUrl || '';
+            }
             const summary = help.id === 'generic' ? t('Download failed. Retry or view the error details.') : help.title;
             updateDownloadItemStatus(itemId, summary, source, 'error');
             let details = itemDiv.querySelector('.item-error-details');
@@ -2102,7 +2817,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         updateDownloadStats();
         // A failure restored from a past session must not hide the login warning.
-        if (!(restored && failureHelpKind === 'cookies')) showFailureHelp(errorMessage);
+        if (!(restored && failureHelpKind === 'cookies')) showFailureHelp(errorMessage, videoUrl);
     }
 
     function disableCancelButton(itemId, source) {
@@ -2558,7 +3273,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 (data.items || []).forEach((failed) => {
                     if (dismissedDownloadItems.has(failed.itemId)) return;
                     createDownloadItemStructure(failed.itemId, failed.title || t('Failed download'), failed.source || 'youtube', false);
-                    updateDownloadItemError(failed.itemId, failed.message || 'Download failed', failed.source || 'youtube', { restored: true, displayMessage: serverText(failed, serverError(failed, t('Download failed'))) });
+                    updateDownloadItemError(failed.itemId, failed.message || 'Download failed', failed.source || 'youtube', { restored: true, displayMessage: serverText(failed, serverError(failed, t('Download failed'))), videoUrl: failed.videoUrl });
                     if (failed.thumbnail) updateDownloadItemThumbnail(failed.itemId, failed.thumbnail);
                     if (failed.format) updateDownloadItemFormat(failed.itemId, failed.format);
                     if (failed.quality) updateDownloadItemQuality(failed.itemId, failed.quality);
@@ -2588,11 +3303,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const statusDiv = youtubeStatusDiv;
         if (!url) {
             if (statusDiv) showStatus(t('Please paste a URL.'), source, 'error');
-            return;
+            return false;
         }
         if (navigator.onLine === false) {
             if (statusDiv) showStatus(t("You're offline. Reconnect to download."), source, 'offline');
-            return;
+            return false;
         }
 
         // Check if URL is blocked
@@ -2604,7 +3319,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     : t('Gambling sites are not allowed.');
                 showStatus(reason, source, 'error');
             }
-            return;
+            return false;
         }
 
         if (statusDiv) showStatus(t('Requesting download...'), source, 'info');
@@ -2624,12 +3339,13 @@ document.addEventListener('DOMContentLoaded', () => {
             selectedPlaylistItems: Array.isArray(options.selectedPlaylistItems) ? options.selectedPlaylistItems : [],
             ...userSettings,
             preferHdr,
+            ...(options.fromBrowser ? { fromBrowser: options.fromBrowser } : {}),
             downloadFolder: getDownloadFolder()
         };
         const scheduledFor = scheduleDownloadToggle?.checked ? scheduleDownloadAt?.value : '';
         if (scheduledFor) {
             payload.scheduledFor = scheduledFor;
-            payload.previewTitle = youtubeUrlInput?.value?.trim() || url;
+            payload.previewTitle = options.previewTitle || youtubeUrlInput?.value?.trim() || url;
             const response = await window.localApiAuth.authorizedFetch('/scheduled-downloads', {
                 method: 'POST',
                 headers: {
@@ -2655,15 +3371,52 @@ document.addEventListener('DOMContentLoaded', () => {
             if (statusDiv) {
                 showStatus(t('Download scheduled for {time}.', { time: t.formatDate(new Date(scheduled.scheduledFor), { dateStyle: 'short', timeStyle: 'medium' }) }), source, 'success');
             }
-            return;
+            return true;
         }
         const normalizedUrl = normalizePreviewUrl(url);
-        if (source === 'youtube' && isPreviewableUrl(normalizedUrl) && !isLikelyPlaylistUrl(normalizedUrl) && !getCachedPreviewInfo(normalizedUrl)) {
+        // A batch skips this: one extra lookup per link would only slow the queue down.
+        if (!options.batch && source === 'youtube' && isPreviewableUrl(normalizedUrl) && !isLikelyPlaylistUrl(normalizedUrl) && !getCachedPreviewInfo(normalizedUrl)) {
             fetchVideoInfo(normalizedUrl, source, { showErrors: false }).catch((error) => {
                 console.warn('Failed to warm preview metadata before download:', error);
             });
         }
-        sendMessageToServer('download_request', payload);
+        return sendMessageToServer('download_request', payload);
+    }
+
+    // Queue every link in the field. Whole playlists and channels download in
+    // full; there is no item picker when several links start together.
+    async function startBatchDownload(urls, format, quality, playlistConcurrency, singleConcurrency) {
+        // Links typed while this batch is being sent are not part of it.
+        const submittedText = youtubeUrlInput.value;
+        const fieldUnchanged = () => youtubeUrlInput.value === submittedText;
+        let started = 0;
+        let lastError = null;
+        const notStarted = [];
+        for (const link of urls) {
+            const playlistAction = batchPlaylistAction(link);
+            try {
+                const accepted = await startDownloadCommon(link, format, quality, 'youtube', playlistAction,
+                    playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency, { batch: true, previewTitle: link });
+                if (accepted) started += 1;
+                else notStarted.push(link);
+            } catch (error) {
+                lastError = error;
+                notStarted.push(link);
+            }
+        }
+        if (started === urls.length) {
+            showStatus(t.plural(started, '{count} link added to the queue.', '{count} links added to the queue.'), 'youtube', 'success');
+            // The list is still on the clipboard; do not paste it back into the emptied field.
+            lastClipboardUrl = (await readClipboardText()).trim();
+            if (fieldUnchanged()) setUrlFieldText('');
+        } else if (lastError && started === 0) {
+            throw lastError;
+        } else {
+            showStatus(t('{started} of {total} links were added. The others could not be started.', { started, total: urls.length }), 'youtube', 'error');
+            // Leave only the links that did not start, so Start does not queue
+            // or schedule the others a second time.
+            if (started && fieldUnchanged()) setUrlFieldText(notStarted.join(' '));
+        }
     }
 
     if (startYoutubeDownloadBtn) {
@@ -2692,7 +3445,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            const url = youtubeUrlInput.value.trim();
+            const fieldText = youtubeUrlInput.value.trim();
+            const fieldUrls = extractDownloadUrls(fieldText);
+            // The same link entered twice is still one link.
+            const url = hasSeveralLinks(fieldText) && fieldUrls.length === 1 ? fieldUrls[0] : fieldText;
             const format = formatSelect.value;
             const qualityVal = qualitySelect.value;
             const singleConcurrencySelect = document.getElementById('singleConcurrencySelect');
@@ -2701,6 +3457,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const isPlaylist = playlistOptionsDiv && playlistOptionsDiv.style.display !== 'none';
             const playlistAction = isPlaylist && playlistActionSelect ? playlistActionSelect.value : 'single';
             const concurrency = isPlaylist && playlistAction === 'full' && playlistConcurrencySelect ? playlistConcurrencySelect.value : 1;
+
+            const batchUrls = getBatchUrls();
+            if (batchUrls.length) {
+                try {
+                    await startBatchDownload(batchUrls, format, qualityVal,
+                        parseInt(playlistConcurrencySelect?.value || '1') || 1, parseInt(singleConcurrency));
+                } catch (error) {
+                    showStatus(t('Could not start download: {error}', { error: error.displayMessage || error.message }), 'youtube', 'error');
+                }
+                return;
+            }
+
+            if (isPlaylist && playlistAction === 'follow') {
+                await followFromForm(url, format, qualityVal, parseInt(singleConcurrency) || 1);
+                return;
+            }
 
             // Use 'youtube' source for backwards compatibility, but backend will handle all sites uniformly
             const requestPayload = {
@@ -2723,6 +3495,254 @@ document.addEventListener('DOMContentLoaded', () => {
                 showStatus(t('Could not start download: {error}', { error: error.displayMessage || error.message }), 'youtube', 'error');
             }
         };
+    }
+
+    // --- Follow a channel or playlist ---
+    // "Follow" sits with the playlist choices. Following saves the link with the
+    // format and quality above; the server then downloads each new upload.
+    const subscriptionLinks = window.subscriptionLinks;
+    let followModeShown = false;
+    let singleHiddenForChannel = false;
+    let followRequestInFlight = false;
+    let followedChannels = [];
+    let followRefreshTimer = 0;
+
+    function isFollowSelected() {
+        return Boolean(playlistOptionsDiv && playlistOptionsDiv.style.display !== 'none'
+            && playlistActionSelect && playlistActionSelect.value === 'follow');
+    }
+
+    function updateFollowControls() {
+        if (!playlistActionSelect || !subscriptionLinks) return;
+        const url = youtubeUrlInput ? youtubeUrlInput.value.trim() : '';
+        const target = getBatchUrls().length ? null : subscriptionLinks.followTarget(url);
+        const followable = Boolean(target) && subscriptionLinks.canFollow(url);
+        if (playlistActionFollowOption) playlistActionFollowOption.hidden = !followable;
+        // A channel link has no single video to download.
+        const singleOption = playlistActionSelect.querySelector('option[value="single"]');
+        const channelOnly = target?.kind === 'channel';
+        if (singleOption) singleOption.hidden = channelOnly;
+        if (channelOnly && playlistActionSelect.value === 'single') {
+            playlistActionSelect.value = 'full';
+            singleHiddenForChannel = true;
+        } else if (!channelOnly && singleHiddenForChannel) {
+            playlistActionSelect.value = 'single';
+            singleHiddenForChannel = false;
+        }
+        if (!followable && playlistActionSelect.value === 'follow') playlistActionSelect.value = channelOnly ? 'full' : 'single';
+        setElementHiddenState(followShortsLabel, !(target?.kind === 'channel' && target.tab === 'videos'));
+        const following = isFollowSelected();
+        setElementHiddenState(followOptionsGroup, !following);
+        if (following !== followModeShown && startYoutubeDownloadBtn) {
+            followModeShown = following;
+            const label = startYoutubeDownloadBtn.querySelector('.btn-text');
+            const icon = startYoutubeDownloadBtn.querySelector('i');
+            if (label) label.textContent = following ? t('Follow') : t('Download Now');
+            if (icon) icon.className = following ? 'fas fa-rss' : 'fas fa-download';
+        }
+    }
+
+    async function followFromForm(url, format, quality, singleConcurrency) {
+        if (followRequestInFlight) return;
+        if (navigator.onLine === false) {
+            showStatus(t("You're offline. Reconnect to download."), 'youtube', 'offline');
+            return;
+        }
+        const blocked = window.contentFilter_isBlockedUrl ? window.contentFilter_isBlockedUrl(url) : { blocked: false };
+        if (blocked.blocked) {
+            showStatus(blocked.reason === 'pornography' ? t('Pornography sites are not allowed.') : t('Gambling sites are not allowed.'), 'youtube', 'error');
+            return;
+        }
+        followRequestInFlight = true;
+        if (startYoutubeDownloadBtn) startYoutubeDownloadBtn.disabled = true;
+        showStatus(t('Looking up the latest videos...'), 'youtube', 'info');
+        hideFailureHelp();
+        try {
+            const hdrOverride = hdrModeOverrideSelect?.value;
+            const preferHdr = hdrOverride === 'enabled' ? true : hdrOverride === 'disabled' ? false : userSettings.preferHdr === true;
+            const response = await window.localApiAuth.authorizedFetch('/api/subscriptions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    ...userSettings,
+                    preferHdr,
+                    url,
+                    format,
+                    quality,
+                    clientId,
+                    source: 'youtube',
+                    singleConcurrency,
+                    downloadFolder: getDownloadFolder(),
+                    checkEveryHours: Number(followCheckEverySelect?.value) || 6,
+                    downloadLatest: Number(followDownloadLatestSelect?.value) || 0,
+                    includeShorts: followIncludeShorts?.checked === true
+                })
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(serverError(data, t('Could not follow this link.')));
+            const followed = data.subscription || {};
+            const title = followed.title || url;
+            const started = Number(followed.lastResult?.newCount) || 0;
+            showStatus(started
+                ? t.plural(started, 'Following {title}. {count} video is downloading now.', 'Following {title}. {count} videos are downloading now.', { title })
+                : t('Following {title}. New videos will download by themselves.', { title }), 'youtube', 'success');
+            if (youtubeUrlInput && youtubeUrlInput.value.trim() === url) setUrlFieldText('');
+            await loadSubscriptions();
+        } catch (error) {
+            showStatus(t('Could not follow: {error}', { error: error.message }), 'youtube', 'error');
+        } finally {
+            followRequestInFlight = false;
+            updateNetworkUI();
+        }
+    }
+
+    async function loadSubscriptions() {
+        if (!followingPanel || !window.localApiAuth) return;
+        try {
+            const response = await window.localApiAuth.authorizedFetch('/api/subscriptions');
+            if (!response.ok) return;
+            const data = await response.json();
+            followedChannels = Array.isArray(data.items) ? data.items : [];
+            renderFollowingList();
+        } catch (error) {
+            console.warn('Could not load followed channels:', error);
+        }
+    }
+
+    function scheduleSubscriptionsRefresh() {
+        window.clearTimeout(followRefreshTimer);
+        followRefreshTimer = window.setTimeout(() => void loadSubscriptions(), 250);
+    }
+
+    function createFollowingButton(action, icon, label, disabled = false) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `following-action following-action-${action}`;
+        button.dataset.action = action;
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        button.disabled = disabled;
+        const glyph = document.createElement('i');
+        glyph.className = `fas ${icon}`;
+        glyph.setAttribute('aria-hidden', 'true');
+        button.appendChild(glyph);
+        return button;
+    }
+
+    function buildFollowingRow(subscription) {
+        const row = document.createElement('li');
+        row.className = 'following-item';
+        row.classList.toggle('is-paused', subscription.paused === true);
+        row.dataset.id = subscription.id;
+
+        const text = document.createElement('div');
+        text.className = 'following-item-text';
+        const name = document.createElement('span');
+        name.className = 'following-item-title';
+        name.dir = 'auto';
+        name.translate = false;
+        name.textContent = subscription.title || subscription.url;
+        name.title = subscription.title || subscription.url;
+        const meta = document.createElement('span');
+        meta.className = 'following-item-meta';
+        const site = document.createElement('span');
+        site.className = 'following-item-site';
+        site.translate = false;
+        site.textContent = subscriptionLinks.followSiteName(subscription);
+        const status = document.createElement('span');
+        status.className = 'following-item-status';
+        status.textContent = subscriptionLinks.followStatusText(subscription, Date.now(), t);
+        if (subscription.lastResult?.ok === false && subscription.lastResult.error) status.title = subscription.lastResult.error;
+        if (site.textContent) meta.append(site, document.createTextNode(' · '));
+        meta.append(status);
+        text.append(name, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'following-item-actions';
+        actions.append(
+            createFollowingButton('check', 'fa-rotate-right', t('Check for new videos now'), subscription.checking === true),
+            subscription.paused
+                ? createFollowingButton('resume', 'fa-play', t('Resume following'))
+                : createFollowingButton('pause', 'fa-pause', t('Pause following')),
+            createFollowingButton('unfollow', 'fa-xmark', t('Unfollow'))
+        );
+        row.append(text, actions);
+        return row;
+    }
+
+    function renderFollowingList() {
+        if (!followingPanel || !followingList || !subscriptionLinks) return;
+        const focused = document.activeElement?.closest?.('.following-item [data-action]');
+        const keepFocus = focused ? { id: focused.closest('.following-item').dataset.id, action: focused.dataset.action } : null;
+        followingPanel.hidden = followedChannels.length === 0;
+        followingList.replaceChildren(...followedChannels.map(buildFollowingRow));
+        if (keepFocus) {
+            const row = Array.from(followingList.children).find((item) => item.dataset.id === keepFocus.id);
+            const swapped = { pause: 'resume', resume: 'pause' }[keepFocus.action];
+            const target = row?.querySelector(`[data-action="${keepFocus.action}"]`) || row?.querySelector(`[data-action="${swapped}"]`);
+            if (target && !target.disabled) target.focus();
+            else if (row) row.querySelector('[data-action="unfollow"]')?.focus();
+        }
+    }
+
+    async function handleFollowingAction(id, action) {
+        const subscription = followedChannels.find((item) => item.id === id);
+        if (!subscription) return;
+        const title = subscription.title || subscription.url;
+        const path = `/api/subscriptions/${encodeURIComponent(id)}`;
+        try {
+            let response;
+            if (action === 'unfollow') {
+                const confirmed = await confirmDelete(
+                    t('Stop following {title}? Videos you already downloaded stay on your computer.', { title }),
+                    t('Unfollow?'),
+                    { always: true }
+                );
+                if (!confirmed) return;
+                response = await window.localApiAuth.authorizedFetch(path, { method: 'DELETE' });
+            } else if (action === 'check') {
+                subscription.checking = true;
+                renderFollowingList();
+                response = await window.localApiAuth.authorizedFetch(`${path}/check`, { method: 'POST' });
+            } else {
+                response = await window.localApiAuth.authorizedFetch(path, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ paused: action === 'pause' })
+                });
+            }
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(serverError(data, t('That did not work. Please try again.')));
+            if (action === 'unfollow') {
+                showStatus(t('You no longer follow {title}.', { title }), 'youtube', 'success');
+            } else if (action === 'check') {
+                const result = data.subscription?.lastResult || {};
+                const found = Number(result.newCount) || 0;
+                if (result.ok === false) showStatus(t('Could not check {title}. Trying again later.', { title }), 'youtube', 'error');
+                else if (found) showStatus(t.plural(found, '{count} new video from {title} is downloading.', '{count} new videos from {title} are downloading.', { title }), 'youtube', 'success');
+                else showStatus(t('No new videos from {title}.', { title }), 'youtube', 'info');
+            } else {
+                announceLiveMessage(action === 'pause' ? t('Paused {title}.', { title }) : t('Following {title} again.', { title }));
+            }
+        } catch (error) {
+            showStatus(error.message, 'youtube', 'error');
+        } finally {
+            await loadSubscriptions();
+        }
+    }
+
+    if (followingList) {
+        followingList.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-action]');
+            const row = button?.closest('.following-item');
+            if (!button || !row || button.disabled) return;
+            void handleFollowingAction(row.dataset.id, button.dataset.action);
+        });
+        // "Checked 2 minutes ago" stays true while the window is open.
+        window.setInterval(() => {
+            if (followedChannels.length) renderFollowingList();
+        }, 60 * 1000);
+        void loadSubscriptions();
     }
 
     // --- Quality Options & Playlist Detection ---
@@ -2849,9 +3869,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function detectPlaylist() {
         if (!youtubeUrlInput || !playlistOptionsDiv) return;
         const url = youtubeUrlInput.value.trim();
-        // Check for common playlist indicators (yt-dlp will handle actual detection)
-        const isPlaylist = isLikelyPlaylistUrl(url);
+        updateBatchLinksHint();
+        // Check for common playlist indicators (yt-dlp will handle actual detection).
+        // Several links at once have no playlist options: each link decides for itself.
+        const isPlaylist = !getBatchUrls().length && isLikelyPlaylistUrl(url);
         playlistOptionsDiv.style.display = isPlaylist ? 'block' : 'none';
+        updateFollowControls();
         if (playlistOptionsDiv.style.display === 'block' && playlistActionSelect) {
             playlistActionSelect.dispatchEvent(new Event('change'));
         }
@@ -2864,10 +3887,22 @@ document.addEventListener('DOMContentLoaded', () => {
         youtubeUrlInput.addEventListener('blur', () => {
             scheduleYoutubePreview({ immediate: true });
         });
+        // Pasting a list of links (or one more link next to those already there)
+        // keeps them apart instead of gluing them into one unusable address.
+        youtubeUrlInput.addEventListener('paste', (event) => {
+            const pasted = event.clipboardData?.getData('text') || '';
+            if (!extractDownloadUrls(pasted).length) return;
+            const merged = mergePastedLinks(youtubeUrlInput.value, pasted, youtubeUrlInput.selectionStart, youtubeUrlInput.selectionEnd);
+            if (merged === null) return;
+            event.preventDefault();
+            setUrlFieldText(merged);
+        });
         detectPlaylist();
     }
     if (playlistActionSelect) {
         playlistActionSelect.addEventListener('change', () => {
+            if (playlistActionSelect.value !== 'single') singleHiddenForChannel = false;
+            updateFollowControls();
             const concurrencyGroup = document.getElementById('concurrencyGroup');
             if (concurrencyGroup) {
                 concurrencyGroup.style.display = playlistActionSelect.value === 'full' ? 'block' : 'none';
@@ -3019,6 +4054,12 @@ document.addEventListener('DOMContentLoaded', () => {
             uiScale: 1.0, // Add UI scale default
             autoUpdateTools: true, // Enable auto-updates by default
             autoCheckUpdates: true, // Look for new app versions on launch and every few hours
+            betaUpdates: false, // Opt-in: also offer beta versions (GitHub pre-releases)
+            // Smart download: links from the browser extension start right away with these.
+            browserSmartDownload: true,
+            browserFormat: '', // '' = same as the main window
+            browserQuality: 'highest',
+            browserPlaylist: 'single',
             errorTelemetry: false, // Legacy key; mirrors usageStats once the user has answered (local only, never sent)
             // Anonymous usage statistics: on for new installs, off for installs that
             // already finished the setup guide. The backend stays off until the
@@ -3030,6 +4071,7 @@ document.addEventListener('DOMContentLoaded', () => {
             subtitleMode: 'none',
             subtitleLanguages: 'en.*,en',
             includeAutoCaptions: false,
+            sponsorBlockMode: 'keep',
             smartRetry: true,
             smartRetryAttempts: 3,
             lanAccess: false,
@@ -3051,6 +4093,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const autoUpdateToolsCheckbox = document.getElementById('autoUpdateTools');
+        const betaUpdatesCheckbox = document.getElementById('betaUpdates');
+        const newBetaUpdates = betaUpdatesCheckbox ? betaUpdatesCheckbox.checked : userSettings.betaUpdates === true;
+        const oldBetaUpdates = userSettings.betaUpdates === true;
         const usageStatsCheckbox = document.getElementById('usageStats');
         const newUsageStats = usageStatsCheckbox ? usageStatsCheckbox.checked : userSettings.usageStats === true;
         const oldUsageStats = userSettings.usageStats === true;
@@ -3084,6 +4129,8 @@ document.addEventListener('DOMContentLoaded', () => {
             autoCheckUpdates: document.getElementById('autoCheckUpdates')
                 ? document.getElementById('autoCheckUpdates').checked
                 : userSettings.autoCheckUpdates !== false,
+            betaUpdates: newBetaUpdates,
+            ...readBrowserDownloadChoices(),
             errorTelemetry: newUsageStats,
             usageStats: newUsageStats,
             // Changing the toggle here is an answer. Saving other settings while a
@@ -3095,6 +4142,7 @@ document.addEventListener('DOMContentLoaded', () => {
             subtitleMode: subtitleModeSelect ? subtitleModeSelect.value : 'none',
             subtitleLanguages: subtitleLanguagesInput ? subtitleLanguagesInput.value.trim() || 'en.*,en' : 'en.*,en',
             includeAutoCaptions: includeAutoCaptionsCheckbox ? includeAutoCaptionsCheckbox.checked : false,
+            sponsorBlockMode: normalizeSponsorBlockMode(sponsorBlockModeSelect ? sponsorBlockModeSelect.value : userSettings.sponsorBlockMode),
             smartRetry: true,
             smartRetryAttempts: 3,
             lanAccess: userSettings.lanAccess === true,
@@ -3133,6 +4181,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         scheduleAppUpdateChecks();
+        // Turning betas on looks for one right away.
+        if (newBetaUpdates && !oldBetaUpdates) void checkForAppUpdate();
 
         // Handle Windows startup toggle if the setting changed
         if (newStartWithWindows !== oldStartWithWindows && window.electronAPI && window.electronAPI.toggleAutoLaunch) {
@@ -3295,6 +4345,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (autoUpdateToolsCheckbox) autoUpdateToolsCheckbox.checked = userSettings.autoUpdateTools !== false; // Default to true
         const autoCheckUpdatesCheckbox = document.getElementById('autoCheckUpdates');
         if (autoCheckUpdatesCheckbox) autoCheckUpdatesCheckbox.checked = userSettings.autoCheckUpdates !== false;
+        const betaUpdatesCheckbox = document.getElementById('betaUpdates');
+        if (betaUpdatesCheckbox) betaUpdatesCheckbox.checked = userSettings.betaUpdates === true;
+        showBrowserDownloadChoices();
         void refreshAboutPanel();
         const usageStatsCheckbox = document.getElementById('usageStats');
         if (usageStatsCheckbox) usageStatsCheckbox.checked = userSettings.usageStats === true;
@@ -3309,6 +4362,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (subtitleLanguagesInput) subtitleLanguagesInput.value = userSettings.subtitleLanguages || 'en.*,en';
         if (includeAutoCaptionsCheckbox) includeAutoCaptionsCheckbox.checked = userSettings.includeAutoCaptions === true;
         updateSubtitleVisibility();
+        if (sponsorBlockModeSelect) sponsorBlockModeSelect.value = normalizeSponsorBlockMode(userSettings.sponsorBlockMode);
 
         // Handle Windows startup checkbox - fetch actual state from system
         const startWithWindowsCheckbox = document.getElementById('startWithWindows');
@@ -3594,7 +4648,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!window.electronAPI?.checkForAppUpdate) return;
         appUpdateLastAttempt = Date.now();
         try {
-            renderAppUpdateState(await window.electronAPI.checkForAppUpdate());
+            renderAppUpdateState(await window.electronAPI.checkForAppUpdate({ beta: userSettings.betaUpdates === true }));
         } catch (error) {
             console.warn('App update check failed:', error);
         }
@@ -3647,6 +4701,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (info) {
                 setText('aboutVersion', info.version);
                 setText('aboutEdition', info.edition);
+                // There are no public betas: the switch shows only on a beta build
+                // (internal testing), or for someone who already has it on.
+                const betaRow = document.getElementById('betaUpdatesRow');
+                if (betaRow) betaRow.hidden = !String(info.version || '').includes('-') && userSettings.betaUpdates !== true;
                 setText('aboutElectron', info.electron);
                 setText('aboutDataPath', info.userDataPath);
                 const dataPath = document.getElementById('aboutDataPath');
@@ -4094,8 +5152,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Aceternity UI Custom Confirmation Modal
-    function confirmDelete(message, title = t('Confirm Deletion')) {
-        if (shouldSkipDeleteConfirmation()) {
+    function confirmDelete(message, title = t('Confirm Deletion'), options = {}) {
+        if (!options.always && shouldSkipDeleteConfirmation()) {
             return true;
         }
 
@@ -4440,24 +5498,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // Paste button logic
     if (pasteYoutubeUrlBtn && youtubeUrlInput) {
         pasteYoutubeUrlBtn.onclick = () => navigator.clipboard.readText().then(clipboardText => {
-            youtubeUrlInput.value = clipboardText;
-            // Dispatch input event to trigger playlist detection
-            youtubeUrlInput.dispatchEvent(new Event('input', { bubbles: true }));
+            setUrlFieldText(clipboardText);
             scheduleYoutubePreview({ immediate: true, showErrors: true });
         });
     }
     // Auto-paste URL on window focus
     let lastClipboardUrl = '';
 
-    async function checkClipboardAndPaste() {
+    async function readClipboardText() {
         try {
-            let clipboardText = '';
             // Use electronAPI if available, otherwise use navigator.clipboard
             if (window.electronAPI && window.electronAPI.readClipboardText) {
-                clipboardText = await window.electronAPI.readClipboardText();
-            } else if (navigator.clipboard && navigator.clipboard.readText) {
-                clipboardText = await navigator.clipboard.readText();
+                return (await window.electronAPI.readClipboardText()) || '';
             }
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                return (await navigator.clipboard.readText()) || '';
+            }
+        } catch (err) {
+            // Clipboard access may be denied.
+            console.warn('Could not read clipboard:', err.message);
+        }
+        return '';
+    }
+
+    async function checkClipboardAndPaste() {
+        try {
+            let clipboardText = await readClipboardText();
 
             if (!clipboardText) return;
             clipboardText = clipboardText.trim();
@@ -4475,9 +5541,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Only paste if the input field is empty
             if (activeInput && !activeInput.value.trim()) {
-                activeInput.value = clipboardText;
-                // Dispatch input event to trigger playlist detection
-                activeInput.dispatchEvent(new Event('input', { bubbles: true }));
+                setUrlFieldText(clipboardText);
                 console.log('[Auto-paste] URL pasted from clipboard:', clipboardText);
             }
         } catch (err) {
@@ -4523,11 +5587,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Label length differs by language, so this is measured, not a breakpoint.
     const headerStats = document.querySelector('.header .download-stats');
     const headerButtons = document.querySelector('.header .header-buttons');
+    const headerLogoText = document.querySelector('.header .logo-text');
     function fitHeaderStats() {
         if (!headerStats) return;
         headerStats.classList.remove('is-compact');
+        // Crowded when the counters overflow or squeeze the app's name into "GetVideosLoca...".
         const crowded = headerStats.scrollWidth > headerStats.clientWidth + 1 ||
-            (headerButtons && headerButtons.scrollWidth > headerButtons.clientWidth + 1);
+            (headerButtons && headerButtons.scrollWidth > headerButtons.clientWidth + 1) ||
+            (headerLogoText && headerLogoText.scrollWidth > headerLogoText.clientWidth + 1);
         headerStats.classList.toggle('is-compact', crowded);
     }
     if (headerStats && typeof ResizeObserver === 'function') {
@@ -4537,11 +5604,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.fonts?.ready?.then(fitHeaderStats);
     fitHeaderStats();
 
+    let lastReportedActiveCount = null;
     function updateDownloadStats() {
-        const queuedItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'queued').length;
-        const downloadingItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'downloading').length;
-        const completedItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'complete').length;
-        const pausedItems = Array.from(downloadItemsState.values()).filter(item => item.status === 'paused').length;
+        let queuedItems = 0;
+        let downloadingItems = 0;
+        let completedItems = 0;
+        let pausedItems = 0;
+        for (const item of downloadItemsState.values()) {
+            if (item.status === 'queued') queuedItems += 1;
+            else if (item.status === 'downloading') downloadingItems += 1;
+            else if (item.status === 'complete') completedItems += 1;
+            else if (item.status === 'paused') pausedItems += 1;
+        }
 
         if (queuedCount) queuedCount.textContent = t.formatNumber(queuedItems);
         if (downloadingCount) downloadingCount.textContent = t.formatNumber(downloadingItems);
@@ -4562,8 +5636,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const activeCount = queuedItems + downloadingItems + pausedItems;
         window.__GVL_ACTIVE_DOWNLOAD_COUNT = activeCount;
 
-        // Update the main process for tray icon and close confirmation
-        if (window.electronAPI && window.electronAPI.updateDownloadCount) {
+        // Update the main process for tray icon and close confirmation. It
+        // rebuilds the tray menu, so only tell it when the number changes.
+        if (activeCount !== lastReportedActiveCount && window.electronAPI && window.electronAPI.updateDownloadCount) {
+            lastReportedActiveCount = activeCount;
             window.electronAPI.updateDownloadCount(activeCount).catch(err => {
                 console.warn('Failed to update download count:', err);
             });
@@ -6209,18 +7285,18 @@ const UPDATE_LAST_SEEN_KEY = 'gvl_lastSeenVersion';
 const UPDATE_POPUP_DELAY_MS = 2500;
 // The server stamps the running version into <html data-app-version>; this is
 // only a fallback. Keep the changelog below in step with each release.
-const DEFAULT_APP_VERSION = '3.2.14';
+const DEFAULT_APP_VERSION = '3.3.0';
 const FALLBACK_APP_CHANGELOG = {
-    version: '3.2.14',
-    title: t("What's new in {version}", { version: '3.2.14' }),
+    version: '3.3.0',
+    title: t("What's new in {version}", { version: '3.3.0' }),
     date: 'December 2026',
     required: false,
     badge: '',
     summary: '',
     items: [
-        { icon: 'fa-list-check', title: t("Menus that match your theme"), desc: t("Dropdown lists are now drawn in the app's own style, with rounded corners.") },
-        { icon: 'fa-arrow-down-wide-short', title: t("History sorts correctly"), desc: t("Sorting by size uses the real file size, and playlists stay in order.") },
-        { icon: 'fa-wand-magic-sparkles', title: t("Fixes and polish"), desc: t("Text is easier to read in every language, plus performance and quality fixes.") }
+        { icon: 'fa-puzzle-piece', title: t("Browser extension"), desc: t("Right-click a video in your browser and it downloads here, with your format and quality.") },
+        { icon: 'fa-bell', title: t("Follow a channel or playlist"), desc: t("New uploads download by themselves.") },
+        { icon: 'fa-forward', title: t("Sponsor segments"), desc: t("Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.") }
     ]
 };
 let updatePopupTimer = null;
@@ -6620,8 +7696,8 @@ function initOnboarding() {
             <div class="setup-tip"><i class="fas fa-circle-info"></i><span>${escapeOnboardingText(t("We'll create the folder for you if it doesn't exist yet."))}</span></div>
             <p class="setup-location-status" id="onboardingFolderStatus" aria-live="polite"></p>`;
         const actions = `
-            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> Back</button>
-            <button class="setup-btn setup-btn-primary" data-action="next">Continue <i class="fas fa-arrow-right"></i></button>`;
+            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> ${escapeOnboardingText(t('Back'))}</button>
+            <button class="setup-btn setup-btn-primary" data-action="next">${escapeOnboardingText(t('Continue'))} <i class="fas fa-arrow-right"></i></button>`;
         return renderSetupShell({
             index: 1,
             title: escapeOnboardingText(t('Where should we save your downloads?')),
@@ -6666,8 +7742,8 @@ function initOnboarding() {
                 </label>
             </div>`;
         const actions = `
-            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> Back</button>
-            <button class="setup-btn setup-btn-primary" data-action="next">Continue <i class="fas fa-arrow-right"></i></button>`;
+            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> ${escapeOnboardingText(t('Back'))}</button>
+            <button class="setup-btn setup-btn-primary" data-action="next">${escapeOnboardingText(t('Continue'))} <i class="fas fa-arrow-right"></i></button>`;
         return renderSetupShell({
             index: 2,
             title: escapeOnboardingText(t('What do you download most?')),
@@ -6693,8 +7769,8 @@ function initOnboarding() {
                 </label>
             </div>`;
         const actions = `
-            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> Back</button>
-            <button class="setup-btn setup-btn-primary" data-action="next">Continue <i class="fas fa-arrow-right"></i></button>`;
+            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> ${escapeOnboardingText(t('Back'))}</button>
+            <button class="setup-btn setup-btn-primary" data-action="next">${escapeOnboardingText(t('Continue'))} <i class="fas fa-arrow-right"></i></button>`;
         return renderSetupShell({
             index: 3,
             title: escapeOnboardingText(t('Stay in the loop')),
@@ -6724,7 +7800,7 @@ function initOnboarding() {
                 <div><dt>${escapeOnboardingText(t('Desktop notifications'))}</dt><dd>${desktopOn ? onLabel : offLabel}</dd></div>
             </dl>`;
         const actions = `
-            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="setup-btn setup-btn-outline" data-action="prev"><i class="fas fa-arrow-left"></i> ${escapeOnboardingText(t('Back'))}</button>
             <button class="setup-btn setup-btn-primary" data-action="finish">${escapeOnboardingText(t('Start downloading'))} <i class="fas fa-arrow-right"></i></button>`;
         return renderSetupShell({
             index: 4,
@@ -6963,6 +8039,7 @@ function initOnboarding() {
         localStorage.setItem('ytdTutorialCompleted', 'true');
         flushSettingsToDisk();
         applyNotificationChoices();
+        window.dispatchEvent(new Event('gvl:onboarding-finished'));
     }
 
     window.openOnboarding = openModal;

@@ -1,0 +1,93 @@
+/* Shared by the popup and the setup page: the app's and website's look. */
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url("fonts/manrope-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url("fonts/manrope-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "DM Serif Display"; font-weight: 400; font-display: swap; src: url("fonts/dm-serif-display-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+
+:root {
+  color-scheme: light dark;
+  --ruby: #9b111e;
+  --ruby-hover: #7f0d18;
+  --wine: #47191f;
+  --page: #f6f1e8;
+  --surface: #ffffff;
+  --soft: #efe8dc;
+  --pink: #f8dbe0;
+  --champagne: #f7e7ce;
+  --text: #1a1a1a;
+  --muted: #5d5d5d;
+  --line: #e2dacd;
+  --ok: #00866d;
+  --ok-soft: #dcf2ec;
+  --warn: #b26a00;
+  --serif: "DM Serif Display", Georgia, serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ruby: #c8334a;
+    --ruby-hover: #b02a40;
+    --wine: #f3c6ce;
+    --page: #1b1617;
+    --surface: #251e20;
+    --soft: #2f2729;
+    --pink: #4a2229;
+    --champagne: #3b3022;
+    --text: #f4eee9;
+    --muted: #b7aca6;
+    --line: #3d3335;
+    --ok: #3fc7a6;
+    --ok-soft: #1d3a33;
+    --warn: #f0b04a;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.kicker:empty { display: none; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 14px/1.5 "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.serif { font-family: var(--serif); font-weight: 400; color: var(--ruby); letter-spacing: 0; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.primary, .button.primary { border-color: var(--ruby); background: var(--ruby); color: #ffffff; }
+button.primary:hover, .button.primary:hover { border-color: var(--ruby-hover); background: var(--ruby-hover); }
+button:not(.primary):hover { border-color: var(--muted); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ruby); outline-offset: 2px; }
+
+.spinner {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 999px;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }

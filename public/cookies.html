@@ -7,18 +7,39 @@
     <script src="i18n/languages.js"></script>
     <script src="i18n/i18n.js"></script>
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Logo1.ico">
     <style>
         :root {
-            --cookies-accent: #d7192d;
-            --cookies-accent-hover: #b81224;
-            --cookies-warning: #f2aa00;
+            --cookies-ruby: #9b111e;
+            --cookies-ruby-dark: #7f0d18;
+            --cookies-wine: #47191f;
+            --cookies-champagne: #f7e7ce;
+            --cookies-page: #f1eee8;
+            --cookies-pink: #f8dbe0;
+            --cookies-pink-2: #f3c6ce;
             --cookies-surface: #ffffff;
-            --cookies-muted-surface: #fffafa;
-            --cookies-line: #e3e3e3;
-            --cookies-text: #171b24;
-            --cookies-muted: #666c78;
+            --cookies-line: #dcd6cc;
+            --cookies-text: #1a1a1a;
+            --cookies-muted: #5d5d5d;
+            --cookies-off: #6f6a62;
+            --cookies-serif: "DM Serif Display", Georgia, serif;
+            --cookies-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+        }
+
+        [data-theme="dark"],
+        [data-theme="vibrant"] {
+            --cookies-ruby: #ff8a99;
+            --cookies-ruby-dark: #ffb3bd;
+            --cookies-page: var(--bg-color);
+            --cookies-pink: #4a2229;
+            --cookies-pink-2: #6b313b;
+            --cookies-champagne: #3a3127;
+            --cookies-surface: var(--card-bg);
+            --cookies-line: var(--border-color);
+            --cookies-text: var(--text-color);
+            --cookies-muted: var(--text-muted);
+            --cookies-off: var(--text-muted);
         }
 
         body {
@@ -26,262 +47,306 @@
             margin: 0;
             padding: 0;
             overflow: auto;
-            background: #f5f5f6;
-        }
-
-        .container {
-            width: 100%;
-            min-height: 100dvh;
-            margin: 0;
-            padding: 0;
+            background: var(--cookies-page);
+            color: var(--cookies-text);
         }
 
         main {
-            width: 100%;
-            padding: clamp(0.75rem, 2.5vw, 1.75rem);
-        }
-
-        .cookies-modal-container {
-            width: min(68rem, 100%);
+            width: min(58rem, 100%);
             margin: 0 auto;
-            overflow: hidden;
-            border: 1px solid var(--cookies-line);
-            border-radius: 18px;
-            background: var(--cookies-surface);
-        }
-
-        .cookies-header-banner {
-            display: grid;
-            grid-template-columns: 8rem minmax(0, 1fr);
-            gap: 2rem;
-            align-items: center;
-            padding: 2rem 3.25rem;
-            background: var(--cookies-accent);
-            color: #ffffff;
-        }
-
-        .cookies-header-icon {
-            display: grid;
-            place-items: center;
-            min-height: 7rem;
-            border-right: 1px solid rgba(255, 255, 255, 0.55);
-            font-size: 3.5rem;
-        }
-
-        .cookies-header-copy h1 {
-            margin: 0 0 0.6rem;
-            color: #ffffff;
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            font-weight: 800;
-            line-height: 1.15;
-        }
-
-        .cookies-header-copy p {
-            margin: 0.35rem 0 0;
-            color: rgba(255, 255, 255, 0.94);
-            font-size: 0.98rem;
-            line-height: 1.5;
-        }
-
-        .cookies-content {
-            padding: clamp(1.5rem, 4vw, 3rem);
-            background: var(--cookies-surface);
-        }
-
-        .cookie-upload-zone {
-            position: relative;
-            display: grid;
-            place-items: center;
-            min-height: 17rem;
-            padding: 2rem;
-            border: 2px dashed color-mix(in srgb, var(--cookies-accent) 65%, #ffffff);
-            border-radius: 16px;
-            background: var(--cookies-muted-surface);
+            padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2.5rem) 3rem;
             text-align: center;
-            cursor: pointer;
-            transition: border-color 160ms ease, background-color 160ms ease;
         }
 
-        .cookie-upload-zone:hover,
-        .cookie-upload-zone:focus-within,
-        .cookie-upload-zone.drag-over {
-            border-color: var(--cookies-accent);
-            background: color-mix(in srgb, var(--cookies-accent) 5%, #ffffff);
-        }
-
-        .cookie-upload-zone input[type="file"] {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            cursor: pointer;
-        }
-
-        .upload-zone-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .upload-icon {
-            margin-bottom: 1rem;
-            color: var(--cookies-accent);
-            font-size: 4rem;
-        }
-
-        .upload-text {
-            margin-bottom: 0.35rem;
-            color: var(--cookies-text);
-            font-size: 1.2rem;
-            font-weight: 800;
-        }
-
-        .upload-hint {
-            color: var(--cookies-muted);
+        .cookies-kicker {
+            margin: 0;
+            color: var(--cookies-ruby);
             font-size: 0.95rem;
+            font-weight: 600;
         }
 
-        .upload-format-hint {
-            margin-top: 1.25rem;
-            padding-top: 0.9rem;
-            border-top: 1px solid var(--cookies-line);
-        }
-
-        .cookie-separator {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin: 1.75rem 0;
-            color: var(--cookies-muted);
-        }
-
-        .cookie-separator::before,
-        .cookie-separator::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--cookies-line);
-        }
-
-        .cookie-separator span {
-            display: grid;
-            place-items: center;
-            width: 2.75rem;
-            height: 2.75rem;
-            border: 1px solid var(--cookies-line);
-            border-radius: 999px;
-            background: var(--cookies-surface);
-            font-size: 0.88rem;
-            font-weight: 800;
-        }
-
-        .cookie-paste-section {
-            margin-bottom: 1.5rem;
-        }
-
-        .cookie-paste-section h2,
-        .cookie-instructions-box h2 {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            margin: 0 0 0.85rem;
+        .cookies-title {
+            margin: 0.35rem 0 1.5rem;
             color: var(--cookies-text);
-            font-size: 1.1rem;
-            font-weight: 800;
+            font-size: clamp(2rem, 5.5vw, 3.2rem);
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
         }
 
-        .cookie-paste-section h2 i {
-            color: var(--cookies-accent);
+        .cookies-title span,
+        .cookie-drop h2 span,
+        .cookie-how h2 span {
+            font-family: var(--cookies-serif);
+            font-weight: 400;
+            letter-spacing: -0.01em;
         }
 
-        .cookie-textarea {
-            width: 100%;
-            min-height: 9rem;
-            max-height: 16rem;
-            padding: 1rem;
-            border: 1px solid var(--cookies-line);
-            border-radius: 12px;
-            outline: none;
-            background: #fbfbfc;
-            color: var(--cookies-text);
-            font-family: 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
-            font-size: 0.82rem;
-            line-height: 1.55;
-            resize: vertical;
-            transition: border-color 160ms ease, box-shadow 160ms ease;
+        .cookies-title span,
+        .cookie-how h2 span {
+            color: var(--cookies-ruby);
         }
 
-        .cookie-textarea:focus {
-            border-color: var(--cookies-accent);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--cookies-accent) 14%, transparent);
-        }
-
-        .cookie-instructions-box {
-            margin-bottom: 1.5rem;
-            padding: 1.25rem 1.5rem;
-            border: 1px solid color-mix(in srgb, var(--cookies-warning) 42%, #ffffff);
-            border-left: 4px solid var(--cookies-warning);
-            border-radius: 12px;
-            background: color-mix(in srgb, var(--cookies-warning) 8%, #ffffff);
-        }
-
-        .cookie-instructions-box h2 i {
-            color: var(--cookies-warning);
-        }
-
-        .cookie-instructions-box ol {
+        /* ---- Site chips ---- */
+        .cookie-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
             margin: 0;
             padding: 0;
             list-style: none;
-            counter-reset: cookie-step;
         }
 
-        .cookie-instructions-box li {
-            display: grid;
-            grid-template-columns: 1.65rem minmax(0, 1fr);
-            gap: 0.65rem;
-            align-items: start;
-            margin-bottom: 0.45rem;
+        .cookie-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-height: 2.9rem;
+            padding-block: 0.3rem;
+            padding-inline: 0.35rem 1rem;
+            border: 1px solid var(--cookies-line);
+            border-radius: 999px;
+            background: var(--cookies-surface);
             color: var(--cookies-text);
-            font-size: 0.9rem;
-            line-height: 1.45;
-            counter-increment: cookie-step;
+            font-size: 1rem;
+            font-weight: 600;
         }
 
-        .cookie-instructions-box li::before {
-            content: counter(cookie-step);
+        .cookie-chip.has-remove {
+            padding-inline-end: 0.4rem;
+        }
+
+        .cookie-chip-icon {
             display: grid;
             place-items: center;
-            width: 1.45rem;
-            height: 1.45rem;
-            border: 1px solid color-mix(in srgb, var(--cookies-accent) 50%, #ffffff);
+            flex: none;
+            width: 2.2rem;
+            height: 2.2rem;
+            border: 1px solid var(--cookies-line);
             border-radius: 999px;
-            color: var(--cookies-accent);
-            font-size: 0.76rem;
-            font-weight: 800;
+            background: #ffffff;
+            font-size: 1rem;
         }
 
-        .cookie-instructions-box strong,
-        .cookie-instructions-box a {
-            color: var(--cookies-accent);
-            font-weight: 800;
+        .cookie-chip-name {
+            max-width: 14rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .cookie-note {
-            margin: 0.9rem 0 0;
-            padding-top: 0.85rem;
-            border-top: 1px solid color-mix(in srgb, var(--cookies-warning) 32%, #ffffff);
+        .cookie-chip-state {
+            font-family: var(--cookies-mono);
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .cookie-chip-remove {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 1.75rem;
+            height: 1.75rem;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            color: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .cookie-chip-remove:hover,
+        .cookie-chip-remove:focus-visible {
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+        }
+
+        .cookie-chip[data-tone="ok"] {
+            border-color: var(--cookies-wine);
+            background: var(--cookies-wine);
+            color: #ffffff;
+        }
+
+        .cookie-chip[data-tone="ok"] .cookie-chip-state {
+            color: #f3c6ce;
+        }
+
+        .cookie-chip[data-tone="warn"] {
+            border-color: var(--cookies-pink-2);
+            background: var(--cookies-pink);
+            color: var(--cookies-ruby-dark);
+        }
+
+        .cookie-chip[data-tone="bad"] {
+            border: 1.5px solid var(--cookies-ruby);
+            background: var(--cookies-surface);
+            color: var(--cookies-ruby);
+        }
+
+        .cookie-chip[data-tone="warn"] .cookie-chip-remove,
+        .cookie-chip[data-tone="bad"] .cookie-chip-remove {
+            background: color-mix(in srgb, var(--cookies-ruby) 12%, transparent);
+        }
+
+        .cookie-chip[data-tone="warn"] .cookie-chip-remove:hover,
+        .cookie-chip[data-tone="bad"] .cookie-chip-remove:hover {
+            background: color-mix(in srgb, var(--cookies-ruby) 24%, transparent);
+        }
+
+        .cookie-chip[data-tone="off"] {
+            border-style: dashed;
+            background: transparent;
+            color: var(--cookies-off);
+        }
+
+        .cookie-chip[data-tone="off"] .cookie-chip-icon i {
+            filter: grayscale(1);
+            opacity: 0.6;
+        }
+
+        .ic-youtube { color: #ff0033; }
+        .ic-reddit { color: #ff4500; }
+        .ic-instagram { color: #c13584; }
+        .ic-facebook { color: #1877f2; }
+        .ic-x, .ic-tiktok, .ic-dailymotion { color: #111111; }
+        .ic-twitch { color: #9146ff; }
+        .ic-patreon { color: #f96854; }
+        .ic-bilibili { color: #00a1d6; }
+        .ic-vimeo { color: #1ab7ea; }
+        .ic-soundcloud { color: #ff5500; }
+        .ic-other { color: #5d5d5d; }
+
+        .cookie-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 1.25rem;
+            margin: 1rem 0 0;
+            color: var(--cookies-muted);
+            font-family: var(--cookies-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .cookie-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .cookie-legend i {
+            display: inline-block;
+            width: 0.65rem;
+            height: 0.65rem;
+            border-radius: 999px;
+        }
+
+        .legend-ok { background: var(--cookies-wine); }
+        .legend-warn { background: var(--cookies-pink-2); }
+        .legend-bad { border: 1.5px solid var(--cookies-ruby); }
+        .legend-off { border: 1px dashed var(--cookies-off); }
+
+        .cookie-sites-tools {
+            display: flex;
+            justify-content: center;
+            margin-top: 0.35rem;
+        }
+
+        .cookie-link-btn {
+            padding: 0.35rem 0.6rem;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
             color: var(--cookies-muted);
             font-size: 0.85rem;
-            line-height: 1.5;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
         }
 
-        .cookie-actions {
+        .cookie-link-btn:hover {
+            color: var(--cookies-ruby);
+        }
+
+        .cookie-sites-empty {
+            margin: 0.75rem 0 0;
+            color: var(--cookies-muted);
+            font-size: 0.92rem;
+        }
+
+        /* ---- Drop zone ---- */
+        .cookie-drop {
+            position: relative;
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.9rem;
-            margin-top: 1.5rem;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            gap: 1.6rem;
+            align-items: center;
+            margin-top: 1.75rem;
+            padding: 1.9rem 2.1rem;
+            border-radius: 26px;
+            background: var(--cookies-wine);
+            color: #ffffff;
+            text-align: start;
+            outline: 2px dashed rgba(255, 255, 255, 0.22);
+            outline-offset: -11px;
+            transition: outline-color 160ms ease, background-color 160ms ease;
+        }
+
+        .cookie-drop.drag-over {
+            background: #5a222a;
+            outline-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .cookie-drop-icon {
+            display: grid;
+            place-items: center;
+            width: 5rem;
+            height: 5rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #f3c6ce;
+            font-size: 2.2rem;
+        }
+
+        .cookie-drop h2 {
+            margin: 0;
+            color: #ffffff;
+            font-size: clamp(1.45rem, 3.4vw, 2rem);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+        }
+
+        .cookie-drop h2 span {
+            color: #f7c9d1;
+        }
+
+        .cookie-drop p {
+            margin: 0.5rem 0 0;
+            color: rgba(255, 255, 255, 0.72);
+            font-family: var(--cookies-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .cookie-drop-actions {
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .cookie-drop input[type="file"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
         }
 
         .cookie-btn {
@@ -289,40 +354,20 @@
             align-items: center;
             justify-content: center;
             gap: 0.55rem;
-            min-height: 3.25rem;
-            padding: 0.8rem 1rem;
-            border: 1px solid var(--cookies-line);
+            min-height: 2.9rem;
+            padding: 0.6rem 1.15rem;
+            border: 1px solid transparent;
             border-radius: 10px;
             box-shadow: none;
             font-size: 0.95rem;
-            font-weight: 800;
+            font-weight: 700;
+            white-space: nowrap;
             cursor: pointer;
             transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
         }
 
-        .cookie-btn-clear {
-            background: var(--cookies-surface);
-            color: var(--cookies-text);
-        }
-
-        .cookie-btn-clear:hover {
-            border-color: var(--cookies-muted);
-            background: #f2f2f3;
-        }
-
-        .cookie-btn-save {
-            border-color: var(--cookies-accent);
-            background: var(--cookies-accent);
-            color: #ffffff;
-        }
-
-        .cookie-btn-save:hover {
-            border-color: var(--cookies-accent-hover);
-            background: var(--cookies-accent-hover);
-        }
-
         .cookie-btn:focus-visible {
-            outline: 3px solid color-mix(in srgb, var(--cookies-accent) 22%, transparent);
+            outline: 3px solid #f3c6ce;
             outline-offset: 2px;
         }
 
@@ -331,159 +376,444 @@
             cursor: not-allowed;
         }
 
+        .cookie-btn-white {
+            background: #ffffff;
+            color: var(--cookies-wine);
+        }
+
+        .cookie-btn-white:hover {
+            background: #f8dbe0;
+        }
+
+        .cookie-btn-outline {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: transparent;
+            color: #ffffff;
+        }
+
+        .cookie-btn-outline:hover,
+        .cookie-btn-outline[aria-expanded="true"] {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .cookie-btn-save {
+            background: var(--cookies-wine);
+            color: #ffffff;
+        }
+
+        .cookie-btn-save:hover {
+            background: #5a222a;
+        }
+
+        .cookie-btn-quiet {
+            border-color: var(--cookies-line);
+            background: transparent;
+            color: var(--cookies-text);
+        }
+
+        /* ---- Paste panel ---- */
+        .cookie-paste {
+            margin-top: 0.8rem;
+            padding: 1.25rem;
+            border: 1px solid var(--cookies-line);
+            border-radius: 20px;
+            background: var(--cookies-surface);
+            text-align: start;
+        }
+
+        .cookie-paste[hidden] {
+            display: none;
+        }
+
+        .cookie-paste h2 {
+            margin: 0 0 0.75rem;
+            color: var(--cookies-text);
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .cookie-textarea {
+            width: 100%;
+            min-height: 8rem;
+            max-height: 16rem;
+            padding: 0.9rem;
+            border: 1px solid var(--cookies-line);
+            border-radius: 12px;
+            outline: none;
+            background: var(--cookies-page);
+            color: var(--cookies-text);
+            font-family: var(--cookies-mono);
+            font-size: 0.82rem;
+            line-height: 1.55;
+            resize: vertical;
+        }
+
+        .cookie-textarea:focus {
+            border-color: var(--cookies-ruby);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--cookies-ruby) 16%, transparent);
+        }
+
+        .cookie-paste-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        /* ---- Status ---- */
         .cookie-status {
             display: none;
             margin-top: 1rem;
             padding: 0.75rem 0.9rem;
-            border-radius: 10px;
-            text-align: center;
-            font-size: 0.88rem;
+            border-radius: 12px;
+            font-size: 0.92rem;
             font-weight: 700;
         }
 
         .cookie-status.success {
             display: block;
-            border: 1px solid rgba(0, 184, 148, 0.3);
-            background: rgba(0, 184, 148, 0.1);
-            color: var(--success-color);
+            border: 1px solid rgba(0, 134, 109, 0.3);
+            background: rgba(0, 134, 109, 0.1);
+            color: #00745f;
         }
 
         .cookie-status.error {
             display: block;
-            border: 1px solid rgba(214, 48, 49, 0.3);
-            background: rgba(214, 48, 49, 0.1);
-            color: var(--error-color);
+            border: 1px solid color-mix(in srgb, var(--cookies-ruby) 35%, transparent);
+            background: color-mix(in srgb, var(--cookies-ruby) 9%, transparent);
+            color: var(--cookies-ruby);
         }
 
-        [data-theme="dark"] body,
-        [data-theme="vibrant"] body {
-            --cookies-surface: var(--card-bg);
-            --cookies-muted-surface: var(--input-bg);
-            --cookies-line: var(--border-color);
-            --cookies-text: var(--text-color);
-            --cookies-muted: var(--text-muted);
-            background: var(--bg-color);
+        [data-theme="dark"] .cookie-status.success,
+        [data-theme="vibrant"] .cookie-status.success {
+            color: #5fd3b4;
         }
 
-        @media (max-width: 720px) {
-            .cookies-header-banner {
+        /* ---- Extension band ---- */
+        .cookie-ext {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding: 1rem 1.1rem;
+            border-radius: 18px;
+            background: var(--cookies-champagne);
+            color: var(--cookies-text);
+            text-align: start;
+        }
+
+        .cookie-ext[hidden] {
+            display: none;
+        }
+
+        .cookie-ext-icon {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 12px;
+            background: var(--cookies-wine);
+            color: #f3c6ce;
+        }
+
+        .cookie-ext-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cookie-ext-text strong {
+            display: block;
+            font-size: 1rem;
+        }
+
+        .cookie-ext-text span {
+            color: var(--cookies-muted);
+            font-size: 0.9rem;
+        }
+
+        .cookie-btn-wine {
+            background: var(--cookies-wine);
+            color: #ffffff;
+        }
+
+        .cookie-btn-wine:hover {
+            background: #5a222a;
+        }
+
+        /* ---- Three steps ---- */
+        .cookie-how {
+            margin-top: 2.75rem;
+        }
+
+        .cookie-how h2 {
+            margin: 0 0 1rem;
+            color: var(--cookies-text);
+            font-size: clamp(1.6rem, 4vw, 2.1rem);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+        }
+
+        .cookie-steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.85rem;
+            text-align: start;
+        }
+
+        .cookie-step {
+            padding: 0.7rem;
+            border-radius: 22px;
+            background: #e9e0d0;
+        }
+
+        .cookie-step:nth-child(2) { background: var(--cookies-pink-2); }
+        .cookie-step:nth-child(3) { background: #dccbd6; }
+
+        [data-theme="dark"] .cookie-step,
+        [data-theme="vibrant"] .cookie-step {
+            background: var(--cookies-surface);
+        }
+
+        .cookie-step-inner {
+            height: 100%;
+            padding: 1.1rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.62);
+        }
+
+        [data-theme="dark"] .cookie-step-inner,
+        [data-theme="vibrant"] .cookie-step-inner {
+            background: transparent;
+        }
+
+        .cookie-step-bar {
+            height: 3px;
+            margin-bottom: 1rem;
+            border-radius: 3px;
+            background: rgba(71, 25, 31, 0.15);
+        }
+
+        .cookie-step-bar span {
+            display: block;
+            height: 100%;
+            border-radius: 3px;
+            background: var(--cookies-ruby);
+        }
+
+        .cookie-step:nth-child(1) .cookie-step-bar span { width: 33%; }
+        .cookie-step:nth-child(2) .cookie-step-bar span { width: 66%; }
+        .cookie-step:nth-child(3) .cookie-step-bar span { width: 100%; }
+
+        .cookie-step h3 {
+            margin: 0 0 0.3rem;
+            color: var(--cookies-text);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .cookie-step p {
+            margin: 0;
+            color: var(--cookies-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .cookie-step a,
+        .cookie-guide a {
+            color: var(--cookies-ruby);
+            font-weight: 700;
+        }
+
+        /* ---- YouTube guide and notes ---- */
+        .cookie-guide {
+            margin-top: 1rem;
+            padding: 0.9rem 1.1rem;
+            border: 1px solid var(--cookies-line);
+            border-radius: 16px;
+            background: var(--cookies-surface);
+            text-align: start;
+        }
+
+        .cookie-guide summary {
+            color: var(--cookies-text);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cookie-guide ol {
+            margin: 0.8rem 0 0;
+            padding-inline-start: 1.3rem;
+            color: var(--cookies-text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .cookie-guide li {
+            margin-bottom: 0.4rem;
+        }
+
+        .cookie-guide p {
+            margin: 0.6rem 0 0;
+            color: var(--cookies-muted);
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .cookie-note {
+            margin: 1rem auto 0;
+            max-width: 44rem;
+            color: var(--cookies-muted);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .cookie-note strong {
+            color: var(--cookies-text);
+        }
+
+        [data-theme="dark"] .legend-ok,
+        [data-theme="vibrant"] .legend-ok {
+            background: #8a3a46;
+        }
+
+        /* Monospace caps only suit Latin, Greek and Cyrillic; spacing breaks joined scripts. */
+        html:not(:is([lang|="en"], [lang|="bg"], [lang|="cs"], [lang|="da"], [lang|="de"], [lang|="el"], [lang|="es"], [lang|="fi"], [lang|="fil"], [lang|="fr"], [lang|="hr"], [lang|="hu"], [lang|="id"], [lang|="it"], [lang|="ms"], [lang|="nb"], [lang|="nl"], [lang|="pl"], [lang|="pt"], [lang|="ro"], [lang|="ru"], [lang|="sk"], [lang|="sv"], [lang|="sw"], [lang|="tr"], [lang|="uk"], [lang|="vi"])) :is(.cookie-chip-state, .cookie-legend, .cookie-drop p) {
+            font-family: inherit;
+            letter-spacing: 0;
+        }
+
+        @media (max-width: 760px) {
+            .cookie-drop {
                 grid-template-columns: 1fr;
-                gap: 1rem;
-                padding: 1.5rem;
-                text-align: center;
+                justify-items: start;
+                padding: 1.6rem;
             }
 
-            .cookies-header-icon {
-                min-height: auto;
-                padding-bottom: 1rem;
-                border-right: 0;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+            .cookie-drop-icon {
+                display: none;
             }
 
-            .cookie-upload-zone {
-                min-height: 13rem;
+            .cookie-drop-actions {
+                width: 100%;
             }
 
-            .cookie-actions {
+            .cookie-steps {
                 grid-template-columns: 1fr;
+            }
+
+            .cookie-ext {
+                flex-wrap: wrap;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <main>
-            <div class="cookies-modal-container">
-                <!-- Header Banner -->
-                <div class="cookies-header-banner">
-                    <div class="cookies-header-icon" aria-hidden="true">
-                        <i class="fas fa-cookie-bite"></i>
-                    </div>
-                    <div class="cookies-header-copy">
-                        <h1>Import Cookies</h1>
-                        <p>Upload or paste your cookies.txt file for content you have permission to access.</p>
-                        <p data-i18n-key="Uploaded files are saved automatically to your local app profile. &lt;strong&gt;Use Save only for pasted or edited personal cookies.&lt;/strong&gt;">Uploaded files are saved automatically to your local app profile. <strong>Use Save only for pasted or edited personal cookies.</strong></p>
-                    </div>
-                </div>
+    <main>
+        <p class="cookies-kicker">Sign-in cookies</p>
+        <h1 class="cookies-title" data-i18n-key="Which sites are you &lt;span&gt;signed in to?&lt;/span&gt;">Which sites are you <span>signed in to?</span></h1>
 
-                <!-- Content -->
-                <div class="cookies-content">
-                    <p data-i18n-key="&lt;strong&gt;A saved file can still be rejected.&lt;/strong&gt; Cookies from your account can expire or change when the website refreshes your browser session. Saving checks the file format; it does not confirm that the website will accept the session." class="cookie-note" id="cookieSessionNotice"><strong>A saved file can still be rejected.</strong> Cookies from your account can expire or change when the website refreshes your browser session. Saving checks the file format; it does not confirm that the website will accept the session.</p>
-                    <!-- Upload/Drop Zone -->
-                    <div class="cookie-upload-zone" id="uploadZone">
-                        <input type="file" id="fileInput" accept=".txt" />
-                        <div class="upload-zone-content">
-                            <i class="fas fa-folder-open upload-icon" aria-hidden="true"></i>
-                            <div class="upload-text">Click to upload cookies.txt file</div>
-                            <div class="upload-hint">or drag and drop it here</div>
-                            <div class="upload-hint upload-format-hint">
-                                <i class="far fa-file-lines" aria-hidden="true"></i>
-                                Supports .txt files exported from browser extensions
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Separator -->
-                    <div class="cookie-separator">
-                        <span>OR</span>
-                    </div>
-
-                    <!-- Paste Cookies Section -->
-                    <div class="cookie-paste-section">
-                        <h2>
-                            <i class="fas fa-file-alt"></i>
-                            Paste Cookies Content
-                        </h2>
-                        <textarea 
-                            id="cookieInput" 
-                            class="cookie-textarea" 
-                            placeholder="# Netscape HTTP Cookie File&#10;# Export from browser extension&#10;.example.com	TRUE	/	TRUE	1234567890	cookie_name	cookie_value"
-                        ></textarea>
-                    </div>
-
-                    <!-- Instructions -->
-                    <div class="cookie-instructions-box">
-                        <h2>
-                            <i class="fas fa-lightbulb"></i>
-                            How to get cookies:
-                        </h2>
-                        <ol>
-                            <li><span data-i18n-key="Install a browser extension like &lt;strong&gt;&lt;a&gt;cookies.txt&lt;/a&gt;&lt;/strong&gt; for Chrome/Firefox">Install a browser extension like <strong><a href="https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc" target="_blank" rel="noopener noreferrer">cookies.txt</a></strong> for Chrome/Firefox</span></li>
-                            <li><span>Go to the website where you have permission to access content</span></li>
-                            <li><span data-i18n-key="&lt;strong&gt;Click the extension&lt;/strong&gt; and export cookies for the relevant domain"><strong>Click the extension</strong> and export cookies for the relevant domain</span></li>
-                            <li><span data-i18n-key="&lt;strong&gt;Upload the exported file&lt;/strong&gt; here to save it automatically, or paste its contents and select &lt;strong&gt;Save Cookies&lt;/strong&gt;"><strong>Upload the exported file</strong> here to save it automatically, or paste its contents and select <strong>Save Cookies</strong></span></li>
-                        </ol>
-                        <details id="youtubeCookieExportGuide">
-                            <summary><strong>YouTube: export a session that stays usable</strong></summary>
-                            <ol>
-                                <li><span>Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.</span></li>
-                                <li><span data-i18n-key="In that same tab, enter &lt;strong&gt;https://www.youtube.com/robots.txt&lt;/strong&gt; in the address bar. Keep only this one private tab open.">In that same tab, enter <strong>https://www.youtube.com/robots.txt</strong> in the address bar. Keep only this one private tab open.</span></li>
-                                <li><span data-i18n-key="Use the extension to export &lt;strong&gt;youtube.com cookies&lt;/strong&gt;. The text on the robots.txt page is not the cookies file.">Use the extension to export <strong>youtube.com cookies</strong>. The text on the robots.txt page is not the cookies file.</span></li>
-                                <li><span data-i18n-key="&lt;strong&gt;Close the private window&lt;/strong&gt; after exporting. Upload the exported .txt file here, then retry the download."><strong>Close the private window</strong> after exporting. Upload the exported .txt file here, then retry the download.</span></li>
-                            </ol>
-                            <p>Keeping the exported session open in the browser can cause YouTube to replace its cookies. A new export may be needed if the site still rejects the session.</p>
-                        </details>
-                        <p data-i18n-key="&lt;strong&gt;Note:&lt;/strong&gt; Only use this feature for content you have proper authorization and permission to access." class="cookie-note"><strong>Note:</strong> Only use this feature for content you have proper authorization and permission to access.</p>
-                    </div>
-
-                    <!-- Status Message -->
-                    <div id="cookieStatus" class="cookie-status" role="status" aria-live="polite"></div>
-
-                    <!-- Action Buttons -->
-                    <div class="cookie-actions">
-                        <button id="clearCookiesBtn" class="cookie-btn cookie-btn-clear">
-                            <i class="fas fa-trash"></i>
-                            <span>Clear Cookies</span>
-                        </button>
-                        <button id="saveCookiesBtn" class="cookie-btn cookie-btn-save">
-                            <i class="fas fa-save"></i>
-                            <span>Save Cookies</span>
-                        </button>
-                    </div>
-                </div>
+        <!-- Saved sites: one chip each, plus the common sites not added yet -->
+        <section aria-labelledby="cookieSitesTitle">
+            <h2 id="cookieSitesTitle" class="visually-hidden">Saved sites</h2>
+            <ul id="cookieSiteList" class="cookie-chips"></ul>
+            <p id="cookieSitesEmpty" class="cookie-sites-empty">No sites saved yet. Add a cookies.txt file below.</p>
+            <div class="cookie-legend" aria-hidden="true">
+                <span><i class="legend-ok"></i>Signed in</span>
+                <span><i class="legend-warn"></i>Expiring</span>
+                <span><i class="legend-bad"></i>Expired</span>
+                <span><i class="legend-off"></i>Not added</span>
             </div>
-        </main>
-    </div>
+            <div class="cookie-sites-tools">
+                <button id="clearCookiesBtn" class="cookie-link-btn" type="button" hidden>Remove all</button>
+            </div>
+        </section>
+
+        <!-- Drop zone: files go straight in; pasted text opens below -->
+        <section class="cookie-drop" id="uploadZone" aria-labelledby="cookieDropTitle">
+            <span class="cookie-drop-icon" aria-hidden="true"><i class="fas fa-cookie-bite"></i></span>
+            <div class="upload-zone-content">
+                <h2 id="cookieDropTitle" data-i18n-key="Drop every cookies.txt &lt;span&gt;right here.&lt;/span&gt;">Drop every cookies.txt <span>right here.</span></h2>
+                <p>Any number of files · each adds its own site</p>
+            </div>
+            <div class="cookie-drop-actions">
+                <input type="file" id="fileInput" accept=".txt" multiple tabindex="-1" aria-hidden="true" />
+                <button id="chooseFilesBtn" class="cookie-btn cookie-btn-white" type="button">
+                    <i class="fas fa-folder-open" aria-hidden="true"></i>
+                    <span>Choose files</span>
+                </button>
+                <button id="pasteToggleBtn" class="cookie-btn cookie-btn-outline" type="button" aria-expanded="false" aria-controls="cookiePastePanel">
+                    <span>Paste text instead</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="cookiePastePanel" class="cookie-paste" hidden aria-labelledby="cookiePasteTitle">
+            <h2 id="cookiePasteTitle">Paste Cookies Content</h2>
+            <textarea
+                id="cookieInput"
+                class="cookie-textarea"
+                placeholder="# Netscape HTTP Cookie File&#10;# Export from browser extension&#10;.example.com	TRUE	/	TRUE	1234567890	cookie_name	cookie_value"
+            ></textarea>
+            <div class="cookie-paste-actions">
+                <button id="pasteCancelBtn" class="cookie-btn cookie-btn-quiet" type="button">Cancel</button>
+                <button id="saveCookiesBtn" class="cookie-btn cookie-btn-save" type="button">
+                    <i class="fas fa-save" aria-hidden="true"></i>
+                    <span>Save Cookies</span>
+                </button>
+            </div>
+        </section>
+
+        <div id="cookieStatus" class="cookie-status" role="status" aria-live="polite"></div>
+
+        <!-- Shown until a browser extension is connected -->
+        <section id="cookieExtensionBand" class="cookie-ext" hidden aria-labelledby="cookieExtensionTitle">
+            <span class="cookie-ext-icon" aria-hidden="true"><i class="fas fa-puzzle-piece"></i></span>
+            <div class="cookie-ext-text">
+                <strong id="cookieExtensionTitle">Skip the files entirely</strong>
+                <span>The GetVideosLocally extension keeps these sign-ins fresh on its own.</span>
+            </div>
+            <button id="cookieExtensionBtn" class="cookie-btn cookie-btn-wine" type="button">Get the extension</button>
+        </section>
+
+        <!-- How to get a cookies.txt -->
+        <section class="cookie-how" aria-labelledby="cookieHowTitle">
+            <h2 id="cookieHowTitle" data-i18n-key="Three steps. &lt;span&gt;That's it.&lt;/span&gt;">Three steps. <span>That's it.</span></h2>
+            <div class="cookie-steps">
+                <div class="cookie-step"><div class="cookie-step-inner">
+                    <div class="cookie-step-bar" aria-hidden="true"><span></span></div>
+                    <h3>Get an exporter</h3>
+                    <p data-i18n-key="Install a cookies.txt extension such as &lt;a&gt;Get cookies.txt LOCALLY&lt;/a&gt; in Chrome, Edge or Firefox.">Install a cookies.txt extension such as <a href="https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc" target="_blank" rel="noopener noreferrer">Get cookies.txt LOCALLY</a> in Chrome, Edge or Firefox.</p>
+                </div></div>
+                <div class="cookie-step"><div class="cookie-step-inner">
+                    <div class="cookie-step-bar" aria-hidden="true"><span></span></div>
+                    <h3>Export while signed in</h3>
+                    <p>Open the site where you have permission to access content, sign in, and export its cookies.</p>
+                </div></div>
+                <div class="cookie-step"><div class="cookie-step-inner">
+                    <div class="cookie-step-bar" aria-hidden="true"><span></span></div>
+                    <h3>Drop it here</h3>
+                    <p>Repeat for every site you use. They all stay saved.</p>
+                </div></div>
+            </div>
+
+            <details id="youtubeCookieExportGuide" class="cookie-guide">
+                <summary>YouTube: export a session that stays usable</summary>
+                <ol>
+                    <li><span>Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.</span></li>
+                    <li><span data-i18n-key="In that same tab, enter &lt;strong&gt;https://www.youtube.com/robots.txt&lt;/strong&gt; in the address bar. Keep only this one private tab open.">In that same tab, enter <strong>https://www.youtube.com/robots.txt</strong> in the address bar. Keep only this one private tab open.</span></li>
+                    <li><span data-i18n-key="Use the extension to export &lt;strong&gt;youtube.com cookies&lt;/strong&gt;. The text on the robots.txt page is not the cookies file.">Use the extension to export <strong>youtube.com cookies</strong>. The text on the robots.txt page is not the cookies file.</span></li>
+                    <li><span data-i18n-key="&lt;strong&gt;Close the private window&lt;/strong&gt; after exporting. Upload the exported .txt file here, then retry the download."><strong>Close the private window</strong> after exporting. Upload the exported .txt file here, then retry the download.</span></li>
+                </ol>
+                <p>Keeping the exported session open in the browser can cause YouTube to replace its cookies. A new export may be needed if the site still rejects the session.</p>
+            </details>
+
+            <p data-i18n-key="&lt;strong&gt;A saved file can still be rejected.&lt;/strong&gt; Cookies from your account can expire or change when the website refreshes your browser session. Saving checks the file format; it does not confirm that the website will accept the session." class="cookie-note" id="cookieSessionNotice"><strong>A saved file can still be rejected.</strong> Cookies from your account can expire or change when the website refreshes your browser session. Saving checks the file format; it does not confirm that the website will accept the session.</p>
+            <p class="cookie-note">Only use cookies for content you have permission to access.</p>
+        </section>
+    </main>
 
     <script>
         // Load theme from localStorage if available
@@ -501,183 +831,336 @@
             }
         })();
 
+        const api = window.electronAPI || null;
         const cookieInput = document.getElementById('cookieInput');
         const saveCookiesBtn = document.getElementById('saveCookiesBtn');
         const clearCookiesBtn = document.getElementById('clearCookiesBtn');
         const cookieStatus = document.getElementById('cookieStatus');
         const fileInput = document.getElementById('fileInput');
         const uploadZone = document.getElementById('uploadZone');
+        const chooseFilesBtn = document.getElementById('chooseFilesBtn');
+        const pasteToggleBtn = document.getElementById('pasteToggleBtn');
+        const pastePanel = document.getElementById('cookiePastePanel');
+        const pasteCancelBtn = document.getElementById('pasteCancelBtn');
+        const siteList = document.getElementById('cookieSiteList');
+        const sitesEmpty = document.getElementById('cookieSitesEmpty');
+        let statusTimer = null;
+
+        // Icons for the sites the app knows; anything else gets a globe.
+        const SITE_ICONS = {
+            youtube: 'fa-brands fa-youtube',
+            reddit: 'fa-brands fa-reddit-alien',
+            instagram: 'fa-brands fa-instagram',
+            facebook: 'fa-brands fa-facebook',
+            x: 'fa-brands fa-x-twitter',
+            tiktok: 'fa-brands fa-tiktok',
+            twitch: 'fa-brands fa-twitch',
+            patreon: 'fa-brands fa-patreon',
+            bilibili: 'fa-brands fa-bilibili',
+            niconico: 'fa-solid fa-tv',
+            vimeo: 'fa-brands fa-vimeo-v',
+            dailymotion: 'fa-brands fa-dailymotion',
+            soundcloud: 'fa-brands fa-soundcloud'
+        };
+        // Common sites shown as "not added" until the person saves them.
+        const SUGGESTED_SITES = [
+            { id: 'youtube', label: 'YouTube' },
+            { id: 'reddit', label: 'Reddit' },
+            { id: 'instagram', label: 'Instagram' },
+            { id: 'x', label: 'X' },
+            { id: 'tiktok', label: 'TikTok' },
+            { id: 'facebook', label: 'Facebook' },
+            { id: 'twitch', label: 'Twitch' },
+            { id: 'vimeo', label: 'Vimeo' }
+        ];
 
         function showStatus(message, type) {
+            clearTimeout(statusTimer);
             cookieStatus.textContent = message;
             cookieStatus.className = 'cookie-status ' + (type || '');
             cookieStatus.style.display = 'block';
-            
-            setTimeout(() => {
-                if (type === 'success') {
+            if (type === 'success') {
+                statusTimer = setTimeout(() => {
                     cookieStatus.style.display = 'none';
                     cookieStatus.className = 'cookie-status';
-                }
-            }, 3000);
+                }, 6000);
+            }
         }
 
-        function setSaveButtonState(isSaving, label = t('Save Cookies')) {
+        function setSaveButtonState(isSaving) {
             saveCookiesBtn.disabled = isSaving;
+            chooseFilesBtn.disabled = isSaving;
             saveCookiesBtn.innerHTML = isSaving
-                ? '<i class="fas fa-spinner fa-spin"></i> <span>' + t('Saving...') + '</span>'
-                : `<i class="fas fa-save"></i> <span>${label}</span>`;
+                ? '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> <span>' + t('Saving...') + '</span>'
+                : '<i class="fas fa-save" aria-hidden="true"></i> <span>' + t('Save Cookies') + '</span>';
         }
 
-        cookieInput.addEventListener('input', () => {
-            if (!saveCookiesBtn.disabled) {
-                setSaveButtonState(false);
+        function formatDate(timestamp) {
+            return t.formatDate(new Date(timestamp), { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function formatSites(labels) {
+            try {
+                return new Intl.ListFormat(t.lang, { style: 'short', type: 'conjunction' }).format(labels);
+            } catch (_) {
+                return labels.join(', ');
             }
-        });
+        }
 
-        async function persistCookies(cookies, options = {}) {
-            const {
-                successMessage = t('Cookies saved. Retry your download to check whether the site accepts this session.'),
-                closeAfterSave = false,
-                clearFormAfterSave = false
-            } = options;
+        function daysLeft(timestamp) {
+            return Math.max(1, Math.ceil((timestamp - Date.now()) / 86400000));
+        }
 
-            if (!window.electronAPI || !window.electronAPI.saveCookiesTxt) {
+        // What a chip says about one site: the full sentence (for the tooltip
+        // and screen readers), a short tag, and its colour.
+        function describeSite(site) {
+            switch (site.status) {
+                case 'valid':
+                    return { text: t('Signed in. Lasts until {date}', { date: formatDate(site.expiresAt) }), tag: t('Signed in'), tone: 'ok' };
+                case 'expiring':
+                    return {
+                        text: t('Signed in. Expires on {date}, so import fresh cookies soon', { date: formatDate(site.expiresAt) }),
+                        tag: t.plural(daysLeft(site.expiresAt), '{count} day left', '{count} days left'),
+                        tone: 'warn'
+                    };
+                case 'expired':
+                    return {
+                        text: site.expiresAt
+                            ? t('Expired on {date}. Import fresh cookies', { date: formatDate(site.expiresAt) })
+                            : t('Expired. Import fresh cookies'),
+                        tag: t('Expired'),
+                        tone: 'bad'
+                    };
+                case 'session':
+                    return { text: t('Signed in until that browser closes'), tag: t('Until browser closes'), tone: 'warn' };
+                case 'no-login':
+                    return { text: t('No sign-in found. Export again while signed in'), tag: t('No sign-in'), tone: 'warn' };
+                default:
+                    return { text: t.plural(site.count, '{count} cookie saved', '{count} cookies saved'), tag: t('Saved'), tone: 'ok' };
+            }
+        }
+
+        function siteIcon(id) {
+            const span = document.createElement('span');
+            span.className = 'cookie-chip-icon';
+            span.setAttribute('aria-hidden', 'true');
+            const icon = document.createElement('i');
+            icon.className = (SITE_ICONS[id] || 'fa-solid fa-globe') + ' ' + (SITE_ICONS[id] ? 'ic-' + id : 'ic-other');
+            span.append(icon);
+            return span;
+        }
+
+        function chip(site, tone) {
+            const item = document.createElement('li');
+            item.className = 'cookie-chip';
+            item.dataset.tone = tone;
+            const name = document.createElement('bdi');
+            name.className = 'cookie-chip-name';
+            name.textContent = site.label;
+            item.append(siteIcon(site.id), name);
+            return item;
+        }
+
+        function renderSites(sites) {
+            siteList.replaceChildren();
+            const saved = sites || [];
+            for (const site of saved) {
+                const { text, tag, tone } = describeSite(site);
+                const item = chip(site, tone);
+                item.classList.add('has-remove');
+                item.title = text;
+                const state = document.createElement('span');
+                state.className = 'cookie-chip-state';
+                state.textContent = tag;
+                const detail = document.createElement('span');
+                detail.className = 'visually-hidden';
+                detail.textContent = text;
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'cookie-chip-remove';
+                remove.innerHTML = '<i class="fas fa-xmark" aria-hidden="true"></i>';
+                remove.title = t('Remove {site}', { site: site.label });
+                remove.setAttribute('aria-label', t('Remove {site}', { site: site.label }));
+                remove.addEventListener('click', () => removeSite(site));
+                item.append(state, detail, remove);
+                siteList.append(item);
+            }
+            const savedIds = new Set(saved.map((site) => site.id));
+            for (const site of SUGGESTED_SITES) {
+                if (savedIds.has(site.id)) continue;
+                const item = chip(site, 'off');
+                item.title = t('Not added');
+                const detail = document.createElement('span');
+                detail.className = 'visually-hidden';
+                detail.textContent = t('Not added');
+                item.append(detail);
+                siteList.append(item);
+            }
+            const empty = !saved.length;
+            sitesEmpty.hidden = !empty;
+            clearCookiesBtn.hidden = empty;
+        }
+
+        async function loadSites() {
+            if (!api?.listCookieSites) {
+                renderSites([]);
+                return;
+            }
+            try {
+                const result = await api.listCookieSites();
+                renderSites(result?.success ? result.sites : []);
+            } catch (error) {
+                console.warn('Could not list saved sites:', error);
+                renderSites([]);
+            }
+        }
+
+        async function removeSite(site) {
+            if (!confirm(t('Remove the saved cookies for {site}? Your other sites stay saved.', { site: site.label }))) return;
+            const result = await api.removeCookieSite(site.id);
+            if (!result?.success) {
+                showStatus(t('Error saving cookies: {error}', { error: result?.error || '' }), 'error');
+                return;
+            }
+            renderSites(result.sites);
+            showStatus(t('Removed {site}.', { site: site.label }), 'success');
+        }
+
+        // Adds one cookies.txt to the saved sites. Returns the site names it
+        // added, or null when it could not be saved.
+        async function importCookies(text) {
+            if (!api?.saveCookiesTxt) {
                 showStatus(t('Cookie saving requires Electron. Please use the desktop app.'), 'error');
-                return false;
+                return null;
             }
-
-            const result = await window.electronAPI.saveCookiesTxt(cookies);
+            const result = await api.saveCookiesTxt(text);
             if (!result.success) {
                 showStatus(t('Error saving cookies: {error}', { error: result.error }), 'error');
-                return false;
+                return null;
             }
-
-            showStatus(successMessage, 'success');
-
-            if (clearFormAfterSave) {
-                cookieInput.value = '';
-                fileInput.value = '';
-            }
-
-            if (closeAfterSave) {
-                setTimeout(() => {
-                    if (window.electronAPI && window.electronAPI.closeWindow) {
-                        window.electronAPI.closeWindow();
-                    } else if (window.close) {
-                        window.close();
-                    }
-                }, 1000);
-            }
-
-            return true;
+            renderSites(result.sites);
+            return result.importedSites || [];
         }
 
-        async function handleUploadedFile(file, invalidMessage) {
-            if (!file) return;
+        function reportImported(labels) {
+            showStatus(
+                labels.length
+                    ? t('Saved {sites}. Retry your download to check whether the site accepts this session.', { sites: formatSites(labels) })
+                    : t('Cookies saved. Retry your download to check whether the site accepts this session.'),
+                'success'
+            );
+        }
 
-            if (!/\.txt$/i.test(file.name)) {
+        async function handleUploadedFiles(files, invalidMessage) {
+            const list = [...(files || [])];
+            if (!list.length) return;
+            if (list.some((file) => !/\.txt$/i.test(file.name))) {
                 showStatus(invalidMessage, 'error');
                 return;
             }
-
+            setSaveButtonState(true);
+            const added = [];
             try {
-                const text = await file.text();
-                cookieInput.value = text;
-                setSaveButtonState(true);
-                const saved = await persistCookies(text.trim(), {
-                    successMessage: t('File imported. Retry your download to check whether the site accepts this session.')
-                });
-                if (!saved) {
-                    setSaveButtonState(false);
-                    return;
+                for (const file of list) {
+                    const labels = await importCookies((await file.text()).trim());
+                    if (!labels) return;
+                    added.push(...labels.filter((label) => !added.includes(label)));
                 }
-                setSaveButtonState(false, t('Saved'));
+                reportImported(added);
             } catch (error) {
                 showStatus(t('Error reading file: {error}', { error: error.message }), 'error');
+            } finally {
+                fileInput.value = '';
                 setSaveButtonState(false);
             }
         }
 
-        // File upload handling
-        fileInput.addEventListener('change', async (e) => {
-            const file = e.target.files[0];
-            await handleUploadedFile(file, t('Please select a .txt file'));
+        function setPasteOpen(open) {
+            pastePanel.hidden = !open;
+            pasteToggleBtn.setAttribute('aria-expanded', String(open));
+            if (open) cookieInput.focus();
+        }
+
+        chooseFilesBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleUploadedFiles(e.target.files, t('Please select a .txt file')));
+        pasteToggleBtn.addEventListener('click', () => setPasteOpen(pastePanel.hidden));
+        pasteCancelBtn.addEventListener('click', () => {
+            cookieInput.value = '';
+            setPasteOpen(false);
+            pasteToggleBtn.focus();
         });
 
-        // Drag and drop handling
-        uploadZone.addEventListener('dragover', (e) => {
+        // The whole window accepts dropped files; the wine zone lights up.
+        let dragDepth = 0;
+        document.addEventListener('dragenter', (e) => {
             e.preventDefault();
+            dragDepth += 1;
             uploadZone.classList.add('drag-over');
         });
-
-        uploadZone.addEventListener('dragleave', (e) => {
+        document.addEventListener('dragover', (e) => e.preventDefault());
+        document.addEventListener('dragleave', (e) => {
             e.preventDefault();
+            dragDepth = Math.max(0, dragDepth - 1);
+            if (!dragDepth) uploadZone.classList.remove('drag-over');
+        });
+        document.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dragDepth = 0;
             uploadZone.classList.remove('drag-over');
+            handleUploadedFiles(e.dataTransfer.files, t('Please drop a .txt file'));
         });
 
-        uploadZone.addEventListener('drop', async (e) => {
-            e.preventDefault();
-            uploadZone.classList.remove('drag-over');
-
-            const file = e.dataTransfer.files[0];
-            await handleUploadedFile(file, t('Please drop a .txt file'));
-        });
-
-        // Save cookies
         saveCookiesBtn.addEventListener('click', async () => {
             const cookies = cookieInput.value.trim();
-            
             if (!cookies) {
                 showStatus(t('Please upload or paste your cookies.'), 'error');
                 return;
             }
-
             setSaveButtonState(true);
-
             try {
-                const saved = await persistCookies(cookies, {
-                    successMessage: t('Cookies saved. Retry your download to check whether the site accepts this session.'),
-                    clearFormAfterSave: true,
-                    closeAfterSave: true
-                });
-                if (!saved) {
-                    setSaveButtonState(false);
+                const labels = await importCookies(cookies);
+                if (labels) {
+                    cookieInput.value = '';
+                    setPasteOpen(false);
+                    reportImported(labels);
                 }
             } catch (error) {
                 showStatus(t('Error saving cookies: {error}', { error: error.message }), 'error');
+            } finally {
                 setSaveButtonState(false);
             }
         });
 
-        // Clear cookies
         clearCookiesBtn.addEventListener('click', async () => {
-            if (!cookieInput.value.trim()) {
-                showStatus(t('No cookies to clear.'), 'error');
-                return;
-            }
-
-            if (confirm(t('Are you sure you want to clear the cookies?'))) {
-                try {
-                    if (window.electronAPI && window.electronAPI.saveCookiesTxt) {
-                        const cleared = await persistCookies('', {
-                            successMessage: t('Saved cookies cleared from disk.')
-                        });
-                        if (!cleared) {
-                            return;
-                        }
-                    } else {
-                        showStatus(t('Cookie clearing requires Electron. Please use the desktop app.'), 'error');
-                        return;
-                    }
-
-                    cookieInput.value = '';
-                    fileInput.value = '';
-                    setSaveButtonState(false);
-                } catch (error) {
-                    showStatus(t('Error clearing cookies: {error}', { error: error.message }), 'error');
+            if (!confirm(t('Remove the saved cookies for every site?'))) return;
+            try {
+                const result = await api.saveCookiesTxt('');
+                if (!result.success) {
+                    showStatus(t('Error clearing cookies: {error}', { error: result.error }), 'error');
+                    return;
                 }
+                renderSites(result.sites);
+                showStatus(t('Saved cookies cleared from disk.'), 'success');
+            } catch (error) {
+                showStatus(t('Error clearing cookies: {error}', { error: error.message }), 'error');
             }
         });
+
+        // Offer the extension until one is connected; it keeps sign-ins current.
+        async function loadExtensionBand() {
+            if (!api?.listExtensionPairings || !api?.openExtensionGuide) return;
+            try {
+                const pairings = await api.listExtensionPairings();
+                document.getElementById('cookieExtensionBand').hidden = Array.isArray(pairings) && pairings.length > 0;
+            } catch (error) {
+                console.warn('Could not check the browser extension:', error);
+            }
+        }
+
+        document.getElementById('cookieExtensionBtn').addEventListener('click', () => api.openExtensionGuide());
+
+        loadSites();
+        loadExtensionBand();
     </script>
 </body>
 </html>
