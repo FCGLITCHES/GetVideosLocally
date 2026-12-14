@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "एका क्लिकमध्ये तुमच्या ब्राउझरमधून GetVideosLocally अॅपवर व्हिडिओ पाठवा, आणि तुमचे साइन-इन अद्ययावत ठेवा." },
+  "actionTitle": { "message": "GetVideosLocally ने डाउनलोड करा" },
+  "menuDownloadPage": { "message": "GetVideosLocally ने हे पेज डाउनलोड करा" },
+  "downloadVideo": { "message": "व्हिडिओ डाउनलोड करा" },
+  "downloadAudio": { "message": "फक्त ऑडिओ" },
+  "notAPage": { "message": "डाउनलोड करण्यासाठी व्हिडिओ असलेले पेज उघडा." },
+  "sent": { "message": "GetVideosLocally ला पाठवले." },
+  "openedApp": { "message": "या लिंकसह GetVideosLocally उघडत आहे…" },
+  "blocked": { "message": "ही साइट अॅपमध्ये ब्लॉक केलेली आहे." },
+  "failed": { "message": "GetVideosLocally पर्यंत पोहोचता आले नाही. अॅप इन्स्टॉल केलेले आणि उघडे असल्याची खात्री करा." },
+  "syncLabel": {
+    "message": "अॅपमध्ये माझे $SITE$ साइन-इन अद्ययावत ठेवा",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "खाजगी, फक्त सदस्यांसाठी किंवा वयोमर्यादा असलेल्या व्हिडिओंसाठी. फक्त $SITE$ च्या कुकीज पाठवल्या जातात, आणि त्याही फक्त या कॉम्प्युटरवरील अॅपला.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "तुमचे $SITE$ साइन-इन आता अॅपमध्ये आहे आणि अद्ययावत राहील.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "आधी अॅपशी कनेक्ट करा. तुमची निवड जतन केली आहे आणि कनेक्ट झाल्यावर लागू होईल." },
+  "syncNoCookies": {
+    "message": "या ब्राउझरमध्ये $SITE$ साइन-इन सापडले नाही. साइटवर साइन इन करा, मग पुन्हा प्रयत्न करा.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "GetVideosLocally विंडोमध्ये तुमच्या पुष्टीची वाट पाहत आहे…" },
+  "connect": { "message": "कनेक्ट करा" },
+  "thisPage": { "message": "हे पेज" },
+  "sending": { "message": "पाठवत आहे…" },
+  "connectedShort": { "message": "कनेक्ट झाले" },
+  "connectingShort": { "message": "कनेक्ट होत आहे" },
+  "notConnectedShort": { "message": "कनेक्ट नाही" },
+  "appClosedShort": { "message": "अॅप बंद आहे" },
+  "setupKicker": { "message": "शेवटची एक पायरी" },
+  "setupConnectTitle": { "message": "अॅपशी कनेक्ट करा" },
+  "setupConnectText": { "message": "मग तुम्ही इथे निवडलेले व्हिडिओ थेट GetVideosLocally मध्ये जातील." },
+  "setupStartTitle": { "message": "चला, सेट अप करूया" },
+  "setupStartText": { "message": "याला सुमारे एक मिनिट लागतो. या कॉम्प्युटरवर GetVideosLocally इन्स्टॉल केलेले असणे आवश्यक आहे." },
+  "setupButton": { "message": "एक्सटेन्शन सेट अप करा" },
+  "showSteps": { "message": "पायऱ्या दाखवा" },
+  "closedTitle": { "message": "GetVideosLocally बंद आहे" },
+  "closedText": { "message": "व्हिडिओ पाठवण्यासाठी ते उघडा, किंवा डाउनलोड दाबा म्हणजे ते व्हिडिओसह तयार उघडेल." },
+  "openApp": { "message": "अॅप उघडा" },
+  "getApp": { "message": "अजून अॅप नाही? ते मोफत मिळवा" },
+  "rightClickTip": { "message": "टीप: कोणत्याही व्हिडिओ लिंकवर राइट-क्लिक करा आणि “GetVideosLocally ने डाउनलोड करा” निवडा." },
+  "syncNeedsPermission": {
+    "message": "तुमचा ब्राउझर विचारेल तेव्हा $SITE$ ला अॅक्सेस द्या, म्हणजे एक्सटेन्शन त्याचे साइन-इन वाचू शकेल.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "GetVideosLocally सेट अप करा" },
+  "welcomeKicker": { "message": "एक्सटेन्शन इन्स्टॉल झाले" },
+  "welcomeHeadlineA": { "message": "इन्स्टॉल झाले." },
+  "welcomeHeadlineB": { "message": "आणखी दोन छोट्या पायऱ्या." },
+  "stepPinTitle": { "message": "ते तुमच्या टूलबारवर पिन करा" },
+  "stepPinText": { "message": "तुमच्या ब्राउझरच्या वर उजवीकडील कोड्याच्या तुकड्यावर क्लिक करा, मग GetVideosLocally शेजारील पिनवर. त्यानंतर त्याचे बटण प्रत्येक पेजवर दिसत राहील." },
+  "stepConnectTitle": { "message": "अॅपशी कनेक्ट करा" },
+  "stepConnectText": { "message": "या कॉम्प्युटरवर GetVideosLocally इन्स्टॉल केलेले असल्याची खात्री करा, मग बटणावर क्लिक करा." },
+  "connectBig": { "message": "GetVideosLocally शी कनेक्ट करा" },
+  "connectWaitBrowser": { "message": "तुमच्या ब्राउझरने GetVideosLocally उघडायचे का असे विचारल्यास, उघडा वर क्लिक करा." },
+  "connectWaitApp": { "message": "मग GetVideosLocally विंडोमध्ये कनेक्ट करा वर क्लिक करा." },
+  "connectTimeout": { "message": "खूप वेळ लागला. GetVideosLocally इन्स्टॉल केलेले आणि उघडे असल्याची खात्री करा, मग पुन्हा प्रयत्न करा." },
+  "connectDone": { "message": "कनेक्ट झाले! सगळे तयार आहे." },
+  "tryAgain": { "message": "पुन्हा प्रयत्न करा" },
+  "stepUseTitle": { "message": "कोणत्याही पेजवरून डाउनलोड करा" },
+  "stepUseClick": { "message": "व्हिडिओ असलेल्या पेजवर GetVideosLocally बटणावर क्लिक करा आणि व्हिडिओ डाउनलोड करा किंवा फक्त ऑडिओ निवडा." },
+  "stepUseRightClick": { "message": "किंवा व्हिडिओ लिंकवर राइट-क्लिक करा आणि “GetVideosLocally ने डाउनलोड करा” निवडा." },
+  "stepUseSignIn": { "message": "खाजगी किंवा फक्त सदस्यांसाठीच्या व्हिडिओंसाठी, त्याच मेनूमध्ये “माझे साइन-इन अद्ययावत ठेवा” चालू करा. आता कुकी फाइल्सची गरज नाही." }
+}

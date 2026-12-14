@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Kirim video dari browser ke aplikasi GetVideosLocally dengan sekali klik, dan jaga login Anda tetap terbaru." },
+  "actionTitle": { "message": "Unduh dengan GetVideosLocally" },
+  "menuDownloadPage": { "message": "Unduh halaman ini dengan GetVideosLocally" },
+  "downloadVideo": { "message": "Unduh video" },
+  "downloadAudio": { "message": "Audio saja" },
+  "notAPage": { "message": "Buka halaman yang berisi video untuk mengunduhnya." },
+  "sent": { "message": "Terkirim ke GetVideosLocally." },
+  "openedApp": { "message": "Membuka GetVideosLocally dengan tautan ini…" },
+  "blocked": { "message": "Situs ini diblokir di aplikasi." },
+  "failed": { "message": "Tidak dapat menjangkau GetVideosLocally. Pastikan aplikasi sudah terpasang dan terbuka." },
+  "syncLabel": {
+    "message": "Jaga login $SITE$ saya tetap terbaru di aplikasi",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Untuk video pribadi, khusus anggota, atau dengan batasan usia. Hanya cookie $SITE$ yang dikirim, dan hanya ke aplikasi di komputer ini.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Login $SITE$ Anda kini ada di aplikasi dan tetap terbaru.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Hubungkan ke aplikasi dulu. Pilihan Anda tersimpan dan berlaku setelah terhubung." },
+  "syncNoCookies": {
+    "message": "Tidak ada login $SITE$ di browser ini. Login ke situs tersebut, lalu coba lagi.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Menunggu konfirmasi Anda di jendela GetVideosLocally…" },
+  "connect": { "message": "Hubungkan" },
+  "thisPage": { "message": "Halaman ini" },
+  "sending": { "message": "Mengirim…" },
+  "connectedShort": { "message": "Terhubung" },
+  "connectingShort": { "message": "Menghubungkan" },
+  "notConnectedShort": { "message": "Belum terhubung" },
+  "appClosedShort": { "message": "Aplikasi tertutup" },
+  "setupKicker": { "message": "Satu langkah terakhir" },
+  "setupConnectTitle": { "message": "Hubungkan ke aplikasi" },
+  "setupConnectText": { "message": "Setelah itu, video yang Anda pilih di sini langsung masuk ke GetVideosLocally." },
+  "setupStartTitle": { "message": "Ayo kita siapkan" },
+  "setupStartText": { "message": "Hanya sekitar satu menit. GetVideosLocally harus terpasang di komputer ini." },
+  "setupButton": { "message": "Siapkan ekstensi" },
+  "showSteps": { "message": "Tunjukkan langkahnya" },
+  "closedTitle": { "message": "GetVideosLocally tertutup" },
+  "closedText": { "message": "Buka aplikasinya untuk mengirim video, atau tekan Unduh dan aplikasi akan terbuka dengan video yang siap." },
+  "openApp": { "message": "Buka aplikasi" },
+  "getApp": { "message": "Belum punya aplikasinya? Dapatkan gratis" },
+  "rightClickTip": { "message": "Tips: klik kanan tautan video mana pun lalu pilih Unduh dengan GetVideosLocally." },
+  "syncNeedsPermission": {
+    "message": "Izinkan akses ke $SITE$ saat browser meminta, agar ekstensi bisa membaca login Anda.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Siapkan GetVideosLocally" },
+  "welcomeKicker": { "message": "Ekstensi terpasang" },
+  "welcomeHeadlineA": { "message": "Terpasang." },
+  "welcomeHeadlineB": { "message": "Tinggal dua langkah singkat." },
+  "stepPinTitle": { "message": "Sematkan ke toolbar" },
+  "stepPinText": { "message": "Klik ikon kepingan puzzle di kanan atas browser, lalu ikon pin di samping GetVideosLocally. Tombolnya akan selalu terlihat di setiap halaman." },
+  "stepConnectTitle": { "message": "Hubungkan ke aplikasi" },
+  "stepConnectText": { "message": "Pastikan GetVideosLocally sudah terpasang di komputer ini, lalu klik tombolnya." },
+  "connectBig": { "message": "Hubungkan ke GetVideosLocally" },
+  "connectWaitBrowser": { "message": "Jika browser meminta untuk membuka GetVideosLocally, klik Buka." },
+  "connectWaitApp": { "message": "Lalu klik Hubungkan di jendela GetVideosLocally." },
+  "connectTimeout": { "message": "Terlalu lama. Pastikan GetVideosLocally sudah terpasang dan terbuka, lalu coba lagi." },
+  "connectDone": { "message": "Terhubung! Semua siap." },
+  "tryAgain": { "message": "Coba lagi" },
+  "stepUseTitle": { "message": "Unduh dari halaman mana pun" },
+  "stepUseClick": { "message": "Di halaman yang berisi video, klik tombol GetVideosLocally lalu pilih Unduh video atau Audio saja." },
+  "stepUseRightClick": { "message": "Atau klik kanan tautan video lalu pilih Unduh dengan GetVideosLocally." },
+  "stepUseSignIn": { "message": "Untuk video pribadi atau khusus anggota, aktifkan \"Jaga login saya tetap terbaru\" di menu yang sama. Tak perlu file cookie lagi." }
+}

@@ -226,3 +226,28 @@ test("FFmpeg version numbers are read from -version output", () => {
   assert.equal(parseFfmpegVersion("ffmpeg version n8.0 Copyright"), "8.0");
   assert.equal(parseFfmpegVersion("ffmpeg version N-121503-gabc Copyright"), null);
 });
+
+test("an FFmpeg release the app has not vetted yet falls back to the newest vetted one", () => {
+  const { pickTrustedFfmpegUpdate, ffmpegReleaseUrl } = require("../backend/services/ffmpeg-update-security");
+  const hash = "a".repeat(64);
+  const manifest = { "8.1.1": hash, "9.0.2": hash, "9.1": hash };
+  const latestUrl = "https://github.com/GyanD/codexffmpeg/releases/download/x/latest.zip";
+
+  // The newest release is vetted: install it.
+  assert.deepEqual(pickTrustedFfmpegUpdate({ currentVersion: "8.1", latestVersion: "9.1", latestUrl, manifest }),
+    { version: "9.1", downloadUrl: latestUrl });
+  // A newer, unvetted release: install the newest vetted one, never the unvetted one.
+  assert.deepEqual(pickTrustedFfmpegUpdate({ currentVersion: "8.1", latestVersion: "9.2", latestUrl, manifest }),
+    { version: "9.1", downloadUrl: ffmpegReleaseUrl("9.1") });
+  assert.equal(ffmpegReleaseUrl("9.1"), "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip");
+  // Already on the newest vetted release: nothing to do, and no error.
+  assert.equal(pickTrustedFfmpegUpdate({ currentVersion: "9.1", latestVersion: "9.2", latestUrl, manifest }), null);
+  assert.equal(pickTrustedFfmpegUpdate({ currentVersion: "9.1", latestVersion: "9.1", latestUrl, manifest }), null);
+  // Never a downgrade, and nothing vetted above the current one means no update.
+  assert.equal(pickTrustedFfmpegUpdate({ currentVersion: "9.0.2", latestVersion: "9.0.3", latestUrl, manifest: { "8.1.1": hash } }), null);
+});
+
+test("FFmpeg 9.1 is vetted with the checksum GyanD and gyan.dev both publish", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "ffmpeg-checksums.json"), "utf8"));
+  assert.equal(manifest["9.1"], "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd");
+});

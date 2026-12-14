@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Изпращайте видеа от браузъра към приложението GetVideosLocally с едно щракване и поддържайте входовете си актуални." },
+  "actionTitle": { "message": "Изтегляне с GetVideosLocally" },
+  "menuDownloadPage": { "message": "Изтегляне на тази страница с GetVideosLocally" },
+  "downloadVideo": { "message": "Изтегляне на видеото" },
+  "downloadAudio": { "message": "Само аудио" },
+  "notAPage": { "message": "Отворете страница с видео, за да го изтеглите." },
+  "sent": { "message": "Изпратено към GetVideosLocally." },
+  "openedApp": { "message": "GetVideosLocally се отваря с тази връзка…" },
+  "blocked": { "message": "Този сайт е блокиран в приложението." },
+  "failed": { "message": "GetVideosLocally не е достъпно. Уверете се, че приложението е инсталирано и отворено." },
+  "syncLabel": {
+    "message": "Поддържай входа ми в $SITE$ актуален в приложението",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "За лични видеа, видеа само за членове или с възрастово ограничение. Изпращат се само бисквитките на $SITE$ и само към приложението на този компютър.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Входът ви в $SITE$ вече е в приложението и остава актуален.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Първо се свържете с приложението. Изборът ви е запазен и ще се приложи след свързването." },
+  "syncNoCookies": {
+    "message": "В този браузър няма вход в $SITE$. Влезте в сайта и опитайте отново.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Изчаква се да потвърдите в прозореца на GetVideosLocally…" },
+  "connect": { "message": "Свързване" },
+  "thisPage": { "message": "Тази страница" },
+  "sending": { "message": "Изпращане…" },
+  "connectedShort": { "message": "Свързано" },
+  "connectingShort": { "message": "Свързване" },
+  "notConnectedShort": { "message": "Не е свързано" },
+  "appClosedShort": { "message": "Приложението е затворено" },
+  "setupKicker": { "message": "Една последна стъпка" },
+  "setupConnectTitle": { "message": "Свържете се с приложението" },
+  "setupConnectText": { "message": "Тогава видеата, които изберете тук, отиват направо в GetVideosLocally." },
+  "setupStartTitle": { "message": "Да започнем с настройката" },
+  "setupStartText": { "message": "Отнема около минута. GetVideosLocally трябва да е инсталирано на този компютър." },
+  "setupButton": { "message": "Настройване на разширението" },
+  "showSteps": { "message": "Покажи ми стъпките" },
+  "closedTitle": { "message": "GetVideosLocally е затворено" },
+  "closedText": { "message": "Отворете го, за да изпращате видеа, или натиснете „Изтегляне“ и то ще се отвори с готовото видео." },
+  "openApp": { "message": "Отваряне на приложението" },
+  "getApp": { "message": "Още нямате приложението? Изтеглете го безплатно" },
+  "rightClickTip": { "message": "Съвет: щракнете с десен бутон върху връзка към видео и изберете „Изтегляне с GetVideosLocally“." },
+  "syncNeedsPermission": {
+    "message": "Разрешете достъп до $SITE$, когато браузърът ви попита, за да може разширението да прочете входа ви.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Настройване на GetVideosLocally" },
+  "welcomeKicker": { "message": "Разширението е инсталирано" },
+  "welcomeHeadlineA": { "message": "Инсталирано." },
+  "welcomeHeadlineB": { "message": "Остават две бързи стъпки." },
+  "stepPinTitle": { "message": "Закачете го в лентата с инструменти" },
+  "stepPinText": { "message": "Щракнете върху иконата с пъзел горе вдясно в браузъра, след това върху кабърчето до GetVideosLocally. Бутонът му ще се вижда на всяка страница." },
+  "stepConnectTitle": { "message": "Свържете се с приложението" },
+  "stepConnectText": { "message": "Уверете се, че GetVideosLocally е инсталирано на този компютър, и щракнете върху бутона." },
+  "connectBig": { "message": "Свързване с GetVideosLocally" },
+  "connectWaitBrowser": { "message": "Ако браузърът ви попита дали да отвори GetVideosLocally, щракнете „Отваряне“." },
+  "connectWaitApp": { "message": "След това щракнете „Свързване“ в прозореца на GetVideosLocally." },
+  "connectTimeout": { "message": "Отне твърде дълго. Уверете се, че GetVideosLocally е инсталирано и отворено, и опитайте отново." },
+  "connectDone": { "message": "Свързано! Всичко е готово." },
+  "tryAgain": { "message": "Опитайте отново" },
+  "stepUseTitle": { "message": "Изтегляйте от всяка страница" },
+  "stepUseClick": { "message": "На страница с видео щракнете върху бутона на GetVideosLocally и изберете „Изтегляне на видеото“ или „Само аудио“." },
+  "stepUseRightClick": { "message": "Или щракнете с десен бутон върху връзка към видео и изберете „Изтегляне с GetVideosLocally“." },
+  "stepUseSignIn": { "message": "За лични видеа или такива само за членове включете „Поддържай входа ми актуален“ в същото меню. Без файлове с бисквитки." }
+}

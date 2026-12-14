@@ -31,6 +31,8 @@ const PDF = "‬";
 const UNTRANSLATED_OK = [
   /^GetVideosLocally$/,
   /^(yt-dlp|FFmpeg|FFprobe|Node(\.js)?|Electron|YouTube|TikTok|Vimeo|GitHub|Chromium|Ko-fi)$/i,
+  // Browser names, and the site shown in the extension's drawing.
+  /^(Chrome|Edge|Brave|Opera|Vivaldi|Firefox|youtube\.com)$/i,
   /^(MP4|MKV|WEBM|MOV|AVI|MP3|M4A|FLAC|WAV|OPUS|AAC|OGG|HLS|HDR|SDR|AV1|VP9|H\.?264|H\.?265|HEVC|SRT|VTT|ASS)$/i,
   /^\d+\s?(K|p|fps|kbps|Kbps|Mbps|MB\/s|KB\/s|MB|GB|KB|%)?$/,
   /^[\d.,:\s/·×x-]+$/,
@@ -59,6 +61,45 @@ function buildPseudoLocale(code) {
         : pseudoText(typeof value === "string" ? value : key);
   }
   return `(function (r) { (r.GVL_LOCALES = r.GVL_LOCALES || {})[${JSON.stringify(code)}] = ${JSON.stringify(messages)}; })(self);`;
+}
+
+// Followed channels for the Following list, served in place of the real
+// (empty) list. Names are user data and stay as they are.
+function followingSeed(now = Date.now()) {
+  const hoursAgo = (hours) => new Date(now - hours * 60 * 60 * 1000).toISOString();
+  return [
+    { id: "qa-follow-1", url: "https://www.youtube.com/@qa-reports/videos", title: "قناة التقارير الأسبوعية", site: "youtube", kind: "channel", paused: false, checking: false, checkEveryHours: 6, lastCheckedAt: hoursAgo(2), lastResult: { ok: true, newCount: 3 } },
+    { id: "qa-follow-2", url: "https://www.youtube.com/@qa-long/videos", title: "A much longer channel name that will not fit on one line at the narrowest window size (Official)", site: "youtube", kind: "channel", paused: true, checking: false, checkEveryHours: 24, lastCheckedAt: hoursAgo(30), lastResult: { ok: true, newCount: 0 } },
+    { id: "qa-follow-3", url: "https://www.youtube.com/playlist?list=PLqa", title: "Weekly Reports (2026)", site: "youtube", kind: "playlist", paused: false, checking: false, checkEveryHours: 6, lastCheckedAt: hoursAgo(0.5), lastResult: { ok: false, newCount: 0, error: "HTTP Error 429: Too Many Requests" } },
+  ];
+}
+
+// The Following list holds followingSeed() in this browser context.
+async function routeFollowing(context) {
+  await context.route("**/api/subscriptions", (route) =>
+    route.request().method() === "GET" ? route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ items: followingSeed() }) }) : route.continue(),
+  );
+}
+
+// Puts a channel link in the URL field and picks "Follow", which shows the
+// follow choices. A channel link starts no preview, so nothing is fetched.
+async function openFollowChoices(page) {
+  await page.fill("#youtubeUrl", "https://www.youtube.com/@qa-reports");
+  await page.evaluate(() => {
+    const select = document.getElementById("playlistAction");
+    select.value = "follow";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForSelector("#followOptionsGroup", { state: "visible", timeout: 3000 });
+  // Filling the field may scroll the window; the screen is checked from the top like the others.
+  await page.evaluate(
+    () =>
+      new Promise((done) => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        window.dispatchEvent(new Event("scroll"));
+        requestAnimationFrame(() => requestAnimationFrame(done));
+      }),
+  );
 }
 
 function startServer() {
@@ -168,12 +209,19 @@ async function main() {
       await context.addInitScript(({ language, serverToken, appVersion }) => {
         const set = (key, value) => localStorage.setItem(key, value);
         set("ytdUserSettings", JSON.stringify({ language, themePreset: "light", notificationSound: false, notificationPopup: false }));
-        for (const key of ["ytdTutorialCompleted", "hasLaunchedBefore", "simplyytd_rights_confirmed", "gvlSetupHealthHasRun", "gvl.cookieWarningDismissed"]) set(key, "true");
+        for (const key of ["ytdTutorialCompleted", "hasLaunchedBefore", "simplyytd_rights_confirmed", "gvlSetupHealthHasRun", "gvl.cookieWarningDismissed", "gvl.extensionIntroSeen"]) set(key, "true");
         // Skip the "what's new" and support popups: this check is about layout.
         set("gvl_lastSeenVersion", appVersion);
         set("gvl_supportPopupLastShownVersion", appVersion);
-        window.electronAPI = { getServerToken: async () => serverToken };
+        window.electronAPI = {
+          getServerToken: async () => serverToken,
+          // The browser extension's guide and connect prompt are checked too.
+          getExtensionInstallInfo: async () => ({ browsers: [{ id: "chrome", name: "Chrome", page: "chrome://extensions/" }, { id: "edge", name: "Edge", page: "edge://extensions/" }], folder: "C:\\Users\\you\\AppData\\Roaming\\GetVideosLocally\\browser-extension", storeUrl: null }),
+          onExtensionConnectRequest: (callback) => { window.gvlQaConnectRequest = callback; },
+          answerExtensionConnect: async () => true,
+        };
       }, { language: code, serverToken: token, appVersion: require(path.join(ROOT, "package.json")).version });
+      await routeFollowing(context);
       await context.route(`**/public/i18n/locales/${code}.js`, (route) =>
         route.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: locale }),
       );
@@ -202,12 +250,16 @@ async function main() {
       };
       const screens = [
         { name: "downloads", open: async () => {} },
+        { name: "follow", open: () => openFollowChoices(page) },
         { name: "history", open: () => click("history", "#historyTab") },
         { name: "settings-general", open: async () => { await click("settings-general", "#youtubeTab"); await click("settings-general", "#settingsBtn"); await page.waitForSelector("#settingsModal", { state: "visible" }); } },
         { name: "settings-downloads", open: () => click("settings-downloads", "#settingsTab-downloads") },
         { name: "settings-network", open: () => click("settings-network", "#settingsTab-network") },
         { name: "settings-advanced", open: () => click("settings-advanced", "#settingsTab-advanced") },
         { name: "settings-about", open: () => click("settings-about", "#settingsTab-about") },
+        { name: "extension-intro", open: async () => { await page.keyboard.press("Escape"); await page.evaluate(() => window.gvlOpenExtensionGuide({ intro: true })); await page.waitForSelector("#extensionIntroView", { state: "visible" }); } },
+        { name: "extension-steps", open: async () => { await click("extension-steps", "#extensionIntroStartBtn"); await page.waitForSelector("#extensionStepsView", { state: "visible" }); } },
+        { name: "extension-connect", open: async () => { await page.keyboard.press("Escape"); await page.evaluate(() => window.gvlQaConnectRequest({ requestId: "qa", browser: "Chrome" })); await page.waitForSelector("#extensionConnectModal", { state: "visible" }); } },
       ];
       for (const screen of screens) {
         await screen.open();
@@ -247,7 +299,7 @@ async function main() {
   process.exitCode = report.failures.length ? 1 : 0;
 }
 
-module.exports = { buildPseudoLocale, inspectPage, pseudoText, startServer, UNTRANSLATED_OK };
+module.exports = { buildPseudoLocale, followingSeed, inspectPage, openFollowChoices, pseudoText, routeFollowing, startServer, UNTRANSLATED_OK };
 
 if (require.main === module) {
   main().catch((error) => {

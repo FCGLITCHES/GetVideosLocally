@@ -7,6 +7,9 @@
     "output": "dist",
     "buildResources": "assets"
   },
+  "protocols": [
+    { "name": "GetVideosLocally link", "schemes": ["getvideoslocally"] }
+  ],
   "files": [
     "backend/**/*",
     "public/**/*",
@@ -31,6 +34,11 @@
       "from": "assets",
       "to": "assets",
       "filter": ["**/*"]
+    },
+    {
+      "from": "browser-extension",
+      "to": "browser-extension",
+      "filter": ["**/*", "!README.md"]
     }
   ],
   "asar": true,

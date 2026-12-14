@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "שלח סרטונים מהדפדפן לאפליקציית GetVideosLocally בלחיצה אחת, ושמור על ההתחברויות שלך מעודכנות." },
+  "actionTitle": { "message": "הורדה עם GetVideosLocally" },
+  "menuDownloadPage": { "message": "הורדת הדף הזה עם GetVideosLocally" },
+  "downloadVideo": { "message": "הורדת סרטון" },
+  "downloadAudio": { "message": "אודיו בלבד" },
+  "notAPage": { "message": "פתח דף עם סרטון כדי להוריד אותו." },
+  "sent": { "message": "נשלח אל GetVideosLocally." },
+  "openedApp": { "message": "פותח את GetVideosLocally עם הקישור הזה…" },
+  "blocked": { "message": "האתר הזה חסום באפליקציה." },
+  "failed": { "message": "אין גישה אל GetVideosLocally. ודא שהאפליקציה מותקנת ופתוחה." },
+  "syncLabel": {
+    "message": "שמור את ההתחברות שלי ל-$SITE$ מעודכנת באפליקציה",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "לסרטונים פרטיים, לחברים בלבד או עם הגבלת גיל. נשלחים רק קובצי ה-Cookie של $SITE$, ורק לאפליקציה במחשב הזה.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "ההתחברות שלך ל-$SITE$ נמצאת עכשיו באפליקציה ונשארת מעודכנת.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "קודם התחבר לאפליקציה. הבחירה שלך נשמרה ותחול אחרי החיבור." },
+  "syncNoCookies": {
+    "message": "לא נמצאה התחברות ל-$SITE$ בדפדפן הזה. התחבר לאתר ונסה שוב.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "ממתין לאישור שלך בחלון של GetVideosLocally…" },
+  "connect": { "message": "חבר" },
+  "thisPage": { "message": "הדף הזה" },
+  "sending": { "message": "שולח…" },
+  "connectedShort": { "message": "מחובר" },
+  "connectingShort": { "message": "מתחבר" },
+  "notConnectedShort": { "message": "לא מחובר" },
+  "appClosedShort": { "message": "האפליקציה סגורה" },
+  "setupKicker": { "message": "עוד צעד אחד" },
+  "setupConnectTitle": { "message": "התחברות לאפליקציה" },
+  "setupConnectText": { "message": "אחר כך הסרטונים שתבחר כאן יעברו ישירות אל GetVideosLocally." },
+  "setupStartTitle": { "message": "בוא נגדיר הכול" },
+  "setupStartText": { "message": "זה לוקח בערך דקה. GetVideosLocally צריכה להיות מותקנת במחשב הזה." },
+  "setupButton": { "message": "הגדרת התוסף" },
+  "showSteps": { "message": "הצג לי את השלבים" },
+  "closedTitle": { "message": "GetVideosLocally סגורה" },
+  "closedText": { "message": "פתח אותה כדי לשלוח סרטונים, או לחץ על \"הורדה\" והיא תיפתח עם הסרטון מוכן." },
+  "openApp": { "message": "פתח את האפליקציה" },
+  "getApp": { "message": "עדיין אין לך את האפליקציה? הורד אותה בחינם" },
+  "rightClickTip": { "message": "טיפ: לחץ לחיצה ימנית על קישור לסרטון ובחר \"הורדה עם GetVideosLocally\"." },
+  "syncNeedsPermission": {
+    "message": "אשר גישה ל-$SITE$ כשהדפדפן מבקש, כדי שהתוסף יוכל לקרוא את ההתחברות שלך.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "הגדרת GetVideosLocally" },
+  "welcomeKicker": { "message": "התוסף הותקן" },
+  "welcomeHeadlineA": { "message": "הותקן." },
+  "welcomeHeadlineB": { "message": "נשארו שני צעדים קצרים." },
+  "stepPinTitle": { "message": "הצמד אותו לסרגל הכלים" },
+  "stepPinText": { "message": "לחץ על חלק הפאזל בחלק העליון של הדפדפן, ואז על הנעץ ליד GetVideosLocally. הכפתור שלו יישאר גלוי בכל דף." },
+  "stepConnectTitle": { "message": "התחברות לאפליקציה" },
+  "stepConnectText": { "message": "ודא ש-GetVideosLocally מותקנת במחשב הזה, ואז לחץ על הכפתור." },
+  "connectBig": { "message": "התחברות ל-GetVideosLocally" },
+  "connectWaitBrowser": { "message": "אם הדפדפן שואל אם לפתוח את GetVideosLocally, לחץ על \"פתיחה\"." },
+  "connectWaitApp": { "message": "אחר כך לחץ על \"חבר\" בחלון של GetVideosLocally." },
+  "connectTimeout": { "message": "זה לקח יותר מדי זמן. ודא ש-GetVideosLocally מותקנת ופתוחה, ונסה שוב." },
+  "connectDone": { "message": "מחובר! הכול מוכן." },
+  "tryAgain": { "message": "נסה שוב" },
+  "stepUseTitle": { "message": "הורדה מכל דף" },
+  "stepUseClick": { "message": "בדף עם סרטון, לחץ על הכפתור של GetVideosLocally ובחר \"הורדת סרטון\" או \"אודיו בלבד\"." },
+  "stepUseRightClick": { "message": "או לחץ לחיצה ימנית על קישור לסרטון ובחר \"הורדה עם GetVideosLocally\"." },
+  "stepUseSignIn": { "message": "לסרטונים פרטיים או לחברים בלבד, הפעל את \"שמור את ההתחברות שלי מעודכנת\" באותו תפריט. בלי קובצי Cookie." }
+}

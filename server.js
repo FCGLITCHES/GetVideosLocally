@@ -11,6 +11,7 @@ const express = require("express");
 const { spawn, exec } = require("child_process");
 const path = require("path");
 const fs = require("fs");
+const crypto = require("crypto");
 const cors = require("cors");
 const http = require("http");
 const https = require("https");
@@ -35,9 +36,22 @@ const {
   summarizeCookieHealth,
 } = require("./backend/services/diagnostics-report");
 const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cookie-storage");
+const { createExtensionRouter, listPairings: listExtensionPairings } = require("./backend/routes/extension-routes");
+// Ports the browser extension tries, in order. Keep in step with
+// browser-extension/background.js.
+const EXTENSION_PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
 const {
+  hasCookiesForUrl,
+  mergeRunCookies,
+  siteForUrl,
+  summarizeCookieSites,
+} = require("./backend/utils/cookie-jar");
+const {
+  buildSponsorBlockArgs,
   detectSiteKeyFromUrl,
   getSiteDownloadProfile,
+  hasSponsorBlockArgs,
+  stripSponsorBlockArgs,
   resolveDownloadConcurrency,
   resolveSiteConcurrency,
 } = require("./backend/config/download-config");
@@ -55,8 +69,10 @@ const {
   sanitizeFilename,
 } = require("./backend/services/download-runner");
 const {
+  ERROR_CODES,
   classifyRuntimeError,
   createClassifiedError,
+  withoutSponsorBlockLines,
 } = require("./backend/services/error-classifier");
 const {
   createUsageTelemetry,
@@ -64,11 +80,16 @@ const {
   fileSize: usageTelemetryFileSize,
 } = require("./backend/services/usage-telemetry");
 const {
+  createOutputNameReservations,
+  findMatchingDownload,
+} = require("./backend/services/download-dedupe");
+const {
   createSiteRequestGuard,
 } = require("./backend/services/site-request-guard");
 const { sendProblemReport } = require("./backend/services/problem-report");
 const {
   installFfmpegRelease,
+  pickTrustedFfmpegUpdate,
   loadFfmpegChecksumManifest,
   readFfmpegVersion,
 } = require("./backend/services/ffmpeg-update-security");
@@ -88,6 +109,8 @@ const {
 } = require("./backend/utils/download-job-helpers");
 const { createWebSocketHub } = require("./backend/websocket/client-hub");
 const { registerApiRoutes } = require("./backend/routes/api-routes");
+const { registerSubscriptionRoutes } = require("./backend/routes/subscription-routes");
+const { createSubscriptionService } = require("./backend/services/subscription-service");
 const {
   contentFilter_isBlockedUrl,
 } = require("./backend/shared/content-filter");
@@ -125,8 +148,10 @@ const env = loadEnv(process.env);
   const getPort = (await import("get-port")).default;
 
   const preferredPort = env.PORT;
+  // A short, fixed list so the browser extension can find the app even when
+  // the first port is taken.
   const PORT = await getPort({
-    port: preferredPort,
+    port: [preferredPort, ...EXTENSION_PORTS.filter((port) => port !== preferredPort)],
     host: "127.0.0.1",
   });
   const fallbackUserDataRoot =
@@ -172,6 +197,8 @@ const env = loadEnv(process.env);
   const usageTelemetry = createUsageTelemetry({
     userDataPath: writableDataRoot,
     appVersion: readAppVersion(),
+    getExtensionBrowsers: () =>
+      listExtensionPairings(env.USER_DATA_PATH || fallbackUserDataRoot).map((pairing) => pairing.browser),
     logger,
   });
   usageTelemetry.init().catch((error) =>
@@ -192,6 +219,7 @@ const env = loadEnv(process.env);
     scheduledJobsFile: SCHEDULED_JOBS_FILE,
     failedJobsFile: FAILED_JOBS_FILE,
     logger: logger,
+    appVersion: require("./package.json").version,
   });
   const {
     clients,
@@ -691,13 +719,29 @@ const env = loadEnv(process.env);
       const currentVersionClean =
         (currentVersion.match(/ffmpeg version\s+n?(\d+(?:\.\d+)*)/i) || [])[1] ||
         "unknown";
-      const hasUpdate = compareVersions(currentVersionClean, latestVersion) < 0;
+      // Only releases whose checksum this app version has vetted are
+      // installed; a newer, not-yet-vetted release waits for an app update.
+      const pick = pickTrustedFfmpegUpdate({
+        currentVersion: currentVersionClean,
+        latestVersion,
+        latestUrl: downloadUrl,
+        manifest: ffmpegChecksums,
+      });
+      if (pick && pick.version !== latestVersion) {
+        logger.info(
+          `ℹ️ FFmpeg ${latestVersion} is not vetted by this app version yet; using ${pick.version}`,
+        );
+      } else if (!pick && compareVersions(currentVersionClean, latestVersion) < 0) {
+        logger.info(
+          `ℹ️ FFmpeg ${latestVersion} is not vetted by this app version yet; keeping ${currentVersionClean}`,
+        );
+      }
 
       return {
-        hasUpdate,
-        latestVersion,
+        hasUpdate: Boolean(pick),
+        latestVersion: pick ? pick.version : latestVersion,
         currentVersion: currentVersionClean,
-        downloadUrl,
+        downloadUrl: pick ? pick.downloadUrl : downloadUrl,
       };
     } catch (error) {
       logger.error("Error checking FFmpeg updates:", error);
@@ -843,6 +887,8 @@ const env = loadEnv(process.env);
     urlParser: url,
     state: downloadState,
     logger: logger,
+    // A window that connects (or reconnects) reloads its Following list.
+    onConnect: (clientId) => sendMessageToClient(clientId, { type: "subscriptions_changed" }),
     onMessage: async (clientId, messageData) => {
       const { type, itemId } = messageData;
 
@@ -876,6 +922,54 @@ const env = loadEnv(process.env);
   });
 
   sendMessageToClient = wsHub.sendMessageToClient;
+
+  // Followed channels and playlists. New uploads go through
+  // handleDownloadRequest, the same path as a pasted link.
+  // The window that followed gets the downloads; when it is not connected,
+  // the window that is.
+  function subscriptionClientId(storedClientId) {
+    if (storedClientId && clients.has(storedClientId)) return storedClientId;
+    const connected = Array.from(clients.keys());
+    return connected[connected.length - 1] || storedClientId || "subscriptions";
+  }
+  const subscriptionService = createSubscriptionService({
+    filePath: path.join(writableDataRoot, "subscriptions.json"),
+    listEntries: ({ url: listUrl, limit, subscription }) =>
+      playlistService.listRecentEntries(subscriptionClientId(subscription.clientId), listUrl, {
+        limit,
+        itemId: `subscription_${subscription.id}_${Date.now()}`,
+      }),
+    queueDownload: async (subscription, entry) => {
+      if (!entry.url) throw new Error("The listing gave no link for this video.");
+      const itemId = await handleDownloadRequest(subscriptionClientId(subscription.clientId), {
+        ...subscription.settings,
+        url: entry.url,
+        format: subscription.format,
+        quality: subscription.quality,
+        source: "youtube",
+        playlistAction: "single",
+        concurrency: 1,
+        singleConcurrency: subscription.settings?.singleConcurrency || 1,
+        downloadFolder: subscription.downloadFolder,
+      });
+      if (!itemId) throw new Error("The download could not be queued.");
+      return itemId;
+    },
+    checkUrl: (candidateUrl) => {
+      assertMediaUrl(candidateUrl, true);
+      const blocked = contentFilter_isBlockedUrl(candidateUrl);
+      if (blocked.blocked) {
+        throw new TypeError(
+          blocked.reason === "pornography"
+            ? tr("Pornography sites are not allowed.")
+            : tr("Gambling sites are not allowed."),
+        );
+      }
+    },
+    onChange: () => wsHub.broadcast({ type: "subscriptions_changed" }),
+    logger,
+  });
+  await subscriptionService.ready;
 
 
   function applyQueueProfile(profileName) {
@@ -1365,6 +1459,40 @@ const env = loadEnv(process.env);
   const wss = new WebSocket.Server({ noServer: true, maxPayload: 1024 * 1024 });
 
   // ==================== MIDDLEWARE ====================
+  // The browser extension's routes check their own origin and key, so they
+  // come before the guard that accepts only the app's own pages.
+  app.use(
+    "/extension",
+    createExtensionRouter({
+      port: PORT,
+      userDataPath: env.USER_DATA_PATH || fallbackUserDataRoot,
+      cookiesPath: getCookiesFilePath(env.USER_DATA_PATH || fallbackUserDataRoot),
+      appVersion: readAppVersion(),
+      isBlockedUrl: (url) => contentFilter_isBlockedUrl(url).blocked,
+      limiter: createRateLimiter({ windowMs: 60000, maxRequests: 120 }),
+      logger,
+      // The newest open app window starts it, with that window's settings.
+      // A link already queued or downloading is not started a second time;
+      // the window points at the existing download instead.
+      deliverLink: (link) => {
+        const clientId = [...downloadState.clients.entries()]
+          .filter(([, socket]) => socket.readyState === WebSocket.OPEN)
+          .map(([id]) => id)
+          .pop();
+        if (!clientId) return false;
+        const existing =
+          findMatchingDownload(activeProcesses, link.url, link.kind) ||
+          findMatchingDownload(downloadQueue, link.url, link.kind);
+        wsHub.sendMessageToClient(clientId, {
+          type: "external_link",
+          ...link,
+          autoStart: true,
+          ...(existing ? { duplicateOf: existing.itemId } : {}),
+        });
+        return existing ? "duplicate" : "started";
+      },
+    }),
+  );
   app.use(createLocalRequestGuard(PORT));
   app.use(express.json({ limit: "5mb" }));
   app.use(express.urlencoded({ extended: true, limit: "5mb" }));
@@ -1598,6 +1726,9 @@ const env = loadEnv(process.env);
       selectedPlaylistItems,
       ...settings
     } = requestData;
+    // Set when the link came from the browser extension; the card shows its icon.
+    const fromBrowser =
+      typeof settings.fromBrowser === "string" ? settings.fromBrowser.slice(0, 40) : "";
 
     if (!videoUrl) {
       return sendMessageToClient(clientId, {
@@ -1823,6 +1954,7 @@ const env = loadEnv(process.env);
             quality: quality,
             isPlaylistItem: itemData.isPlaylistItem || false,
             playlistIndex: itemData.playlistIndex || null,
+            fromBrowser,
           });
 
           if (index < prefetchBudget) {
@@ -1949,6 +2081,7 @@ const env = loadEnv(process.env);
         format: itemData.format || format,
         quality: quality,
         thumbnail: itemData.thumbnail || null,
+        fromBrowser,
       });
 
       // Fetch metadata immediately for single videos (not playlist items) so users can confirm it's the right video
@@ -2682,6 +2815,12 @@ const env = loadEnv(process.env);
     }
   }
 
+  // File names held by running and paused downloads; see download-dedupe.js.
+  const outputNameReservations = createOutputNameReservations({
+    isLive: (itemId) =>
+      activeProcesses.has(itemId) || pausedDownloads.has(itemId),
+  });
+
   // Unified video processor - supports all yt-dlp compatible sites
   async function processVideo(clientId, itemId, itemData) {
     const {
@@ -2806,39 +2945,32 @@ const env = loadEnv(process.env);
       const finalBaseFilename = sanitizeFilename(currentVideoTitle);
 
       // Helper to generate unique filename - ALWAYS ensures no file is overwritten
-      // Excludes temp files (.part, .ytdl, .temp, .f*.m4a, .f*.webm) from duplicate detection
+      // Excludes temp files (.part, .ytdl, .temp, .f*.m4a, .f*.webm) from duplicate detection,
+      // but a name another running download is writing to counts as taken.
       function getUniqueFilename(baseName, dir, targetExt) {
         const glob = require("glob");
-
-        // Get all files with this base name, but filter out temp/partial files
-        const allMatches = glob.sync(`${escapeGlob(baseName)}.*`, { cwd: dir });
         const tempExtensions = [".part", ".ytdl", ".temp"];
-        const existingFiles = allMatches.filter((f) => {
-          const ext = path.extname(f).toLowerCase();
-          // Exclude temp files and fragment files (like .f140.m4a)
-          return !tempExtensions.includes(ext) && !f.match(/\.f\d+\./);
-        });
-
-        if (existingFiles.length === 0) {
-          return baseName;
-        }
-
-        // Files exist - find unique name that doesn't conflict with completed downloads
-        let counter = 1;
-        let uniqueName = `${baseName} (${counter})`;
-        while (true) {
-          const matches = glob.sync(`${escapeGlob(uniqueName)}.*`, { cwd: dir });
-          const realFiles = matches.filter((f) => {
+        const isTaken = (name) => {
+          if (outputNameReservations.isTaken(dir, name, itemId)) return true;
+          return glob.sync(`${escapeGlob(name)}.*`, { cwd: dir }).some((f) => {
             const ext = path.extname(f).toLowerCase();
-            return !tempExtensions.includes(ext) && !f.match(/\.f\d+\./);
+            // Exclude temp files and fragment files (like .f140.m4a or .f251-19.webm)
+            return !tempExtensions.includes(ext) && !/\.f\d+(?:-\d+)?\./.test(f);
           });
-          if (realFiles.length === 0) break;
+        };
+
+        let uniqueName = baseName;
+        let counter = 0;
+        while (isTaken(uniqueName)) {
           counter++;
           uniqueName = `${baseName} (${counter})`;
         }
-        logger.info(
-          `[${itemId}] File exists with base name "${baseName}", using unique name: ${uniqueName}`,
-        );
+        if (counter > 0) {
+          logger.info(
+            `[${itemId}] File exists or is being downloaded with base name "${baseName}", using unique name: ${uniqueName}`,
+          );
+        }
+        outputNameReservations.reserve(dir, uniqueName, itemId);
         return uniqueName;
       }
 
@@ -2915,6 +3047,9 @@ const env = loadEnv(process.env);
         audioArgs.push("--embed-metadata");
         audioArgs.push("--add-metadata"); // Comprehensive tagging for Windows Explorer
         audioArgs.push("--embed-thumbnail"); // Embed thumbnail into audio file (MP3, M4A support this)
+        audioArgs.push(
+          ...buildSponsorBlockArgs({ settings, videoUrl, baseArgs: audioArgs }),
+        );
 
         if (settings.maxSpeed && parseInt(settings.maxSpeed) > 0) {
           audioArgs.unshift("--limit-rate", `${settings.maxSpeed}K`);
@@ -3073,6 +3208,10 @@ const env = loadEnv(process.env);
         if (subtitleArgs.length > 0) {
           videoArgs.push(...subtitleArgs);
         }
+
+        videoArgs.push(
+          ...buildSponsorBlockArgs({ settings, videoUrl, baseArgs: videoArgs }),
+        );
 
         videoArgs.push(
           // Keep a final safeguard if concurrent jobs select the same name.
@@ -3487,6 +3626,60 @@ const env = loadEnv(process.env);
     }
   }
 
+  // Each yt-dlp run reads and rewrites its own copy of cookies.txt. When it
+  // exits, only the cookies it changed are carried back, and only where the
+  // saved file still holds what the run started with, so an import, a removed
+  // site or another download finishing meanwhile is never overwritten.
+  const COOKIE_RUN_PREFIX = "run-";
+  function startCookieRun(savedPath, itemId) {
+    try {
+      const baseText = fs.readFileSync(savedPath, "utf8");
+      const runPath = path.join(
+        path.dirname(savedPath),
+        `${COOKIE_RUN_PREFIX}${crypto.randomBytes(8).toString("hex")}.txt`,
+      );
+      fs.writeFileSync(runPath, baseText, { encoding: "utf8", mode: 0o600 });
+      let finished = false;
+      return {
+        path: runPath,
+        finish() {
+          if (finished) return;
+          finished = true;
+          try {
+            const runText = fs.readFileSync(runPath, "utf8");
+            let currentText = "";
+            try { currentText = fs.readFileSync(savedPath, "utf8"); } catch (_) { /* cleared */ }
+            const merged = mergeRunCookies(baseText, runText, currentText);
+            if (merged) {
+              const tempPath = `${savedPath}.${process.pid}.tmp`;
+              fs.writeFileSync(tempPath, merged, { encoding: "utf8", mode: 0o600 });
+              fs.renameSync(tempPath, savedPath);
+            }
+          } catch (error) {
+            logger.warn(`[${itemId}] Could not keep cookies updated by yt-dlp: ${error.message}`);
+          }
+          fs.rm(runPath, { force: true }, () => {});
+        },
+      };
+    } catch (error) {
+      logger.warn(`[${itemId}] Using saved cookies directly: ${error.message}`);
+      return null;
+    }
+  }
+
+  // Copies left by a run that never finished (a crash or a forced quit).
+  function sweepCookieRuns() {
+    const dir = path.dirname(getCookiesFilePath(env.USER_DATA_PATH || fallbackUserDataRoot));
+    let names = [];
+    try { names = fs.readdirSync(dir); } catch (_) { return; }
+    for (const name of names) {
+      if (name.startsWith(COOKIE_RUN_PREFIX) && name.endsWith(".txt")) {
+        fs.rm(path.join(dir, name), { force: true }, () => {});
+      }
+    }
+  }
+  sweepCookieRuns();
+
   async function validateCookiesFile(filePath, fileStats = null) {
     try {
       const stats = fileStats || fs.statSync(filePath);
@@ -3653,6 +3846,11 @@ const env = loadEnv(process.env);
 
       // Store output template in process info for potential re-pause
       itemProcInfo.outputTemplate = outputTemplate;
+      outputNameReservations.reserve(
+        path.dirname(outputTemplate),
+        path.basename(outputTemplate).replace(/\.%\(ext\)s$/, ""),
+        itemId,
+      );
       markDirty();
 
       logger.info(`[${itemId}] 📁 Resume output template: ${outputTemplate}`);
@@ -3756,6 +3954,14 @@ const env = loadEnv(process.env);
           videoUrl,
         );
       }
+
+      ytdlpArgs.push(
+        ...buildSponsorBlockArgs({
+          settings: settings || {},
+          videoUrl,
+          baseArgs: ytdlpArgs,
+        }),
+      );
 
       // Add speed limit if set
       if (settings?.maxSpeed && parseInt(settings.maxSpeed) > 0) {
@@ -3929,13 +4135,53 @@ const env = loadEnv(process.env);
       }
     }
 
+    // SponsorBlock's server could not be reached. yt-dlp saved the file but
+    // exited with an error, so run once more without SponsorBlock: it reuses
+    // what was downloaded ("has already been downloaded") and finishes the
+    // file with its sponsor segments kept.
+    let argsAfterSponsorBlock = baseArgs;
+    if (
+      lastError?.classification?.code === ERROR_CODES.sponsorBlockUnavailable &&
+      hasSponsorBlockArgs(baseArgs) &&
+      !itemProcInfoRef?.cancelled &&
+      !itemProcInfoRef?.paused
+    ) {
+      argsAfterSponsorBlock = stripSponsorBlockArgs(baseArgs);
+      logger.warn(
+        `[${itemId}] SponsorBlock API unreachable. Finishing the download without SponsorBlock.`,
+      );
+      if (!suppressProgress) {
+        sendMessageToClient(clientId, {
+          type: "status",
+          itemId,
+          message: tr("Couldn't reach SponsorBlock, so this video keeps its sponsor segments."),
+        });
+      }
+      try {
+        const result = await runSingleYtDlpCommand(
+          clientId,
+          argsAfterSponsorBlock,
+          itemId,
+          suppressProgress,
+          itemProcInfoRef,
+        );
+        siteRequestGuard.recordSuccess(siteKey);
+        return result;
+      } catch (retryError) {
+        retryError.classification =
+          retryError.classification ||
+          classifyRuntimeError({ message: retryError.message, siteKey });
+        lastError = retryError;
+      }
+    }
+
     const fallbackArgs =
       siteKey === "youtube" &&
       !isInfoOnly &&
       lastError?.classification?.code === "STREAM_FORBIDDEN" &&
       !itemProcInfoRef?.cancelled &&
       !itemProcInfoRef?.paused
-        ? buildYouTubeHlsFallbackArgs(baseArgs)
+        ? buildYouTubeHlsFallbackArgs(argsAfterSponsorBlock)
         : null;
     if (fallbackArgs) {
       logger.warn(
@@ -4027,16 +4273,26 @@ const env = loadEnv(process.env);
         const isValid = await validateCookiesFile(cookieFilePath, stats);
 
         if (isValid) {
-          logger.info(`[${itemId}] ✅ Using cookies for enhanced access`);
           cookieArgs = ["--cookies", cookieFilePath];
+          // The file holds every site's sign-in; yt-dlp only sends each site
+          // its own cookies. Say so only when this site has one saved.
+          const site = siteForUrl(requestUrl);
+          const hasSiteSignIn =
+            Boolean(requestUrl) &&
+            hasCookiesForUrl(fs.readFileSync(cookieFilePath, "utf8"), requestUrl);
+          logger.info(
+            `[${itemId}] ✅ Using saved cookies${hasSiteSignIn ? ` (includes ${site.label})` : ""}`,
+          );
 
           if (!isInfoOnly) {
             cookieArgs.push("--extractor-retries", "3");
-            sendMessageToClient(clientId, {
-              type: "status",
-              message: tr("🍪 Using cookies (optimized mode)"),
-              itemId,
-            });
+            if (hasSiteSignIn) {
+              sendMessageToClient(clientId, {
+                type: "status",
+                ...uiMessage("🍪 Using your saved {site} sign-in", { site: site.label }),
+                itemId,
+              });
+            }
           }
         } else {
           logger.info(
@@ -4214,10 +4470,14 @@ const env = loadEnv(process.env);
     const releaseToolSlot = tools.release;
     const ffmpegFlag = finalArgs.indexOf("--ffmpeg-location");
     if (ffmpegFlag !== -1) finalArgs[ffmpegFlag + 1] = tools.ffmpeg;
+    // yt-dlp rewrites its cookies file on exit, so it gets its own copy.
+    const cookieRun = cookieArgs.length ? startCookieRun(cookieFilePath, itemId) : null;
+    if (cookieRun) finalArgs[finalArgs.indexOf("--cookies") + 1] = cookieRun.path;
 
     return new Promise((resolve, reject) => {
       const currentProcInfo = itemProcInfoRef || activeProcesses.get(itemId);
       if (currentProcInfo?.cancelled) {
+        cookieRun?.finish();
         releaseToolSlot();
         return reject(
           new Error(
@@ -4272,6 +4532,7 @@ const env = loadEnv(process.env);
         env: { ...process.env, PYTHONIOENCODING: "utf-8", LANG: "en_US.UTF-8" },
       });
       releaseOnExit(ytdlpProc, releaseToolSlot);
+      if (cookieRun) releaseOnExit(ytdlpProc, cookieRun.finish);
 
       if (currentProcInfo) currentProcInfo.ytdlpProc = ytdlpProc;
       else if (itemProcInfoRef && typeof itemProcInfoRef === "object")
@@ -4321,7 +4582,8 @@ const env = loadEnv(process.env);
               line.includes("[Merger]") ||
               line.includes("[ExtractAudio]") ||
               line.includes("[VideoConvertor]") ||
-              line.includes("[EmbedSubtitle]")
+              line.includes("[EmbedSubtitle]") ||
+              line.includes("[ModifyChapters]")
             ) {
               downloadEndTime = Date.now();
               logger.info(
@@ -4516,6 +4778,36 @@ const env = loadEnv(process.env);
             }
           }
 
+          // SponsorBlock stages are normal status, never an error.
+          if (line.includes("[SponsorBlock]") || line.includes("[ModifyChapters]")) {
+            logger.info(`[${itemId}] 📋 YTDLP: ${line.trim()}`);
+            if (!suppressProgress) {
+              if (line.includes("[SponsorBlock] Fetching SponsorBlock segments")) {
+                sendMessageToClient(clientId, {
+                  type: "status",
+                  itemId,
+                  message: tr("Checking SponsorBlock for sponsor segments..."),
+                });
+              } else if (line.includes("[ModifyChapters] Removing chapters from")) {
+                // Cutting can take a while after the download reached 100%.
+                // A progress message without a percent replaces the item's
+                // "100%" with this text, so it does not look stuck.
+                const stageMessage = tr("Removing sponsor segments...");
+                sendMessageToClient(clientId, {
+                  type: "status",
+                  itemId,
+                  message: stageMessage,
+                });
+                sendMessageToClient(clientId, {
+                  type: "progress",
+                  itemId,
+                  message: stageMessage,
+                  speedBytesPerSec: null,
+                });
+              }
+            }
+          }
+
           // Log format selection info
           if (
             line.includes("[info]") ||
@@ -4528,8 +4820,11 @@ const env = loadEnv(process.env);
         });
       });
 
-      ytdlpProc.stderr.on("data", (data) => {
-        stderrData += data;
+      ytdlpProc.stderr.on("data", (chunk) => {
+        stderrData += chunk;
+        // Warnings about SponsorBlock's own server are not about the site.
+        const data = withoutSponsorBlockLines(chunk);
+        if (!data.trim()) return;
 
         // Enhanced error detection
         if (data.includes("403") || data.includes("Forbidden")) {
@@ -4761,10 +5056,17 @@ const env = loadEnv(process.env);
             errorMsg = errorText.message;
           }
 
-          if (/unable to download video data: HTTP Error 403/i.test(errorMsg)) {
+          // Lines about SponsorBlock's own server say nothing about the site,
+          // so they must not turn into cookie or rate-limit advice.
+          const siteErrorMsg = withoutSponsorBlockLines(
+            errorMsg.split("; ").join("\n"),
+          ).trim();
+          if (!siteErrorMsg) {
+            // Only SponsorBlock failed: the classifier marks it for a rerun.
+          } else if (/unable to download video data: HTTP Error 403/i.test(siteErrorMsg)) {
             // Extraction already succeeded, so the cookies were accepted.
             errorMsg = `The media stream was refused by the site (HTTP 403). Original error: ${errorMsg}`;
-          } else if (errorMsg.includes("403") || errorMsg.includes("Forbidden")) {
+          } else if (siteErrorMsg.includes("403") || siteErrorMsg.includes("Forbidden")) {
             errorText = cookieFilePath
               ? uiMessage(
                   "Authentication failed despite cookies. Your cookies may be expired or invalid. Original error: {error}",
@@ -4776,9 +5078,9 @@ const env = loadEnv(process.env);
                 );
             errorMsg = errorText.message;
           } else if (
-            errorMsg.includes("429") ||
-            errorMsg.includes("Too Many Requests") ||
-            errorMsg.includes("rate limit") ||
+            siteErrorMsg.includes("429") ||
+            siteErrorMsg.includes("Too Many Requests") ||
+            siteErrorMsg.includes("rate limit") ||
             rateLimitDetected
           ) {
             errorText = uiMessage(
@@ -4786,7 +5088,7 @@ const env = loadEnv(process.env);
               { error: errorMsg },
             );
             errorMsg = errorText.message;
-          } else if (errorMsg.includes("Did not get any data blocks")) {
+          } else if (siteErrorMsg.includes("Did not get any data blocks")) {
             errorText = null;
             errorMsg = tr("There was a network error. Please check your internet connection and try again.");
           }
@@ -4941,6 +5243,7 @@ const env = loadEnv(process.env);
   };
 
   // ==================== HTTP ROUTES ====================
+  registerSubscriptionRoutes(app, { subscriptionService, logger });
   registerApiRoutes(app, {
     gracefulShutdown,
     checkAndUpdateTools,
@@ -4960,10 +5263,14 @@ const env = loadEnv(process.env);
     dismissDownloadItem,
     previewPlaylist,
     collectDiagnostics: (options) => collectDiagnostics(diagnosticsContext, options),
-    getCookieHealth: async () =>
-      summarizeCookieHealth(
-        await inspectCookies(diagnosticsContext.paths.cookiesPath, Date.now()),
-      ),
+    getCookieHealth: async () => {
+      const now = Date.now();
+      const cookiesPath = diagnosticsContext.paths.cookiesPath;
+      const health = summarizeCookieHealth(await inspectCookies(cookiesPath, now), now);
+      let text = "";
+      try { text = await fs.promises.readFile(cookiesPath, "utf8"); } catch (_) { /* none saved */ }
+      return { ...health, sites: summarizeCookieSites(text, now) };
+    },
     sendProblemReport: (report) =>
       sendProblemReport({
         ...report,
@@ -5029,6 +5336,10 @@ const env = loadEnv(process.env);
 
     startPeriodicAutoUpdate();
 
+    subscriptionService.start().catch((error) => {
+      logger.error("[Subscriptions] Could not start the checker:", error);
+    });
+
     if (process.send) {
       logger.info("Sending server_ready message to parent process...");
       process.send({ type: "server_ready", port: PORT, serverToken });
@@ -5065,6 +5376,8 @@ const env = loadEnv(process.env);
       autoUpdateInterval = null;
       logger.info("Auto-update interval cleared");
     }
+
+    subscriptionService.stop();
 
     for (const [, timer] of scheduledDownloadTimers.entries()) {
       clearTimeout(timer);

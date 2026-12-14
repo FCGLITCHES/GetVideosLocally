@@ -71,3 +71,25 @@ test('a failure saved before worker cleanup restores only one failed item', asyn
   assert.equal(restarted.failedDownloads.size, 1);
   assert.equal(restarted.pausedDownloads.size, 0);
 });
+
+test('failed downloads from an older app version are not shown again after an update', async t => {
+  const { options } = await fixture(t);
+  const old = createDownloadState({ ...options, appVersion: '3.2.13' });
+  old.failedDownloads.set('failed', { clientId: 'client', videoUrl: 'https://example.com/video' });
+  old.activeProcesses.set('failed', { itemData: { clientId: 'client', videoUrl: 'https://example.com/video' } });
+  old.pausedDownloads.set('paused', { clientId: 'client', videoUrl: 'https://example.com/other' });
+  await old.saveRuntimeState();
+
+  // Restarting the same version keeps the failure so it can be retried.
+  const sameVersion = createDownloadState({ ...options, appVersion: '3.2.13' });
+  await sameVersion.loadPausedJobs();
+  assert.equal(sameVersion.failedDownloads.has('failed'), true);
+
+  // The updated app drops it (and does not turn it into a resumable item),
+  // but paused work survives the update.
+  const updated = createDownloadState({ ...options, appVersion: '3.3.0' });
+  await updated.loadPausedJobs();
+  assert.equal(updated.failedDownloads.size, 0);
+  assert.equal(updated.pausedDownloads.has('failed'), false);
+  assert.equal(updated.pausedDownloads.has('paused'), true);
+});

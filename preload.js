@@ -26,7 +26,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
   readSettingsBackup: () => ipcRenderer.sendSync("settings-backup:read"),
   writeSettingsBackup: (snapshot) => ipcRenderer.invoke("settings-backup:write", snapshot),
   getAppInfo: () => ipcRenderer.invoke("app-info"),
-  checkForAppUpdate: () => ipcRenderer.invoke("app-update:check"),
+  checkForAppUpdate: (options) => ipcRenderer.invoke("app-update:check", { beta: options?.beta === true }),
   getAppUpdateState: () => ipcRenderer.invoke("app-update:state"),
   installAppUpdate: () => ipcRenderer.invoke("app-update:install"),
   onAppUpdateStatus: (callback) => {
@@ -42,6 +42,12 @@ contextBridge.exposeInMainWorld("electronAPI", {
   },
   getCookiesTxt: async () => {
     return await ipcRenderer.invoke("get-cookies-txt");
+  },
+  listCookieSites: async () => {
+    return await ipcRenderer.invoke("list-cookie-sites");
+  },
+  removeCookieSite: async (siteId) => {
+    return await ipcRenderer.invoke("remove-cookie-site", siteId);
   },
   openCookiesHelper: async () => {
     return await ipcRenderer.invoke("open-cookies-helper");
@@ -117,6 +123,28 @@ contextBridge.exposeInMainWorld("electronAPI", {
   getDownloadCount: async () => {
     return await ipcRenderer.invoke("get-download-count");
   },
+  // Links sent from the browser extension or a getvideoslocally:// link.
+  // Returns the links that arrived before the listener was set.
+  onExternalLink: (callback) => {
+    ipcRenderer.on("external-link", (_, link) => callback(link));
+    return ipcRenderer.invoke("take-external-links");
+  },
+  showMainWindow: () => ipcRenderer.invoke("show-main-window"),
+  listExtensionPairings: () => ipcRenderer.invoke("list-extension-pairings"),
+  removeExtensionPairing: (id) => ipcRenderer.invoke("remove-extension-pairing", id),
+  onExtensionPairingsChanged: (callback) =>
+    ipcRenderer.on("extension-pairings-changed", (_event, detail) => callback(detail || {})),
+  onExtensionConnectRequest: (callback) =>
+    ipcRenderer.on("extension-connect-request", (_event, request) => callback(request)),
+  onExtensionConnectCancel: (callback) =>
+    ipcRenderer.on("extension-connect-cancel", (_event, request) => callback(request)),
+  answerExtensionConnect: (requestId, accepted) => ipcRenderer.invoke("answer-extension-connect", requestId, accepted),
+  getExtensionInstallInfo: () => ipcRenderer.invoke("extension-install-info"),
+  openBrowserExtensionsPage: (browserId) => ipcRenderer.invoke("open-browser-extensions-page", browserId),
+  revealExtensionFolder: () => ipcRenderer.invoke("reveal-extension-folder"),
+  openExtensionStore: (browserId) => ipcRenderer.invoke("open-extension-store", browserId),
+  openExtensionGuide: () => ipcRenderer.invoke("open-extension-guide"),
+  onOpenExtensionGuide: (callback) => ipcRenderer.on("open-extension-guide", () => callback()),
   // Close confirmation UI
   onShowCloseConfirmation: (callback) =>
     ipcRenderer.on("show-close-confirmation", (_, count) => callback(count)),

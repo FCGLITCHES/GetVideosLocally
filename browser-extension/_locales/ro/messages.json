@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Trimiteți videoclipuri din browser în aplicația GetVideosLocally cu un singur clic și păstrați-vă autentificările la zi." },
+  "actionTitle": { "message": "Descărcați cu GetVideosLocally" },
+  "menuDownloadPage": { "message": "Descărcați această pagină cu GetVideosLocally" },
+  "downloadVideo": { "message": "Descărcați videoclipul" },
+  "downloadAudio": { "message": "Doar audio" },
+  "notAPage": { "message": "Deschideți o pagină cu un videoclip pentru a-l descărca." },
+  "sent": { "message": "Trimis la GetVideosLocally." },
+  "openedApp": { "message": "Se deschide GetVideosLocally cu acest link…" },
+  "blocked": { "message": "Acest site este blocat în aplicație." },
+  "failed": { "message": "GetVideosLocally nu poate fi accesat. Asigurați-vă că aplicația este instalată și deschisă." },
+  "syncLabel": {
+    "message": "Păstrează la zi în aplicație autentificarea mea pe $SITE$",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Pentru videoclipuri private, doar pentru membri sau cu restricție de vârstă. Se trimit doar cookie-urile de pe $SITE$ și doar către aplicația de pe acest computer.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Autentificarea dvs. pe $SITE$ este acum în aplicație și rămâne la zi.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Conectați-vă mai întâi la aplicație. Alegerea dvs. este salvată și se aplică după conectare." },
+  "syncNoCookies": {
+    "message": "Nu s-a găsit nicio autentificare pe $SITE$ în acest browser. Autentificați-vă pe site, apoi încercați din nou.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Se așteaptă confirmarea dvs. în fereastra GetVideosLocally…" },
+  "connect": { "message": "Conectați" },
+  "thisPage": { "message": "Această pagină" },
+  "sending": { "message": "Se trimite…" },
+  "connectedShort": { "message": "Conectat" },
+  "connectingShort": { "message": "Se conectează" },
+  "notConnectedShort": { "message": "Neconectat" },
+  "appClosedShort": { "message": "Aplicație închisă" },
+  "setupKicker": { "message": "Un ultim pas" },
+  "setupConnectTitle": { "message": "Conectați-vă la aplicație" },
+  "setupConnectText": { "message": "Apoi videoclipurile alese aici ajung direct în GetVideosLocally." },
+  "setupStartTitle": { "message": "Să configurăm totul" },
+  "setupStartText": { "message": "Durează cam un minut. GetVideosLocally trebuie să fie instalat pe acest computer." },
+  "setupButton": { "message": "Configurați extensia" },
+  "showSteps": { "message": "Arată-mi pașii" },
+  "closedTitle": { "message": "GetVideosLocally este închis" },
+  "closedText": { "message": "Deschideți aplicația pentru a trimite videoclipuri sau apăsați Descărcați și se deschide cu videoclipul pregătit." },
+  "openApp": { "message": "Deschideți aplicația" },
+  "getApp": { "message": "Nu aveți încă aplicația? Obțineți-o gratuit" },
+  "rightClickTip": { "message": "Sfat: faceți clic dreapta pe un link video și alegeți Descărcați cu GetVideosLocally." },
+  "syncNeedsPermission": {
+    "message": "Permiteți accesul la $SITE$ când browserul vă întreabă, ca extensia să poată citi autentificarea.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Configurați GetVideosLocally" },
+  "welcomeKicker": { "message": "Extensie instalată" },
+  "welcomeHeadlineA": { "message": "Instalată." },
+  "welcomeHeadlineB": { "message": "Mai sunt doi pași rapizi." },
+  "stepPinTitle": { "message": "Fixați-o în bara de instrumente" },
+  "stepPinText": { "message": "Faceți clic pe piesa de puzzle din dreapta sus a browserului, apoi pe pioneza de lângă GetVideosLocally. Butonul va rămâne vizibil pe fiecare pagină." },
+  "stepConnectTitle": { "message": "Conectați-vă la aplicație" },
+  "stepConnectText": { "message": "Asigurați-vă că GetVideosLocally este instalat pe acest computer, apoi faceți clic pe buton." },
+  "connectBig": { "message": "Conectați-vă la GetVideosLocally" },
+  "connectWaitBrowser": { "message": "Dacă browserul întreabă dacă să deschidă GetVideosLocally, faceți clic pe Deschide." },
+  "connectWaitApp": { "message": "Apoi faceți clic pe Conectați în fereastra GetVideosLocally." },
+  "connectTimeout": { "message": "A durat prea mult. Asigurați-vă că GetVideosLocally este instalat și deschis, apoi încercați din nou." },
+  "connectDone": { "message": "Conectat! Totul e gata." },
+  "tryAgain": { "message": "Încercați din nou" },
+  "stepUseTitle": { "message": "Descărcați de pe orice pagină" },
+  "stepUseClick": { "message": "Pe o pagină cu un videoclip, faceți clic pe butonul GetVideosLocally și alegeți Descărcați videoclipul sau Doar audio." },
+  "stepUseRightClick": { "message": "Sau faceți clic dreapta pe un link video și alegeți Descărcați cu GetVideosLocally." },
+  "stepUseSignIn": { "message": "Pentru videoclipuri private sau doar pentru membri, activați „Păstrează-mi autentificarea la zi” în același meniu. Gata cu fișierele de cookie-uri." }
+}

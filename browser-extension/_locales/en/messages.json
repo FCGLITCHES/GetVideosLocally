@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Send videos from your browser to the GetVideosLocally app in one click, and keep your sign-ins up to date." },
+  "actionTitle": { "message": "Download with GetVideosLocally" },
+  "menuDownloadPage": { "message": "Download this page with GetVideosLocally" },
+  "downloadVideo": { "message": "Download video" },
+  "downloadAudio": { "message": "Audio only" },
+  "notAPage": { "message": "Open a page with a video to download it." },
+  "sent": { "message": "Sent to GetVideosLocally." },
+  "openedApp": { "message": "Opening GetVideosLocally with this link…" },
+  "blocked": { "message": "This site is blocked in the app." },
+  "failed": { "message": "Could not reach GetVideosLocally. Make sure the app is installed and open." },
+  "syncLabel": {
+    "message": "Keep my $SITE$ sign-in up to date in the app",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "For private, members-only or age-restricted videos. Only $SITE$ cookies are sent, and only to the app on this computer.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Your $SITE$ sign-in is now in the app and stays up to date.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Connect to the app first. Your choice is saved and applies once connected." },
+  "syncNoCookies": {
+    "message": "No $SITE$ sign-in found in this browser. Sign in to the site, then try again.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Waiting for you to confirm in the GetVideosLocally window…" },
+  "connect": { "message": "Connect" },
+  "thisPage": { "message": "This page" },
+  "sending": { "message": "Sending…" },
+  "connectedShort": { "message": "Connected" },
+  "connectingShort": { "message": "Connecting" },
+  "notConnectedShort": { "message": "Not connected" },
+  "appClosedShort": { "message": "App closed" },
+  "setupKicker": { "message": "One last step" },
+  "setupConnectTitle": { "message": "Connect to the app" },
+  "setupConnectText": { "message": "Then the videos you pick here go straight to GetVideosLocally." },
+  "setupStartTitle": { "message": "Let’s get you set up" },
+  "setupStartText": { "message": "It takes about a minute. GetVideosLocally needs to be installed on this computer." },
+  "setupButton": { "message": "Set up the extension" },
+  "showSteps": { "message": "Show me the steps" },
+  "closedTitle": { "message": "GetVideosLocally is closed" },
+  "closedText": { "message": "Open it to send videos, or press Download and it opens with the video ready." },
+  "openApp": { "message": "Open the app" },
+  "getApp": { "message": "Don’t have the app yet? Get it free" },
+  "rightClickTip": { "message": "Tip: right-click any video link and choose Download with GetVideosLocally." },
+  "syncNeedsPermission": {
+    "message": "Allow access to $SITE$ when your browser asks, so the extension can read its sign-in.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Set up GetVideosLocally" },
+  "welcomeKicker": { "message": "Extension installed" },
+  "welcomeHeadlineA": { "message": "Installed." },
+  "welcomeHeadlineB": { "message": "Two quick steps left." },
+  "stepPinTitle": { "message": "Pin it to your toolbar" },
+  "stepPinText": { "message": "Click the puzzle piece at the top right of your browser, then the pin next to GetVideosLocally. Its button then stays in view on every page." },
+  "stepConnectTitle": { "message": "Connect to the app" },
+  "stepConnectText": { "message": "Make sure GetVideosLocally is installed on this computer, then click the button." },
+  "connectBig": { "message": "Connect to GetVideosLocally" },
+  "connectWaitBrowser": { "message": "If your browser asks to open GetVideosLocally, click Open." },
+  "connectWaitApp": { "message": "Then click Connect in the GetVideosLocally window." },
+  "connectTimeout": { "message": "That took too long. Make sure GetVideosLocally is installed and open, then try again." },
+  "connectDone": { "message": "Connected! You’re all set." },
+  "tryAgain": { "message": "Try again" },
+  "stepUseTitle": { "message": "Download from any page" },
+  "stepUseClick": { "message": "On a page with a video, click the GetVideosLocally button and choose Download video or Audio only." },
+  "stepUseRightClick": { "message": "Or right-click a video link and choose Download with GetVideosLocally." },
+  "stepUseSignIn": { "message": "For private or members-only videos, turn on “Keep my sign-in up to date” in the same menu. No more cookie files." }
+}

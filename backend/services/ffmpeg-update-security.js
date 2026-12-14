@@ -208,7 +208,41 @@ function readFfmpegVersion(executable, { timeout = 30000 } = {}) {
   });
 }
 
+// GyanD publishes each release as <tag>/ffmpeg-<tag>-essentials_build.zip.
+function ffmpegReleaseUrl(version) {
+  return `https://github.com/GyanD/codexffmpeg/releases/download/${version}/ffmpeg-${version}-essentials_build.zip`;
+}
+
+function compareReleaseVersions(a, b) {
+  const pa = String(a).split(".").map((n) => parseInt(n, 10) || 0);
+  const pb = String(b).split(".").map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+  }
+  return 0;
+}
+
+// Which FFmpeg to install. The newest release is used when its checksum is in
+// the trust manifest. A newer release that has not been vetted yet is not an
+// error: the newest vetted release above the current one is used instead, or
+// nothing when the current one is already the newest vetted release.
+function pickTrustedFfmpegUpdate({ currentVersion, latestVersion, latestUrl, manifest }) {
+  const isNewer = (version) =>
+    !/^\d+(\.\d+)*$/.test(String(currentVersion || "")) || compareReleaseVersions(version, currentVersion) > 0;
+  if (getManifestChecksum(manifest, latestVersion)) {
+    return isNewer(latestVersion) ? { version: latestVersion, downloadUrl: latestUrl } : null;
+  }
+  const vetted = Object.keys(manifest || {})
+    .filter((version) => /^\d+(\.\d+)*$/.test(version) && getManifestChecksum(manifest, version))
+    .filter((version) => compareReleaseVersions(version, latestVersion) <= 0 && isNewer(version))
+    .sort(compareReleaseVersions);
+  const version = vetted.pop();
+  return version ? { version, downloadUrl: ffmpegReleaseUrl(version) } : null;
+}
+
 module.exports = {
+  pickTrustedFfmpegUpdate,
+  ffmpegReleaseUrl,
   parseFfmpegVersion,
   readFfmpegVersion,
   computeSha256,

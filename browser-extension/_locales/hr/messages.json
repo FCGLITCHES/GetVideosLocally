@@ -1,0 +1,72 @@
+{
+  "extName": { "message": "GetVideosLocally" },
+  "extDescription": { "message": "Šaljite videozapise iz preglednika u aplikaciju GetVideosLocally jednim klikom i održavajte prijave ažurnima." },
+  "actionTitle": { "message": "Preuzmi pomoću GetVideosLocally" },
+  "menuDownloadPage": { "message": "Preuzmi ovu stranicu pomoću GetVideosLocally" },
+  "downloadVideo": { "message": "Preuzmi videozapis" },
+  "downloadAudio": { "message": "Samo zvuk" },
+  "notAPage": { "message": "Otvorite stranicu s videozapisom da biste ga preuzeli." },
+  "sent": { "message": "Poslano u GetVideosLocally." },
+  "openedApp": { "message": "Otvaranje GetVideosLocally s ovom poveznicom…" },
+  "blocked": { "message": "Ovo je web-mjesto blokirano u aplikaciji." },
+  "failed": { "message": "GetVideosLocally nije dostupan. Provjerite je li aplikacija instalirana i otvorena." },
+  "syncLabel": {
+    "message": "Održavaj moju prijavu na $SITE$ ažurnom u aplikaciji",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncHint": {
+    "message": "Za privatne videozapise, one samo za članove ili s dobnim ograničenjem. Šalju se samo kolačići s $SITE$, i to samo aplikaciji na ovom računalu.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "syncSaved": {
+    "message": "Vaša prijava na $SITE$ sada je u aplikaciji i ostaje ažurna.",
+    "placeholders": { "site": { "content": "$1", "example": "Reddit" } }
+  },
+  "syncNeedsConnect": { "message": "Najprije se povežite s aplikacijom. Vaš je odabir spremljen i primijenit će se nakon povezivanja." },
+  "syncNoCookies": {
+    "message": "U ovom pregledniku nije pronađena prijava na $SITE$. Prijavite se na web-mjesto i pokušajte ponovno.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "connecting": { "message": "Čeka se vaša potvrda u prozoru GetVideosLocally…" },
+  "connect": { "message": "Poveži" },
+  "thisPage": { "message": "Ova stranica" },
+  "sending": { "message": "Slanje…" },
+  "connectedShort": { "message": "Povezano" },
+  "connectingShort": { "message": "Povezivanje" },
+  "notConnectedShort": { "message": "Nije povezano" },
+  "appClosedShort": { "message": "Aplikacija zatvorena" },
+  "setupKicker": { "message": "Još jedan korak" },
+  "setupConnectTitle": { "message": "Povežite se s aplikacijom" },
+  "setupConnectText": { "message": "Tada videozapisi koje ovdje odaberete idu izravno u GetVideosLocally." },
+  "setupStartTitle": { "message": "Krenimo s postavljanjem" },
+  "setupStartText": { "message": "Traje otprilike minutu. GetVideosLocally mora biti instaliran na ovom računalu." },
+  "setupButton": { "message": "Postavi proširenje" },
+  "showSteps": { "message": "Prikaži korake" },
+  "closedTitle": { "message": "GetVideosLocally je zatvoren" },
+  "closedText": { "message": "Otvorite ga za slanje videozapisa ili pritisnite Preuzmi i otvorit će se s pripremljenim videozapisom." },
+  "openApp": { "message": "Otvori aplikaciju" },
+  "getApp": { "message": "Još nemate aplikaciju? Preuzmite je besplatno" },
+  "rightClickTip": { "message": "Savjet: desnom tipkom kliknite poveznicu na videozapis i odaberite Preuzmi pomoću GetVideosLocally." },
+  "syncNeedsPermission": {
+    "message": "Dopustite pristup za $SITE$ kada preglednik zatraži kako bi proširenje moglo pročitati prijavu.",
+    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
+  },
+  "setupPageTitle": { "message": "Postavljanje GetVideosLocally" },
+  "welcomeKicker": { "message": "Proširenje je instalirano" },
+  "welcomeHeadlineA": { "message": "Instalirano." },
+  "welcomeHeadlineB": { "message": "Još dva brza koraka." },
+  "stepPinTitle": { "message": "Prikvačite ga na alatnu traku" },
+  "stepPinText": { "message": "Kliknite ikonu slagalice gore desno u pregledniku, a zatim pribadaču pokraj GetVideosLocally. Njegov gumb tada ostaje vidljiv na svakoj stranici." },
+  "stepConnectTitle": { "message": "Povežite se s aplikacijom" },
+  "stepConnectText": { "message": "Provjerite je li GetVideosLocally instaliran na ovom računalu, a zatim kliknite gumb." },
+  "connectBig": { "message": "Poveži s GetVideosLocally" },
+  "connectWaitBrowser": { "message": "Ako preglednik pita želite li otvoriti GetVideosLocally, kliknite Otvori." },
+  "connectWaitApp": { "message": "Zatim kliknite Poveži u prozoru GetVideosLocally." },
+  "connectTimeout": { "message": "Predugo je trajalo. Provjerite je li GetVideosLocally instaliran i otvoren pa pokušajte ponovno." },
+  "connectDone": { "message": "Povezano! Sve je spremno." },
+  "tryAgain": { "message": "Pokušaj ponovno" },
+  "stepUseTitle": { "message": "Preuzimajte s bilo koje stranice" },
+  "stepUseClick": { "message": "Na stranici s videozapisom kliknite gumb GetVideosLocally i odaberite Preuzmi videozapis ili Samo zvuk." },
+  "stepUseRightClick": { "message": "Ili desnom tipkom kliknite poveznicu na videozapis i odaberite Preuzmi pomoću GetVideosLocally." },
+  "stepUseSignIn": { "message": "Za privatne videozapise ili one samo za članove uključite „Održavaj moju prijavu ažurnom“ u istom izborniku. Nema više datoteka s kolačićima." }
+}
