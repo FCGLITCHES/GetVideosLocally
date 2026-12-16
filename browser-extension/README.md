@@ -5,10 +5,12 @@ keep your sign-ins up to date without exporting cookies files.
 
 - **Toolbar button**: *Download video* or *Audio only* for the page you are on.
 - **Right-click** a link, a video or a page: *Download with GetVideosLocally*.
-- **Sign-ins**: turn on *Keep my … sign-in up to date in the app* for a site
-  (Reddit, YouTube, Instagram and so on). From then on, whenever that site
-  refreshes your sign-in in the browser, the app gets the new one. No more
-  exporting and importing cookies.txt files.
+- **Sign-ins**: at your first download the browser asks once whether the
+  extension may read your sign-ins. After *Allow*, the sign-in of each site you
+  download from (Reddit, YouTube, Instagram and so on) goes to the app, and
+  whenever that site refreshes it in the browser, the app gets the new one. No
+  more exporting and importing cookies.txt files. *Keep my … sign-in up to date
+  in the app* in the popup turns a single site off or on.
 
 ## Install
 
@@ -29,8 +31,10 @@ confirm once. After that, links and sign-ins go straight to the app.
 
 - Everything stays on your computer. The extension only talks to the app on
   `127.0.0.1`; nothing is sent anywhere else.
-- Cookies are read only for sites you turn on, one site at a time, after the
-  browser asks you to allow it. Turning a site off removes that permission.
+- Cookies are read only after the browser asks you to allow it, and only for
+  sites you download from or turn on yourself. Saying no to the one-time
+  question keeps it to one site at a time, from the popup's switch. Any site can
+  be turned off there.
 - Connecting stores a random key. The app keeps only its SHA-256 hash, and
   before sending any cookies the extension checks that the app proves it holds
   that key, so another program listening on the same port gets nothing.

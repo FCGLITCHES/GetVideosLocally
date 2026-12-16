@@ -33,5 +33,9 @@
     return [`https://${domain}/*`, `https://*.${domain}/*`, `http://${domain}/*`, `http://*.${domain}/*`];
   }
 
-  root.GVL = { PORTS, isWebPage, originsFor, registrableDomain };
+  // Host permissions for every site: asked once, at the first download, so
+  // the sign-in of each site a person downloads from can stay up to date.
+  const ALL_SITES = ["https://*/*", "http://*/*"];
+
+  root.GVL = { ALL_SITES, PORTS, isWebPage, originsFor, registrableDomain };
 })(typeof self !== "undefined" ? self : globalThis);
