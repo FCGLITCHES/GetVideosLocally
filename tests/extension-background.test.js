@@ -290,6 +290,30 @@ test("with every site allowed, a site that was turned off is not sent", async ()
   assert.deepEqual(worker.saved().syncOff, []);
 });
 
+test("a site with no sign-in yet still joins the list, so signing in later is sent", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true },
+    app: knownApp,
+    allowed: ALL_SITES,
+  });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, sent: true });
+  assert.deepEqual(worker.cookiePosts, []);
+  assert.deepEqual(worker.saved().syncSites, ["videos.example"]);
+});
+
+test("two downloads at once both keep their site on the list", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true },
+    app: knownApp,
+    allowed: ALL_SITES,
+  });
+  await Promise.all([
+    worker.send({ type: "send", url: PAGE, kind: "video" }),
+    worker.send({ type: "send", url: "https://clips.example/watch/2", kind: "video" }),
+  ]);
+  assert.deepEqual(worker.saved().syncSites.sort(), ["clips.example", "videos.example"]);
+});
+
 test("the popup shows the extension's own version", () => {
   const popup = fs.readFileSync(path.join(EXTENSION, "popup.js"), "utf8");
   const page = fs.readFileSync(path.join(EXTENSION, "popup.html"), "utf8");

@@ -74,8 +74,10 @@ async function init() {
 
   $("pageHost").textContent = web ? domain : msg("notAPage");
   $("pageHost").classList.toggle("is-empty", !web);
-  $("downloadVideo").disabled = !web;
-  $("downloadAudio").disabled = !web;
+  // The buttons wait for the background worker's answer below, so the first
+  // download always knows whether the sign-in question is still open.
+  $("downloadVideo").disabled = true;
+  $("downloadAudio").disabled = true;
 
   // Filled in below, once the background worker has answered.
   let status = null;
@@ -115,8 +117,10 @@ async function init() {
     });
   }
 
-  status = (await ask({ type: "status" })) || {};
+  status = (await ask({ type: "status" }).catch(() => null)) || {};
   showConnection(status);
+  $("downloadVideo").disabled = !web;
+  $("downloadAudio").disabled = !web;
 
   if (web) {
     $("signIn").hidden = false;

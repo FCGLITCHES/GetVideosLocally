@@ -135,6 +135,21 @@ async function isSyncOn(domain) {
   return chrome.permissions.contains({ origins: originsFor(domain) });
 }
 
+// The saved site lists change one at a time, so two downloads at once do not
+// undo each other. `change` gets the current lists and returns what to save.
+let listChange = Promise.resolve();
+function changeLists(change) {
+  listChange = listChange.catch(() => {}).then(async () => {
+    const { syncSites, syncOff } = await getState();
+    const next = change({ syncSites, syncOff });
+    if (next) await chrome.storage.local.set(next);
+  });
+  return listChange;
+}
+
+const rememberSite = (domain) =>
+  changeLists(({ syncSites }) => (syncSites.includes(domain) ? null : { syncSites: [...syncSites, domain] }));
+
 // Keeps syncAll in step with what the browser really allows, also when the
 // person changes the extension's site access in the browser's own settings.
 async function refreshAllSites() {
@@ -171,6 +186,9 @@ function askForSignInsOnce() {
 // saved sign-in with them. Only for sites the person turned on.
 async function pushSignIn(domain, app) {
   if (!domain || !(await isSyncOn(domain))) return { ok: false, reason: "off" };
+  // With every site allowed, a site joins the list at its first download,
+  // signed in or not, so a later sign-in there is sent too.
+  await rememberSite(domain);
   const target = app || (await findApp());
   if (!target.connected) return { ok: false, reason: "not-connected" };
   const cookies = (await chrome.cookies.getAll({ domain })).map((cookie) => ({
@@ -190,12 +208,7 @@ async function pushSignIn(domain, app) {
     key: target.key,
     body: { url: `https://${domain}/`, cookies },
   });
-  if (status !== 200) return { ok: false, reason: "failed" };
-  // With every site allowed, a site joins the list once its sign-in was
-  // sent, so later changes to it are sent too.
-  const { syncSites } = await getState();
-  if (!syncSites.includes(domain)) await chrome.storage.local.set({ syncSites: [...syncSites, domain] });
-  return { ok: true, status: data?.status, site: data?.site };
+  return status === 200 ? { ok: true, status: data?.status, site: data?.site } : { ok: false, reason: "failed" };
 }
 
 // A changed cookie of a synced site sends that site again, at most every 30 s.
@@ -381,12 +394,14 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
       return { ok: true };
     },
     "set-sync": async () => {
-      const { syncSites, syncOff, syncAll } = await getState();
-      const sites = syncSites.filter((domain) => domain !== message.domain);
-      const off = syncOff.filter((domain) => domain !== message.domain);
-      if (message.enabled) sites.push(message.domain);
-      else off.push(message.domain);
-      await chrome.storage.local.set({ syncSites: sites, syncOff: off });
+      await changeLists(({ syncSites, syncOff }) => {
+        const sites = syncSites.filter((domain) => domain !== message.domain);
+        const off = syncOff.filter((domain) => domain !== message.domain);
+        if (message.enabled) sites.push(message.domain);
+        else off.push(message.domain);
+        return { syncSites: sites, syncOff: off };
+      });
+      const { syncAll } = await getState();
       if (!message.enabled) {
         // A site allowed on its own gives that access back. Access to every
         // site stays, for the other sites; this one is just no longer sent.
