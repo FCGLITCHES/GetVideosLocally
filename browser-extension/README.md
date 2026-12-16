@@ -46,9 +46,13 @@ confirm once. After that, links and sign-ins go straight to the app.
 | `getvideoslocally://connect` and `getvideoslocally://download` links | `electron-main.js` |
 | Ports the app may use (9875–9884) | `EXTENSION_PORTS` in `server.js`, `PORTS` in `common.js` |
 
-When the app is closed or not connected, *Download* opens a
-`getvideoslocally://download?url=…` link instead: the browser asks to open the
-app, and the app starts with the link filled in.
+When the app is closed, *Download* opens it with a `getvideoslocally://open`
+link (the browser asks first), waits for it to answer and then sends the link,
+so the download starts by itself. A browser that is not connected yet opens a
+`getvideoslocally://download?url=…` link instead, and the app starts with the
+link filled in.
+
+The popup shows the extension's version in its bottom corner.
 
 ## Build store packages
 

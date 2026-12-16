@@ -9,6 +9,8 @@ for (const element of document.querySelectorAll("[data-i18n]")) {
 }
 document.documentElement.lang = chrome.i18n.getUILanguage();
 document.documentElement.dir = msg("@@bidi_dir") || "ltr";
+// The version in the corner tells which update this browser has.
+$("version").textContent = `v${chrome.runtime.getManifest().version}`;
 
 const ask = (message) => chrome.runtime.sendMessage(message);
 

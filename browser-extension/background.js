@@ -162,21 +162,62 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 
 // ---------- Sending links ----------
 
+const downloadLink = (url, kind) =>
+  `${APP_LINK}download?url=${encodeURIComponent(url)}&kind=${kind === "audio" ? "audio" : "video"}`;
+
+// Posts a link to the connected app. Null means the app is not ready for it
+// yet (it is starting, or its window has not loaded).
+async function postLink(app, url, kind, { freshen = true } = {}) {
+  // Freshen the site's sign-in first, so the download uses the current one.
+  if (freshen) await pushSignIn(registrableDomain(new URL(url).hostname), app).catch(() => {});
+  const { status, data } = await callApp(app.port, "/download", { method: "POST", key: app.key, body: { url, kind } });
+  if (status === 200) {
+    void flashBadge("✓");
+    return { ok: true, sent: true };
+  }
+  if (status === 403) return { ok: false, reason: "blocked", error: data?.error };
+  return null;
+}
+
+// The app was closed or still starting when the link was sent: keeps asking
+// until it answers, then sends the link, so the download starts by itself.
+// Each check touches extension storage, which keeps this worker alive.
+async function sendWhenReady(url, kind) {
+  const deadline = Date.now() + 90000;
+  let freshen = true;
+  while (Date.now() < deadline) {
+    await sleep(1000);
+    const app = await findApp();
+    if (app.connected) {
+      const result = await postLink(app, url, kind, { freshen }).catch(() => null);
+      if (result) return result;
+      freshen = false;
+    } else if (app.running) {
+      // The app no longer knows this browser: give it the link to fill in.
+      await openAppLink(downloadLink(url, kind));
+      return { ok: true, opened: true };
+    }
+  }
+  void flashBadge("!");
+  return { ok: false, reason: "timeout" };
+}
+
 async function sendLink(url, kind) {
   if (!isWebPage(url)) return { ok: false, reason: "not-web" };
   const app = await findApp();
   if (app.connected) {
-    // Freshen the site's sign-in first, so the download uses the current one.
-    await pushSignIn(registrableDomain(new URL(url).hostname), app).catch(() => {});
-    const { status, data } = await callApp(app.port, "/download", { method: "POST", key: app.key, body: { url, kind } });
-    if (status === 200) {
-      void flashBadge("✓");
-      return { ok: true, sent: true };
-    }
-    if (status === 403) return { ok: false, reason: "blocked", error: data?.error };
-    // 503: the app is starting or its window is not loaded yet; open it instead.
+    const result = await postLink(app, url, kind);
+    if (result) return result;
   }
-  await openAppLink(`${APP_LINK}download?url=${encodeURIComponent(url)}&kind=${kind === "audio" ? "audio" : "video"}`);
+  const { key } = await getState();
+  if (key && (app.connected || !app.running)) {
+    // Connected before: open the app and send the link once it is up.
+    await openAppLink(`${APP_LINK}open`);
+    void sendWhenReady(url, kind).catch(() => {});
+    return { ok: true, opened: true };
+  }
+  // Not connected: the app opens with the link filled in.
+  await openAppLink(downloadLink(url, kind));
   return { ok: true, opened: true };
 }
 

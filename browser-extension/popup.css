@@ -78,4 +78,5 @@ main { display: grid; gap: 0.75rem; padding: 0.9rem 1rem 0.75rem; }
 [dir="rtl"] .switch input:checked + span::after { transform: translateX(-0.95rem); }
 .switch input:focus-visible + span { outline: 2px solid var(--ruby); outline-offset: 2px; }
 
-footer { padding: 0 1rem 0.85rem; color: var(--muted); font-size: 0.76rem; }
+footer { display: flex; gap: 0.75rem; align-items: flex-end; justify-content: space-between; padding: 0 1rem 0.85rem; color: var(--muted); font-size: 0.76rem; }
+.version { flex: none; font-variant-numeric: tabular-nums; direction: ltr; }
