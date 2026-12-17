@@ -1165,5 +1165,10 @@
   "Follow a channel or playlist": "Ikuti channel atau playlist",
   "New uploads download by themselves.": "Unggahan baru terunduh dengan sendirinya.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Simpan, tandai, atau potong segmen sponsor di video YouTube. Login kini berfungsi untuk setiap situs.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Mengirim hitungan penggunaan anonim, seperti versi aplikasi dan apakah unduhan berhasil, tidak pernah nama file atau tautan. Alamat IP Anda tidak disimpan; alamat itu hanya memberi perkiraan negara dan membantu memblokir spam. Anda bisa mematikannya di sini atau nanti di Pengaturan."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Mengirim hitungan penggunaan anonim, seperti versi aplikasi dan apakah unduhan berhasil, tidak pernah nama file atau tautan. Alamat IP Anda tidak disimpan; alamat itu hanya memberi perkiraan negara dan membantu memblokir spam. Anda bisa mematikannya di sini atau nanti di Pengaturan.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Statistik penggunaan anonim aktif: versi aplikasi dan apakah unduhan berhasil, tidak pernah nama file atau tautan. Alamat IP Anda tidak disimpan. Anda bisa mematikannya di Pengaturan.",
+  "Browser links start right away": "Tautan dari browser langsung dimulai",
+  "Downloads you send from the browser extension start at once.": "Unduhan yang Anda kirim dari ekstensi browser langsung dimulai.",
+  "Fixes and updates": "Perbaikan dan pembaruan",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Aplikasi kini berjalan di Electron 45, dengan perbaikan untuk login dan segmen sponsor."
 }

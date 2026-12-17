@@ -1340,5 +1340,10 @@
   "Follow a channel or playlist": "Obserwuj kanał lub playlistę",
   "New uploads download by themselves.": "Nowe filmy pobierają się same.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Zachowaj, oznacz lub wytnij fragmenty sponsorowane w filmach z YouTube. Logowanie działa teraz dla każdej witryny.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Wysyła anonimowe dane o użyciu, takie jak wersja aplikacji i to, czy pobieranie się udało, nigdy nazw plików ani linków. Adres IP nie jest zapisywany; służy tylko do określenia przybliżonego kraju i pomaga blokować spam. Można to wyłączyć tutaj lub później w Ustawieniach."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Wysyła anonimowe dane o użyciu, takie jak wersja aplikacji i to, czy pobieranie się udało, nigdy nazw plików ani linków. Adres IP nie jest zapisywany; służy tylko do określenia przybliżonego kraju i pomaga blokować spam. Można to wyłączyć tutaj lub później w Ustawieniach.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Anonimowe statystyki użycia są włączone: wersja aplikacji i to, czy pobieranie się udało, nigdy nazwy plików ani linki. Adres IP nie jest zapisywany. Można je wyłączyć w Ustawieniach.",
+  "Browser links start right away": "Linki z przeglądarki startują od razu",
+  "Downloads you send from the browser extension start at once.": "Pobierania wysłane z rozszerzenia przeglądarki zaczynają się od razu.",
+  "Fixes and updates": "Poprawki i aktualizacje",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Aplikacja działa teraz na Electronie 45, z poprawkami logowania i fragmentów sponsorowanych."
 }

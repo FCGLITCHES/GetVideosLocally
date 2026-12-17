@@ -1305,5 +1305,10 @@
   "Follow a channel or playlist": "Sigue un canal o una lista",
   "New uploads download by themselves.": "Los vídeos nuevos se descargan solos.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Conserva, marca o recorta los segmentos patrocinados en los vídeos de YouTube. Los inicios de sesión ahora funcionan en todos los sitios.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Envía recuentos de uso anónimos, como la versión de la app y si las descargas funcionaron, nunca nombres de archivo ni enlaces. Su dirección IP no se guarda; solo indica un país aproximado y ayuda a bloquear el spam. Puede desactivarlo aquí o más tarde en Configuración."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Envía recuentos de uso anónimos, como la versión de la app y si las descargas funcionaron, nunca nombres de archivo ni enlaces. Su dirección IP no se guarda; solo indica un país aproximado y ayuda a bloquear el spam. Puede desactivarlo aquí o más tarde en Configuración.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Las estadísticas de uso anónimas están activadas: la versión de la app y si las descargas funcionaron, nunca nombres de archivo ni enlaces. Su dirección IP no se guarda. Puede desactivarlas en Configuración.",
+  "Browser links start right away": "Los enlaces del navegador empiezan al instante",
+  "Downloads you send from the browser extension start at once.": "Las descargas que envía desde la extensión del navegador empiezan al instante.",
+  "Fixes and updates": "Correcciones y actualizaciones",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "La app ahora funciona con Electron 45, con correcciones para los inicios de sesión y los segmentos de patrocinio."
 }

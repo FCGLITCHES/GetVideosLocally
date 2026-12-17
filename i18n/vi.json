@@ -1165,5 +1165,10 @@
   "Follow a channel or playlist": "Theo dõi kênh hoặc danh sách phát",
   "New uploads download by themselves.": "Video mới tự động được tải về.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Giữ, đánh dấu hoặc cắt các đoạn tài trợ trong video YouTube. Đăng nhập giờ đã dùng được cho mọi trang.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Gửi số liệu sử dụng ẩn danh, như phiên bản ứng dụng và việc tải xuống có thành công không, không bao giờ gửi tên tệp hay liên kết. Địa chỉ IP của bạn không được lưu; nó chỉ cho biết quốc gia gần đúng và giúp chặn spam. Bạn có thể tắt tại đây hoặc sau này trong Cài đặt."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Gửi số liệu sử dụng ẩn danh, như phiên bản ứng dụng và việc tải xuống có thành công không, không bao giờ gửi tên tệp hay liên kết. Địa chỉ IP của bạn không được lưu; nó chỉ cho biết quốc gia gần đúng và giúp chặn spam. Bạn có thể tắt tại đây hoặc sau này trong Cài đặt.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Thống kê sử dụng ẩn danh đang bật: phiên bản ứng dụng và việc tải xuống có thành công không, không bao giờ gửi tên tệp hay liên kết. Địa chỉ IP của bạn không được lưu. Bạn có thể tắt trong Cài đặt.",
+  "Browser links start right away": "Liên kết từ trình duyệt bắt đầu ngay",
+  "Downloads you send from the browser extension start at once.": "Các lượt tải xuống bạn gửi từ tiện ích mở rộng trình duyệt sẽ bắt đầu ngay.",
+  "Fixes and updates": "Sửa lỗi và cập nhật",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Ứng dụng giờ chạy trên Electron 45, kèm các bản sửa cho đăng nhập và đoạn tài trợ."
 }

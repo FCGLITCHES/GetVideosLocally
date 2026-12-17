@@ -255,7 +255,7 @@ html:is([data-script="arabic"], [data-script="persian"], [data-script="urdu"], [
     [data-script="devanagari"], [data-script="bengali"], [data-script="tamil"], [data-script="telugu"],
     [data-script="thai"], [data-script="japanese"], [data-script="korean"], [data-script="han-sc"], [data-script="han-tc"])
     :is(.advanced-options-title small, .setup-toggle-copy small, .status-pill-label, .footer a, .footer p, .legal-disclaimer small,
-        .setup-footer-note, #historyPanel .history-meta, #settingsModal .settings-section h3, #settingsModal .settings-subsection-heading) {
+        .setup-footer-note, .setup-fine-print, .update-fine-print, #historyPanel .history-meta, #settingsModal .settings-section h3, #settingsModal .settings-subsection-heading) {
     font-size: 0.78rem;
 }
 /* Text that wraps keeps room between lines for marks above and below the letters
@@ -6942,13 +6942,18 @@ body {
     margin-top: 0.8rem;
 }
 
-.setup-usage-stats {
-    margin-top: 1.1rem;
+/* Statistics small print: the switch is in Settings only. */
+.setup-fine-print,
+.update-fine-print {
+    margin: 1rem 0 0;
+    color: #8a909a;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    text-align: start;
 }
 
-/* The statistics note is longer than the other toggle notes; keep the icon square. */
-.setup-usage-stats .setup-toggle-copy > i {
-    flex: 0 0 auto;
+.update-fine-print {
+    color: var(--text-muted);
 }
 
 .setup-toggle-row {

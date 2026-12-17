@@ -1165,5 +1165,10 @@
   "Follow a channel or playlist": "チャンネルや再生リストをフォロー",
   "New uploads download by themselves.": "新しい動画が自動でダウンロードされます。",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube 動画のスポンサー部分を残す・マークする・カットするを選べます。ログインはすべてのサイトで使えるようになりました。",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "アプリのバージョンやダウンロードの成否などの匿名の利用回数を送信します。ファイル名やリンクは一切送信されません。IPアドレスは保存されず、おおよその国の判別とスパム対策にのみ使われます。ここまたは後から設定でオフにできます。"
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "アプリのバージョンやダウンロードの成否などの匿名の利用回数を送信します。ファイル名やリンクは一切送信されません。IPアドレスは保存されず、おおよその国の判別とスパム対策にのみ使われます。ここまたは後から設定でオフにできます。",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "匿名の利用統計はオンになっています。送信されるのはアプリのバージョンやダウンロードの成否で、ファイル名やリンクは一切送信されません。IPアドレスは保存されません。設定でオフにできます。",
+  "Browser links start right away": "ブラウザーからのリンクがすぐに始まります",
+  "Downloads you send from the browser extension start at once.": "ブラウザー拡張機能から送ったダウンロードがすぐに始まります。",
+  "Fixes and updates": "修正とアップデート",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "アプリが Electron 45 で動作するようになり、サインインとスポンサー区間の不具合を修正しました。"
 }

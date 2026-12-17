@@ -123,8 +123,8 @@ function saveUserSettingsToStorage(settings = userSettings) {
 }
 
 // Anonymous usage statistics. The backend owns the install ID and queue and
-// stays off until this window turns it on. The on/off rules (on by default for
-// new installs, decided in the setup guide) are in public/usage-stats-consent.js.
+// stays off until this window turns it on. The on/off rules (on by default,
+// switched off only in Settings) are in public/usage-stats-consent.js.
 async function setUsageStatsOnServer(enabled) {
     try {
         const response = await window.localApiAuth.authorizedFetch('/api/usage-stats', {
@@ -185,6 +185,19 @@ function applyUsageStatsChoice(enabled) {
     saveUserSettingsToStorage();
     showUsageStatsSetting();
     return sendUsageStatsChoice(previous);
+}
+
+// Installs updated from 3.3.0 or earlier, when statistics were off by default,
+// are switched on once. The "What's new" window says so in small print.
+function switchOnUsageStatsAfterUpdate() {
+    if (!window.usageStatsConsent.needsSwitchOnAfterUpdate(localStorage, userSettings)) return;
+    void applyUsageStatsChoice(true);
+}
+
+// Small print shown while statistics are on: in the setup guide's first step
+// and in the "What's new" window. The switch itself is only in Settings.
+function usageStatsFinePrint() {
+    return t('Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.');
 }
 
 function persistDownloadFolderPath(folderPath) {
@@ -4118,10 +4131,10 @@ document.addEventListener('DOMContentLoaded', () => {
             browserQuality: 'highest',
             browserPlaylist: 'single',
             errorTelemetry: false, // Legacy key; mirrors usageStats once the user has answered (local only, never sent)
-            // Anonymous usage statistics: on for new installs, off for installs that
-            // already finished the setup guide. The backend stays off until the
-            // setup guide's first step is passed or skipped (usage-stats-consent.js).
-            usageStats: window.usageStatsConsent.defaultUsageStats(localStorage),
+            // Anonymous usage statistics: on by default. On a new install the
+            // backend stays off until the setup guide's first step is passed or
+            // skipped (usage-stats-consent.js).
+            usageStats: window.usageStatsConsent.defaultUsageStats(),
             startWithWindows: false, // Start app with Windows (default: disabled)
             supportPopupDisabled: false,
             preferHdr: false,
@@ -5485,6 +5498,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('youtubeDownloader')) {
         showTab(activeDownloader);
         void loadRecoverableDownloads();
+        // Before reconcile, so its status check waits for this answer.
+        switchOnUsageStatsAfterUpdate();
         void reconcileUsageStats();
     } else if (contactUsTab) {
         showTab('youtube');
@@ -7343,18 +7358,17 @@ const UPDATE_LAST_SEEN_KEY = 'gvl_lastSeenVersion';
 const UPDATE_POPUP_DELAY_MS = 2500;
 // The server stamps the running version into <html data-app-version>; this is
 // only a fallback. Keep the changelog below in step with each release.
-const DEFAULT_APP_VERSION = '3.3.0';
+const DEFAULT_APP_VERSION = '3.3.1';
 const FALLBACK_APP_CHANGELOG = {
-    version: '3.3.0',
-    title: t("What's new in {version}", { version: '3.3.0' }),
+    version: '3.3.1',
+    title: t("What's new in {version}", { version: '3.3.1' }),
     date: 'December 2026',
     required: false,
     badge: '',
     summary: '',
     items: [
-        { icon: 'fa-puzzle-piece', title: t("Browser extension"), desc: t("Right-click a video in your browser and it downloads here, with your format and quality.") },
-        { icon: 'fa-bell', title: t("Follow a channel or playlist"), desc: t("New uploads download by themselves.") },
-        { icon: 'fa-forward', title: t("Sponsor segments"), desc: t("Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.") }
+        { icon: 'fa-bolt', title: t("Browser links start right away"), desc: t("Downloads you send from the browser extension start at once.") },
+        { icon: 'fa-shield-halved', title: t("Fixes and updates"), desc: t("The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.") }
     ]
 };
 let updatePopupTimer = null;
@@ -7481,6 +7495,7 @@ function showUpdatePopup(changelog, version, storageKey) {
                 <div class="update-items-list">
                     ${itemsHtml}
                 </div>
+                ${userSettings?.usageStats === true ? `<p class="update-fine-print">${escapeHtml(usageStatsFinePrint())}</p>` : ''}
             </div>
         </div>
         <div class="onboarding-nav-bar">
@@ -7570,7 +7585,8 @@ function initOnboarding() {
         quality: userSettings?.defaultQuality || 'highest',
         rememberChoices: userSettings?.rememberDownloadChoices !== false,
         // Anonymous usage statistics. New installs start with this on; the
-        // backend stays off until the first step is passed or skipped.
+        // backend stays off until the first step is passed or skipped. There is
+        // no switch here, only small print: the switch is in Settings.
         usageStats: userSettings?.usageStats === true,
         notifications: {
             sound: userSettings?.notificationSound ?? true,
@@ -7721,12 +7737,7 @@ function initOnboarding() {
                 <span><i class="fas fa-shield-halved"></i> ${escapeOnboardingText(t('Private processing on your computer'))}</span>
                 <span><i class="fas fa-film"></i> ${escapeOnboardingText(t('Video, audio, playlists, and batch downloads'))}</span>
             </div>
-            <div class="setup-toggle-list setup-usage-stats">
-                <label class="setup-toggle-row">
-                    <span class="setup-toggle-copy"><i class="fas fa-chart-simple"></i><span><strong>${escapeOnboardingText(t('Share anonymous usage statistics'))}</strong><small>${escapeOnboardingText(t('Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.'))}</small></span></span>
-                    <span class="setup-switch"><input type="checkbox" id="onboardingUsageStats" ${onboardingState.usageStats ? 'checked' : ''}><span></span></span>
-                </label>
-            </div>`;
+            ${onboardingState.usageStats ? `<p class="setup-fine-print">${escapeOnboardingText(usageStatsFinePrint())}</p>` : ''}`;
         const actions = `
             <button class="setup-btn setup-btn-ghost" data-action="skip">${escapeOnboardingText(t('Skip setup'))}</button>
             <button class="setup-btn setup-btn-primary" data-action="next">${escapeOnboardingText(t('Get started'))} <i class="fas fa-arrow-right"></i></button>`;
@@ -7944,11 +7955,8 @@ function initOnboarding() {
         const current = userSettings?.usageStats === true;
         if (!window.usageStatsConsent.isChoicePending(localStorage, userSettings) && onboardingState.usageStats === current) return;
         void applyUsageStatsChoice(onboardingState.usageStats).then(applied => {
-            if (applied) return;
-            // The answer did not reach the backend and was undone; show that.
-            onboardingState.usageStats = userSettings?.usageStats === true;
-            const toggle = document.getElementById('onboardingUsageStats');
-            if (toggle) toggle.checked = onboardingState.usageStats;
+            // The answer did not reach the backend and was undone.
+            if (!applied) onboardingState.usageStats = userSettings?.usageStats === true;
         });
     }
 
@@ -8047,14 +8055,6 @@ function initOnboarding() {
             });
             document.getElementById('onboardingQuality')?.addEventListener('change', event => {
                 onboardingState.quality = event.target.value;
-            });
-        }
-
-        if (index === 0) {
-            document.getElementById('onboardingUsageStats')?.addEventListener('change', event => {
-                onboardingState.usageStats = event.target.checked;
-                // Once the step has been answered, a change applies at once.
-                if (!window.usageStatsConsent.isChoicePending(localStorage, userSettings)) commitUsageStatsChoice();
             });
         }
 

@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "Seuraa kanavaa tai soittolistaa",
   "New uploads download by themselves.": "Uudet videot latautuvat itsestään.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Säilytä, merkitse tai leikkaa sponsoriosuudet YouTube-videoista. Kirjautumiset toimivat nyt kaikilla sivustoilla.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Lähettää nimettömiä käyttömääriä, kuten sovelluksen version ja sen, onnistuivatko lataukset, ei koskaan tiedostonimiä tai linkkejä. IP-osoitettasi ei tallenneta; siitä päätellään vain likimääräinen maa ja se auttaa estämään väärinkäyttöä. Voit poistaa tämän käytöstä tässä tai myöhemmin Asetuksissa."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Lähettää nimettömiä käyttömääriä, kuten sovelluksen version ja sen, onnistuivatko lataukset, ei koskaan tiedostonimiä tai linkkejä. IP-osoitettasi ei tallenneta; siitä päätellään vain likimääräinen maa ja se auttaa estämään väärinkäyttöä. Voit poistaa tämän käytöstä tässä tai myöhemmin Asetuksissa.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Anonyymit käyttötilastot ovat käytössä: sovelluksen versio ja onnistuivatko lataukset, ei koskaan tiedostonimiä tai linkkejä. IP-osoitettasi ei tallenneta. Voit poistaa ne käytöstä Asetuksissa.",
+  "Browser links start right away": "Selaimen linkit alkavat heti",
+  "Downloads you send from the browser extension start at once.": "Selainlaajennuksesta lähettämäsi lataukset alkavat heti.",
+  "Fixes and updates": "Korjauksia ja päivityksiä",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Sovellus toimii nyt Electron 45:llä, ja kirjautumisiin ja sponsoriosioihin on tehty korjauksia."
 }

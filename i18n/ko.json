@@ -1165,5 +1165,10 @@
   "Follow a channel or playlist": "채널 또는 재생목록 팔로우",
   "New uploads download by themselves.": "새 업로드가 자동으로 다운로드됩니다.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube 동영상의 스폰서 구간을 유지하거나 표시하거나 잘라낼 수 있습니다. 이제 모든 사이트에서 로그인이 작동합니다.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "앱 버전, 다운로드 성공 여부 같은 익명 사용 집계를 보내며 파일 이름이나 링크는 절대 보내지 않습니다. IP 주소는 저장되지 않으며 대략적인 국가 확인과 스팸 차단에만 쓰입니다. 여기서 또는 나중에 설정에서 끌 수 있습니다."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "앱 버전, 다운로드 성공 여부 같은 익명 사용 집계를 보내며 파일 이름이나 링크는 절대 보내지 않습니다. IP 주소는 저장되지 않으며 대략적인 국가 확인과 스팸 차단에만 쓰입니다. 여기서 또는 나중에 설정에서 끌 수 있습니다.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "익명 사용 통계가 켜져 있습니다. 앱 버전과 다운로드 성공 여부만 보내며 파일 이름이나 링크는 절대 보내지 않습니다. IP 주소는 저장되지 않습니다. 설정에서 끌 수 있습니다.",
+  "Browser links start right away": "브라우저 링크가 바로 시작됩니다",
+  "Downloads you send from the browser extension start at once.": "브라우저 확장 프로그램에서 보낸 다운로드가 바로 시작됩니다.",
+  "Fixes and updates": "수정 및 업데이트",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "이제 앱이 Electron 45에서 실행되며, 로그인과 스폰서 구간 관련 문제를 수정했습니다."
 }

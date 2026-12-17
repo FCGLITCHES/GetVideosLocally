@@ -1165,5 +1165,10 @@
   "Follow a channel or playlist": "关注频道或播放列表",
   "New uploads download by themselves.": "新上传的视频会自动下载。",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "保留、标记或剪掉 YouTube 视频中的赞助片段。登录现在适用于所有网站。",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "发送匿名使用计数，例如应用版本和下载是否成功，绝不包含文件名或链接。您的 IP 地址不会被保存，仅用于估算大致的国家/地区并帮助拦截垃圾请求。您可以在这里或稍后在设置中关闭。"
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "发送匿名使用计数，例如应用版本和下载是否成功，绝不包含文件名或链接。您的 IP 地址不会被保存，仅用于估算大致的国家/地区并帮助拦截垃圾请求。您可以在这里或稍后在设置中关闭。",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "匿名使用统计已开启：仅包括应用版本和下载是否成功，绝不包含文件名或链接。您的 IP 地址不会被保存。您可以在设置中关闭。",
+  "Browser links start right away": "浏览器链接立即开始下载",
+  "Downloads you send from the browser extension start at once.": "从浏览器扩展程序发送的下载会立即开始。",
+  "Fixes and updates": "修复与更新",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "应用现在运行在 Electron 45 上，并修复了登录和赞助片段方面的问题。"
 }

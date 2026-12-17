@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "चॅनेल किंवा प्लेलिस्ट फॉलो करा",
   "New uploads download by themselves.": "नवीन अपलोड आपोआप डाउनलोड होतात.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube व्हिडिओमधील स्पॉन्सर भाग ठेवा, चिन्हांकित करा किंवा कापा. साइन-इन आता प्रत्येक साइटसाठी चालते.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "अॅपची आवृत्ती आणि डाउनलोड यशस्वी झाले की नाही यासारखी अनामिक वापराची आकडेवारी पाठवते, कधीही फाइलची नावे किंवा लिंक नाहीत. तुमचा IP पत्ता साठवला जात नाही; त्यावरून फक्त अंदाजे देश कळतो आणि स्पॅम रोखण्यास मदत होते. तुम्ही हे इथे किंवा नंतर सेटिंग्जमध्ये बंद करू शकता."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "अॅपची आवृत्ती आणि डाउनलोड यशस्वी झाले की नाही यासारखी अनामिक वापराची आकडेवारी पाठवते, कधीही फाइलची नावे किंवा लिंक नाहीत. तुमचा IP पत्ता साठवला जात नाही; त्यावरून फक्त अंदाजे देश कळतो आणि स्पॅम रोखण्यास मदत होते. तुम्ही हे इथे किंवा नंतर सेटिंग्जमध्ये बंद करू शकता.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "अनामिक वापराची आकडेवारी सुरू आहे: अॅपची आवृत्ती आणि डाउनलोड यशस्वी झाले की नाही, कधीही फाइलची नावे किंवा लिंक नाहीत. तुमचा IP पत्ता साठवला जात नाही. तुम्ही हे सेटिंग्जमध्ये बंद करू शकता.",
+  "Browser links start right away": "ब्राउझरमधील लिंक लगेच सुरू होतात",
+  "Downloads you send from the browser extension start at once.": "ब्राउझर एक्सटेन्शनमधून पाठवलेले डाउनलोड लगेच सुरू होतात.",
+  "Fixes and updates": "दुरुस्त्या आणि अपडेट",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "अॅप आता Electron 45 वर चालते, साइन-इन आणि प्रायोजक भागांसाठी दुरुस्त्यांसह."
 }

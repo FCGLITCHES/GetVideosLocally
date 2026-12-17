@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "دنبال کردن یک کانال یا فهرست پخش",
   "New uploads download by themselves.": "ویدیوهای تازه خودکار دانلود می‌شوند.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "بخش‌های اسپانسری ویدیوهای YouTube را نگه دارید، علامت بزنید یا حذف کنید. ورود به حساب اکنون برای همهٔ سایت‌ها کار می‌کند.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "آمار ناشناس استفاده، مانند نسخهٔ برنامه و موفق بودن دانلودها، را می‌فرستد و هرگز نام فایل یا پیوند نمی‌فرستد. نشانی IP شما ذخیره نمی‌شود؛ فقط کشور تقریبی را مشخص می‌کند و به جلوگیری از هرزنامه کمک می‌کند. می‌توانید آن را همین‌جا یا بعداً در تنظیمات خاموش کنید."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "آمار ناشناس استفاده، مانند نسخهٔ برنامه و موفق بودن دانلودها، را می‌فرستد و هرگز نام فایل یا پیوند نمی‌فرستد. نشانی IP شما ذخیره نمی‌شود؛ فقط کشور تقریبی را مشخص می‌کند و به جلوگیری از هرزنامه کمک می‌کند. می‌توانید آن را همین‌جا یا بعداً در تنظیمات خاموش کنید.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "آمار استفادهٔ ناشناس روشن است: نسخهٔ برنامه و موفق بودن دانلودها، هرگز نام فایل یا پیوند. نشانی IP شما ذخیره نمی‌شود. می‌توانید آن را در تنظیمات خاموش کنید.",
+  "Browser links start right away": "پیوندهای مرورگر بی‌درنگ شروع می‌شوند",
+  "Downloads you send from the browser extension start at once.": "دانلودهایی که از افزونهٔ مرورگر می‌فرستید بی‌درنگ شروع می‌شوند.",
+  "Fixes and updates": "رفع اشکال‌ها و به‌روزرسانی‌ها",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "برنامه اکنون روی Electron 45 اجرا می‌شود و اشکال‌های ورود به حساب و بخش‌های اسپانسر برطرف شده‌اند."
 }

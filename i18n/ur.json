@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "کسی چینل یا پلے لسٹ کو فالو کریں",
   "New uploads download by themselves.": "نئی اپ لوڈز خود بخود ڈاؤن لوڈ ہوتی ہیں۔",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube ویڈیوز کے اسپانسر حصے رکھیں، نشان زد کریں یا کاٹ دیں۔ سائن اِن اب ہر سائٹ کے لیے کام کرتا ہے۔",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "ایپ کا ورژن اور ڈاؤن لوڈز کامیاب رہے یا نہیں جیسے گمنام استعمال کے اعداد بھیجتا ہے، کبھی فائل کے نام یا لنکس نہیں۔ آپ کا IP ایڈریس محفوظ نہیں کیا جاتا؛ اس سے صرف اندازاً ملک معلوم ہوتا ہے اور اسپام روکنے میں مدد ملتی ہے۔ آپ اسے یہاں یا بعد میں ترتیبات میں بند کر سکتے ہیں۔"
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "ایپ کا ورژن اور ڈاؤن لوڈز کامیاب رہے یا نہیں جیسے گمنام استعمال کے اعداد بھیجتا ہے، کبھی فائل کے نام یا لنکس نہیں۔ آپ کا IP ایڈریس محفوظ نہیں کیا جاتا؛ اس سے صرف اندازاً ملک معلوم ہوتا ہے اور اسپام روکنے میں مدد ملتی ہے۔ آپ اسے یہاں یا بعد میں ترتیبات میں بند کر سکتے ہیں۔",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "گمنام استعمال کے اعداد و شمار آن ہیں: ایپ کا ورژن اور ڈاؤن لوڈز کامیاب رہے یا نہیں، کبھی فائل کے نام یا لنکس نہیں۔ آپ کا IP ایڈریس محفوظ نہیں کیا جاتا۔ آپ اسے ترتیبات میں بند کر سکتے ہیں۔",
+  "Browser links start right away": "براؤزر کے لنکس فوراً شروع ہوتے ہیں",
+  "Downloads you send from the browser extension start at once.": "براؤزر ایکسٹینشن سے بھیجے گئے ڈاؤن لوڈز فوراً شروع ہوتے ہیں۔",
+  "Fixes and updates": "درستیاں اور اپ ڈیٹس",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "ایپ اب Electron 45 پر چلتی ہے، سائن اِن اور اسپانسر حصوں کی درستیوں کے ساتھ۔"
 }

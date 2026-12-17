@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "Следвайте канал или плейлист",
   "New uploads download by themselves.": "Новите клипове се изтеглят сами.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Запазете, маркирайте или изрежете спонсорските части във видеоклиповете в YouTube. Вписванията вече работят за всеки сайт.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Изпраща анонимни данни за използването, като версията на приложението и дали изтеглянията са успели, никога имена на файлове или връзки. Вашият IP адрес не се съхранява; от него се определя само приблизителната държава и той помага за спиране на спама. Можете да изключите това тук или по-късно в Настройки."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Изпраща анонимни данни за използването, като версията на приложението и дали изтеглянията са успели, никога имена на файлове или връзки. Вашият IP адрес не се съхранява; от него се определя само приблизителната държава и той помага за спиране на спама. Можете да изключите това тук или по-късно в Настройки.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Анонимната статистика за използването е включена: версията на приложението и дали изтеглянията са успели, никога имена на файлове или връзки. Вашият IP адрес не се съхранява. Можете да я изключите в Настройки.",
+  "Browser links start right away": "Връзките от браузъра започват веднага",
+  "Downloads you send from the browser extension start at once.": "Изтеглянията, изпратени от разширението за браузъра, започват веднага.",
+  "Fixes and updates": "Поправки и обновления",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Приложението вече работи с Electron 45, с поправки за влизанията в профили и спонсорските сегменти."
 }

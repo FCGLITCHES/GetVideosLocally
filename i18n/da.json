@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "Følg en kanal eller playliste",
   "New uploads download by themselves.": "Nye uploads downloades af sig selv.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Behold, markér eller klip sponsorafsnit i YouTube-videoer. Login virker nu på alle sider.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Sender anonyme brugstal som appversion og om downloads virkede, aldrig filnavne eller links. Din IP-adresse gemmes ikke; den giver kun et omtrentligt land og hjælper med at blokere spam. Du kan slå det fra her eller senere i Indstillinger."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Sender anonyme brugstal som appversion og om downloads virkede, aldrig filnavne eller links. Din IP-adresse gemmes ikke; den giver kun et omtrentligt land og hjælper med at blokere spam. Du kan slå det fra her eller senere i Indstillinger.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Anonym brugsstatistik er slået til: appversion og om downloads virkede, aldrig filnavne eller links. Din IP-adresse gemmes ikke. Du kan slå det fra i Indstillinger.",
+  "Browser links start right away": "Links fra browseren starter med det samme",
+  "Downloads you send from the browser extension start at once.": "Downloads, du sender fra browserudvidelsen, starter med det samme.",
+  "Fixes and updates": "Rettelser og opdateringer",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Appen kører nu på Electron 45 med rettelser til log-ind og sponsorafsnit."
 }

@@ -1,15 +1,18 @@
 (function (root) {
     // Anonymous usage statistics: the on/off rules the window follows.
     //
-    // New installs start with statistics on. A new install is one that has
-    // never finished or skipped the setup guide (no "ytdTutorialCompleted").
-    // The setup guide's first step shows the toggle switched on, and the
-    // backend stays off (it records, stores and sends nothing) until the user
-    // passes or skips that step, or changes the toggle in Settings.
+    // Statistics are on by default. The only switch is in Settings.
     //
-    // Installs that got past the setup guide before statistics were on by
-    // default keep what they had. Their stored "off" cannot tell "never chose"
-    // apart from "chose off", so they are never switched on.
+    // A new install is one that has never finished or skipped the setup guide
+    // (no "ytdTutorialCompleted"). Its first step says, in small print, that
+    // statistics are on and can be turned off in Settings. The backend stays
+    // off (it records, stores and sends nothing) until that step is passed or
+    // skipped.
+    //
+    // An install that got past the setup guide in 3.3.0 or earlier, when
+    // statistics were off by default, has no "usageStatsDecided". It is
+    // switched on once, and the "What's new" window says so in small print.
+    // After that, whatever the user picks in Settings stays.
     const TUTORIAL_KEY = 'ytdTutorialCompleted';
 
     function isNewInstall(storage) {
@@ -23,8 +26,14 @@
     }
 
     // The value new settings start with.
-    function defaultUsageStats(storage) {
-        return isNewInstall(storage);
+    function defaultUsageStats() {
+        return true;
+    }
+
+    // True for an install updated from a version where statistics were off by
+    // default, that has not been switched on by this rule yet.
+    function needsSwitchOnAfterUpdate(storage, settings) {
+        return !isNewInstall(storage) && settings?.usageStatsDecided !== true;
     }
 
     // True while a new install has not answered the setup guide's statistics
@@ -99,7 +108,7 @@
         return { enqueue, revision: () => revision, send };
     }
 
-    const api = { createChoiceSender, defaultUsageStats, isChoicePending, isNewInstall, reconcileAction, withUsageStatsChoice };
+    const api = { createChoiceSender, defaultUsageStats, isChoicePending, isNewInstall, needsSwitchOnAfterUpdate, reconcileAction, withUsageStatsChoice };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.usageStatsConsent = api;
 })(typeof window === 'undefined' ? globalThis : window);

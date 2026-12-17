@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "Een kanaal of afspeellijst volgen",
   "New uploads download by themselves.": "Nieuwe uploads worden vanzelf gedownload.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Sponsordelen in YouTube-video's behouden, markeren of eruit knippen. Aanmelden werkt nu voor elke site.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Stuurt anonieme gebruikscijfers, zoals de appversie en of downloads gelukt zijn, nooit bestandsnamen of links. Uw IP-adres wordt niet opgeslagen; het geeft alleen een globaal land aan en helpt spam te blokkeren. U kunt dit hier of later in Instellingen uitzetten."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Stuurt anonieme gebruikscijfers, zoals de appversie en of downloads gelukt zijn, nooit bestandsnamen of links. Uw IP-adres wordt niet opgeslagen; het geeft alleen een globaal land aan en helpt spam te blokkeren. U kunt dit hier of later in Instellingen uitzetten.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Anonieme gebruiksstatistieken staan aan: de appversie en of downloads gelukt zijn, nooit bestandsnamen of links. Uw IP-adres wordt niet opgeslagen. U kunt dit uitzetten in Instellingen.",
+  "Browser links start right away": "Links uit de browser starten meteen",
+  "Downloads you send from the browser extension start at once.": "Downloads die u vanuit de browserextensie stuurt, starten meteen.",
+  "Fixes and updates": "Verbeteringen en updates",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "De app draait nu op Electron 45, met verbeteringen voor aanmeldingen en sponsorsegmenten."
 }

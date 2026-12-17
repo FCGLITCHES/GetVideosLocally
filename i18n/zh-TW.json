@@ -1165,5 +1165,10 @@
   "Follow a channel or playlist": "追蹤頻道或播放清單",
   "New uploads download by themselves.": "新上傳的影片會自動下載。",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "保留、標記或剪掉 YouTube 影片中的贊助片段。登入現在適用於所有網站。",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "傳送匿名使用次數，例如應用程式版本和下載是否成功，絕不包含檔案名稱或連結。您的 IP 位址不會被儲存，只用於推估大致的國家/地區並協助阻擋垃圾請求。您可以在這裡或稍後在設定中關閉。"
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "傳送匿名使用次數，例如應用程式版本和下載是否成功，絕不包含檔案名稱或連結。您的 IP 位址不會被儲存，只用於推估大致的國家/地區並協助阻擋垃圾請求。您可以在這裡或稍後在設定中關閉。",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "匿名使用統計資料已開啟：僅包括應用程式版本和下載是否成功，絕不包含檔案名稱或連結。您的 IP 位址不會被儲存。您可以在設定中關閉。",
+  "Browser links start right away": "瀏覽器連結立即開始下載",
+  "Downloads you send from the browser extension start at once.": "從瀏覽器擴充功能傳送的下載會立即開始。",
+  "Fixes and updates": "修正與更新",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "應用程式現在在 Electron 45 上執行，並修正了登入和贊助片段方面的問題。"
 }
