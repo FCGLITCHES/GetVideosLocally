@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "Bir kanalı veya oynatma listesini takip edin",
   "New uploads download by themselves.": "Yeni yüklemeler kendiliğinden iner.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube videolarındaki sponsor bölümlerini koruyun, işaretleyin veya kesin. Oturum açma artık her sitede çalışıyor.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Uygulama sürümü ve indirmelerin çalışıp çalışmadığı gibi anonim kullanım sayıları gönderir, asla dosya adı veya bağlantı göndermez. IP adresiniz saklanmaz; yalnızca yaklaşık ülkeyi belirlemeye ve spam'i engellemeye yarar. Bunu burada ya da daha sonra Ayarlar'dan kapatabilirsiniz."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Uygulama sürümü ve indirmelerin çalışıp çalışmadığı gibi anonim kullanım sayıları gönderir, asla dosya adı veya bağlantı göndermez. IP adresiniz saklanmaz; yalnızca yaklaşık ülkeyi belirlemeye ve spam'i engellemeye yarar. Bunu burada ya da daha sonra Ayarlar'dan kapatabilirsiniz.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Anonim kullanım istatistikleri açık: uygulama sürümü ve indirmelerin çalışıp çalışmadığı, asla dosya adı veya bağlantı değil. IP adresiniz saklanmaz. Bunu Ayarlar'dan kapatabilirsiniz.",
+  "Browser links start right away": "Tarayıcıdan gelen bağlantılar hemen başlar",
+  "Downloads you send from the browser extension start at once.": "Tarayıcı eklentisinden gönderdiğiniz indirmeler hemen başlar.",
+  "Fixes and updates": "Düzeltmeler ve güncellemeler",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Uygulama artık Electron 45 ile çalışıyor; oturum açma ve sponsor bölümleri için düzeltmeler içeriyor."
 }

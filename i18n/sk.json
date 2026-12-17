@@ -1340,5 +1340,10 @@
   "Follow a channel or playlist": "Sledujte kanál alebo playlist",
   "New uploads download by themselves.": "Nové videá sa sťahujú samy.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Ponechajte, označte alebo vystrihnite sponzorované časti videí na YouTube. Prihlásenie teraz funguje pre každý web.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Odosiela anonymné údaje o používaní, napríklad verziu aplikácie a či sťahovanie fungovalo, nikdy názvy súborov ani odkazy. Vaša IP adresa sa neukladá; slúži len na približné určenie krajiny a pomáha blokovať spam. Vypnúť to môžete tu alebo neskôr v Nastaveniach."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Odosiela anonymné údaje o používaní, napríklad verziu aplikácie a či sťahovanie fungovalo, nikdy názvy súborov ani odkazy. Vaša IP adresa sa neukladá; slúži len na približné určenie krajiny a pomáha blokovať spam. Vypnúť to môžete tu alebo neskôr v Nastaveniach.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Anonymné štatistiky používania sú zapnuté: verzia aplikácie a či sťahovanie fungovalo, nikdy názvy súborov ani odkazy. Vaša IP adresa sa neukladá. Vypnúť ich môžete v Nastaveniach.",
+  "Browser links start right away": "Odkazy z prehliadača sa spustia hneď",
+  "Downloads you send from the browser extension start at once.": "Sťahovania odoslané z rozšírenia prehliadača sa začnú okamžite.",
+  "Fixes and updates": "Opravy a aktualizácie",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Aplikácia teraz beží na Electrone 45 a obsahuje opravy prihlásení a sponzorských úsekov."
 }

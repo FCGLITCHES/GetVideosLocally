@@ -1340,5 +1340,10 @@
   "Follow a channel or playlist": "Стежте за каналом або плейлистом",
   "New uploads download by themselves.": "Нові відео завантажуються самі.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Залишайте, позначайте або вирізайте спонсорські фрагменти у відео YouTube. Вхід тепер працює для будь-якого сайту.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Надсилає анонімні дані про використання, як-от версію застосунку і чи вдалися завантаження, але ніколи назви файлів чи посилання. Ваша IP-адреса не зберігається; за нею визначається лише приблизна країна, і вона допомагає блокувати спам. Вимкнути це можна тут або пізніше в Налаштуваннях."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Надсилає анонімні дані про використання, як-от версію застосунку і чи вдалися завантаження, але ніколи назви файлів чи посилання. Ваша IP-адреса не зберігається; за нею визначається лише приблизна країна, і вона допомагає блокувати спам. Вимкнути це можна тут або пізніше в Налаштуваннях.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Анонімну статистику використання увімкнено: версія застосунку і чи вдалися завантаження, але ніколи назви файлів чи посилання. Ваша IP-адреса не зберігається. Вимкнути її можна в Налаштуваннях.",
+  "Browser links start right away": "Посилання з браузера запускаються одразу",
+  "Downloads you send from the browser extension start at once.": "Завантаження, надіслані з розширення для браузера, починаються одразу.",
+  "Fixes and updates": "Виправлення та оновлення",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Застосунок тепер працює на Electron 45, з виправленнями для входу в облікові записи та спонсорських вставок."
 }

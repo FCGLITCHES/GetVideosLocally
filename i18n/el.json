@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "Ακολουθήστε ένα κανάλι ή μια λίστα",
   "New uploads download by themselves.": "Οι νέες αναρτήσεις κατεβαίνουν μόνες τους.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Κρατήστε, επισημάνετε ή κόψτε τα τμήματα χορηγών στα βίντεο του YouTube. Οι συνδέσεις λειτουργούν πλέον σε κάθε ιστότοπο.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Στέλνει ανώνυμα στοιχεία χρήσης, όπως την έκδοση της εφαρμογής και αν οι λήψεις πέτυχαν, ποτέ ονόματα αρχείων ή συνδέσμους. Η διεύθυνση IP σας δεν αποθηκεύεται· δίνει μόνο μια κατά προσέγγιση χώρα και βοηθά στον αποκλεισμό του spam. Μπορείτε να το απενεργοποιήσετε εδώ ή αργότερα στις Ρυθμίσεις."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Στέλνει ανώνυμα στοιχεία χρήσης, όπως την έκδοση της εφαρμογής και αν οι λήψεις πέτυχαν, ποτέ ονόματα αρχείων ή συνδέσμους. Η διεύθυνση IP σας δεν αποθηκεύεται· δίνει μόνο μια κατά προσέγγιση χώρα και βοηθά στον αποκλεισμό του spam. Μπορείτε να το απενεργοποιήσετε εδώ ή αργότερα στις Ρυθμίσεις.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Τα ανώνυμα στατιστικά χρήσης είναι ενεργά: η έκδοση της εφαρμογής και αν οι λήψεις πέτυχαν, ποτέ ονόματα αρχείων ή σύνδεσμοι. Η διεύθυνση IP σας δεν αποθηκεύεται. Μπορείτε να τα απενεργοποιήσετε στις Ρυθμίσεις.",
+  "Browser links start right away": "Οι σύνδεσμοι από το πρόγραμμα περιήγησης ξεκινούν αμέσως",
+  "Downloads you send from the browser extension start at once.": "Οι λήψεις που στέλνετε από την επέκταση του προγράμματος περιήγησης ξεκινούν αμέσως.",
+  "Fixes and updates": "Διορθώσεις και ενημερώσεις",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Η εφαρμογή τρέχει πλέον σε Electron 45, με διορθώσεις για τις συνδέσεις και τα τμήματα χορηγών."
 }

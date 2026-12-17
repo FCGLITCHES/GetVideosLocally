@@ -1305,5 +1305,10 @@
   "Follow a channel or playlist": "מעקב אחר ערוץ או פלייליסט",
   "New uploads download by themselves.": "העלאות חדשות יורדות מעצמן.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "אפשר להשאיר, לסמן או לחתוך קטעי חסות בסרטוני YouTube. ההתחברות פועלת עכשיו בכל אתר.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "שולח נתוני שימוש אנונימיים, כמו גרסת האפליקציה והאם ההורדות הצליחו, אף פעם לא שמות קבצים או קישורים. כתובת ה-IP שלך לא נשמרת; היא משמשת רק לזיהוי משוער של המדינה ועוזרת לחסום ספאם. אפשר לכבות את זה כאן או מאוחר יותר בהגדרות."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "שולח נתוני שימוש אנונימיים, כמו גרסת האפליקציה והאם ההורדות הצליחו, אף פעם לא שמות קבצים או קישורים. כתובת ה-IP שלך לא נשמרת; היא משמשת רק לזיהוי משוער של המדינה ועוזרת לחסום ספאם. אפשר לכבות את זה כאן או מאוחר יותר בהגדרות.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "נתוני השימוש האנונימיים מופעלים: גרסת האפליקציה והאם ההורדות הצליחו, אף פעם לא שמות קבצים או קישורים. כתובת ה-IP שלך לא נשמרת. אפשר לכבות אותם בהגדרות.",
+  "Browser links start right away": "קישורים מהדפדפן מתחילים מיד",
+  "Downloads you send from the browser extension start at once.": "הורדות ששולחים מתוסף הדפדפן מתחילות מיד.",
+  "Fixes and updates": "תיקונים ועדכונים",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "האפליקציה פועלת עכשיו על Electron 45, עם תיקונים להתחברויות ולקטעי חסות."
 }

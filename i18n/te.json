@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "ఛానెల్ లేదా ప్లేలిస్ట్‌ను ఫాలో చేయండి",
   "New uploads download by themselves.": "కొత్త అప్‌లోడ్‌లు వాటంతట అవే డౌన్‌లోడ్ అవుతాయి.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube వీడియోలలోని స్పాన్సర్ భాగాలను ఉంచండి, గుర్తించండి లేదా కత్తిరించండి. సైన్-ఇన్ ఇప్పుడు ప్రతి సైట్‌కూ పనిచేస్తుంది.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "యాప్ వెర్షన్, డౌన్‌లోడ్‌లు పని చేశాయా వంటి అజ్ఞాత వినియోగ లెక్కలను పంపుతుంది, ఫైల్ పేర్లు లేదా లింక్‌లు ఎప్పటికీ కాదు. మీ IP చిరునామా నిల్వ చేయబడదు; అది సుమారు దేశాన్ని తెలుసుకోవడానికి, స్పామ్‌ను అడ్డుకోవడానికి మాత్రమే ఉపయోగపడుతుంది. దీన్ని మీరు ఇక్కడ లేదా తర్వాత సెట్టింగ్‌లలో ఆఫ్ చేయవచ్చు."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "యాప్ వెర్షన్, డౌన్‌లోడ్‌లు పని చేశాయా వంటి అజ్ఞాత వినియోగ లెక్కలను పంపుతుంది, ఫైల్ పేర్లు లేదా లింక్‌లు ఎప్పటికీ కాదు. మీ IP చిరునామా నిల్వ చేయబడదు; అది సుమారు దేశాన్ని తెలుసుకోవడానికి, స్పామ్‌ను అడ్డుకోవడానికి మాత్రమే ఉపయోగపడుతుంది. దీన్ని మీరు ఇక్కడ లేదా తర్వాత సెట్టింగ్‌లలో ఆఫ్ చేయవచ్చు.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "అజ్ఞాత వినియోగ గణాంకాలు ఆన్‌లో ఉన్నాయి: యాప్ వెర్షన్, డౌన్‌లోడ్‌లు పని చేశాయా అనేది మాత్రమే, ఫైల్ పేర్లు లేదా లింక్‌లు ఎప్పటికీ కాదు. మీ IP చిరునామా నిల్వ చేయబడదు. దీన్ని సెట్టింగ్‌లలో ఆఫ్ చేయవచ్చు.",
+  "Browser links start right away": "బ్రౌజర్ లింక్‌లు వెంటనే మొదలవుతాయి",
+  "Downloads you send from the browser extension start at once.": "బ్రౌజర్ ఎక్స్‌టెన్షన్ నుండి పంపిన డౌన్‌లోడ్‌లు వెంటనే మొదలవుతాయి.",
+  "Fixes and updates": "సవరణలు మరియు అప్‌డేట్‌లు",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "యాప్ ఇప్పుడు Electron 45 పై నడుస్తుంది, సైన్-ఇన్‌లు మరియు స్పాన్సర్ భాగాలకు సవరణలతో."
 }

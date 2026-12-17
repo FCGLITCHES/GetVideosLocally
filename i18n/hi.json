@@ -1270,5 +1270,10 @@
   "Follow a channel or playlist": "किसी चैनल या प्लेलिस्ट को फ़ॉलो करें",
   "New uploads download by themselves.": "नए अपलोड अपने-आप डाउनलोड होते हैं।",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "YouTube वीडियो के स्पॉन्सर हिस्से रखें, चिह्नित करें या काट दें। साइन-इन अब हर साइट के लिए काम करता है।",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "ऐप का वर्शन और डाउनलोड सफल हुए या नहीं जैसी गुमनाम उपयोग गिनती भेजता है, कभी भी फ़ाइल नाम या लिंक नहीं। आपका IP पता सेव नहीं किया जाता; इससे सिर्फ़ अनुमानित देश पता चलता है और स्पैम रोकने में मदद मिलती है। आप इसे यहाँ या बाद में सेटिंग में बंद कर सकते हैं।"
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "ऐप का वर्शन और डाउनलोड सफल हुए या नहीं जैसी गुमनाम उपयोग गिनती भेजता है, कभी भी फ़ाइल नाम या लिंक नहीं। आपका IP पता सेव नहीं किया जाता; इससे सिर्फ़ अनुमानित देश पता चलता है और स्पैम रोकने में मदद मिलती है। आप इसे यहाँ या बाद में सेटिंग में बंद कर सकते हैं।",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "गुमनाम उपयोग के आँकड़े चालू हैं: ऐप का वर्शन और डाउनलोड सफल हुए या नहीं, कभी भी फ़ाइल नाम या लिंक नहीं। आपका IP पता सेव नहीं किया जाता। आप इसे सेटिंग में बंद कर सकते हैं।",
+  "Browser links start right away": "ब्राउज़र के लिंक तुरंत शुरू होते हैं",
+  "Downloads you send from the browser extension start at once.": "ब्राउज़र एक्सटेंशन से भेजे गए डाउनलोड तुरंत शुरू होते हैं।",
+  "Fixes and updates": "सुधार और अपडेट",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "ऐप अब Electron 45 पर चलता है, साइन-इन और स्पॉन्सर वाले हिस्सों के सुधारों के साथ।"
 }

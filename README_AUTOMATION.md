@@ -60,7 +60,7 @@ All bug reports must include a diagnostics bundle. The template clearly indicate
 
 The window keeps a small in-memory list of its own errors while "Share anonymous usage statistics" is on. This list is never sent anywhere; it has no endpoint.
 
-The anonymous usage statistics that are sent live in `backend/services/usage-telemetry.js` and are described in the README ("Anonymous usage statistics"). They are on by default for new installs, shown in the first step of the setup guide, and can be turned off there or in Settings.
+The anonymous usage statistics that are sent live in `backend/services/usage-telemetry.js` and are described in the README ("Anonymous usage statistics"). They are on by default, mentioned in small print in the setup guide and the 3.3.1 "What's new" window, and can be turned off in Settings.
 
 ## 5. Triage Bot
 
@@ -108,7 +108,7 @@ For smoke tests:
 
 ## Privacy
 
-- **Usage statistics**: On by default for new installs (switch in the setup guide and Settings), random install ID, no links, titles, file names or paths
+- **Usage statistics**: On by default (switch in Settings only), random install ID, no links, titles, file names or paths
 - **Diagnostics**: System info only, no personal data
 - **Smoke Tests**: Uses your own test URLs only
 

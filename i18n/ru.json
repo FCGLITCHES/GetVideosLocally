@@ -1340,5 +1340,10 @@
   "Follow a channel or playlist": "Подписка на канал или плейлист",
   "New uploads download by themselves.": "Новые видео скачиваются сами.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Оставляйте, отмечайте или вырезайте спонсорские фрагменты в видео YouTube. Вход теперь работает для любого сайта.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Отправляет анонимные данные об использовании, например версию приложения и успешность загрузок, но никогда имена файлов или ссылки. Ваш IP-адрес не сохраняется; по нему определяется только примерная страна, и он помогает блокировать спам. Отключить это можно здесь или позже в Настройках."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Отправляет анонимные данные об использовании, например версию приложения и успешность загрузок, но никогда имена файлов или ссылки. Ваш IP-адрес не сохраняется; по нему определяется только примерная страна, и он помогает блокировать спам. Отключить это можно здесь или позже в Настройках.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "Анонимная статистика использования включена: версия приложения и успешность загрузок, но никогда имена файлов или ссылки. Ваш IP-адрес не сохраняется. Отключить её можно в Настройках.",
+  "Browser links start right away": "Ссылки из браузера запускаются сразу",
+  "Downloads you send from the browser extension start at once.": "Загрузки, отправленные из расширения для браузера, начинаются сразу.",
+  "Fixes and updates": "Исправления и обновления",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Приложение теперь работает на Electron 45, с исправлениями для входа в аккаунты и спонсорских вставок."
 }

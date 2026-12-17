@@ -1305,5 +1305,10 @@
   "Follow a channel or playlist": "Siga um canal ou playlist",
   "New uploads download by themselves.": "Os novos envios são baixados sozinhos.",
   "Keep, mark or cut sponsor segments in YouTube videos. Sign-ins now work for every site.": "Mantenha, marque ou corte os trechos patrocinados dos vídeos do YouTube. Os logins agora funcionam em todos os sites.",
-  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Envia contagens de uso anônimas, como a versão do app e se os downloads funcionaram, nunca nomes de arquivos ou links. Seu endereço IP não é armazenado; ele só indica um país aproximado e ajuda a bloquear spam. Você pode desativar aqui ou depois em Configurações."
+  "Sends anonymous usage counts like app version and whether downloads worked, never file names or links. Your IP address is not stored; it only gives a rough country and helps block spam. You can turn this off here or later in Settings.": "Envia contagens de uso anônimas, como a versão do app e se os downloads funcionaram, nunca nomes de arquivos ou links. Seu endereço IP não é armazenado; ele só indica um país aproximado e ajuda a bloquear spam. Você pode desativar aqui ou depois em Configurações.",
+  "Anonymous usage statistics are on: the app version and whether downloads worked, never file names or links. Your IP address is not stored. You can turn this off in Settings.": "As estatísticas de uso anônimas estão ativadas: a versão do app e se os downloads funcionaram, nunca nomes de arquivos ou links. Seu endereço IP não é armazenado. Você pode desativá-las em Configurações.",
+  "Browser links start right away": "Links do navegador começam na hora",
+  "Downloads you send from the browser extension start at once.": "Os downloads que você envia pela extensão do navegador começam na hora.",
+  "Fixes and updates": "Correções e atualizações",
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "O app agora roda no Electron 45, com correções para logins e trechos patrocinados."
 }

@@ -7,6 +7,7 @@ const {
   createChoiceSender,
   defaultUsageStats,
   isChoicePending,
+  needsSwitchOnAfterUpdate,
   reconcileAction,
   withUsageStatsChoice,
 } = require("../public/usage-stats-consent");
@@ -31,11 +32,23 @@ function memoryStorage(initial = {}) {
 const NEW_INSTALL = () => memoryStorage();
 const EXISTING_INSTALL = () => memoryStorage({ ytdTutorialCompleted: "true" });
 
-test("statistics start on for new installs and stay as they were for existing ones", () => {
-  assert.equal(defaultUsageStats(NEW_INSTALL()), true);
-  assert.equal(defaultUsageStats(EXISTING_INSTALL()), false);
+test("statistics start on by default", () => {
+  assert.equal(defaultUsageStats(), true);
+});
+
+test("an install updated from 3.3.0 or earlier is switched on once", () => {
+  // Updated from a version where statistics were off by default.
+  assert.equal(needsSwitchOnAfterUpdate(EXISTING_INSTALL(), { usageStats: false }), true);
+  assert.equal(needsSwitchOnAfterUpdate(EXISTING_INSTALL(), { usageStats: true }), true);
+  // Once switched on, a later "off" from Settings stays.
+  const switched = withUsageStatsChoice({ usageStats: false }, true);
+  assert.equal(needsSwitchOnAfterUpdate(EXISTING_INSTALL(), switched), false);
+  assert.equal(needsSwitchOnAfterUpdate(EXISTING_INSTALL(), withUsageStatsChoice(switched, false)), false);
+  // A new install is handled by the setup guide instead.
+  assert.equal(needsSwitchOnAfterUpdate(NEW_INSTALL(), { usageStats: true }), false);
+  // Storage that cannot be read counts as an existing install.
   const broken = { getItem() { throw new Error("blocked"); } };
-  assert.equal(defaultUsageStats(broken), false);
+  assert.equal(needsSwitchOnAfterUpdate(broken, {}), true);
 });
 
 test("a new install waits for the setup guide; an existing install never does", () => {
@@ -69,28 +82,36 @@ test("off wins when the window and backend disagree, except while the setup guid
   // A backend that is on while the user's setting is off is always turned off.
   assert.equal(reconcileAction({ storage: NEW_INSTALL(), settings: { usageStats: false }, serverEnabled: true }), "turn-server-off");
   assert.equal(reconcileAction({ storage: EXISTING_INSTALL(), settings: { usageStats: false }, serverEnabled: true }), "turn-server-off");
-  // Existing users who never chose (stored false) are left off.
+  // A stored "off" with a backend that is off needs nothing from reconcile.
   assert.equal(reconcileAction({ storage: EXISTING_INSTALL(), settings: { usageStats: false }, serverEnabled: false }), "none");
 });
 
 test("settings defaults and the reconcile step use the shared rules", () => {
-  assert.match(rendererSource, /usageStats: window\.usageStatsConsent\.defaultUsageStats\(localStorage\)/);
+  assert.match(rendererSource, /usageStats: window\.usageStatsConsent\.defaultUsageStats\(\)/);
+  // The one-time switch-on runs before reconcile, so reconcile waits for it.
+  assert.match(rendererSource, /switchOnUsageStatsAfterUpdate\(\);\s*void reconcileUsageStats\(\);/);
   assert.match(rendererSource, /window\.usageStatsConsent\.reconcileAction\(/);
   assert.doesNotMatch(rendererSource, /usageStats: false, \/\/ Opt-in/);
   const consentScript = indexHtml.indexOf('src="/public/usage-stats-consent.js"');
   assert.ok(consentScript > -1 && consentScript < indexHtml.indexOf('src="script.js"'));
 });
 
-test("the setup guide's first step shows the statistics switch with its note", () => {
+test("the setup guide's first step has small print and no statistics switch", () => {
   const welcome = onboardingSource.slice(
     onboardingSource.indexOf("function renderWelcome()"),
     onboardingSource.indexOf("function renderLocation()"),
   );
-  assert.match(welcome, /id="onboardingUsageStats" \$\{onboardingState\.usageStats \? 'checked' : ''\}/);
-  assert.match(welcome, /t\('Share anonymous usage statistics'\)/);
-  assert.match(welcome, /never file names or links\. Your IP address is not stored; it only gives a rough country and helps block spam\./);
-  assert.doesNotMatch(welcome, /never anything personal/);
+  assert.doesNotMatch(welcome, /type="checkbox"/);
+  assert.doesNotMatch(onboardingSource, /onboardingUsageStats/);
+  assert.match(welcome, /\$\{onboardingState\.usageStats \? `<p class="setup-fine-print">\$\{escapeOnboardingText\(usageStatsFinePrint\(\)\)\}<\/p>` : ''\}/);
+  assert.match(rendererSource, /never file names or links\. Your IP address is not stored\. You can turn this off in Settings\./);
   assert.match(onboardingSource, /usageStats: userSettings\?\.usageStats === true/);
+  // The switch is in Settings.
+  assert.match(indexHtml, /<input type="checkbox" id="usageStats" name="usageStats">/);
+});
+
+test("the What's new window shows the small print while statistics are on", () => {
+  assert.match(rendererSource, /\$\{userSettings\?\.usageStats === true \? `<p class="update-fine-print">\$\{escapeHtml\(usageStatsFinePrint\(\)\)\}<\/p>` : ''\}/);
 });
 
 test("the backend is told only after the first step is passed, skipped or closed", () => {
