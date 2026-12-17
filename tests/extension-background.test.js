@@ -1,0 +1,322 @@
+"use strict";
+
+// Runs the extension's background worker against a pretend browser and a
+// pretend app, to check where a link goes in each situation.
+
+const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+const vm = require("node:vm");
+
+const EXTENSION = path.join(__dirname, "..", "browser-extension");
+const KEY = "ab".repeat(32);
+const PAGE = "https://videos.example/watch?v=1";
+
+function event() {
+  const listeners = [];
+  return { addListener: (listener) => listeners.push(listener), listeners };
+}
+
+// `app(request)` answers one request as the app would, or throws when the
+// app is closed.
+const ALL_SITES = ["https://*/*", "http://*/*"];
+
+// `access` is how the browser's "allow on all sites?" question gets answered:
+// "allow", "deny", or "no-question" when the browser refuses to show it.
+function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies = [] }) {
+  const opened = [];
+  const posts = [];
+  const cookiePosts = [];
+  const questions = [];
+  const badges = [];
+  const store = { ...storage };
+  const granted = new Set(allowed);
+  const permissionEvents = { onAdded: event(), onRemoved: event() };
+  const chrome = {
+    i18n: { getMessage: (name) => name },
+    storage: {
+      local: {
+        get: async (defaults) => ({ ...defaults, ...store }),
+        set: async (values) => {
+          Object.assign(store, values);
+          for (const listener of chrome.storage.onChanged.listeners) listener({}, "local");
+        },
+      },
+      onChanged: event(),
+    },
+    tabs: {
+      query: async () => [{ id: 7, url: PAGE }],
+      update: async (_id, { url }) => { opened.push(url); },
+      create: async ({ url }) => { opened.push(url); },
+    },
+    action: {
+      setBadgeBackgroundColor: async () => {},
+      setBadgeText: async ({ text }) => { if (text) badges.push(text); },
+    },
+    permissions: {
+      contains: async ({ origins }) => ALL_SITES.every((origin) => granted.has(origin)) || origins.every((origin) => granted.has(origin)),
+      remove: async ({ origins }) => { for (const origin of origins) granted.delete(origin); return true; },
+      request: async ({ origins }) => {
+        questions.push([...origins]);
+        if (access === "no-question") throw new Error("This function must be called during a user gesture");
+        if (access !== "allow") return false;
+        for (const origin of origins) granted.add(origin);
+        for (const listener of permissionEvents.onAdded.listeners) listener({ origins });
+        return true;
+      },
+      ...permissionEvents,
+    },
+    cookies: { getAll: async ({ domain }) => cookies.filter((cookie) => cookie.domain.endsWith(domain)), onChanged: event() },
+    alarms: { create: () => {}, onAlarm: event() },
+    contextMenus: { removeAll: (done) => done(), create: () => {}, onClicked: event() },
+    runtime: { id: "extension-id", getURL: (file) => file, onInstalled: event(), onStartup: event(), onMessage: event(), onConnect: event() },
+  };
+  const fetch = async (address, options = {}) => {
+    const url = new URL(address);
+    const request = {
+      path: url.pathname,
+      nonce: url.searchParams.get("nonce"),
+      key: (options.headers?.Authorization || "").replace(/^Bearer /, "") || null,
+      body: options.body ? JSON.parse(options.body) : null,
+    };
+    if (request.path === "/extension/download") posts.push(request.body);
+    if (request.path === "/extension/cookies") cookiePosts.push(request.body);
+    const { status = 200, data = {} } = app(request);
+    return { status, json: async () => data };
+  };
+  const sandbox = {
+    chrome,
+    fetch,
+    crypto: crypto.webcrypto,
+    TextEncoder,
+    URL,
+    AbortSignal,
+    navigator: { userAgent: "", userAgentData: { brands: [{ brand: "Google Chrome" }] } },
+    // Short waits pass at once, so the tests do not sit through real seconds.
+    // Long ones (giving up on an unanswered question) keep their length.
+    setTimeout: (callback, ms) => (ms > 5000 ? setTimeout(callback, ms).unref() : setImmediate(callback)),
+    console,
+  };
+  sandbox.self = sandbox;
+  vm.createContext(sandbox);
+  for (const file of ["common.js", "background.js"]) {
+    vm.runInContext(fs.readFileSync(path.join(EXTENSION, file), "utf8"), sandbox, { filename: file });
+  }
+  const send = (message) => new Promise((resolve) => {
+    // The answer comes from the worker's own context; copy it into this one.
+    chrome.runtime.onMessage.listeners[0](message, { id: "extension-id" }, (answer) => resolve(JSON.parse(JSON.stringify(answer))));
+  });
+  // A right-click on a link, as the browser reports it.
+  const rightClick = (linkUrl) => chrome.contextMenus.onClicked.listeners[0]({ linkUrl, pageUrl: "https://videos.example/" });
+  // A popup that opens, and closes when the returned function is called.
+  const openPopup = () => {
+    const port = { onDisconnect: event() };
+    chrome.runtime.onConnect.listeners[0](port);
+    return () => port.onDisconnect.listeners.forEach((listener) => listener(port));
+  };
+  // What the worker has saved, copied out of its own context.
+  const saved = () => JSON.parse(JSON.stringify(store));
+  return { send, rightClick, openPopup, opened, posts, cookiePosts, questions, badges, store, saved };
+}
+
+const SIGN_IN = [{ domain: ".videos.example", path: "/", name: "session", value: "abc", secure: true }];
+// The app as it answers a browser it knows.
+const knownApp = (request) => (request.path === "/extension/hello" ? hello(request) : { data: { ok: true, status: "saved", site: "videos.example" } });
+
+// What the app's /extension/hello says for a browser it knows.
+function hello(request, { connected = true } = {}) {
+  const keyHash = crypto.createHash("sha256").update(String(request.key)).digest("hex");
+  const known = connected && request.key === KEY;
+  return {
+    data: {
+      app: "GetVideosLocally",
+      connected: known,
+      proof: known ? crypto.createHmac("sha256", Buffer.from(keyHash, "hex")).update(request.nonce).digest("hex") : undefined,
+    },
+  };
+}
+
+async function until(check) {
+  for (let turn = 0; turn < 5000 && !check(); turn += 1) await new Promise((resolve) => setImmediate(resolve));
+  assert.ok(check(), "the worker never got there");
+}
+
+test("a link goes straight to the connected app, without opening anything", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875 },
+    app: (request) => (request.path === "/extension/hello" ? hello(request) : { data: { ok: true } }),
+  });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "audio" }), { ok: true, sent: true });
+  assert.deepEqual(worker.posts, [{ url: PAGE, kind: "audio" }]);
+  assert.deepEqual(worker.opened, []);
+});
+
+test("with the app closed, a connected browser opens it and the download then starts by itself", async () => {
+  let helloCalls = 0;
+  let downloadCalls = 0;
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875 },
+    app: (request) => {
+      if (request.path === "/extension/hello") {
+        helloCalls += 1;
+        // Closed for the first rounds of ten ports each, then running.
+        if (helloCalls <= 30) throw new TypeError("Failed to fetch");
+        return hello(request);
+      }
+      downloadCalls += 1;
+      // Its window is still loading on the first try.
+      return downloadCalls === 1 ? { status: 503, data: { error: "The app window is not ready." } } : { data: { ok: true } };
+    },
+  });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, opened: true });
+  assert.deepEqual(worker.opened, ["getvideoslocally://open"]);
+  await until(() => worker.badges.includes("✓"));
+  assert.deepEqual(worker.posts, [{ url: PAGE, kind: "video" }, { url: PAGE, kind: "video" }]);
+  // The link itself was never put in a getvideoslocally:// address.
+  assert.deepEqual(worker.opened, ["getvideoslocally://open"]);
+});
+
+test("a browser that is not connected opens the app with the link filled in", async () => {
+  const worker = startWorker({ app: () => { throw new TypeError("Failed to fetch"); } });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, opened: true });
+  assert.deepEqual(worker.opened, [`getvideoslocally://download?url=${encodeURIComponent(PAGE)}&kind=video`]);
+  assert.deepEqual(worker.posts, []);
+});
+
+test("when the app has forgotten this browser, the link is filled in instead", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875 },
+    app: (request) => hello(request, { connected: false }),
+  });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, opened: true });
+  assert.deepEqual(worker.opened, [`getvideoslocally://download?url=${encodeURIComponent(PAGE)}&kind=video`]);
+  assert.deepEqual(worker.posts, []);
+});
+
+test("a site blocked in the app is reported, not opened", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875 },
+    app: (request) => (request.path === "/extension/hello" ? hello(request) : { status: 403, data: { error: "This site is blocked in the app." } }),
+  });
+  const result = await worker.send({ type: "send", url: PAGE, kind: "video" });
+  assert.equal(result.reason, "blocked");
+  assert.deepEqual(worker.opened, []);
+});
+
+test("the first right-click asks once for sign-ins on every site, then keeps that site up to date", async () => {
+  const worker = startWorker({ storage: { key: KEY, port: 9875 }, app: knownApp, access: "allow", cookies: SIGN_IN });
+  await until(() => worker.store.key === KEY && worker.questions.length === 0);
+  worker.rightClick(PAGE);
+  await until(() => worker.posts.length === 1);
+  assert.deepEqual(worker.questions, [ALL_SITES]);
+  assert.equal(worker.store.syncAsked, true);
+  assert.equal(worker.store.syncAll, true);
+  // The sign-in went before the link, so the download uses it.
+  assert.equal(worker.cookiePosts.length, 1);
+  assert.equal(worker.cookiePosts[0].url, "https://videos.example/");
+  assert.deepEqual(worker.cookiePosts[0].cookies.map((cookie) => cookie.name), ["session"]);
+  assert.deepEqual(worker.saved().syncSites, ["videos.example"]);
+
+  // The next download does not ask again.
+  worker.rightClick(PAGE);
+  await until(() => worker.posts.length === 2);
+  assert.equal(worker.questions.length, 1);
+});
+
+test("saying no is remembered: the download goes ahead and no sign-in is sent", async () => {
+  const worker = startWorker({ storage: { key: KEY, port: 9875 }, app: knownApp, access: "deny", cookies: SIGN_IN });
+  worker.rightClick(PAGE);
+  await until(() => worker.posts.length === 1);
+  worker.rightClick(PAGE);
+  await until(() => worker.posts.length === 2);
+  assert.equal(worker.questions.length, 1);
+  assert.equal(worker.store.syncAll, false);
+  assert.deepEqual(worker.cookiePosts, []);
+});
+
+test("when the browser will not show the question from a right-click, the download still goes and the popup can ask later", async () => {
+  const worker = startWorker({ storage: { key: KEY, port: 9875 }, app: knownApp, access: "no-question", cookies: SIGN_IN });
+  worker.rightClick(PAGE);
+  await until(() => worker.posts.length === 1);
+  assert.notEqual(worker.store.syncAsked, true);
+  assert.equal((await worker.send({ type: "status" })).syncAsked, false);
+});
+
+test("a browser that is not connected is not asked about sign-ins", async () => {
+  const worker = startWorker({ app: () => { throw new TypeError("Failed to fetch"); }, access: "allow" });
+  worker.rightClick(PAGE);
+  await until(() => worker.opened.length === 1);
+  assert.deepEqual(worker.questions, []);
+});
+
+test("the popup's first download waits for the answer to the sign-in question", async () => {
+  const worker = startWorker({ storage: { key: KEY, port: 9875 }, app: knownApp, allowed: ALL_SITES, cookies: SIGN_IN });
+  worker.openPopup();
+  const sending = worker.send({ type: "send", url: PAGE, kind: "video", afterAccess: true });
+  for (let turn = 0; turn < 50; turn += 1) await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(worker.posts, []);
+  assert.deepEqual(await worker.send({ type: "sync-all", granted: true }), { ok: true, syncAll: true });
+  assert.deepEqual(await sending, { ok: true, sent: true });
+  assert.equal(worker.cookiePosts.length, 1);
+  const status = await worker.send({ type: "status" });
+  assert.equal(status.syncAll, true);
+  assert.equal(status.syncAsked, true);
+});
+
+test("a popup that closes without an answer does not hold the download back", async () => {
+  const worker = startWorker({ storage: { key: KEY, port: 9875 }, app: knownApp });
+  const closePopup = worker.openPopup();
+  const sending = worker.send({ type: "send", url: PAGE, kind: "video", afterAccess: true });
+  closePopup();
+  assert.deepEqual(await sending, { ok: true, sent: true });
+  assert.deepEqual(worker.cookiePosts, []);
+});
+
+test("with every site allowed, a site that was turned off is not sent", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true, syncSites: ["videos.example"] },
+    app: knownApp,
+    allowed: ALL_SITES,
+    cookies: SIGN_IN,
+  });
+  assert.deepEqual(await worker.send({ type: "set-sync", domain: "videos.example", enabled: false }), { ok: true });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, sent: true });
+  assert.deepEqual(worker.cookiePosts, []);
+  // Turning it back on sends it again.
+  assert.equal((await worker.send({ type: "set-sync", domain: "videos.example", enabled: true })).ok, true);
+  assert.equal(worker.cookiePosts.length, 1);
+  assert.deepEqual(worker.saved().syncOff, []);
+});
+
+test("a site with no sign-in yet still joins the list, so signing in later is sent", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true },
+    app: knownApp,
+    allowed: ALL_SITES,
+  });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, sent: true });
+  assert.deepEqual(worker.cookiePosts, []);
+  assert.deepEqual(worker.saved().syncSites, ["videos.example"]);
+});
+
+test("two downloads at once both keep their site on the list", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true },
+    app: knownApp,
+    allowed: ALL_SITES,
+  });
+  await Promise.all([
+    worker.send({ type: "send", url: PAGE, kind: "video" }),
+    worker.send({ type: "send", url: "https://clips.example/watch/2", kind: "video" }),
+  ]);
+  assert.deepEqual(worker.saved().syncSites.sort(), ["clips.example", "videos.example"]);
+});
+
+test("the popup shows the extension's own version", () => {
+  const popup = fs.readFileSync(path.join(EXTENSION, "popup.js"), "utf8");
+  const page = fs.readFileSync(path.join(EXTENSION, "popup.html"), "utf8");
+  assert.match(page, /id="version"/);
+  assert.match(popup, /\$\("version"\)\.textContent = `v\$\{chrome\.runtime\.getManifest\(\)\.version\}`/);
+});

@@ -3,7 +3,7 @@
 // Chrome loads this as a service worker; Firefox loads common.js first.
 if (typeof importScripts === "function" && typeof self.GVL === "undefined") importScripts("common.js");
 
-const { PORTS, isWebPage, originsFor, registrableDomain } = self.GVL;
+const { ALL_SITES, PORTS, isWebPage, originsFor, registrableDomain } = self.GVL;
 const msg = (name, substitutions) => chrome.i18n.getMessage(name, substitutions) || name;
 const APP_LINK = "getvideoslocally://";
 
@@ -31,9 +31,22 @@ async function hmacHex(keyHex, text) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function getState() {
-  return chrome.storage.local.get({ key: null, port: null, pendingKey: null, pendingAt: 0, syncSites: [] });
+// syncSites: sites whose sign-in is kept up to date. syncAll: the person
+// allowed every site, so a site joins that list when they download from it.
+// syncOff: sites they turned off. syncAsked: the one-time question was asked.
+const STATE_DEFAULTS = { key: null, port: null, pendingKey: null, pendingAt: 0, syncSites: [], syncAll: false, syncOff: [], syncAsked: false };
+
+// The last state read, so a click or a cookie change can be answered without
+// waiting for storage.
+let lastState = null;
+
+async function getState() {
+  lastState = await chrome.storage.local.get(STATE_DEFAULTS);
+  return lastState;
 }
+
+chrome.storage.onChanged.addListener(() => void getState().catch(() => {}));
+void getState().catch(() => {});
 
 function detectBrowser() {
   const brands = navigator.userAgentData?.brands?.map((brand) => brand.brand) || [];
@@ -117,15 +130,65 @@ async function flashBadge(text) {
 // ---------- Sign-ins ----------
 
 async function isSyncOn(domain) {
-  const { syncSites } = await getState();
-  if (!syncSites.includes(domain)) return false;
+  const { syncSites, syncAll, syncOff } = await getState();
+  if (syncOff.includes(domain) || !(syncAll || syncSites.includes(domain))) return false;
   return chrome.permissions.contains({ origins: originsFor(domain) });
+}
+
+// The saved site lists change one at a time, so two downloads at once do not
+// undo each other. `change` gets the current lists and returns what to save.
+let listChange = Promise.resolve();
+function changeLists(change) {
+  listChange = listChange.catch(() => {}).then(async () => {
+    const { syncSites, syncOff } = await getState();
+    const next = change({ syncSites, syncOff });
+    if (next) await chrome.storage.local.set(next);
+  });
+  return listChange;
+}
+
+const rememberSite = (domain) =>
+  changeLists(({ syncSites }) => (syncSites.includes(domain) ? null : { syncSites: [...syncSites, domain] }));
+
+// Keeps syncAll in step with what the browser really allows, also when the
+// person changes the extension's site access in the browser's own settings.
+async function refreshAllSites() {
+  const allowed = await chrome.permissions.contains({ origins: ALL_SITES });
+  const { syncAll } = await getState();
+  if (allowed !== syncAll) await chrome.storage.local.set(allowed ? { syncAll: true, syncAsked: true } : { syncAll: false });
+  return allowed;
+}
+
+chrome.permissions.onAdded.addListener(() => void refreshAllSites().catch(() => {}));
+chrome.permissions.onRemoved.addListener(() => void refreshAllSites().catch(() => {}));
+
+// The first download asks once for access to sign-ins on every site. A
+// browser only shows that question straight from a click, so this starts
+// with no waiting when the state is already known. When no question can be
+// shown from here, the popup asks at its next download instead.
+function askForSignInsOnce() {
+  const ask = async (state) => {
+    if (state.syncAsked || !state.key) return;
+    let granted;
+    try {
+      granted = await chrome.permissions.request({ origins: ALL_SITES });
+    } catch (_) {
+      return;
+    }
+    await chrome.storage.local.set({ syncAsked: true, syncAll: Boolean(granted) });
+  };
+  const asking = lastState ? ask(lastState) : getState().then(ask);
+  // An unanswered question does not hold the download back for ever.
+  return Promise.race([asking.catch(() => {}), sleep(60000)]);
 }
 
 // Sends one site's current cookies to the app, which replaces that site's
 // saved sign-in with them. Only for sites the person turned on.
 async function pushSignIn(domain, app) {
   if (!domain || !(await isSyncOn(domain))) return { ok: false, reason: "off" };
+  // With every site allowed, a site joins the list at its first download,
+  // signed in or not, so a later sign-in there is sent too.
+  await rememberSite(domain);
   const target = app || (await findApp());
   if (!target.connected) return { ok: false, reason: "not-connected" };
   const cookies = (await chrome.cookies.getAll({ domain })).map((cookie) => ({
@@ -151,9 +214,11 @@ async function pushSignIn(domain, app) {
 // A changed cookie of a synced site sends that site again, at most every 30 s.
 chrome.cookies.onChanged.addListener(({ cookie }) => {
   const domain = registrableDomain(String(cookie.domain || "").replace(/^\./, ""));
-  void getState().then(({ syncSites }) => {
-    if (syncSites.includes(domain)) chrome.alarms.create(`sync:${domain}`, { when: Date.now() + 30000 });
-  });
+  const schedule = ({ syncSites, syncOff }) => {
+    if (syncSites.includes(domain) && !syncOff.includes(domain)) chrome.alarms.create(`sync:${domain}`, { when: Date.now() + 30000 });
+  };
+  if (lastState) schedule(lastState);
+  else void getState().then(schedule).catch(() => {});
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
@@ -162,21 +227,62 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 
 // ---------- Sending links ----------
 
+const downloadLink = (url, kind) =>
+  `${APP_LINK}download?url=${encodeURIComponent(url)}&kind=${kind === "audio" ? "audio" : "video"}`;
+
+// Posts a link to the connected app. Null means the app is not ready for it
+// yet (it is starting, or its window has not loaded).
+async function postLink(app, url, kind, { freshen = true } = {}) {
+  // Freshen the site's sign-in first, so the download uses the current one.
+  if (freshen) await pushSignIn(registrableDomain(new URL(url).hostname), app).catch(() => {});
+  const { status, data } = await callApp(app.port, "/download", { method: "POST", key: app.key, body: { url, kind } });
+  if (status === 200) {
+    void flashBadge("✓");
+    return { ok: true, sent: true };
+  }
+  if (status === 403) return { ok: false, reason: "blocked", error: data?.error };
+  return null;
+}
+
+// The app was closed or still starting when the link was sent: keeps asking
+// until it answers, then sends the link, so the download starts by itself.
+// Each check touches extension storage, which keeps this worker alive.
+async function sendWhenReady(url, kind) {
+  const deadline = Date.now() + 90000;
+  let freshen = true;
+  while (Date.now() < deadline) {
+    await sleep(1000);
+    const app = await findApp();
+    if (app.connected) {
+      const result = await postLink(app, url, kind, { freshen }).catch(() => null);
+      if (result) return result;
+      freshen = false;
+    } else if (app.running) {
+      // The app no longer knows this browser: give it the link to fill in.
+      await openAppLink(downloadLink(url, kind));
+      return { ok: true, opened: true };
+    }
+  }
+  void flashBadge("!");
+  return { ok: false, reason: "timeout" };
+}
+
 async function sendLink(url, kind) {
   if (!isWebPage(url)) return { ok: false, reason: "not-web" };
   const app = await findApp();
   if (app.connected) {
-    // Freshen the site's sign-in first, so the download uses the current one.
-    await pushSignIn(registrableDomain(new URL(url).hostname), app).catch(() => {});
-    const { status, data } = await callApp(app.port, "/download", { method: "POST", key: app.key, body: { url, kind } });
-    if (status === 200) {
-      void flashBadge("✓");
-      return { ok: true, sent: true };
-    }
-    if (status === 403) return { ok: false, reason: "blocked", error: data?.error };
-    // 503: the app is starting or its window is not loaded yet; open it instead.
+    const result = await postLink(app, url, kind);
+    if (result) return result;
   }
-  await openAppLink(`${APP_LINK}download?url=${encodeURIComponent(url)}&kind=${kind === "audio" ? "audio" : "video"}`);
+  const { key } = await getState();
+  if (key && (app.connected || !app.running)) {
+    // Connected before: open the app and send the link once it is up.
+    await openAppLink(`${APP_LINK}open`);
+    void sendWhenReady(url, kind).catch(() => {});
+    return { ok: true, opened: true };
+  }
+  // Not connected: the app opens with the link filled in.
+  await openAppLink(downloadLink(url, kind));
   return { ok: true, opened: true };
 }
 
@@ -229,17 +335,29 @@ function createMenus() {
 
 chrome.runtime.onInstalled.addListener((details) => {
   createMenus();
+  void refreshAllSites().catch(() => {});
   // First install: open the setup page that walks through pinning and connecting.
   if (details.reason === "install") void chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
 });
-chrome.runtime.onStartup?.addListener(createMenus);
+chrome.runtime.onStartup?.addListener(() => {
+  createMenus();
+  void refreshAllSites().catch(() => {});
+});
+
+// The popup's first download waits here for the answer to the sign-in
+// question. A popup that closes counts as an answer, so nothing waits on it.
+let accessWaiters = [];
+function accessSettled() {
+  for (const resolve of accessWaiters.splice(0)) resolve();
+}
+chrome.runtime.onConnect.addListener((port) => port.onDisconnect.addListener(accessSettled));
 
 chrome.contextMenus.onClicked.addListener((info) => {
   // A video inside a link is that link's video. A video on its own is usually
   // a stream piece or a blob, so the page it plays on is what the app can download.
   const url = isWebPage(info.linkUrl) ? info.linkUrl : info.pageUrl;
   const kind = info.mediaType === "audio" ? "audio" : "video";
-  void sendLink(url, kind).catch(() => {});
+  void askForSignInsOnce().then(() => sendLink(url, kind)).catch(() => {});
 });
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
@@ -247,21 +365,47 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   const work = {
     status: async () => {
       const [app, state] = await Promise.all([findApp(), getState()]);
-      return { running: app.running, connected: app.connected, connecting: Boolean(state.pendingKey) && Date.now() - state.pendingAt < 150000, hasKey: Boolean(state.key), syncSites: state.syncSites };
+      return {
+        running: app.running,
+        connected: app.connected,
+        connecting: Boolean(state.pendingKey) && Date.now() - state.pendingAt < 150000,
+        hasKey: Boolean(state.key),
+        syncSites: state.syncSites,
+        syncAll: state.syncAll,
+        syncOff: state.syncOff,
+        syncAsked: state.syncAsked,
+      };
     },
-    send: () => sendLink(message.url, message.kind),
+    send: async () => {
+      // The popup is asking the sign-in question: wait for its answer first.
+      if (message.afterAccess) await Promise.race([new Promise((resolve) => accessWaiters.push(resolve)), sleep(60000)]);
+      return sendLink(message.url, message.kind);
+    },
+    // The popup's answer to the one-time sign-in question.
+    "sync-all": async () => {
+      const allowed = Boolean(message.granted) && (await chrome.permissions.contains({ origins: ALL_SITES }));
+      await chrome.storage.local.set({ syncAsked: true, syncAll: allowed });
+      accessSettled();
+      return { ok: true, syncAll: allowed };
+    },
     connect: () => connect(sender.tab?.id),
     "open-app": async () => {
       await openAppLink(`${APP_LINK}open`);
       return { ok: true };
     },
     "set-sync": async () => {
-      const { syncSites } = await getState();
-      const next = syncSites.filter((domain) => domain !== message.domain);
-      if (message.enabled) next.push(message.domain);
-      await chrome.storage.local.set({ syncSites: next });
+      await changeLists(({ syncSites, syncOff }) => {
+        const sites = syncSites.filter((domain) => domain !== message.domain);
+        const off = syncOff.filter((domain) => domain !== message.domain);
+        if (message.enabled) sites.push(message.domain);
+        else off.push(message.domain);
+        return { syncSites: sites, syncOff: off };
+      });
+      const { syncAll } = await getState();
       if (!message.enabled) {
-        await chrome.permissions.remove({ origins: originsFor(message.domain) }).catch(() => {});
+        // A site allowed on its own gives that access back. Access to every
+        // site stays, for the other sites; this one is just no longer sent.
+        if (!syncAll) await chrome.permissions.remove({ origins: originsFor(message.domain) }).catch(() => {});
         return { ok: true };
       }
       return pushSignIn(message.domain);

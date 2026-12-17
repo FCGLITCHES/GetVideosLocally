@@ -1227,7 +1227,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!url || !formatSelect || !qualitySelect) return;
         const smartDownload = userSettings.browserSmartDownload !== false;
         const { format, quality } = browserLinkFormat(link.kind, smartDownload);
-        const rightsConfirmed = localStorage.getItem('simplyytd_rights_confirmed') === 'true';
         const browser = typeof link.browser === 'string' ? link.browser : '';
 
         // YouTube's home page or search results: there is no one video to get.
@@ -1252,7 +1251,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        if (!link.autoStart || !rightsConfirmed || !smartDownload) {
+        // A link from the connected extension is the person's own click on
+        // Download, so it also answers the first-run rights question. The
+        // line under the Start button keeps saying what downloading confirms.
+        if (link.autoStart) acceptRightsConfirmation();
+
+        if (!link.autoStart || !smartDownload) {
             if (formatSelect.value !== format) {
                 formatSelect.value = format;
                 formatSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1278,6 +1282,12 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             showStatus(t('Could not start download: {error}', { error: error.displayMessage || error.message }), 'youtube', 'error');
         }
+    }
+
+    function acceptRightsConfirmation() {
+        localStorage.setItem('simplyytd_rights_confirmed', 'true');
+        const firstRunBox = document.getElementById('firstRunConfirmation');
+        if (firstRunBox) firstRunBox.style.display = 'none';
     }
 
     // A download sent from the browser starts without the app in view, so a
@@ -3489,10 +3499,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 // Save confirmation
-                if (confirmCheckbox && confirmCheckbox.checked) {
-                    localStorage.setItem('simplyytd_rights_confirmed', 'true');
-                    if (firstRunBox) firstRunBox.style.display = 'none';
-                }
+                if (confirmCheckbox && confirmCheckbox.checked) acceptRightsConfirmation();
             }
 
             const fieldText = youtubeUrlInput.value.trim();

@@ -1,6 +1,6 @@
 "use strict";
 
-const { isWebPage, originsFor, registrableDomain } = self.GVL;
+const { ALL_SITES, isWebPage, originsFor, registrableDomain } = self.GVL;
 const msg = (name, substitutions) => chrome.i18n.getMessage(name, substitutions) || name;
 const $ = (id) => document.getElementById(id);
 
@@ -9,8 +9,12 @@ for (const element of document.querySelectorAll("[data-i18n]")) {
 }
 document.documentElement.lang = chrome.i18n.getUILanguage();
 document.documentElement.dir = msg("@@bidi_dir") || "ltr";
+// The version in the corner tells which update this browser has.
+$("version").textContent = `v${chrome.runtime.getManifest().version}`;
 
 const ask = (message) => chrome.runtime.sendMessage(message);
+// Lets the background worker know when this popup closes.
+chrome.runtime.connect({ name: "popup" });
 
 function setStatus(text, tone = "") {
   $("status").textContent = text;
@@ -70,15 +74,36 @@ async function init() {
 
   $("pageHost").textContent = web ? domain : msg("notAPage");
   $("pageHost").classList.toggle("is-empty", !web);
-  $("downloadVideo").disabled = !web;
-  $("downloadAudio").disabled = !web;
+  // The buttons wait for the background worker's answer below, so the first
+  // download always knows whether the sign-in question is still open.
+  $("downloadVideo").disabled = true;
+  $("downloadAudio").disabled = true;
+
+  // Filled in below, once the background worker has answered.
+  let status = null;
 
   for (const [button, kind] of [[$("downloadVideo"), "video"], [$("downloadAudio"), "audio"]]) {
     button.addEventListener("click", async () => {
       $("downloadVideo").disabled = true;
       $("downloadAudio").disabled = true;
-      setStatus(msg("sending"));
-      const result = await ask({ type: "send", url, kind });
+      // The first download asks once to keep sign-ins up to date on every
+      // site. The browser's question must open straight from this click.
+      const firstAsk = Boolean(status?.connected && !status.syncAsked);
+      if (firstAsk) {
+        status.syncAsked = true;
+        setStatus(msg("syncNeedsPermission", [domain]));
+        void chrome.permissions.request({ origins: ALL_SITES })
+          .catch(() => false)
+          .then((granted) => ask({ type: "sync-all", granted }))
+          .then((answer) => {
+            status.syncAll = Boolean(answer?.syncAll);
+            if (status.syncAll && !status.syncOff?.includes(domain)) $("syncToggle").checked = true;
+            setStatus(msg("sending"));
+          });
+      } else {
+        setStatus(msg("sending"));
+      }
+      const result = await ask({ type: "send", url, kind, afterAccess: firstAsk });
       if (result?.sent) {
         setStatus(msg("sent"), "ok");
         setTimeout(() => window.close(), 1200);
@@ -92,15 +117,18 @@ async function init() {
     });
   }
 
-  const status = (await ask({ type: "status" })) || {};
+  status = (await ask({ type: "status" }).catch(() => null)) || {};
   showConnection(status);
+  $("downloadVideo").disabled = !web;
+  $("downloadAudio").disabled = !web;
 
   if (web) {
     $("signIn").hidden = false;
     $("syncLabel").textContent = msg("syncLabel", [domain]);
     $("syncHint").textContent = msg("syncHint", [domain]);
     const granted = await chrome.permissions.contains({ origins: originsFor(domain) });
-    $("syncToggle").checked = Boolean(status.syncSites?.includes(domain) && granted);
+    const chosen = status.syncAll || status.syncSites?.includes(domain);
+    $("syncToggle").checked = Boolean(chosen && !status.syncOff?.includes(domain) && granted);
 
     $("syncToggle").addEventListener("change", (event) => {
       const enabled = event.target.checked;
