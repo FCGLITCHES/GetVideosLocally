@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Preuzimajte s bilo koje stranice" },
   "stepUseClick": { "message": "Na stranici s videozapisom kliknite gumb GetVideosLocally i odaberite Preuzmi videozapis ili Samo zvuk." },
   "stepUseRightClick": { "message": "Ili desnom tipkom kliknite poveznicu na videozapis i odaberite Preuzmi pomoću GetVideosLocally." },
-  "stepUseSignIn": { "message": "Za privatne videozapise ili one samo za članove uključite „Održavaj moju prijavu ažurnom“ u istom izborniku. Nema više datoteka s kolačićima." }
+  "stepUseSignIn": { "message": "Za privatne videozapise ili one samo za članove uključite „Održavaj moju prijavu ažurnom“ u istom izborniku. Nema više datoteka s kolačićima." },
+  "quality": { "message": "Kvaliteta" },
+  "qualityAuto": { "message": "Automatski" },
+  "qualityAutoHint": { "message": "Koristi kvalitetu postavljenu u aplikaciji." },
+  "queued": { "message": "Spremljeno. Počinje kad se GetVideosLocally otvori." },
+  "queueWaiting": {
+    "message": "Čeka aplikaciju: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Očisti" },
+  "shortcutTip": {
+    "message": "Prečac: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Preuzmi videozapis s ove stranice" },
+  "commandAudio": { "message": "Preuzmi zvuk s ove stranice" }
 }

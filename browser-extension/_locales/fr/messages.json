@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Téléchargez depuis n’importe quelle page" },
   "stepUseClick": { "message": "Sur une page avec une vidéo, cliquez sur le bouton GetVideosLocally et choisissez Télécharger la vidéo ou Audio seul." },
   "stepUseRightClick": { "message": "Ou faites un clic droit sur un lien vidéo et choisissez Télécharger avec GetVideosLocally." },
-  "stepUseSignIn": { "message": "Pour les vidéos privées ou réservées aux membres, activez « Garder ma connexion à jour » dans le même menu. Fini les fichiers de cookies." }
+  "stepUseSignIn": { "message": "Pour les vidéos privées ou réservées aux membres, activez « Garder ma connexion à jour » dans le même menu. Fini les fichiers de cookies." },
+  "quality": { "message": "Qualité" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Utilise la qualité choisie dans l’application." },
+  "queued": { "message": "Enregistré. Le téléchargement démarre à l’ouverture de GetVideosLocally." },
+  "queueWaiting": {
+    "message": "En attente de l’application : $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Effacer" },
+  "shortcutTip": {
+    "message": "Raccourci : $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Télécharger la vidéo de cette page" },
+  "commandAudio": { "message": "Télécharger l’audio de cette page" }
 }

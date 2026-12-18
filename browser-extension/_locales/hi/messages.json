@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "किसी भी पेज से डाउनलोड करें" },
   "stepUseClick": { "message": "वीडियो वाले पेज पर GetVideosLocally बटन पर क्लिक करें और वीडियो डाउनलोड करें या सिर्फ़ ऑडियो चुनें।" },
   "stepUseRightClick": { "message": "या किसी वीडियो लिंक पर राइट-क्लिक करें और GetVideosLocally से डाउनलोड करें चुनें।" },
-  "stepUseSignIn": { "message": "प्राइवेट या सिर्फ़ सदस्यों वाले वीडियो के लिए, उसी मेन्यू में \"मेरा साइन-इन अप-टू-डेट रखें\" चालू करें। कुकी फ़ाइलों की ज़रूरत नहीं।" }
+  "stepUseSignIn": { "message": "प्राइवेट या सिर्फ़ सदस्यों वाले वीडियो के लिए, उसी मेन्यू में \"मेरा साइन-इन अप-टू-डेट रखें\" चालू करें। कुकी फ़ाइलों की ज़रूरत नहीं।" },
+  "quality": { "message": "क्वालिटी" },
+  "qualityAuto": { "message": "ऑटो" },
+  "qualityAutoHint": { "message": "ऐप में सेट की गई क्वालिटी इस्तेमाल करता है।" },
+  "queued": { "message": "सेव हो गया। GetVideosLocally खुलने पर शुरू होगा।" },
+  "queueWaiting": {
+    "message": "ऐप का इंतज़ार: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "हटाएं" },
+  "shortcutTip": {
+    "message": "शॉर्टकट: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "इस पेज का वीडियो डाउनलोड करें" },
+  "commandAudio": { "message": "इस पेज का ऑडियो डाउनलोड करें" }
 }

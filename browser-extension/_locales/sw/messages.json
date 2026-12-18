@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Pakua kutoka ukurasa wowote" },
   "stepUseClick": { "message": "Kwenye ukurasa wenye video, bofya kitufe cha GetVideosLocally kisha uchague Pakua video au Sauti pekee." },
   "stepUseRightClick": { "message": "Au bofya kulia kiungo cha video kisha uchague Pakua kwa GetVideosLocally." },
-  "stepUseSignIn": { "message": "Kwa video za faragha au za wanachama pekee, washa “Hakikisha kuingia kwangu kunasasishwa” kwenye menyu hiyo hiyo. Hakuna tena faili za vidakuzi." }
+  "stepUseSignIn": { "message": "Kwa video za faragha au za wanachama pekee, washa “Hakikisha kuingia kwangu kunasasishwa” kwenye menyu hiyo hiyo. Hakuna tena faili za vidakuzi." },
+  "quality": { "message": "Ubora" },
+  "qualityAuto": { "message": "Otomatiki" },
+  "qualityAutoHint": { "message": "Hutumia ubora uliowekwa kwenye programu." },
+  "queued": { "message": "Imehifadhiwa. Itaanza GetVideosLocally ikifunguliwa." },
+  "queueWaiting": {
+    "message": "Zinasubiri programu: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Futa" },
+  "shortcutTip": {
+    "message": "Njia ya mkato: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Pakua video ya ukurasa huu" },
+  "commandAudio": { "message": "Pakua sauti ya ukurasa huu" }
 }

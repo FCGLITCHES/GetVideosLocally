@@ -1231,6 +1231,8 @@ document.addEventListener('DOMContentLoaded', () => {
     void refreshExtensionStatus();
 
     const EXTERNAL_AUDIO_FORMATS = ['mp3', 'wav', 'm4a', 'opus', 'flac'];
+    // Video heights the extension's quality buttons can ask for.
+    const BROWSER_VIDEO_QUALITIES = ['4320', '2160', '1440', '1080', '720', '480', '360'];
 
     // A link from the browser extension (autoStart) or a getvideoslocally://
     // link (filled in for the person to start). Downloads use the formats and
@@ -1239,7 +1241,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = typeof link?.url === 'string' ? link.url : '';
         if (!url || !formatSelect || !qualitySelect) return;
         const smartDownload = userSettings.browserSmartDownload !== false;
-        const { format, quality } = browserLinkFormat(link.kind, smartDownload);
+        const { format, quality } = browserLinkFormat(link.kind, smartDownload, link.quality);
         const browser = typeof link.browser === 'string' ? link.browser : '';
 
         // YouTube's home page or search results: there is no one video to get.
@@ -1314,13 +1316,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // Settings > Downloads > Downloads from your browser. With no format
     // chosen, the main window's format and quality are used, as before.
     // An audio request (the extension's Audio only button, or right-clicking
-    // an audio player) always saves audio.
-    function browserLinkFormat(kind, useChoices) {
+    // an audio player) always saves audio. A quality picked in the
+    // extension's popup (`askedQuality`, a video height) is used for that
+    // one video, in the chosen video format, or MP4 when that is an audio one.
+    function browserLinkFormat(kind, useChoices, askedQuality) {
         const wantsAudio = kind === 'audio';
         const chosen = useChoices ? (userSettings.browserFormat || '') : '';
         const baseFormat = chosen || formatSelect.value;
         const baseQuality = chosen ? (userSettings.browserQuality || 'highest') : qualitySelect.value;
         const isAudio = EXTERNAL_AUDIO_FORMATS.includes(baseFormat);
+        if (!wantsAudio && BROWSER_VIDEO_QUALITIES.includes(askedQuality)) {
+            return { format: isAudio ? 'mp4' : baseFormat, quality: askedQuality };
+        }
         // A format picked here is used for every video request, even an audio format.
         const keepsFormat = wantsAudio ? isAudio : (Boolean(chosen) || !isAudio);
         return keepsFormat

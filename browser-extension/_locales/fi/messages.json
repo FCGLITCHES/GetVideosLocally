@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Lataa miltä tahansa sivulta" },
   "stepUseClick": { "message": "Napsauta videosivulla GetVideosLocally-painiketta ja valitse Lataa video tai Vain ääni." },
   "stepUseRightClick": { "message": "Tai napsauta videolinkkiä hiiren kakkospainikkeella ja valitse Lataa GetVideosLocally-sovelluksella." },
-  "stepUseSignIn": { "message": "Yksityisiä tai vain jäsenille tarkoitettuja videoita varten ota samasta valikosta käyttöön ”Pidä kirjautumiseni ajan tasalla”. Ei enää evästetiedostoja." }
+  "stepUseSignIn": { "message": "Yksityisiä tai vain jäsenille tarkoitettuja videoita varten ota samasta valikosta käyttöön ”Pidä kirjautumiseni ajan tasalla”. Ei enää evästetiedostoja." },
+  "quality": { "message": "Laatu" },
+  "qualityAuto": { "message": "Automaattinen" },
+  "qualityAutoHint": { "message": "Käyttää sovelluksessa valittua laatua." },
+  "queued": { "message": "Tallennettu. Lataus alkaa, kun GetVideosLocally avataan." },
+  "queueWaiting": {
+    "message": "Odottaa sovellusta: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Tyhjennä" },
+  "shortcutTip": {
+    "message": "Pikanäppäin: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Lataa tämän sivun video" },
+  "commandAudio": { "message": "Lataa tämän sivun ääni" }
 }

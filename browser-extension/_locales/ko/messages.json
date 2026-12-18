@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "어느 페이지에서나 다운로드" },
   "stepUseClick": { "message": "동영상이 있는 페이지에서 GetVideosLocally 버튼을 클릭하고 동영상 다운로드 또는 오디오만을 선택하세요." },
   "stepUseRightClick": { "message": "또는 동영상 링크를 마우스 오른쪽 버튼으로 클릭하고 GetVideosLocally로 다운로드를 선택하세요." },
-  "stepUseSignIn": { "message": "비공개 또는 회원 전용 동영상은 같은 메뉴에서 \"내 로그인을 최신 상태로 유지\"를 켜세요. 이제 쿠키 파일은 필요 없습니다." }
+  "stepUseSignIn": { "message": "비공개 또는 회원 전용 동영상은 같은 메뉴에서 \"내 로그인을 최신 상태로 유지\"를 켜세요. 이제 쿠키 파일은 필요 없습니다." },
+  "quality": { "message": "화질" },
+  "qualityAuto": { "message": "자동" },
+  "qualityAutoHint": { "message": "앱에서 설정한 화질을 사용합니다." },
+  "queued": { "message": "저장했습니다. GetVideosLocally가 열리면 시작됩니다." },
+  "queueWaiting": {
+    "message": "앱 대기 중: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "지우기" },
+  "shortcutTip": {
+    "message": "단축키: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "이 페이지의 동영상 다운로드" },
+  "commandAudio": { "message": "이 페이지의 오디오 다운로드" }
 }

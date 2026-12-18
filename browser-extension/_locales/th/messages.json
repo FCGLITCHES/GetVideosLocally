@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "ดาวน์โหลดจากหน้าใดก็ได้" },
   "stepUseClick": { "message": "ในหน้าที่มีวิดีโอ ให้คลิกปุ่ม GetVideosLocally แล้วเลือก ดาวน์โหลดวิดีโอ หรือ เสียงเท่านั้น" },
   "stepUseRightClick": { "message": "หรือคลิกขวาที่ลิงก์วิดีโอ แล้วเลือก ดาวน์โหลดด้วย GetVideosLocally" },
-  "stepUseSignIn": { "message": "สำหรับวิดีโอส่วนตัวหรือเฉพาะสมาชิก ให้เปิด “อัปเดตการลงชื่อเข้าใช้ของฉันให้เป็นปัจจุบันเสมอ” ในเมนูเดียวกัน ไม่ต้องใช้ไฟล์คุกกี้อีกต่อไป" }
+  "stepUseSignIn": { "message": "สำหรับวิดีโอส่วนตัวหรือเฉพาะสมาชิก ให้เปิด “อัปเดตการลงชื่อเข้าใช้ของฉันให้เป็นปัจจุบันเสมอ” ในเมนูเดียวกัน ไม่ต้องใช้ไฟล์คุกกี้อีกต่อไป" },
+  "quality": { "message": "คุณภาพ" },
+  "qualityAuto": { "message": "อัตโนมัติ" },
+  "qualityAutoHint": { "message": "ใช้คุณภาพที่ตั้งไว้ในแอป" },
+  "queued": { "message": "บันทึกแล้ว จะเริ่มเมื่อเปิด GetVideosLocally" },
+  "queueWaiting": {
+    "message": "รอแอปอยู่: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "ล้าง" },
+  "shortcutTip": {
+    "message": "ปุ่มลัด: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "ดาวน์โหลดวิดีโอในหน้านี้" },
+  "commandAudio": { "message": "ดาวน์โหลดเสียงของหน้านี้" }
 }

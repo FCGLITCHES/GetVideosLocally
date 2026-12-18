@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Download from any page" },
   "stepUseClick": { "message": "On a page with a video, click the GetVideosLocally button and choose Download video or Audio only." },
   "stepUseRightClick": { "message": "Or right-click a video link and choose Download with GetVideosLocally." },
-  "stepUseSignIn": { "message": "For private or members-only videos, turn on “Keep my sign-in up to date” in the same menu. No more cookie files." }
+  "stepUseSignIn": { "message": "For private or members-only videos, turn on “Keep my sign-in up to date” in the same menu. No more cookie files." },
+  "quality": { "message": "Quality" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Uses the quality set in the app." },
+  "queued": { "message": "Saved. It starts when GetVideosLocally opens." },
+  "queueWaiting": {
+    "message": "Waiting for the app: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Clear" },
+  "shortcutTip": {
+    "message": "Shortcut: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Download the video on this page" },
+  "commandAudio": { "message": "Download the audio of this page" }
 }

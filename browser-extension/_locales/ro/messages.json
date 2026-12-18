@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Descărcați de pe orice pagină" },
   "stepUseClick": { "message": "Pe o pagină cu un videoclip, faceți clic pe butonul GetVideosLocally și alegeți Descărcați videoclipul sau Doar audio." },
   "stepUseRightClick": { "message": "Sau faceți clic dreapta pe un link video și alegeți Descărcați cu GetVideosLocally." },
-  "stepUseSignIn": { "message": "Pentru videoclipuri private sau doar pentru membri, activați „Păstrează-mi autentificarea la zi” în același meniu. Gata cu fișierele de cookie-uri." }
+  "stepUseSignIn": { "message": "Pentru videoclipuri private sau doar pentru membri, activați „Păstrează-mi autentificarea la zi” în același meniu. Gata cu fișierele de cookie-uri." },
+  "quality": { "message": "Calitate" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Folosește calitatea setată în aplicație." },
+  "queued": { "message": "Salvat. Pornește când se deschide GetVideosLocally." },
+  "queueWaiting": {
+    "message": "Așteaptă aplicația: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Golește" },
+  "shortcutTip": {
+    "message": "Scurtătură: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Descarcă videoclipul de pe această pagină" },
+  "commandAudio": { "message": "Descarcă sunetul de pe această pagină" }
 }

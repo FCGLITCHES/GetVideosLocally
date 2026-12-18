@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Ladda ner från vilken sida som helst" },
   "stepUseClick": { "message": "På en sida med en video klickar du på GetVideosLocally-knappen och väljer Ladda ner video eller Bara ljud." },
   "stepUseRightClick": { "message": "Eller högerklicka på en videolänk och välj Ladda ner med GetVideosLocally." },
-  "stepUseSignIn": { "message": "För privata videor eller videor bara för medlemmar slår du på ”Håll min inloggning uppdaterad” i samma meny. Inga fler cookie-filer." }
+  "stepUseSignIn": { "message": "För privata videor eller videor bara för medlemmar slår du på ”Håll min inloggning uppdaterad” i samma meny. Inga fler cookie-filer." },
+  "quality": { "message": "Kvalitet" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Använder kvaliteten som är vald i appen." },
+  "queued": { "message": "Sparat. Den startar när GetVideosLocally öppnas." },
+  "queueWaiting": {
+    "message": "Väntar på appen: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Rensa" },
+  "shortcutTip": {
+    "message": "Kortkommando: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Ladda ner videon på den här sidan" },
+  "commandAudio": { "message": "Ladda ner ljudet från den här sidan" }
 }

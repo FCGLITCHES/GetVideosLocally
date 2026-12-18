@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Last ned fra hvilken som helst side" },
   "stepUseClick": { "message": "På en side med en video klikker du på GetVideosLocally-knappen og velger Last ned video eller Bare lyd." },
   "stepUseRightClick": { "message": "Eller høyreklikk på en videolenke og velg Last ned med GetVideosLocally." },
-  "stepUseSignIn": { "message": "For private videoer eller videoer kun for medlemmer slår du på «Hold påloggingen min oppdatert» i samme meny. Slutt på filer med informasjonskapsler." }
+  "stepUseSignIn": { "message": "For private videoer eller videoer kun for medlemmer slår du på «Hold påloggingen min oppdatert» i samme meny. Slutt på filer med informasjonskapsler." },
+  "quality": { "message": "Kvalitet" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Bruker kvaliteten som er valgt i appen." },
+  "queued": { "message": "Lagret. Den starter når GetVideosLocally åpnes." },
+  "queueWaiting": {
+    "message": "Venter på appen: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Tøm" },
+  "shortcutTip": {
+    "message": "Snarvei: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Last ned videoen på denne siden" },
+  "commandAudio": { "message": "Last ned lyden fra denne siden" }
 }

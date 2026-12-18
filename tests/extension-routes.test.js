@@ -39,6 +39,7 @@ async function startApp(t, options = {}) {
       if (options.windowReady === false) return false;
       return options.deliverResult || "started";
     },
+    ...(options.getProgress ? { getProgress: options.getProgress } : {}),
     isBlockedUrl: (url) => url.includes("blocked.example"),
     logger: { info() {}, warn() {} },
   }));
@@ -112,6 +113,58 @@ test("a paired extension gets a proof only the app can make, and can send links"
   assert.equal((await request("POST", "/download", { key: KEY, body: { url: "https://blocked.example/v" } })).status, 403);
 });
 
+test("a video link can carry a quality from the popup; anything else is left to the app", async (t) => {
+  const { request, delivered, userDataPath } = await startApp(t);
+  addPairing(userDataPath, KEY, "Chrome");
+  const url = "https://vimeo.com/1";
+  for (const body of [
+    { url, kind: "video", quality: "720" },
+    { url, kind: "video", quality: 1080 },
+    { url, kind: "audio", quality: "720" },
+    { url, kind: "video", quality: "bestvideo[height<=720]" },
+    { url, kind: "video" },
+  ]) {
+    assert.equal((await request("POST", "/download", { key: KEY, body })).status, 200);
+  }
+  assert.deepEqual(delivered, [
+    { url, kind: "video", quality: "720", browser: "Chrome" },
+    { url, kind: "video", quality: "1080", browser: "Chrome" },
+    { url, kind: "audio", browser: "Chrome" },
+    { url, kind: "video", browser: "Chrome" },
+    { url, kind: "video", browser: "Chrome" },
+  ]);
+});
+
+test("the app says what it understands and reports progress as numbers, to a paired extension only", async (t) => {
+  const { request, userDataPath } = await startApp(t, { getProgress: () => ({ active: 2, queued: 1, percent: 37, title: "private.mp4" }) });
+  assert.deepEqual((await request("GET", "/hello")).body.features, ["quality", "progress"]);
+  assert.equal((await request("POST", "/progress", { key: KEY })).status, 401);
+  addPairing(userDataPath, KEY, "Chrome");
+  // Without an extension's origin nobody is answered, key or not. A browser
+  // leaves the origin off an extension's GET, so progress is asked by POST.
+  assert.equal((await request("POST", "/progress", { origin: null, key: KEY })).status, 403);
+  assert.equal((await request("GET", "/progress", { origin: null, key: KEY })).status, 403);
+  assert.equal((await request("POST", "/progress", { origin: "https://evil.example", key: KEY })).status, 403);
+  const progress = await request("POST", "/progress", { key: KEY });
+  assert.equal(progress.status, 200);
+  assert.deepEqual(progress.body, { active: 2, queued: 1, percent: 37 });
+});
+
+test("overall progress is the average of the running downloads", () => {
+  const { createDownloadProgress } = require("../backend/services/download-progress");
+  const progress = createDownloadProgress();
+  assert.deepEqual(progress.summary([], 0), { active: 0, queued: 0, percent: 0 });
+  progress.note({ type: "progress", itemId: "a", percent: 50.9 });
+  progress.note({ type: "progress", itemId: "b", percent: 250 });
+  progress.note({ type: "status", itemId: "a", percent: 99 });
+  progress.note({ type: "progress", itemId: "c" });
+  // "c" is running but has not reported yet.
+  assert.deepEqual(progress.summary(["a", "b", "c"], 2), { active: 3, queued: 2, percent: 50 });
+  // A finished download is forgotten, so a retry starts from 0 again.
+  assert.deepEqual(progress.summary(["a"], 0), { active: 1, queued: 0, percent: 50 });
+  assert.deepEqual(progress.summary(["b"], 0), { active: 1, queued: 0, percent: 0 });
+});
+
 test("a link waits for the app window: 503 tells the extension to open the app instead", async (t) => {
   const { request, userDataPath } = await startApp(t, { windowReady: false });
   addPairing(userDataPath, KEY, "Firefox");
@@ -174,6 +227,9 @@ test("the extension tries the same ports the app may use, and ships for Chrome a
   assert.deepEqual(manifest.host_permissions, ["http://127.0.0.1/*"]);
   const messages = JSON.parse(fs.readFileSync(path.join(root, "browser-extension", "_locales", "en", "messages.json"), "utf8"));
   const used = new Set();
+  // Both shortcuts are named, and only the main one takes a key by default.
+  assert.deepEqual(Object.keys(manifest.commands), ["download-video", "download-audio"]);
+  assert.equal(manifest.commands["download-video"].suggested_key.default, "Alt+Shift+D");
   for (const file of ["background.js", "popup.js", "popup.html", "manifest.json"]) {
     const text = fs.readFileSync(path.join(root, "browser-extension", file), "utf8");
     for (const found of text.matchAll(/msg\("(\w+)"|data-i18n="(\w+)"|__MSG_(\w+)__/g)) used.add(found[1] || found[2] || found[3]);
@@ -200,7 +256,10 @@ test("every extension language has the same messages and keeps its placeholders"
     assert.equal(messages.extName.message, "GetVideosLocally", locale);
     assert.ok(messages.extDescription.message.length <= 132, `${locale} description too long`);
     for (const name of names) {
-      if (english[name].placeholders) assert.match(messages[name].message, /\$SITE\$/, `${locale}.${name}`);
+      for (const placeholder of Object.keys(english[name].placeholders || {})) {
+        assert.ok(messages[name].message.includes(`$${placeholder.toUpperCase()}$`), `${locale}.${name}`);
+        assert.deepEqual(messages[name].placeholders, english[name].placeholders, `${locale}.${name}`);
+      }
     }
   }
 });

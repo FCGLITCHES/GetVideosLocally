@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Scarica da qualsiasi pagina" },
   "stepUseClick": { "message": "In una pagina con un video, fai clic sul pulsante GetVideosLocally e scegli Scarica video o Solo audio." },
   "stepUseRightClick": { "message": "Oppure fai clic destro su un link video e scegli Scarica con GetVideosLocally." },
-  "stepUseSignIn": { "message": "Per video privati o riservati ai membri, attiva “Mantieni aggiornato il mio accesso” nello stesso menu. Basta file di cookie." }
+  "stepUseSignIn": { "message": "Per video privati o riservati ai membri, attiva “Mantieni aggiornato il mio accesso” nello stesso menu. Basta file di cookie." },
+  "quality": { "message": "Qualità" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Usa la qualità impostata nell’app." },
+  "queued": { "message": "Salvato. Parte quando si apre GetVideosLocally." },
+  "queueWaiting": {
+    "message": "In attesa dell’app: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Svuota" },
+  "shortcutTip": {
+    "message": "Scorciatoia: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Scarica il video di questa pagina" },
+  "commandAudio": { "message": "Scarica l’audio di questa pagina" }
 }

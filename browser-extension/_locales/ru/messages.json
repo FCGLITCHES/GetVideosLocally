@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Загружайте с любой страницы" },
   "stepUseClick": { "message": "На странице с видео нажмите кнопку GetVideosLocally и выберите «Загрузить видео» или «Только аудио»." },
   "stepUseRightClick": { "message": "Или нажмите правой кнопкой на ссылку на видео и выберите «Загрузить через GetVideosLocally»." },
-  "stepUseSignIn": { "message": "Для приватных видео или видео только для участников включите «Поддерживать мой вход актуальным» в том же меню. Больше никаких файлов cookies." }
+  "stepUseSignIn": { "message": "Для приватных видео или видео только для участников включите «Поддерживать мой вход актуальным» в том же меню. Больше никаких файлов cookies." },
+  "quality": { "message": "Качество" },
+  "qualityAuto": { "message": "Авто" },
+  "qualityAutoHint": { "message": "Использует качество, заданное в приложении." },
+  "queued": { "message": "Сохранено. Загрузка начнётся, когда откроется GetVideosLocally." },
+  "queueWaiting": {
+    "message": "Ждут приложение: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Очистить" },
+  "shortcutTip": {
+    "message": "Сочетание клавиш: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Скачать видео с этой страницы" },
+  "commandAudio": { "message": "Скачать звук с этой страницы" }
 }

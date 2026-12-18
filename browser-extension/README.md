@@ -4,7 +4,18 @@ Send the video you are watching to the GetVideosLocally app with one click, and
 keep your sign-ins up to date without exporting cookies files.
 
 - **Toolbar button**: *Download video* or *Audio only* for the page you are on.
+- **Quality**: *Auto*, *4K*, *1080p*, *720p* or *480p* in the popup. The choice
+  stays picked and is used for every video sent from this browser. *Auto*
+  leaves it to the app's *Downloads from your browser* setting.
 - **Right-click** a link, a video or a page: *Download with GetVideosLocally*.
+- **Shortcut**: `Alt+Shift+D` downloads the video on the page in view. It can
+  be changed, and one for audio added, on the browser's extension-shortcuts
+  page (`chrome://extensions/shortcuts`).
+- **Progress**: while the app downloads, the toolbar button shows the overall
+  percent, then a tick.
+- **App closed?** Links are saved and start when the app opens. The first one
+  asks the browser to open the app; more can be added meanwhile. The button
+  shows how many are waiting, and the popup can clear them.
 - **Sign-ins**: at your first download the browser asks once whether the
   extension may read your sign-ins. After *Allow*, the sign-in of each site you
   download from (Reddit, YouTube, Instagram and so on) goes to the app, and
@@ -31,6 +42,12 @@ confirm once. After that, links and sign-ins go straight to the app.
 
 - Everything stays on your computer. The extension only talks to the app on
   `127.0.0.1`; nothing is sent anywhere else.
+- Links sent while the app is closed wait in the extension's own storage on
+  this computer. They are removed once sent, when you clear them, or after
+  seven days.
+- For the percent on its button, the extension asks the app how far its
+  downloads are. The app answers with numbers only: no titles, links or file
+  names.
 - Cookies are read only after the browser asks you to allow it, and only for
   sites you download from or turn on yourself. Saying no to the one-time
   question keeps it to one site at a time, from the popup's switch. Any site can
@@ -46,15 +63,22 @@ confirm once. After that, links and sign-ins go straight to the app.
 | Part | Where |
 | --- | --- |
 | Popup, menus, sign-in sync | `popup.*`, `background.js`, `common.js` |
-| App routes (`/extension/hello`, `/download`, `/cookies`) | `backend/routes/extension-routes.js` |
+| App routes (`/extension/hello`, `/download`, `/cookies`, `/progress`) | `backend/routes/extension-routes.js` |
 | `getvideoslocally://connect` and `getvideoslocally://download` links | `electron-main.js` |
 | Ports the app may use (9875–9884) | `EXTENSION_PORTS` in `server.js`, `PORTS` in `common.js` |
 
-When the app is closed, *Download* opens it with a `getvideoslocally://open`
-link (the browser asks first), waits for it to answer and then sends the link,
-so the download starts by itself. A browser that is not connected yet opens a
+When the app is closed, *Download* saves the link and opens the app with a
+`getvideoslocally://open` link (the browser asks first). The extension looks
+for the app every second for a minute and a half, then once a minute, and sends
+what is waiting as soon as the app answers, so the downloads start by
+themselves. A browser that is not connected yet opens a
 `getvideoslocally://download?url=…` link instead, and the app starts with the
 link filled in.
+
+`/extension/hello` lists what the app understands (`features`). The quality
+buttons show only for an app that lists `quality`, and progress is asked only
+of an app that lists `progress`, so the extension keeps working with older
+versions of the app.
 
 The popup shows the extension's version in its bottom corner.
 

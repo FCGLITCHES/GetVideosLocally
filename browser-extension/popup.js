@@ -21,6 +21,56 @@ function setStatus(text, tone = "") {
   $("status").dataset.tone = tone;
 }
 
+// Links saved while the app was closed, with a way to drop them.
+function showQueue(count) {
+  $("queueLine").hidden = !count;
+  $("queueText").textContent = count ? msg("queueWaiting", [String(count)]) : "";
+}
+
+// The quality buttons: one stays picked and is used for every video sent
+// from this browser (the popup, a right-click or the shortcut).
+function showQuality(quality) {
+  for (const button of $("qualityChoices").querySelectorAll("button")) {
+    const picked = button.dataset.quality === quality;
+    button.setAttribute("aria-checked", String(picked));
+    button.tabIndex = picked ? 0 : -1;
+  }
+}
+
+function setUpQuality(status) {
+  // Only an app that understands a quality gets the buttons.
+  if (!status.features?.includes("quality")) return;
+  $("qualityRow").hidden = false;
+  $("qualityChoices").querySelector('[data-quality=""]').title = msg("qualityAutoHint");
+  showQuality(status.quality || "");
+  const buttons = [...$("qualityChoices").querySelectorAll("button")];
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      showQuality(button.dataset.quality);
+      void ask({ type: "set-quality", quality: button.dataset.quality });
+    });
+    // Arrow keys move between the choices, as in any group of radio buttons.
+    button.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const turn = document.documentElement.dir === "rtl" && event.key.match(/Left|Right/) ? -step : step;
+      const next = buttons[(buttons.indexOf(button) + turn + buttons.length) % buttons.length];
+      next.focus();
+      next.click();
+    });
+  }
+}
+
+// Shows the shortcut the browser really has for "download this page".
+async function showShortcut() {
+  const commands = (await chrome.commands?.getAll?.().catch(() => [])) || [];
+  const keys = commands.find((command) => command.name === "download-video")?.shortcut;
+  if (!keys) return;
+  $("shortcutTip").textContent = msg("shortcutTip", [keys]);
+  $("shortcutTip").hidden = false;
+}
+
 // The setup page walks through connecting step by step, and stays open while
 // the browser and the app ask their questions (this popup would close).
 function openSetupPage() {
@@ -107,6 +157,12 @@ async function init() {
       if (result?.sent) {
         setStatus(msg("sent"), "ok");
         setTimeout(() => window.close(), 1200);
+      } else if (result?.queued) {
+        // Kept until the app answers. More links can be added meanwhile.
+        setStatus(msg("queued"), "ok");
+        showQueue((await ask({ type: "status" }).catch(() => null))?.queued || 0);
+        $("downloadVideo").disabled = false;
+        $("downloadAudio").disabled = false;
       } else if (result?.opened) {
         setStatus(msg("openedApp"), "ok");
       } else {
@@ -121,6 +177,16 @@ async function init() {
   showConnection(status);
   $("downloadVideo").disabled = !web;
   $("downloadAudio").disabled = !web;
+  setUpQuality(status);
+  showQueue(status.queued || 0);
+  void showShortcut();
+  $("queueClear").addEventListener("click", async () => {
+    await ask({ type: "clear-queue" });
+    showQueue(0);
+    setStatus("");
+  });
+  // Sends what is waiting if the app is up by now, and picks up progress.
+  void ask({ type: "refresh" }).then((answer) => showQueue(answer?.queued || 0)).catch(() => {});
 
   if (web) {
     $("signIn").hidden = false;

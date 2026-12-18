@@ -59,10 +59,19 @@ main { display: grid; gap: 0.75rem; padding: 0.9rem 1rem 0.75rem; }
 .actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.5rem; }
 .actions svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
+.quality { display: grid; gap: 0.35rem; margin-top: 0.7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chips button { flex: 1 1 auto; min-height: 2rem; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.chips button[aria-checked="true"] { border-color: var(--ruby); background: var(--ruby); color: #ffffff; }
+.chips button[aria-checked="true"]:hover { border-color: var(--ruby-hover); background: var(--ruby-hover); }
+
 .status { min-height: 1.2rem; margin: 0.55rem 0 0; font-size: 0.85rem; font-weight: 600; }
 .status:empty { display: none; }
 .status[data-tone="ok"] { color: var(--ok); }
 .status[data-tone="bad"] { color: var(--ruby); }
+
+.queue { display: flex; gap: 0.5rem; align-items: baseline; justify-content: space-between; margin: 0.45rem 0 0; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+.text-button { min-height: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ruby); font-size: inherit; text-decoration: underline; }
 
 .sign-in { padding: 0.75rem 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .switch-row { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: start; cursor: pointer; }
@@ -79,4 +88,5 @@ main { display: grid; gap: 0.75rem; padding: 0.9rem 1rem 0.75rem; }
 .switch input:focus-visible + span { outline: 2px solid var(--ruby); outline-offset: 2px; }
 
 footer { display: flex; gap: 0.75rem; align-items: flex-end; justify-content: space-between; padding: 0 1rem 0.85rem; color: var(--muted); font-size: 0.76rem; }
+.tips { display: grid; gap: 0.2rem; }
 .version { flex: none; font-variant-numeric: tabular-nums; direction: ltr; }

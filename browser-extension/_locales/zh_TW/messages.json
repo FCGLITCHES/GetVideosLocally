@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "在任何頁面下載" },
   "stepUseClick": { "message": "在有影片的頁面上，按一下 GetVideosLocally 按鈕，然後選擇「下載影片」或「僅音訊」。" },
   "stepUseRightClick": { "message": "或在影片連結上按右鍵，然後選擇「用 GetVideosLocally 下載」。" },
-  "stepUseSignIn": { "message": "若是私人或僅限會員的影片，請在同一個選單中開啟「讓我的登入保持最新」。不再需要 Cookie 檔案。" }
+  "stepUseSignIn": { "message": "若是私人或僅限會員的影片，請在同一個選單中開啟「讓我的登入保持最新」。不再需要 Cookie 檔案。" },
+  "quality": { "message": "畫質" },
+  "qualityAuto": { "message": "自動" },
+  "qualityAutoHint": { "message": "使用應用程式中設定的畫質。" },
+  "queued": { "message": "已儲存。GetVideosLocally 開啟後開始下載。" },
+  "queueWaiting": {
+    "message": "等待應用程式：$COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "清除" },
+  "shortcutTip": {
+    "message": "快速鍵：$KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "下載此頁面的影片" },
+  "commandAudio": { "message": "下載此頁面的音訊" }
 }

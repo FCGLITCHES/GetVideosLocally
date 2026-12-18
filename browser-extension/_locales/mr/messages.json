@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "कोणत्याही पेजवरून डाउनलोड करा" },
   "stepUseClick": { "message": "व्हिडिओ असलेल्या पेजवर GetVideosLocally बटणावर क्लिक करा आणि व्हिडिओ डाउनलोड करा किंवा फक्त ऑडिओ निवडा." },
   "stepUseRightClick": { "message": "किंवा व्हिडिओ लिंकवर राइट-क्लिक करा आणि “GetVideosLocally ने डाउनलोड करा” निवडा." },
-  "stepUseSignIn": { "message": "खाजगी किंवा फक्त सदस्यांसाठीच्या व्हिडिओंसाठी, त्याच मेनूमध्ये “माझे साइन-इन अद्ययावत ठेवा” चालू करा. आता कुकी फाइल्सची गरज नाही." }
+  "stepUseSignIn": { "message": "खाजगी किंवा फक्त सदस्यांसाठीच्या व्हिडिओंसाठी, त्याच मेनूमध्ये “माझे साइन-इन अद्ययावत ठेवा” चालू करा. आता कुकी फाइल्सची गरज नाही." },
+  "quality": { "message": "गुणवत्ता" },
+  "qualityAuto": { "message": "स्वयंचलित" },
+  "qualityAutoHint": { "message": "ॲपमध्ये सेट केलेली गुणवत्ता वापरते." },
+  "queued": { "message": "सेव्ह केले. GetVideosLocally उघडल्यावर सुरू होईल." },
+  "queueWaiting": {
+    "message": "ॲपची वाट पाहत आहे: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "साफ करा" },
+  "shortcutTip": {
+    "message": "शॉर्टकट: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "या पृष्ठावरील व्हिडिओ डाउनलोड करा" },
+  "commandAudio": { "message": "या पृष्ठाचा ऑडिओ डाउनलोड करा" }
 }

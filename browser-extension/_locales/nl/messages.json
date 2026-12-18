@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Download vanaf elke pagina" },
   "stepUseClick": { "message": "Klik op een pagina met een video op de GetVideosLocally-knop en kies Video downloaden of Alleen audio." },
   "stepUseRightClick": { "message": "Of klik met rechts op een videolink en kies Downloaden met GetVideosLocally." },
-  "stepUseSignIn": { "message": "Zet voor privévideo’s of video’s alleen voor leden “Mijn aanmelding up-to-date houden” aan in hetzelfde menu. Geen cookiebestanden meer." }
+  "stepUseSignIn": { "message": "Zet voor privévideo’s of video’s alleen voor leden “Mijn aanmelding up-to-date houden” aan in hetzelfde menu. Geen cookiebestanden meer." },
+  "quality": { "message": "Kwaliteit" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Gebruikt de kwaliteit die in de app is ingesteld." },
+  "queued": { "message": "Opgeslagen. Het begint zodra GetVideosLocally wordt geopend." },
+  "queueWaiting": {
+    "message": "Wacht op de app: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Wissen" },
+  "shortcutTip": {
+    "message": "Sneltoets: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Video op deze pagina downloaden" },
+  "commandAudio": { "message": "Audio van deze pagina downloaden" }
 }

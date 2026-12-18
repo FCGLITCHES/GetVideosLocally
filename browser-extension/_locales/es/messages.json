@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Descarga desde cualquier página" },
   "stepUseClick": { "message": "En una página con video, haz clic en el botón de GetVideosLocally y elige Descargar video o Solo audio." },
   "stepUseRightClick": { "message": "O haz clic derecho en un enlace de video y elige Descargar con GetVideosLocally." },
-  "stepUseSignIn": { "message": "Para videos privados o solo para miembros, activa “Mantener al día mi sesión” en el mismo menú. Adiós a los archivos de cookies." }
+  "stepUseSignIn": { "message": "Para videos privados o solo para miembros, activa “Mantener al día mi sesión” en el mismo menú. Adiós a los archivos de cookies." },
+  "quality": { "message": "Calidad" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Usa la calidad elegida en la aplicación." },
+  "queued": { "message": "Guardado. Empieza cuando se abra GetVideosLocally." },
+  "queueWaiting": {
+    "message": "Esperando a la aplicación: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Borrar" },
+  "shortcutTip": {
+    "message": "Atajo: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Descargar el vídeo de esta página" },
+  "commandAudio": { "message": "Descargar el audio de esta página" }
 }
