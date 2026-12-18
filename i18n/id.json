@@ -1170,5 +1170,9 @@
   "Browser links start right away": "Tautan dari browser langsung dimulai",
   "Downloads you send from the browser extension start at once.": "Unduhan yang Anda kirim dari ekstensi browser langsung dimulai.",
   "Fixes and updates": "Perbaikan dan pembaruan",
-  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Aplikasi kini berjalan di Electron 45, dengan perbaikan untuk login dan segmen sponsor."
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Aplikasi kini berjalan di Electron 45, dengan perbaikan untuk login dan segmen sponsor.",
+  "New in the browser extension": "Baru di ekstensi browser",
+  "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Versi 1.1 ekstensi memungkinkan Anda memilih kualitas dan menampilkan kemajuan unduhan pada tombolnya. Browser Anda memperbaruinya sendiri.",
+  "TikTok photo posts": "Postingan foto TikTok",
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Tautan foto TikTok kini dapat diunduh: sebagai video dari foto beserta suaranya, atau suaranya saja."
 }

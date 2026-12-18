@@ -1275,5 +1275,9 @@
   "Browser links start right away": "Връзките от браузъра започват веднага",
   "Downloads you send from the browser extension start at once.": "Изтеглянията, изпратени от разширението за браузъра, започват веднага.",
   "Fixes and updates": "Поправки и обновления",
-  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Приложението вече работи с Electron 45, с поправки за влизанията в профили и спонсорските сегменти."
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Приложението вече работи с Electron 45, с поправки за влизанията в профили и спонсорските сегменти.",
+  "New in the browser extension": "Ново в разширението за браузъра",
+  "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Версия 1.1 на разширението ви позволява да изберете качеството и показва напредъка на изтеглянията върху бутона си. Браузърът го обновява сам.",
+  "TikTok photo posts": "Публикации със снимки в TikTok",
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Връзките към снимки в TikTok вече се изтеглят: като видео от снимките със звука им или само като звук."
 }

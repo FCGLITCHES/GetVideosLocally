@@ -7365,17 +7365,17 @@ const UPDATE_LAST_SEEN_KEY = 'gvl_lastSeenVersion';
 const UPDATE_POPUP_DELAY_MS = 2500;
 // The server stamps the running version into <html data-app-version>; this is
 // only a fallback. Keep the changelog below in step with each release.
-const DEFAULT_APP_VERSION = '3.3.1';
+const DEFAULT_APP_VERSION = '3.3.2';
 const FALLBACK_APP_CHANGELOG = {
-    version: '3.3.1',
-    title: t("What's new in {version}", { version: '3.3.1' }),
+    version: '3.3.2',
+    title: t("What's new in {version}", { version: '3.3.2' }),
     date: 'December 2026',
     required: false,
     badge: '',
     summary: '',
     items: [
-        { icon: 'fa-bolt', title: t("Browser links start right away"), desc: t("Downloads you send from the browser extension start at once.") },
-        { icon: 'fa-shield-halved', title: t("Fixes and updates"), desc: t("The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.") }
+        { icon: 'fa-puzzle-piece', title: t("New in the browser extension"), desc: t("Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.") },
+        { icon: 'fa-images', title: t("TikTok photo posts"), desc: t("TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.") }
     ]
 };
 let updatePopupTimer = null;

@@ -1275,5 +1275,9 @@
   "Browser links start right away": "బ్రౌజర్ లింక్‌లు వెంటనే మొదలవుతాయి",
   "Downloads you send from the browser extension start at once.": "బ్రౌజర్ ఎక్స్‌టెన్షన్ నుండి పంపిన డౌన్‌లోడ్‌లు వెంటనే మొదలవుతాయి.",
   "Fixes and updates": "సవరణలు మరియు అప్‌డేట్‌లు",
-  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "యాప్ ఇప్పుడు Electron 45 పై నడుస్తుంది, సైన్-ఇన్‌లు మరియు స్పాన్సర్ భాగాలకు సవరణలతో."
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "యాప్ ఇప్పుడు Electron 45 పై నడుస్తుంది, సైన్-ఇన్‌లు మరియు స్పాన్సర్ భాగాలకు సవరణలతో.",
+  "New in the browser extension": "బ్రౌజర్ ఎక్స్‌టెన్షన్‌లో కొత్తవి",
+  "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "ఎక్స్‌టెన్షన్ 1.1 వెర్షన్‌లో మీరు నాణ్యతను ఎంచుకోవచ్చు, దాని బటన్‌పై డౌన్‌లోడ్ పురోగతి కనిపిస్తుంది. మీ బ్రౌజర్ దాన్ని దానంతటదే అప్‌డేట్ చేస్తుంది.",
+  "TikTok photo posts": "TikTok ఫోటో పోస్ట్‌లు",
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok ఫోటో లింక్‌లు ఇప్పుడు డౌన్‌లోడ్ అవుతాయి: ధ్వనితో కూడిన ఫోటోల వీడియోగా, లేదా ధ్వని మాత్రమే."
 }

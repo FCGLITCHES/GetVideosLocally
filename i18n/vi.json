@@ -1170,5 +1170,9 @@
   "Browser links start right away": "Liên kết từ trình duyệt bắt đầu ngay",
   "Downloads you send from the browser extension start at once.": "Các lượt tải xuống bạn gửi từ tiện ích mở rộng trình duyệt sẽ bắt đầu ngay.",
   "Fixes and updates": "Sửa lỗi và cập nhật",
-  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Ứng dụng giờ chạy trên Electron 45, kèm các bản sửa cho đăng nhập và đoạn tài trợ."
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Ứng dụng giờ chạy trên Electron 45, kèm các bản sửa cho đăng nhập và đoạn tài trợ.",
+  "New in the browser extension": "Điểm mới trong tiện ích mở rộng trình duyệt",
+  "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Phiên bản 1.1 của tiện ích cho phép bạn chọn chất lượng và hiển thị tiến trình tải xuống trên nút của nó. Trình duyệt sẽ tự cập nhật tiện ích.",
+  "TikTok photo posts": "Bài đăng ảnh TikTok",
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Liên kết ảnh TikTok giờ đã tải xuống được: dưới dạng video từ các ảnh kèm âm thanh, hoặc chỉ âm thanh."
 }

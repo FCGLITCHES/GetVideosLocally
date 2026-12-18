@@ -1170,5 +1170,9 @@
   "Browser links start right away": "브라우저 링크가 바로 시작됩니다",
   "Downloads you send from the browser extension start at once.": "브라우저 확장 프로그램에서 보낸 다운로드가 바로 시작됩니다.",
   "Fixes and updates": "수정 및 업데이트",
-  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "이제 앱이 Electron 45에서 실행되며, 로그인과 스폰서 구간 관련 문제를 수정했습니다."
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "이제 앱이 Electron 45에서 실행되며, 로그인과 스폰서 구간 관련 문제를 수정했습니다.",
+  "New in the browser extension": "브라우저 확장 프로그램의 새로운 기능",
+  "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "확장 프로그램 1.1 버전에서는 화질을 고를 수 있고, 버튼에 다운로드 진행률이 표시됩니다. 브라우저가 자동으로 업데이트합니다.",
+  "TikTok photo posts": "TikTok 사진 게시물",
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "이제 TikTok 사진 링크를 다운로드할 수 있습니다. 사진과 소리를 합친 동영상으로, 또는 소리만 받을 수 있습니다."
 }
