@@ -8,6 +8,7 @@ const {
 } = require("../config/download-config");
 const { readJsonFile, writeJsonAtomic } = require("../utils/json-file");
 const { assertMediaUrl } = require("../utils/media-url");
+const { tiktokVideoAddress } = require("./tiktok-photo");
 
 const CACHE_VERSION = 1;
 const DEFAULT_CACHE_TTL_MS = 5 * 60 * 1000;
@@ -145,7 +146,9 @@ function createMetadataService({
     return cached.data;
   }
 
-  async function getVideoInfo(clientId, videoUrl, itemId) {
+  async function getVideoInfo(clientId, requestedUrl, itemId) {
+    // A TikTok "/photo/" link is read under its "/video/" form.
+    const videoUrl = tiktokVideoAddress(requestedUrl);
     assertMediaUrl(videoUrl, true);
     await ready;
 
@@ -185,6 +188,12 @@ function createMetadataService({
           uploadDate: info.upload_date || null,
           uploader,
           duration: Number.isFinite(info.duration) ? info.duration : null,
+          // False only when every format says it has no picture, as for a
+          // TikTok photo post, where only the sound is offered.
+          hasVideo:
+            Array.isArray(info.formats) && info.formats.length > 0
+              ? info.formats.some((format) => format.vcodec !== "none")
+              : null,
         };
 
         videoInfoCache.set(cacheKey, { data: result, timestamp: Date.now() });
