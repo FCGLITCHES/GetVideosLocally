@@ -280,6 +280,43 @@ test("links cleared while others are being sent are not sent", async () => {
   assert.deepEqual(worker.saved().queue, []);
 });
 
+test("a list cleared while the app is being looked for opens nothing", async () => {
+  let worker;
+  let cleared;
+  worker = startWorker({
+    storage: { key: KEY, port: 9875, queue: [{ url: PAGE, kind: "video", at: Date.now() }] },
+    app: (request) => {
+      // Clear is pressed while the app, which has forgotten this browser, answers.
+      if (!cleared) cleared = worker.send({ type: "clear-queue" });
+      return hello(request, { connected: false });
+    },
+  });
+  await worker.send({ type: "refresh" });
+  await cleared;
+  assert.deepEqual(worker.opened, []);
+  assert.deepEqual(worker.saved().queue, []);
+});
+
+test("a link cleared while its sign-in is being sent is not downloaded", async () => {
+  let worker;
+  let cleared;
+  worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true, syncSites: ["videos.example"], queue: [{ url: PAGE, kind: "video", at: Date.now() }] },
+    allowed: ALL_SITES,
+    cookies: SIGN_IN,
+    app: (request) => {
+      if (request.path === "/extension/hello") return hello(request);
+      if (request.path === "/extension/cookies" && !cleared) cleared = worker.send({ type: "clear-queue" });
+      return { data: { ok: true } };
+    },
+  });
+  await worker.send({ type: "refresh" });
+  assert.ok(cleared, "the sign-in was sent first");
+  await cleared;
+  assert.deepEqual(worker.posts, []);
+  assert.deepEqual(worker.saved().queue, []);
+});
+
 test("when the app has forgotten this browser, a waiting link is filled in instead", async () => {
   const worker = startWorker({
     storage: { key: KEY, port: 9875, queue: [{ url: PAGE, kind: "video", at: Date.now() }] },

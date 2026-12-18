@@ -1275,5 +1275,9 @@
   "Browser links start right away": "Agad nagsisimula ang mga link mula sa browser",
   "Downloads you send from the browser extension start at once.": "Agad nagsisimula ang mga download na ipinadala ninyo mula sa browser extension.",
   "Fixes and updates": "Mga ayos at update",
-  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Tumatakbo na ang app sa Electron 45, may mga ayos para sa mga sign-in at mga bahagi ng sponsor."
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Tumatakbo na ang app sa Electron 45, may mga ayos para sa mga sign-in at mga bahagi ng sponsor.",
+  "New in the browser extension": "Bago sa browser extension",
+  "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Sa bersyon 1.1 ng extension, mapipili ninyo ang kalidad at ipinapakita ng button nito ang progreso ng mga download. Kusa itong ina-update ng inyong browser.",
+  "TikTok photo posts": "Mga photo post sa TikTok",
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Nada-download na ang mga photo link ng TikTok: bilang video ng mga larawan na may tunog, o tunog lang."
 }

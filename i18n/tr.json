@@ -1275,5 +1275,9 @@
   "Browser links start right away": "Tarayıcıdan gelen bağlantılar hemen başlar",
   "Downloads you send from the browser extension start at once.": "Tarayıcı eklentisinden gönderdiğiniz indirmeler hemen başlar.",
   "Fixes and updates": "Düzeltmeler ve güncellemeler",
-  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Uygulama artık Electron 45 ile çalışıyor; oturum açma ve sponsor bölümleri için düzeltmeler içeriyor."
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Uygulama artık Electron 45 ile çalışıyor; oturum açma ve sponsor bölümleri için düzeltmeler içeriyor.",
+  "New in the browser extension": "Tarayıcı eklentisindeki yenilikler",
+  "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Eklentinin 1.1 sürümü kaliteyi seçmenize olanak tanır ve düğmesinde indirmelerin ilerlemesini gösterir. Tarayıcınız onu kendiliğinden günceller.",
+  "TikTok photo posts": "TikTok fotoğraf gönderileri",
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok fotoğraf bağlantıları artık indiriliyor: fotoğrafların sesleriyle birlikte videosu olarak ya da yalnızca ses olarak."
 }

@@ -1275,5 +1275,9 @@
   "Browser links start right away": "Links aus dem Browser starten sofort",
   "Downloads you send from the browser extension start at once.": "Downloads, die Sie aus der Browser-Erweiterung senden, starten sofort.",
   "Fixes and updates": "Korrekturen und Aktualisierungen",
-  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Die App läuft jetzt mit Electron 45, mit Korrekturen für Anmeldungen und Sponsor-Abschnitte."
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "Die App läuft jetzt mit Electron 45, mit Korrekturen für Anmeldungen und Sponsor-Abschnitte.",
+  "New in the browser extension": "Neu in der Browser-Erweiterung",
+  "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Mit Version 1.1 der Erweiterung wählen Sie die Qualität, und ihre Schaltfläche zeigt den Fortschritt der Downloads. Ihr Browser aktualisiert sie von selbst.",
+  "TikTok photo posts": "TikTok-Fotobeiträge",
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-Fotolinks lassen sich jetzt herunterladen: als Video aus den Fotos mit ihrem Ton oder nur als Ton."
 }

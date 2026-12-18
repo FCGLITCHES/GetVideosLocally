@@ -269,9 +269,12 @@ const cleanQuality = (value) => (QUALITIES.includes(String(value)) ? String(valu
 // Posts a link to the connected app. Null means the app is not ready for it
 // yet (it is starting, or its window has not loaded). `quality` is a video
 // height from the popup; an app too old to know it uses its own setting.
-async function postLink(app, url, kind, { freshen = true, quality = "" } = {}) {
+// `wanted` is asked just before the link goes out: a waiting link that was
+// cleared in the meantime is not sent.
+async function postLink(app, url, kind, { freshen = true, quality = "", wanted = null } = {}) {
   // Freshen the site's sign-in first, so the download uses the current one.
   if (freshen) await pushSignIn(registrableDomain(new URL(url).hostname), app).catch(() => {});
+  if (wanted && !(await wanted())) return { ok: false, dropped: true };
   const body = { url, kind, ...(kind === "video" && quality ? { quality } : {}) };
   const { status, data } = await callApp(app.port, "/download", { method: "POST", key: app.key, body });
   if (status === 200) {
@@ -341,33 +344,46 @@ function flushQueue() {
     });
     const { queue: fresh } = await getState();
     if (!fresh.length) {
-      await clearQueue();
-      return 0;
+      // Nothing waits. Checked in step with the queue, so a link saved this
+      // very moment keeps its alarm.
+      await changeQueue((queue) => {
+        if (!queue.length) void chrome.alarms.clear(FLUSH_ALARM);
+        return null;
+      });
+      await restBadge();
+      return (await getState()).queue.length;
     }
     const app = await findApp();
     if (!app.running) {
       await restBadge();
-      return fresh.length;
+      return (await getState()).queue.length;
     }
     if (!app.connected) {
       // The app no longer knows this browser: give it the newest link to
-      // fill in, and let the rest go.
-      const newest = fresh[fresh.length - 1];
-      await clearQueue();
-      await openAppLink(downloadLink(newest.url, newest.kind));
+      // fill in, and let the rest go. Taken in one step, so a list cleared
+      // while the app was being looked for opens nothing.
+      let newest = null;
+      await changeQueue((queue) => {
+        newest = queue[queue.length - 1] || null;
+        return queue.length ? [] : null;
+      });
+      await chrome.alarms.clear(FLUSH_ALARM);
+      await restBadge();
+      if (newest) await openAppLink(downloadLink(newest.url, newest.kind));
       return 0;
     }
     let sent = 0;
     for (const item of fresh) {
       // Cleared in the popup while this was running: do not send it.
-      const { queue: now } = await getState();
-      if (!now.some((other) => sameLink(other, item) && other.at === item.at)) continue;
+      const wanted = async () => (await getState()).queue.some((other) => sameLink(other, item) && other.at === item.at);
+      if (!(await wanted())) continue;
       const mark = `${item.at}:${item.url}`;
-      const result = await postLink(app, item.url, item.kind, { freshen: !freshened.has(mark), quality: item.quality }).catch(() => null);
+      const result = await postLink(app, item.url, item.kind, { freshen: !freshened.has(mark), quality: item.quality, wanted }).catch(() => null);
       freshened.add(mark);
       // Not ready yet (its window is still loading): try again next round.
       if (!result) break;
       freshened.delete(mark);
+      if (result.dropped) continue;
       if (result.sent) sent += 1;
       await changeQueue((waiting) => waiting.filter((other) => !(sameLink(other, item) && other.at === item.at)));
     }

@@ -1275,5 +1275,9 @@
   "Browser links start right away": "پیوندهای مرورگر بی‌درنگ شروع می‌شوند",
   "Downloads you send from the browser extension start at once.": "دانلودهایی که از افزونهٔ مرورگر می‌فرستید بی‌درنگ شروع می‌شوند.",
   "Fixes and updates": "رفع اشکال‌ها و به‌روزرسانی‌ها",
-  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "برنامه اکنون روی Electron 45 اجرا می‌شود و اشکال‌های ورود به حساب و بخش‌های اسپانسر برطرف شده‌اند."
+  "The app now runs on Electron 45, with fixes for sign-ins and sponsor segments.": "برنامه اکنون روی Electron 45 اجرا می‌شود و اشکال‌های ورود به حساب و بخش‌های اسپانسر برطرف شده‌اند.",
+  "New in the browser extension": "تازه‌ها در افزونهٔ مرورگر",
+  "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "نسخهٔ ۱٫۱ افزونه به شما امکان می‌دهد کیفیت را انتخاب کنید و پیشرفت دانلود را روی دکمه‌اش نشان می‌دهد. مرورگرتان خودش آن را به‌روز می‌کند.",
+  "TikTok photo posts": "پست‌های عکس TikTok",
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "پیوندهای عکس TikTok اکنون دانلود می‌شوند: به‌صورت ویدیویی از عکس‌ها با صدایشان، یا فقط صدا."
 }

@@ -38,6 +38,7 @@ const {
 const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cookie-storage");
 const { createExtensionRouter, listPairings: listExtensionPairings } = require("./backend/routes/extension-routes");
 const { createDownloadProgress } = require("./backend/services/download-progress");
+const tiktokPhoto = require("./backend/services/tiktok-photo");
 // Ports the browser extension tries, in order. Keep in step with
 // browser-extension/background.js.
 const EXTENSION_PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
@@ -1725,7 +1726,7 @@ const env = loadEnv(process.env);
   // ==================== DOWNLOAD REQUEST HANDLING ====================
   async function handleDownloadRequest(clientId, requestData) {
     const {
-      url: videoUrl,
+      url: requestedUrl,
       format,
       quality,
       source,
@@ -1735,6 +1736,8 @@ const env = loadEnv(process.env);
       selectedPlaylistItems,
       ...settings
     } = requestData;
+    // A TikTok "/photo/" link is read under its "/video/" form.
+    const videoUrl = tiktokPhoto.tiktokVideoAddress(requestedUrl);
     // Set when the link came from the browser extension; the card shows its icon.
     const fromBrowser =
       typeof settings.fromBrowser === "string" ? settings.fromBrowser.slice(0, 40) : "";
@@ -3021,8 +3024,39 @@ const env = loadEnv(process.env);
       const audioFormats = ["mp3", "wav", "m4a", "opus", "flac"];
       const videoFormats = ["mp4", "mkv", "mov", "webm"];
 
-      // Ensure WEBM is always treated as video, never audio
-      if (audioFormats.includes(format) && format !== "webm") {
+      // A TikTok photo post has no video to download: one is made from its
+      // pictures and its sound. Audio formats take the normal route below.
+      const photoPost =
+        videoFormats.includes(format) &&
+        tiktokPhoto.isTikTokPost(videoUrl) &&
+        videoInfo.hasVideo !== true
+          ? await tiktokPhoto.fetchPhotoPost(videoUrl).catch((error) => {
+              logger.info(`[${itemId}] TikTok photo check failed: ${error.message}`);
+              return null;
+            })
+          : null;
+      if (itemProcInfo.cancelled || itemProcInfo.paused) return;
+
+      if (photoPost) {
+        logger.info(
+          `[${itemId}] TikTok photo post with ${photoPost.photos.length} photo(s): making a video`,
+        );
+        finalFilePathValue = await makeTikTokPhotoVideo({
+          clientId,
+          itemId,
+          itemProcInfo,
+          photoPost,
+          videoUrl,
+          format,
+          quality,
+          settings,
+          outputTemplate,
+          title: currentVideoTitle,
+          durationSeconds: videoInfo.duration,
+        });
+        // Paused or cancelled part-way.
+        if (!finalFilePathValue) return;
+      } else if (audioFormats.includes(format) && format !== "webm") {
         const finalOutputFilename = outputTemplate.replace("%(ext)s", format);
 
         let audioArgs = [
@@ -3569,6 +3603,89 @@ const env = loadEnv(process.env);
 
       // Legacy site-specific path removed - use the unified processVideo flow for all supported sites
 
+  // Makes a video from a TikTok photo post: yt-dlp fetches the sound, the
+  // pictures come from TikTok's page, and ffmpeg joins them. Returns the
+  // finished file, or null when the download was paused or cancelled.
+  async function makeTikTokPhotoVideo({
+    clientId,
+    itemId,
+    itemProcInfo,
+    photoPost,
+    videoUrl,
+    format,
+    quality,
+    settings,
+    outputTemplate,
+    title,
+    durationSeconds,
+  }) {
+    const finalPath = outputTemplate.replace("%(ext)s", format);
+    const workDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), "gvl-photo-"));
+    const stopped = () => itemProcInfo.cancelled || itemProcInfo.paused;
+    try {
+      const soundArgs = [
+        "-f",
+        "bestaudio/best",
+        "--no-playlist",
+        "-o",
+        path.join(workDir, "sound.%(ext)s"),
+        videoUrl,
+      ];
+      if (settings?.maxSpeed && parseInt(settings.maxSpeed) > 0) {
+        soundArgs.unshift("--limit-rate", `${settings.maxSpeed}K`);
+      }
+      const result = await runYtDlpCommand(clientId, soundArgs, itemId, false, itemProcInfo);
+      if (result.wasPaused || result.wasCancelled || stopped()) return null;
+
+      let sound = result.actualPath && fs.existsSync(result.actualPath) ? result.actualPath : null;
+      if (!sound) {
+        const name = (await fs.promises.readdir(workDir)).find(
+          (file) => file.startsWith("sound.") && !/\.(part|ytdl|temp)$/i.test(file),
+        );
+        sound = name ? path.join(workDir, name) : null;
+      }
+      if (!sound) throw new Error("The sound of this TikTok photo post could not be downloaded.");
+
+      const photos = await tiktokPhoto.savePhotos(photoPost.photos, workDir);
+      if (stopped()) return null;
+
+      const probe = await probeMediaFile(sound);
+      const soundSeconds = Number(probe?.format?.duration) || Number(durationSeconds) || 0;
+      const madePath = path.join(workDir, `video.${format}`);
+      try {
+        await runFFmpegCommand(
+          clientId,
+          tiktokPhoto.slideshowArgs({
+            photos,
+            sound,
+            output: madePath,
+            container: format,
+            size: tiktokPhoto.canvasSize(photoPost.photos, normalizeVideoTargetHeight(quality, 1080)),
+            plan: tiktokPhoto.slideshowPlan(photos.length, soundSeconds),
+            title,
+          }),
+          itemId,
+          itemProcInfo,
+        );
+      } catch (error) {
+        if (stopped()) return null;
+        throw error;
+      }
+      if (stopped()) return null;
+
+      try {
+        await fs.promises.rename(madePath, finalPath);
+      } catch (error) {
+        // The temporary folder is on another drive than the download folder.
+        if (error.code !== "EXDEV") throw error;
+        await fs.promises.copyFile(madePath, finalPath);
+      }
+      return finalPath;
+    } finally {
+      await fs.promises.rm(workDir, { recursive: true, force: true }).catch(() => {});
+    }
+  }
+
   async function getPlaylistItems(clientId, playlistUrl, playlistMetaId) {
     return playlistService.getPlaylistItems(
       clientId,
@@ -3722,6 +3839,14 @@ const env = loadEnv(process.env);
   // ==================== RESUME-SPECIFIC VIDEO PROCESSOR ====================
   // Handles resumed downloads with --continue flag and proper .part file detection
   async function processVideoWithResume(clientId, itemId, itemData) {
+    // A TikTok photo post is small and made in one go, so it starts over.
+    if (
+      ["mp4", "mkv", "mov", "webm"].includes(itemData.format) &&
+      tiktokPhoto.isTikTokPost(itemData.videoUrl) &&
+      getCachedVideoInfo(itemData.videoUrl)?.hasVideo === false
+    ) {
+      return processVideo(clientId, itemId, itemData);
+    }
     logger.info(`[${itemId}] ▶️ Processing resumed download...`);
 
     const {
