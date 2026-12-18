@@ -252,6 +252,11 @@ test("the extension tries the same ports the app may use, and ships for Chrome a
   const firefox = firefoxManifest(manifest);
   assert.deepEqual(firefox.background, { scripts: ["common.js", "background.js"] });
   assert.ok(firefox.browser_specific_settings.gecko.id);
+  // Firefox shows this at install: the page's link and the site's cookies go to the app.
+  assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions, {
+    required: ["browsingActivity", "websiteContent"],
+  });
+  assert.equal(manifest.browser_specific_settings, undefined);
 });
 
 test("every extension language has the same messages and keeps its placeholders", () => {

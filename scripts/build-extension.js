@@ -30,7 +30,17 @@ function firefoxManifest(chrome) {
   const manifest = JSON.parse(JSON.stringify(chrome));
   manifest.background = { scripts: ["common.js", "background.js"] };
   delete manifest.minimum_chrome_version;
-  manifest.browser_specific_settings = { gecko: { id: FIREFOX_ID, strict_min_version: "128.0" } };
+  manifest.browser_specific_settings = {
+    gecko: {
+      id: FIREFOX_ID,
+      strict_min_version: "128.0",
+      // What Firefox tells people at install (required by addons.mozilla.org).
+      // The link of the page being downloaded, and that site's sign-in cookies
+      // when the user allows it, go to the GetVideosLocally app on the same
+      // computer. Nothing goes to us or to anyone else.
+      data_collection_permissions: { required: ["browsingActivity", "websiteContent"] },
+    },
+  };
   return manifest;
 }
 
