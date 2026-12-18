@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "ఏ పేజీ నుండైనా డౌన్‌లోడ్ చేయండి" },
   "stepUseClick": { "message": "వీడియో ఉన్న పేజీలో, GetVideosLocally బటన్‌ను క్లిక్ చేసి వీడియోను డౌన్‌లోడ్ చేయండి లేదా ఆడియో మాత్రమే ఎంచుకోండి." },
   "stepUseRightClick": { "message": "లేదా వీడియో లింక్‌పై రైట్-క్లిక్ చేసి GetVideosLocallyతో డౌన్‌లోడ్ చేయండి ఎంచుకోండి." },
-  "stepUseSignIn": { "message": "ప్రైవేట్ లేదా సభ్యులకు మాత్రమే ఉన్న వీడియోల కోసం, అదే మెనూలో “నా సైన్-ఇన్‌ను తాజాగా ఉంచు”ని ఆన్ చేయండి. ఇక కుకీ ఫైళ్లు అవసరం లేదు." }
+  "stepUseSignIn": { "message": "ప్రైవేట్ లేదా సభ్యులకు మాత్రమే ఉన్న వీడియోల కోసం, అదే మెనూలో “నా సైన్-ఇన్‌ను తాజాగా ఉంచు”ని ఆన్ చేయండి. ఇక కుకీ ఫైళ్లు అవసరం లేదు." },
+  "quality": { "message": "నాణ్యత" },
+  "qualityAuto": { "message": "ఆటో" },
+  "qualityAutoHint": { "message": "యాప్‌లో సెట్ చేసిన నాణ్యతను వాడుతుంది." },
+  "queued": { "message": "సేవ్ అయింది. GetVideosLocally తెరిచినప్పుడు మొదలవుతుంది." },
+  "queueWaiting": {
+    "message": "యాప్ కోసం వేచి ఉన్నవి: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "తీసివేయి" },
+  "shortcutTip": {
+    "message": "షార్ట్‌కట్: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "ఈ పేజీలోని వీడియోను డౌన్‌లోడ్ చేయి" },
+  "commandAudio": { "message": "ఈ పేజీ ఆడియోను డౌన్‌లోడ్ చేయి" }
 }

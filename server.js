@@ -37,6 +37,7 @@ const {
 } = require("./backend/services/diagnostics-report");
 const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cookie-storage");
 const { createExtensionRouter, listPairings: listExtensionPairings } = require("./backend/routes/extension-routes");
+const { createDownloadProgress } = require("./backend/services/download-progress");
 // Ports the browser extension tries, in order. Keep in step with
 // browser-extension/background.js.
 const EXTENSION_PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
@@ -922,7 +923,13 @@ const env = loadEnv(process.env);
     },
   });
 
-  sendMessageToClient = wsHub.sendMessageToClient;
+  // Every progress message is also noted for the browser extension's
+  // toolbar button (see /extension/progress).
+  const downloadProgress = createDownloadProgress();
+  sendMessageToClient = (clientId, message) => {
+    downloadProgress.note(message);
+    wsHub.sendMessageToClient(clientId, message);
+  };
 
   // Followed channels and playlists. New uploads go through
   // handleDownloadRequest, the same path as a pasted link.
@@ -1472,6 +1479,7 @@ const env = loadEnv(process.env);
       isBlockedUrl: (url) => contentFilter_isBlockedUrl(url).blocked,
       limiter: createRateLimiter({ windowMs: 60000, maxRequests: 120 }),
       logger,
+      getProgress: () => downloadProgress.summary(activeProcesses.keys(), downloadQueue.size),
       // The newest open app window starts it, with that window's settings.
       // A link already queued or downloading is not started a second time;
       // the window points at the existing download instead.

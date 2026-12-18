@@ -31,6 +31,8 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
   const cookiePosts = [];
   const questions = [];
   const badges = [];
+  const titles = [];
+  const alarms = new Set();
   const store = { ...storage };
   const granted = new Set(allowed);
   const permissionEvents = { onAdded: event(), onRemoved: event() };
@@ -54,7 +56,9 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
     action: {
       setBadgeBackgroundColor: async () => {},
       setBadgeText: async ({ text }) => { if (text) badges.push(text); },
+      setTitle: async ({ title }) => { titles.push(title); },
     },
+    commands: { onCommand: event() },
     permissions: {
       contains: async ({ origins }) => ALL_SITES.every((origin) => granted.has(origin)) || origins.every((origin) => granted.has(origin)),
       remove: async ({ origins }) => { for (const origin of origins) granted.delete(origin); return true; },
@@ -69,7 +73,11 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
       ...permissionEvents,
     },
     cookies: { getAll: async ({ domain }) => cookies.filter((cookie) => cookie.domain.endsWith(domain)), onChanged: event() },
-    alarms: { create: () => {}, onAlarm: event() },
+    alarms: {
+      create: (name) => { alarms.add(name); },
+      clear: async (name) => alarms.delete(name),
+      onAlarm: event(),
+    },
     contextMenus: { removeAll: (done) => done(), create: () => {}, onClicked: event() },
     runtime: { id: "extension-id", getURL: (file) => file, onInstalled: event(), onStartup: event(), onMessage: event(), onConnect: event() },
   };
@@ -116,22 +124,28 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
     chrome.runtime.onConnect.listeners[0](port);
     return () => port.onDisconnect.listeners.forEach((listener) => listener(port));
   };
+  // The keyboard shortcut, pressed on a page.
+  const shortcut = (command, url = PAGE) => chrome.commands.onCommand.listeners[0](command, { id: 7, url });
+  // An alarm going off, as when the browser wakes the worker up.
+  const alarm = (name) => chrome.alarms.onAlarm.listeners[0]({ name });
   // What the worker has saved, copied out of its own context.
   const saved = () => JSON.parse(JSON.stringify(store));
-  return { send, rightClick, openPopup, opened, posts, cookiePosts, questions, badges, store, saved };
+  return { send, rightClick, shortcut, alarm, alarms, openPopup, opened, posts, cookiePosts, questions, badges, titles, store, saved };
 }
 
 const SIGN_IN = [{ domain: ".videos.example", path: "/", name: "session", value: "abc", secure: true }];
 // The app as it answers a browser it knows.
 const knownApp = (request) => (request.path === "/extension/hello" ? hello(request) : { data: { ok: true, status: "saved", site: "videos.example" } });
 
-// What the app's /extension/hello says for a browser it knows.
-function hello(request, { connected = true } = {}) {
+// What the app's /extension/hello says for a browser it knows. `features`
+// is what a newer app adds; an older app sends none.
+function hello(request, { connected = true, features } = {}) {
   const keyHash = crypto.createHash("sha256").update(String(request.key)).digest("hex");
   const known = connected && request.key === KEY;
   return {
     data: {
       app: "GetVideosLocally",
+      ...(features ? { features } : {}),
       connected: known,
       proof: known ? crypto.createHmac("sha256", Buffer.from(keyHash, "hex")).update(request.nonce).digest("hex") : undefined,
     },
@@ -170,12 +184,206 @@ test("with the app closed, a connected browser opens it and the download then st
       return downloadCalls === 1 ? { status: 503, data: { error: "The app window is not ready." } } : { data: { ok: true } };
     },
   });
-  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, opened: true });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, opened: true, queued: true });
   assert.deepEqual(worker.opened, ["getvideoslocally://open"]);
   await until(() => worker.badges.includes("✓"));
   assert.deepEqual(worker.posts, [{ url: PAGE, kind: "video" }, { url: PAGE, kind: "video" }]);
   // The link itself was never put in a getvideoslocally:// address.
   assert.deepEqual(worker.opened, ["getvideoslocally://open"]);
+  // Nothing is left waiting, and nothing keeps looking for the app.
+  await until(() => worker.saved().queue.length === 0 && !worker.alarms.has("flush"));
+});
+
+// An app that stays closed until `open()` is called, then knows this browser.
+function closedApp({ features } = {}) {
+  let isOpen = false;
+  const app = (request) => {
+    if (!isOpen) throw new TypeError("Failed to fetch");
+    if (request.path === "/extension/hello") return hello(request, { features });
+    return { data: { ok: true } };
+  };
+  return { app, open: () => { isOpen = true; } };
+}
+
+test("links sent while the app is closed wait, and all go once it opens", async () => {
+  const { app, open } = closedApp();
+  const worker = startWorker({ storage: { key: KEY, port: 9875 }, app });
+  const second = "https://clips.example/watch/2";
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, opened: true, queued: true });
+  assert.deepEqual(await worker.send({ type: "send", url: second, kind: "audio" }), { ok: true, opened: true, queued: true });
+  // The same link twice is kept once.
+  await worker.send({ type: "send", url: PAGE, kind: "video" });
+  assert.deepEqual(worker.saved().queue.map((item) => [item.url, item.kind]), [[second, "audio"], [PAGE, "video"]]);
+  // Only the first waiting link asked the browser to open the app.
+  assert.deepEqual(worker.opened, ["getvideoslocally://open"]);
+  assert.equal((await worker.send({ type: "status" })).queued, 2);
+  assert.ok(worker.badges.includes("2"));
+  assert.ok(worker.alarms.has("flush"));
+
+  // Much later the app opens; the alarm that wakes the worker sends them.
+  await until(() => worker.posts.length === 0);
+  open();
+  worker.alarm("flush");
+  await until(() => worker.posts.length === 2);
+  assert.deepEqual(worker.posts, [{ url: second, kind: "audio" }, { url: PAGE, kind: "video" }]);
+  await until(() => worker.saved().queue.length === 0 && !worker.alarms.has("flush"));
+});
+
+test("waiting links can be cleared, and old ones are dropped", async () => {
+  const { app, open } = closedApp();
+  const worker = startWorker({ storage: { key: KEY, port: 9875 }, app });
+  await worker.send({ type: "send", url: PAGE, kind: "video" });
+  assert.deepEqual(await worker.send({ type: "clear-queue" }), { ok: true, queued: 0 });
+  assert.deepEqual(worker.saved().queue, []);
+  assert.ok(!worker.alarms.has("flush"));
+
+  // A link from eight days ago is not started out of the blue.
+  const old = startWorker({
+    storage: { key: KEY, port: 9875, queue: [{ url: PAGE, kind: "video", at: Date.now() - 8 * 24 * 60 * 60 * 1000 }] },
+    app,
+  });
+  open();
+  assert.deepEqual(await old.send({ type: "refresh" }), { ok: true, queued: 0 });
+  assert.deepEqual(old.posts, []);
+  assert.deepEqual(old.saved().queue, []);
+});
+
+test("an old waiting link leaves storage even while the app stays closed", async () => {
+  const { app } = closedApp();
+  const fresh = { url: "https://clips.example/watch/2", kind: "video", at: Date.now() };
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, queue: [{ url: PAGE, kind: "video", at: Date.now() - 8 * 24 * 60 * 60 * 1000 }, fresh] },
+    app,
+  });
+  assert.deepEqual(await worker.send({ type: "refresh" }), { ok: true, queued: 1 });
+  assert.deepEqual(worker.saved().queue, [fresh]);
+  assert.equal(worker.badges.at(-1), "1");
+});
+
+test("links cleared while others are being sent are not sent", async () => {
+  const waiting = ["https://clips.example/watch/1", "https://clips.example/watch/2", "https://clips.example/watch/3"]
+    .map((url, index) => ({ url, kind: "video", at: Date.now() - index }));
+  let worker;
+  let cleared;
+  worker = startWorker({
+    storage: { key: KEY, port: 9875, queue: waiting },
+    app: (request) => {
+      if (request.path === "/extension/hello") return hello(request);
+      // The popup's Clear is pressed while the first link is on its way.
+      if (request.path === "/extension/download" && !cleared) cleared = worker.send({ type: "clear-queue" });
+      return { data: { ok: true } };
+    },
+  });
+  await worker.send({ type: "refresh" });
+  await cleared;
+  assert.deepEqual(worker.posts, [{ url: waiting[0].url, kind: "video" }]);
+  assert.deepEqual(worker.saved().queue, []);
+});
+
+test("when the app has forgotten this browser, a waiting link is filled in instead", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, queue: [{ url: PAGE, kind: "video", at: Date.now() }] },
+    app: (request) => hello(request, { connected: false }),
+  });
+  await worker.send({ type: "refresh" });
+  assert.deepEqual(worker.opened, [`getvideoslocally://download?url=${encodeURIComponent(PAGE)}&kind=video`]);
+  assert.deepEqual(worker.saved().queue, []);
+});
+
+test("the quality picked in the popup goes with every video, never with audio", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875 },
+    app: (request) => (request.path === "/extension/hello" ? hello(request, { features: ["quality"] }) : { data: { ok: true } }),
+  });
+  assert.deepEqual(await worker.send({ type: "set-quality", quality: "720" }), { ok: true, quality: "720" });
+  const status = await worker.send({ type: "status" });
+  assert.equal(status.quality, "720");
+  assert.deepEqual(status.features, ["quality"]);
+  await worker.send({ type: "send", url: PAGE, kind: "video" });
+  await worker.send({ type: "send", url: PAGE, kind: "audio" });
+  worker.rightClick("https://clips.example/watch/2");
+  await until(() => worker.posts.length === 3);
+  assert.deepEqual(worker.posts, [
+    { url: PAGE, kind: "video", quality: "720" },
+    { url: PAGE, kind: "audio" },
+    { url: "https://clips.example/watch/2", kind: "video", quality: "720" },
+  ]);
+  // Anything but a known quality means "leave it to the app".
+  assert.deepEqual(await worker.send({ type: "set-quality", quality: "9999; rm" }), { ok: true, quality: "" });
+  await worker.send({ type: "send", url: PAGE, kind: "video" });
+  assert.deepEqual(worker.posts[3], { url: PAGE, kind: "video" });
+});
+
+test("a waiting link keeps the quality it was sent with", async () => {
+  const { app, open } = closedApp({ features: ["quality"] });
+  const worker = startWorker({ storage: { key: KEY, port: 9875, quality: "1080" }, app });
+  await worker.send({ type: "send", url: PAGE, kind: "video" });
+  await worker.send({ type: "set-quality", quality: "" });
+  open();
+  worker.alarm("flush");
+  await until(() => worker.posts.length === 1);
+  assert.deepEqual(worker.posts, [{ url: PAGE, kind: "video", quality: "1080" }]);
+});
+
+test("the toolbar button shows how far the app's downloads are, then a tick", async () => {
+  const answers = [
+    { active: 0, queued: 0, percent: 0 },
+    { active: 1, queued: 1, percent: 12.7 },
+    { active: 2, queued: 0, percent: 64 },
+    { active: 0, queued: 1, percent: 0 },
+    { active: 1, queued: 0, percent: 100 },
+  ];
+  let asked = 0;
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875 },
+    app: (request) => {
+      if (request.path === "/extension/hello") return hello(request, { features: ["quality", "progress"] });
+      if (request.path === "/extension/progress") {
+        asked += 1;
+        return { data: answers.shift() || { active: 0, queued: 0, percent: 0 } };
+      }
+      return { data: { ok: true } };
+    },
+  });
+  await worker.send({ type: "send", url: PAGE, kind: "video" });
+  await until(() => worker.badges.filter((text) => text === "✓").length === 2);
+  assert.deepEqual(worker.badges.filter((text) => text !== "✓"), ["12%", "64%", "…", "100%"]);
+  assert.equal(worker.titles.at(-1), "actionTitle");
+  assert.ok(worker.titles.includes("actionTitle · 64%"));
+  // It stops asking once nothing is downloading, and stops waking the worker.
+  await until(() => worker.saved().watching === false && !worker.alarms.has("progress"));
+  const askedWhenDone = asked;
+  for (let turn = 0; turn < 200; turn += 1) await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(asked, askedWhenDone);
+});
+
+test("an app too old to report progress is never asked for it", async () => {
+  let asked = 0;
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875 },
+    app: (request) => {
+      if (request.path === "/extension/progress") asked += 1;
+      return request.path === "/extension/hello" ? hello(request) : { data: { ok: true } };
+    },
+  });
+  await worker.send({ type: "send", url: PAGE, kind: "video" });
+  await worker.send({ type: "refresh" });
+  for (let turn = 0; turn < 200; turn += 1) await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(asked, 0);
+  assert.deepEqual((await worker.send({ type: "status" })).features, []);
+});
+
+test("the keyboard shortcut downloads the page in view", async () => {
+  const worker = startWorker({ storage: { key: KEY, port: 9875, syncAsked: true }, app: knownApp });
+  worker.shortcut("download-video");
+  worker.shortcut("download-audio", "https://clips.example/watch/2");
+  await until(() => worker.posts.length === 2);
+  assert.deepEqual(worker.posts.map((post) => [post.url, post.kind]).sort(), [["https://clips.example/watch/2", "audio"], [PAGE, "video"]].sort());
+  // A browser page has nothing to download: a "!" and no link.
+  worker.shortcut("download-video", "chrome://extensions/");
+  await until(() => worker.badges.includes("!"));
+  assert.equal(worker.posts.length, 2);
+  assert.deepEqual(worker.questions, []);
 });
 
 test("a browser that is not connected opens the app with the link filled in", async () => {

@@ -28,6 +28,11 @@ const PAIRINGS_FILE = "extension-pairings.json";
 const EXTENSION_ORIGIN = /^(?:chrome-extension|moz-extension|safari-web-extension):\/\/[0-9a-z-]{8,64}$/i;
 const KEY_PATTERN = /^[0-9a-f]{64}$/;
 const MAX_COOKIES = 3000;
+// What this app understands beyond links and sign-ins, so the extension
+// only offers what works: a video quality with a link, and download progress.
+const FEATURES = ["quality", "progress"];
+// Video heights the extension's quality buttons may ask for.
+const VIDEO_QUALITIES = new Set(["4320", "2160", "1440", "1080", "720", "480", "360"]);
 
 function hashKey(key) {
   return crypto.createHash("sha256").update(String(key)).digest("hex");
@@ -136,6 +141,7 @@ function createExtensionRouter({
   cookiesPath,
   appVersion,
   deliverLink,
+  getProgress = () => ({ active: 0, queued: 0, percent: 0 }),
   isBlockedUrl = () => false,
   limiter = (_req, _res, next) => next(),
   logger = console,
@@ -170,6 +176,7 @@ function createExtensionRouter({
     res.json({
       app: "GetVideosLocally",
       version: appVersion,
+      features: FEATURES,
       connected: Boolean(pairing),
       proof: pairing && nonce ? proofFor(pairing.keyHash, nonce) : undefined,
     });
@@ -188,7 +195,10 @@ function createExtensionRouter({
     if (!url) return res.status(400).json({ error: "This page cannot be downloaded." });
     if (isBlockedUrl(url)) return res.status(403).json({ error: "This site is blocked in the app." });
     const kind = req.body?.kind === "audio" ? "audio" : "video";
-    const delivered = deliverLink({ url, kind, browser: req.pairing.browser || "" });
+    // A quality picked in the extension's popup. Without one, the app's own
+    // "Downloads from your browser" choices apply.
+    const quality = kind === "video" && VIDEO_QUALITIES.has(String(req.body?.quality)) ? String(req.body.quality) : undefined;
+    const delivered = deliverLink({ url, kind, ...(quality ? { quality } : {}), browser: req.pairing.browser || "" });
     if (!delivered) {
       return res.status(503).json({ error: "The app window is not ready." });
     }
@@ -201,6 +211,14 @@ function createExtensionRouter({
         : `[Extension] Received a ${kind} link from the browser extension.`,
     );
     return res.json(duplicate ? { ok: true, duplicate: true } : { ok: true });
+  });
+
+  // How the app's downloads are doing, for the extension's toolbar button.
+  // Numbers only: no titles, links or file names. A POST, because a browser
+  // sends an extension's origin with a POST and not with a GET.
+  router.post("/progress", (_req, res) => {
+    const { active = 0, queued = 0, percent = 0 } = getProgress() || {};
+    res.json({ active, queued, percent });
   });
 
   // Replaces the saved cookies of one site with the browser's current ones.
@@ -235,6 +253,8 @@ function createExtensionRouter({
 
 module.exports = {
   EXTENSION_ORIGIN,
+  FEATURES,
+  VIDEO_QUALITIES,
   addPairing,
   cookiesTextForSite,
   createExtensionRouter,

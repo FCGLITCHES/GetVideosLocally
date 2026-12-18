@@ -34,7 +34,14 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // syncSites: sites whose sign-in is kept up to date. syncAll: the person
 // allowed every site, so a site joins that list when they download from it.
 // syncOff: sites they turned off. syncAsked: the one-time question was asked.
-const STATE_DEFAULTS = { key: null, port: null, pendingKey: null, pendingAt: 0, syncSites: [], syncAll: false, syncOff: [], syncAsked: false };
+// quality: the video quality picked in the popup ("" leaves it to the app).
+// queue: links waiting for the app to open. features: what the app last said
+// it understands. watching: downloads are being followed on the toolbar button.
+const STATE_DEFAULTS = {
+  key: null, port: null, pendingKey: null, pendingAt: 0,
+  syncSites: [], syncAll: false, syncOff: [], syncAsked: false,
+  quality: "", queue: [], features: [], watching: false,
+};
 
 // The last state read, so a click or a cookie change can be answered without
 // waiting for storage.
@@ -90,8 +97,13 @@ async function findApp(keyOverride) {
       const { data } = await callApp(port, `/hello?nonce=${nonce}`, { key, timeout: 1200 });
       if (data?.app !== "GetVideosLocally") continue;
       if (key && data.connected && data.proof === (await hmacHex(await sha256Hex(key), nonce))) {
-        if (port !== state.port) await chrome.storage.local.set({ port });
-        return { running: true, connected: true, port, key };
+        // Older apps send no list: they take links and sign-ins only.
+        const features = Array.isArray(data.features) ? data.features.filter((name) => typeof name === "string").slice(0, 20) : [];
+        const changes = {};
+        if (port !== state.port) changes.port = port;
+        if (features.join() !== (state.features || []).join()) changes.features = features;
+        if (Object.keys(changes).length) await chrome.storage.local.set(changes);
+        return { running: true, connected: true, port, key, features };
       }
       running = running || { running: true, connected: false, port };
     } catch (_) {
@@ -117,14 +129,30 @@ async function openAppLink(link, tabId) {
   }
 }
 
-async function flashBadge(text) {
+// The toolbar button's badge. Three things use it, in this order of
+// importance: download progress, links waiting for the app, a short ✓ or !.
+let progressBadge = "";
+
+async function setBadge(text) {
   try {
     await chrome.action.setBadgeBackgroundColor({ color: "#e11d2e" });
     await chrome.action.setBadgeText({ text });
-    setTimeout(() => chrome.action.setBadgeText({ text: "" }).catch(() => {}), 2500);
   } catch (_) {
     // Badges are a nicety.
   }
+}
+
+// What the badge shows when nothing is flashing: progress, else how many
+// links wait for the app, else nothing.
+async function restBadge() {
+  if (progressBadge) return setBadge(progressBadge);
+  const { queue } = await getState();
+  return setBadge(queue.length ? String(queue.length) : "");
+}
+
+async function flashBadge(text) {
+  await setBadge(text);
+  setTimeout(() => void restBadge().catch(() => {}), 2500);
 }
 
 // ---------- Sign-ins ----------
@@ -223,6 +251,9 @@ chrome.cookies.onChanged.addListener(({ cookie }) => {
 
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name.startsWith("sync:")) void pushSignIn(alarm.name.slice(5)).catch(() => {});
+  // These two wake the worker up again if the browser put it to sleep.
+  else if (alarm.name === FLUSH_ALARM) void flushQueue().catch(() => {});
+  else if (alarm.name === PROGRESS_ALARM) void resumeProgress().catch(() => {});
 });
 
 // ---------- Sending links ----------
@@ -230,60 +261,244 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 const downloadLink = (url, kind) =>
   `${APP_LINK}download?url=${encodeURIComponent(url)}&kind=${kind === "audio" ? "audio" : "video"}`;
 
+// Video heights the popup's quality buttons offer. Keep in step with
+// VIDEO_QUALITIES in the app's backend/routes/extension-routes.js.
+const QUALITIES = ["2160", "1080", "720", "480"];
+const cleanQuality = (value) => (QUALITIES.includes(String(value)) ? String(value) : "");
+
 // Posts a link to the connected app. Null means the app is not ready for it
-// yet (it is starting, or its window has not loaded).
-async function postLink(app, url, kind, { freshen = true } = {}) {
+// yet (it is starting, or its window has not loaded). `quality` is a video
+// height from the popup; an app too old to know it uses its own setting.
+async function postLink(app, url, kind, { freshen = true, quality = "" } = {}) {
   // Freshen the site's sign-in first, so the download uses the current one.
   if (freshen) await pushSignIn(registrableDomain(new URL(url).hostname), app).catch(() => {});
-  const { status, data } = await callApp(app.port, "/download", { method: "POST", key: app.key, body: { url, kind } });
+  const body = { url, kind, ...(kind === "video" && quality ? { quality } : {}) };
+  const { status, data } = await callApp(app.port, "/download", { method: "POST", key: app.key, body });
   if (status === 200) {
     void flashBadge("✓");
+    void watchProgress(app);
     return { ok: true, sent: true };
   }
   if (status === 403) return { ok: false, reason: "blocked", error: data?.error };
   return null;
 }
 
-// The app was closed or still starting when the link was sent: keeps asking
-// until it answers, then sends the link, so the download starts by itself.
-// Each check touches extension storage, which keeps this worker alive.
-async function sendWhenReady(url, kind) {
-  const deadline = Date.now() + 90000;
-  let freshen = true;
-  while (Date.now() < deadline) {
-    await sleep(1000);
-    const app = await findApp();
-    if (app.connected) {
-      const result = await postLink(app, url, kind, { freshen }).catch(() => null);
-      if (result) return result;
-      freshen = false;
-    } else if (app.running) {
-      // The app no longer knows this browser: give it the link to fill in.
-      await openAppLink(downloadLink(url, kind));
-      return { ok: true, opened: true };
-    }
-  }
-  void flashBadge("!");
-  return { ok: false, reason: "timeout" };
+// ---------- Links waiting for the app ----------
+
+// A link sent while the app is closed or still starting is kept here, in the
+// extension's own storage on this computer, and goes to the app as soon as it
+// answers. So several links can be collected first, and none is lost when
+// the browser puts this worker to sleep.
+const FLUSH_ALARM = "flush";
+const QUEUE_LIMIT = 50;
+const QUEUE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+const sameLink = (a, b) => a.url === b.url && a.kind === b.kind;
+
+// The queue changes one step at a time, like the site lists above.
+let queueChange = Promise.resolve();
+function changeQueue(change) {
+  queueChange = queueChange.catch(() => {}).then(async () => {
+    const { queue } = await getState();
+    const next = change(queue);
+    if (next) await chrome.storage.local.set({ queue: next });
+  });
+  return queueChange;
 }
 
-async function sendLink(url, kind) {
+// Adds a link and says whether it is the first one waiting.
+async function enqueue(url, kind, quality) {
+  let first = false;
+  await changeQueue((queue) => {
+    first = queue.length === 0;
+    const item = { url, kind, ...(quality ? { quality } : {}), at: Date.now() };
+    return [...queue.filter((waiting) => !sameLink(waiting, item)), item].slice(-QUEUE_LIMIT);
+  });
+  chrome.alarms.create(FLUSH_ALARM, { periodInMinutes: 1 });
+  void restBadge().catch(() => {});
+  return first;
+}
+
+async function clearQueue() {
+  await changeQueue((queue) => (queue.length ? [] : null));
+  await chrome.alarms.clear(FLUSH_ALARM);
+  await restBadge();
+}
+
+// Links whose sign-in was already freshened by this worker, so a window that
+// takes a while to load is not sent the same cookies every second.
+const freshened = new Set();
+
+// Sends the waiting links if the app answers. Returns how many are left.
+let flushing = null;
+function flushQueue() {
+  if (flushing) return flushing;
+  flushing = (async () => {
+    // Old links are removed from storage first, so they are neither counted
+    // nor sent later.
+    await changeQueue((queue) => {
+      const kept = queue.filter((item) => Date.now() - item.at < QUEUE_MAX_AGE);
+      return kept.length === queue.length ? null : kept;
+    });
+    const { queue: fresh } = await getState();
+    if (!fresh.length) {
+      await clearQueue();
+      return 0;
+    }
+    const app = await findApp();
+    if (!app.running) {
+      await restBadge();
+      return fresh.length;
+    }
+    if (!app.connected) {
+      // The app no longer knows this browser: give it the newest link to
+      // fill in, and let the rest go.
+      const newest = fresh[fresh.length - 1];
+      await clearQueue();
+      await openAppLink(downloadLink(newest.url, newest.kind));
+      return 0;
+    }
+    let sent = 0;
+    for (const item of fresh) {
+      // Cleared in the popup while this was running: do not send it.
+      const { queue: now } = await getState();
+      if (!now.some((other) => sameLink(other, item) && other.at === item.at)) continue;
+      const mark = `${item.at}:${item.url}`;
+      const result = await postLink(app, item.url, item.kind, { freshen: !freshened.has(mark), quality: item.quality }).catch(() => null);
+      freshened.add(mark);
+      // Not ready yet (its window is still loading): try again next round.
+      if (!result) break;
+      freshened.delete(mark);
+      if (result.sent) sent += 1;
+      await changeQueue((waiting) => waiting.filter((other) => !(sameLink(other, item) && other.at === item.at)));
+    }
+    const { queue: left } = await getState();
+    if (!left.length) await chrome.alarms.clear(FLUSH_ALARM);
+    // A sent link flashes ✓ first; the badge settles by itself after that.
+    if (!sent) await restBadge();
+    return left.length;
+  })().finally(() => {
+    flushing = null;
+  });
+  return flushing;
+}
+
+// Right after a link is saved, looks for the app every second for a minute
+// and a half, so the download starts as soon as the app is up. After that
+// the alarm looks once a minute. Each check touches extension storage, which
+// keeps this worker alive.
+let flushLoop = null;
+function flushSoon() {
+  if (flushLoop) return flushLoop;
+  flushLoop = (async () => {
+    for (let attempt = 0; attempt < 90; attempt += 1) {
+      await sleep(1000);
+      if ((await flushQueue().catch(() => 1)) === 0) return;
+    }
+  })().finally(() => {
+    flushLoop = null;
+  });
+  return flushLoop;
+}
+
+async function sendLink(url, kind, quality) {
   if (!isWebPage(url)) return { ok: false, reason: "not-web" };
+  const state = await getState();
+  const wanted = kind === "video" ? cleanQuality(quality === undefined ? state.quality : quality) : "";
   const app = await findApp();
   if (app.connected) {
-    const result = await postLink(app, url, kind);
+    const result = await postLink(app, url, kind, { quality: wanted });
     if (result) return result;
   }
-  const { key } = await getState();
-  if (key && (app.connected || !app.running)) {
-    // Connected before: open the app and send the link once it is up.
-    await openAppLink(`${APP_LINK}open`);
-    void sendWhenReady(url, kind).catch(() => {});
-    return { ok: true, opened: true };
+  if (state.key && (app.connected || !app.running)) {
+    // Connected before: keep the link and open the app. Only the first
+    // waiting link asks the browser to open it, so collecting more links
+    // does not ask again each time.
+    const first = await enqueue(url, kind, wanted);
+    if (first) await openAppLink(`${APP_LINK}open`);
+    void flushSoon().catch(() => {});
+    return { ok: true, opened: true, queued: true };
   }
   // Not connected: the app opens with the link filled in.
   await openAppLink(downloadLink(url, kind));
   return { ok: true, opened: true };
+}
+
+// ---------- Progress on the toolbar button ----------
+
+// After a link is sent, asks the app every two seconds how its downloads
+// are doing and shows the overall percent on the toolbar button. The app
+// answers with numbers only. Stops when nothing is downloading any more.
+const PROGRESS_ALARM = "progress";
+let watching = null;
+
+function watchProgress(knownApp) {
+  if (watching) return watching;
+  let started = false;
+  watching = (async () => {
+    let app = knownApp || (await findApp());
+    if (!app.connected || !app.features?.includes("progress")) return;
+    started = true;
+    await chrome.storage.local.set({ watching: true });
+    chrome.alarms.create(PROGRESS_ALARM, { periodInMinutes: 0.5 });
+    let seen = false;
+    let quiet = 0;
+    // A day of rounds at most; a download that long is followed in the app.
+    for (let round = 0; round < 43200; round += 1) {
+      await sleep(2000);
+      let data = null;
+      try {
+        // A POST: the app only answers requests that carry the extension's
+        // origin, and the browser leaves that off a GET.
+        const answer = await callApp(app.port, "/progress", { method: "POST", key: app.key, timeout: 2000 });
+        if (answer.status === 200) data = answer.data;
+        else if (answer.status === 401) break;
+      } catch (_) {
+        // The app closed or moved to another port.
+        app = await findApp();
+        if (!app.connected) break;
+        continue;
+      }
+      const active = Number(data?.active) || 0;
+      const queued = Number(data?.queued) || 0;
+      if (!active && !queued) {
+        // A new download takes a moment to show up; a finished one is gone.
+        quiet += 1;
+        if (quiet >= (seen ? 2 : 5)) break;
+        continue;
+      }
+      quiet = 0;
+      seen = true;
+      const percent = Math.min(100, Math.max(0, Math.floor(Number(data.percent) || 0)));
+      progressBadge = active ? `${percent}%` : "…";
+      await setBadge(progressBadge);
+      await chrome.action.setTitle({ title: `${msg("actionTitle")} · ${progressBadge}` }).catch(() => {});
+    }
+    progressBadge = "";
+    if (seen) {
+      await chrome.action.setTitle({ title: msg("actionTitle") }).catch(() => {});
+      await flashBadge("✓");
+    }
+  })().catch(() => {
+    progressBadge = "";
+  }).finally(async () => {
+    watching = null;
+    if (!started) return;
+    await chrome.alarms.clear(PROGRESS_ALARM).catch(() => {});
+    await chrome.storage.local.set({ watching: false }).catch(() => {});
+  });
+  return watching;
+}
+
+// The browser put the worker to sleep while downloads were being followed.
+async function resumeProgress() {
+  if (watching) return;
+  const { watching: wasWatching } = await getState();
+  if (wasWatching) {
+    const app = await findApp();
+    if (app.connected && app.features?.includes("progress")) return void watchProgress(app);
+    await chrome.storage.local.set({ watching: false });
+  }
+  await chrome.alarms.clear(PROGRESS_ALARM);
 }
 
 // ---------- Connecting ----------
@@ -360,6 +575,22 @@ chrome.contextMenus.onClicked.addListener((info) => {
   void askForSignInsOnce().then(() => sendLink(url, kind)).catch(() => {});
 });
 
+// Keyboard shortcuts (the person can change them on the browser's
+// extension-shortcuts page): download the page in view.
+chrome.commands?.onCommand.addListener((command, tab) => {
+  const kind = { "download-video": "video", "download-audio": "audio" }[command];
+  if (!kind) return;
+  const known = tab?.url || "";
+  // The sign-in question may only open straight from the key press.
+  const asked = known && !isWebPage(known) ? Promise.resolve() : askForSignInsOnce();
+  void (async () => {
+    const url = known || (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0]?.url || "";
+    await asked;
+    const result = await sendLink(url, kind);
+    if (!result?.ok) void flashBadge("!");
+  })().catch(() => {});
+});
+
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (sender.id !== chrome.runtime.id) return false;
   const work = {
@@ -374,7 +605,27 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
         syncAll: state.syncAll,
         syncOff: state.syncOff,
         syncAsked: state.syncAsked,
+        quality: cleanQuality(state.quality),
+        // What the app understands; remembered from last time while it is closed.
+        features: app.features || state.features || [],
+        queued: state.queue.length,
       };
+    },
+    // The popup opened: a good moment to send what is waiting and to pick
+    // up downloads that are already running.
+    refresh: async () => {
+      const left = await flushQueue();
+      void watchProgress();
+      return { ok: true, queued: left };
+    },
+    "clear-queue": async () => {
+      await clearQueue();
+      return { ok: true, queued: 0 };
+    },
+    "set-quality": async () => {
+      const quality = cleanQuality(message.quality);
+      await chrome.storage.local.set({ quality });
+      return { ok: true, quality };
     },
     send: async () => {
       // The popup is asking the sign-in question: wait for its answer first.

@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "在任意页面下载" },
   "stepUseClick": { "message": "在有视频的页面上，点击 GetVideosLocally 按钮，然后选择“下载视频”或“仅音频”。" },
   "stepUseRightClick": { "message": "或者右键点击视频链接，然后选择“用 GetVideosLocally 下载”。" },
-  "stepUseSignIn": { "message": "对于私密或仅限会员的视频，请在同一菜单中开启“让我的登录保持最新”。不再需要 Cookie 文件。" }
+  "stepUseSignIn": { "message": "对于私密或仅限会员的视频，请在同一菜单中开启“让我的登录保持最新”。不再需要 Cookie 文件。" },
+  "quality": { "message": "画质" },
+  "qualityAuto": { "message": "自动" },
+  "qualityAutoHint": { "message": "使用应用中设置的画质。" },
+  "queued": { "message": "已保存。GetVideosLocally 打开后开始下载。" },
+  "queueWaiting": {
+    "message": "等待应用：$COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "清除" },
+  "shortcutTip": {
+    "message": "快捷键：$KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "下载此页面的视频" },
+  "commandAudio": { "message": "下载此页面的音频" }
 }

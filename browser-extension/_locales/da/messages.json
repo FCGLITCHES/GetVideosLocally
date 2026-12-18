@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Download fra enhver side" },
   "stepUseClick": { "message": "På en side med en video skal du klikke på GetVideosLocally-knappen og vælge Download video eller Kun lyd." },
   "stepUseRightClick": { "message": "Eller højreklik på et videolink, og vælg Download med GetVideosLocally." },
-  "stepUseSignIn": { "message": "Til private videoer eller videoer kun for medlemmer skal du slå »Hold mit login opdateret« til i samme menu. Slut med cookiefiler." }
+  "stepUseSignIn": { "message": "Til private videoer eller videoer kun for medlemmer skal du slå »Hold mit login opdateret« til i samme menu. Slut med cookiefiler." },
+  "quality": { "message": "Kvalitet" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Bruger den kvalitet, der er valgt i appen." },
+  "queued": { "message": "Gemt. Den starter, når GetVideosLocally åbnes." },
+  "queueWaiting": {
+    "message": "Venter på appen: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Ryd" },
+  "shortcutTip": {
+    "message": "Genvej: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Download videoen på denne side" },
+  "commandAudio": { "message": "Download lyden fra denne side" }
 }

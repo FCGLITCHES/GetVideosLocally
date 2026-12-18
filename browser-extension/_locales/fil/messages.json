@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Mag-download mula sa kahit anong page" },
   "stepUseClick": { "message": "Sa page na may video, i-click ang button ng GetVideosLocally at piliin ang I-download ang video o Audio lang." },
   "stepUseRightClick": { "message": "O i-right-click ang isang video link at piliin ang I-download gamit ang GetVideosLocally." },
-  "stepUseSignIn": { "message": "Para sa mga private o members-only na video, i-on ang \"Panatilihing updated ang pag-sign in ko\" sa parehong menu. Wala nang cookie file." }
+  "stepUseSignIn": { "message": "Para sa mga private o members-only na video, i-on ang \"Panatilihing updated ang pag-sign in ko\" sa parehong menu. Wala nang cookie file." },
+  "quality": { "message": "Kalidad" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Ginagamit ang kalidad na naka-set sa app." },
+  "queued": { "message": "Na-save. Magsisimula ito kapag binuksan ang GetVideosLocally." },
+  "queueWaiting": {
+    "message": "Naghihintay sa app: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "I-clear" },
+  "shortcutTip": {
+    "message": "Shortcut: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "I-download ang video sa page na ito" },
+  "commandAudio": { "message": "I-download ang audio ng page na ito" }
 }

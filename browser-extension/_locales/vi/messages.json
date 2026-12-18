@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Tải xuống từ mọi trang" },
   "stepUseClick": { "message": "Trên trang có video, nhấp vào nút GetVideosLocally rồi chọn Tải xuống video hoặc Chỉ âm thanh." },
   "stepUseRightClick": { "message": "Hoặc nhấp chuột phải vào liên kết video rồi chọn Tải xuống bằng GetVideosLocally." },
-  "stepUseSignIn": { "message": "Với video riêng tư hoặc chỉ dành cho thành viên, hãy bật “Giữ đăng nhập của tôi luôn mới” trong cùng menu đó. Không cần tệp cookie nữa." }
+  "stepUseSignIn": { "message": "Với video riêng tư hoặc chỉ dành cho thành viên, hãy bật “Giữ đăng nhập của tôi luôn mới” trong cùng menu đó. Không cần tệp cookie nữa." },
+  "quality": { "message": "Chất lượng" },
+  "qualityAuto": { "message": "Tự động" },
+  "qualityAutoHint": { "message": "Dùng chất lượng đã đặt trong ứng dụng." },
+  "queued": { "message": "Đã lưu. Sẽ bắt đầu khi GetVideosLocally mở." },
+  "queueWaiting": {
+    "message": "Đang chờ ứng dụng: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Xóa" },
+  "shortcutTip": {
+    "message": "Phím tắt: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Tải video trên trang này" },
+  "commandAudio": { "message": "Tải âm thanh của trang này" }
 }

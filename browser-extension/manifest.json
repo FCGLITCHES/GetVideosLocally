@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "description": "__MSG_extDescription__",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "default_locale": "en",
   "icons": {
     "16": "icons/16.png",
@@ -20,6 +20,17 @@
   },
   "background": {
     "service_worker": "background.js"
+  },
+  "commands": {
+    "download-video": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "__MSG_commandVideo__"
+    },
+    "download-audio": {
+      "description": "__MSG_commandAudio__"
+    }
   },
   "permissions": ["activeTab", "alarms", "contextMenus", "cookies", "storage"],
   "host_permissions": ["http://127.0.0.1/*"],

@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Von jeder Seite herunterladen" },
   "stepUseClick": { "message": "Klicken Sie auf einer Seite mit Video auf die GetVideosLocally-Schaltfläche und wählen Sie „Video herunterladen“ oder „Nur Audio“." },
   "stepUseRightClick": { "message": "Oder klicken Sie mit der rechten Maustaste auf einen Videolink und wählen Sie „Mit GetVideosLocally herunterladen“." },
-  "stepUseSignIn": { "message": "Aktivieren Sie für private Videos oder Videos nur für Mitglieder im selben Menü „Meine Anmeldung aktuell halten“. Keine Cookie-Dateien mehr." }
+  "stepUseSignIn": { "message": "Aktivieren Sie für private Videos oder Videos nur für Mitglieder im selben Menü „Meine Anmeldung aktuell halten“. Keine Cookie-Dateien mehr." },
+  "quality": { "message": "Qualität" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Verwendet die in der App eingestellte Qualität." },
+  "queued": { "message": "Gespeichert. Der Download startet, sobald GetVideosLocally geöffnet wird." },
+  "queueWaiting": {
+    "message": "Warten auf die App: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Leeren" },
+  "shortcutTip": {
+    "message": "Tastenkürzel: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Video dieser Seite herunterladen" },
+  "commandAudio": { "message": "Audio dieser Seite herunterladen" }
 }

@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "どのページからでもダウンロード" },
   "stepUseClick": { "message": "動画のあるページでGetVideosLocallyのボタンをクリックし、「動画をダウンロード」または「音声のみ」を選びます。" },
   "stepUseRightClick": { "message": "または、動画のリンクを右クリックして「GetVideosLocallyでダウンロード」を選びます。" },
-  "stepUseSignIn": { "message": "非公開やメンバー限定の動画は、同じメニューで「サインインを最新に保つ」をオンにします。Cookieファイルはもう不要です。" }
+  "stepUseSignIn": { "message": "非公開やメンバー限定の動画は、同じメニューで「サインインを最新に保つ」をオンにします。Cookieファイルはもう不要です。" },
+  "quality": { "message": "画質" },
+  "qualityAuto": { "message": "自動" },
+  "qualityAutoHint": { "message": "アプリで設定した画質を使います。" },
+  "queued": { "message": "保存しました。GetVideosLocally を開くと始まります。" },
+  "queueWaiting": {
+    "message": "アプリ待ち: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "消去" },
+  "shortcutTip": {
+    "message": "ショートカット: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "このページの動画をダウンロード" },
+  "commandAudio": { "message": "このページの音声をダウンロード" }
 }

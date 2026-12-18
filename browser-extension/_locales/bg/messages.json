@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Изтегляйте от всяка страница" },
   "stepUseClick": { "message": "На страница с видео щракнете върху бутона на GetVideosLocally и изберете „Изтегляне на видеото“ или „Само аудио“." },
   "stepUseRightClick": { "message": "Или щракнете с десен бутон върху връзка към видео и изберете „Изтегляне с GetVideosLocally“." },
-  "stepUseSignIn": { "message": "За лични видеа или такива само за членове включете „Поддържай входа ми актуален“ в същото меню. Без файлове с бисквитки." }
+  "stepUseSignIn": { "message": "За лични видеа или такива само за членове включете „Поддържай входа ми актуален“ в същото меню. Без файлове с бисквитки." },
+  "quality": { "message": "Качество" },
+  "qualityAuto": { "message": "Авто" },
+  "qualityAutoHint": { "message": "Използва качеството, зададено в приложението." },
+  "queued": { "message": "Запазено. Започва, когато GetVideosLocally се отвори." },
+  "queueWaiting": {
+    "message": "Чакат приложението: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Изчисти" },
+  "shortcutTip": {
+    "message": "Клавишна комбинация: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Изтегляне на видеото от тази страница" },
+  "commandAudio": { "message": "Изтегляне на звука от тази страница" }
 }

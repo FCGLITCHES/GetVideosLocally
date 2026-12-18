@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Pobieraj z dowolnej strony" },
   "stepUseClick": { "message": "Na stronie z filmem kliknij przycisk GetVideosLocally i wybierz Pobierz film lub Tylko dźwięk." },
   "stepUseRightClick": { "message": "Albo kliknij prawym przyciskiem link do filmu i wybierz Pobierz za pomocą GetVideosLocally." },
-  "stepUseSignIn": { "message": "Dla filmów prywatnych lub tylko dla członków włącz „Utrzymuj aktualne logowanie” w tym samym menu. Koniec z plikami cookie." }
+  "stepUseSignIn": { "message": "Dla filmów prywatnych lub tylko dla członków włącz „Utrzymuj aktualne logowanie” w tym samym menu. Koniec z plikami cookie." },
+  "quality": { "message": "Jakość" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Używa jakości ustawionej w aplikacji." },
+  "queued": { "message": "Zapisano. Pobieranie ruszy po otwarciu GetVideosLocally." },
+  "queueWaiting": {
+    "message": "Czeka na aplikację: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Wyczyść" },
+  "shortcutTip": {
+    "message": "Skrót: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Pobierz film z tej strony" },
+  "commandAudio": { "message": "Pobierz dźwięk z tej strony" }
 }

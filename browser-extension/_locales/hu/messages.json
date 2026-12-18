@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Letöltés bármely oldalról" },
   "stepUseClick": { "message": "Egy videót tartalmazó oldalon kattintson a GetVideosLocally gombra, és válassza a Videó letöltése vagy a Csak hang lehetőséget." },
   "stepUseRightClick": { "message": "Vagy kattintson jobb gombbal egy videóhivatkozásra, és válassza a Letöltés a GetVideosLocally segítségével lehetőséget." },
-  "stepUseSignIn": { "message": "Privát vagy csak tagoknak szóló videókhoz kapcsolja be ugyanebben a menüben a „Bejelentkezésem maradjon naprakész” opciót. Nincs több sütifájl." }
+  "stepUseSignIn": { "message": "Privát vagy csak tagoknak szóló videókhoz kapcsolja be ugyanebben a menüben a „Bejelentkezésem maradjon naprakész” opciót. Nincs több sütifájl." },
+  "quality": { "message": "Minőség" },
+  "qualityAuto": { "message": "Automatikus" },
+  "qualityAutoHint": { "message": "Az alkalmazásban beállított minőséget használja." },
+  "queued": { "message": "Mentve. Akkor indul, amikor a GetVideosLocally megnyílik." },
+  "queueWaiting": {
+    "message": "Az alkalmazásra vár: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Törlés" },
+  "shortcutTip": {
+    "message": "Billentyűparancs: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Az oldalon lévő videó letöltése" },
+  "commandAudio": { "message": "Az oldal hangjának letöltése" }
 }

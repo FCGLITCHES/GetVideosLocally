@@ -35,7 +35,21 @@
           <span data-i18n="downloadAudio"></span>
         </button>
       </div>
+      <div id="qualityRow" class="quality" hidden>
+        <span id="qualityLabel" class="kicker" data-i18n="quality"></span>
+        <div id="qualityChoices" class="chips" role="radiogroup" aria-labelledby="qualityLabel">
+          <button type="button" role="radio" data-quality="" data-i18n="qualityAuto"></button>
+          <button type="button" role="radio" data-quality="2160">4K</button>
+          <button type="button" role="radio" data-quality="1080">1080p</button>
+          <button type="button" role="radio" data-quality="720">720p</button>
+          <button type="button" role="radio" data-quality="480">480p</button>
+        </div>
+      </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="queueLine" class="queue" hidden>
+        <span id="queueText"></span>
+        <button id="queueClear" class="text-button" type="button" data-i18n="queueClear"></button>
+      </p>
     </section>
 
     <section id="signIn" class="sign-in" hidden>
@@ -50,7 +64,10 @@
   </main>
 
   <footer>
-    <span data-i18n="rightClickTip"></span>
+    <span class="tips">
+      <span data-i18n="rightClickTip"></span>
+      <span id="shortcutTip" hidden></span>
+    </span>
     <span id="version" class="version"></span>
   </footer>
 

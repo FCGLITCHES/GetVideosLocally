@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Λήψη από οποιαδήποτε σελίδα" },
   "stepUseClick": { "message": "Σε μια σελίδα με βίντεο, κάντε κλικ στο κουμπί του GetVideosLocally και επιλέξτε «Λήψη βίντεο» ή «Μόνο ήχος»." },
   "stepUseRightClick": { "message": "Ή κάντε δεξί κλικ σε έναν σύνδεσμο βίντεο και επιλέξτε «Λήψη με το GetVideosLocally»." },
-  "stepUseSignIn": { "message": "Για ιδιωτικά βίντεο ή βίντεο μόνο για μέλη, ενεργοποιήστε το «Να μένει ενημερωμένη η σύνδεσή μου» στο ίδιο μενού. Τέλος τα αρχεία cookies." }
+  "stepUseSignIn": { "message": "Για ιδιωτικά βίντεο ή βίντεο μόνο για μέλη, ενεργοποιήστε το «Να μένει ενημερωμένη η σύνδεσή μου» στο ίδιο μενού. Τέλος τα αρχεία cookies." },
+  "quality": { "message": "Ποιότητα" },
+  "qualityAuto": { "message": "Αυτόματα" },
+  "qualityAutoHint": { "message": "Χρησιμοποιεί την ποιότητα που έχει οριστεί στην εφαρμογή." },
+  "queued": { "message": "Αποθηκεύτηκε. Ξεκινά όταν ανοίξει το GetVideosLocally." },
+  "queueWaiting": {
+    "message": "Σε αναμονή για την εφαρμογή: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Εκκαθάριση" },
+  "shortcutTip": {
+    "message": "Συντόμευση: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Λήψη του βίντεο αυτής της σελίδας" },
+  "commandAudio": { "message": "Λήψη του ήχου αυτής της σελίδας" }
 }

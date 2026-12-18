@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "הורדה מכל דף" },
   "stepUseClick": { "message": "בדף עם סרטון, לחץ על הכפתור של GetVideosLocally ובחר \"הורדת סרטון\" או \"אודיו בלבד\"." },
   "stepUseRightClick": { "message": "או לחץ לחיצה ימנית על קישור לסרטון ובחר \"הורדה עם GetVideosLocally\"." },
-  "stepUseSignIn": { "message": "לסרטונים פרטיים או לחברים בלבד, הפעל את \"שמור את ההתחברות שלי מעודכנת\" באותו תפריט. בלי קובצי Cookie." }
+  "stepUseSignIn": { "message": "לסרטונים פרטיים או לחברים בלבד, הפעל את \"שמור את ההתחברות שלי מעודכנת\" באותו תפריט. בלי קובצי Cookie." },
+  "quality": { "message": "איכות" },
+  "qualityAuto": { "message": "אוטומטי" },
+  "qualityAutoHint": { "message": "משתמש באיכות שהוגדרה באפליקציה." },
+  "queued": { "message": "נשמר. ההורדה תתחיל כש־GetVideosLocally ייפתח." },
+  "queueWaiting": {
+    "message": "ממתינים לאפליקציה: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "ניקוי" },
+  "shortcutTip": {
+    "message": "קיצור דרך: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "הורדת הסרטון שבדף הזה" },
+  "commandAudio": { "message": "הורדת האודיו של הדף הזה" }
 }

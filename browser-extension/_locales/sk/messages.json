@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Sťahujte z ľubovoľnej stránky" },
   "stepUseClick": { "message": "Na stránke s videom kliknite na tlačidlo GetVideosLocally a vyberte Stiahnuť video alebo Iba zvuk." },
   "stepUseRightClick": { "message": "Alebo kliknite pravým tlačidlom na odkaz na video a vyberte Stiahnuť pomocou GetVideosLocally." },
-  "stepUseSignIn": { "message": "Pri súkromných videách alebo videách len pre členov zapnite v tom istom menu „Udržiavať moje prihlásenie aktuálne“. Koniec so súbormi cookie." }
+  "stepUseSignIn": { "message": "Pri súkromných videách alebo videách len pre členov zapnite v tom istom menu „Udržiavať moje prihlásenie aktuálne“. Koniec so súbormi cookie." },
+  "quality": { "message": "Kvalita" },
+  "qualityAuto": { "message": "Automaticky" },
+  "qualityAutoHint": { "message": "Použije kvalitu nastavenú v aplikácii." },
+  "queued": { "message": "Uložené. Spustí sa, keď sa GetVideosLocally otvorí." },
+  "queueWaiting": {
+    "message": "Čaká na aplikáciu: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Vymazať" },
+  "shortcutTip": {
+    "message": "Skratka: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Stiahnuť video z tejto stránky" },
+  "commandAudio": { "message": "Stiahnuť zvuk z tejto stránky" }
 }

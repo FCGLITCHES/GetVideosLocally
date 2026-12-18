@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Unduh dari halaman mana pun" },
   "stepUseClick": { "message": "Di halaman yang berisi video, klik tombol GetVideosLocally lalu pilih Unduh video atau Audio saja." },
   "stepUseRightClick": { "message": "Atau klik kanan tautan video lalu pilih Unduh dengan GetVideosLocally." },
-  "stepUseSignIn": { "message": "Untuk video pribadi atau khusus anggota, aktifkan \"Jaga login saya tetap terbaru\" di menu yang sama. Tak perlu file cookie lagi." }
+  "stepUseSignIn": { "message": "Untuk video pribadi atau khusus anggota, aktifkan \"Jaga login saya tetap terbaru\" di menu yang sama. Tak perlu file cookie lagi." },
+  "quality": { "message": "Kualitas" },
+  "qualityAuto": { "message": "Otomatis" },
+  "qualityAutoHint": { "message": "Memakai kualitas yang diatur di aplikasi." },
+  "queued": { "message": "Tersimpan. Dimulai saat GetVideosLocally dibuka." },
+  "queueWaiting": {
+    "message": "Menunggu aplikasi: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Hapus" },
+  "shortcutTip": {
+    "message": "Pintasan: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Unduh video di halaman ini" },
+  "commandAudio": { "message": "Unduh audio halaman ini" }
 }

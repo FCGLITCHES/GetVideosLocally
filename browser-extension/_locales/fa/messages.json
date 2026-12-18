@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "دانلود از هر صفحه" },
   "stepUseClick": { "message": "در صفحه‌ای که ویدیو دارد، روی دکمهٔ GetVideosLocally کلیک کنید و «دانلود ویدیو» یا «فقط صدا» را انتخاب کنید." },
   "stepUseRightClick": { "message": "یا روی پیوند ویدیو راست‌کلیک کنید و «دانلود با GetVideosLocally» را انتخاب کنید." },
-  "stepUseSignIn": { "message": "برای ویدیوهای خصوصی یا مخصوص اعضا، «ورود من به‌روز بماند» را در همان منو روشن کنید. دیگر خبری از فایل کوکی نیست." }
+  "stepUseSignIn": { "message": "برای ویدیوهای خصوصی یا مخصوص اعضا، «ورود من به‌روز بماند» را در همان منو روشن کنید. دیگر خبری از فایل کوکی نیست." },
+  "quality": { "message": "کیفیت" },
+  "qualityAuto": { "message": "خودکار" },
+  "qualityAutoHint": { "message": "از کیفیت تنظیم‌شده در برنامه استفاده می‌کند." },
+  "queued": { "message": "ذخیره شد. با باز شدن GetVideosLocally شروع می‌شود." },
+  "queueWaiting": {
+    "message": "در انتظار برنامه: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "پاک کردن" },
+  "shortcutTip": {
+    "message": "میان‌بر: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "دانلود ویدیوی این صفحه" },
+  "commandAudio": { "message": "دانلود صدای این صفحه" }
 }

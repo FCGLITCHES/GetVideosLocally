@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "نزّل من أي صفحة" },
   "stepUseClick": { "message": "في صفحة فيها فيديو، انقر على زر GetVideosLocally واختر «تنزيل الفيديو» أو «الصوت فقط»." },
   "stepUseRightClick": { "message": "أو انقر بزر الماوس الأيمن على رابط فيديو واختر «التنزيل باستخدام GetVideosLocally»." },
-  "stepUseSignIn": { "message": "للفيديوهات الخاصة أو المخصصة للأعضاء، فعّل «أبقِ تسجيل دخولي محدّثًا» في القائمة نفسها. لا مزيد من تصدير ملفات تعريف الارتباط." }
+  "stepUseSignIn": { "message": "للفيديوهات الخاصة أو المخصصة للأعضاء، فعّل «أبقِ تسجيل دخولي محدّثًا» في القائمة نفسها. لا مزيد من تصدير ملفات تعريف الارتباط." },
+  "quality": { "message": "الجودة" },
+  "qualityAuto": { "message": "تلقائي" },
+  "qualityAutoHint": { "message": "يستخدم الجودة المحددة في التطبيق." },
+  "queued": { "message": "تم الحفظ. يبدأ التنزيل عند فتح GetVideosLocally." },
+  "queueWaiting": {
+    "message": "في انتظار التطبيق: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "مسح" },
+  "shortcutTip": {
+    "message": "الاختصار: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "تنزيل فيديو هذه الصفحة" },
+  "commandAudio": { "message": "تنزيل صوت هذه الصفحة" }
 }

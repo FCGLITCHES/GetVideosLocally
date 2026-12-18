@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Her sayfadan indirin" },
   "stepUseClick": { "message": "Video olan bir sayfada GetVideosLocally düğmesine tıklayın ve Videoyu indir ya da Yalnızca ses'i seçin." },
   "stepUseRightClick": { "message": "Ya da bir video bağlantısına sağ tıklayıp GetVideosLocally ile indir'i seçin." },
-  "stepUseSignIn": { "message": "Özel ya da yalnızca üyelere açık videolar için aynı menüde “Oturumumu güncel tut” seçeneğini açın. Artık çerez dosyası yok." }
+  "stepUseSignIn": { "message": "Özel ya da yalnızca üyelere açık videolar için aynı menüde “Oturumumu güncel tut” seçeneğini açın. Artık çerez dosyası yok." },
+  "quality": { "message": "Kalite" },
+  "qualityAuto": { "message": "Otomatik" },
+  "qualityAutoHint": { "message": "Uygulamada ayarlanan kaliteyi kullanır." },
+  "queued": { "message": "Kaydedildi. GetVideosLocally açılınca başlar." },
+  "queueWaiting": {
+    "message": "Uygulamayı bekleyenler: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Temizle" },
+  "shortcutTip": {
+    "message": "Kısayol: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Bu sayfadaki videoyu indir" },
+  "commandAudio": { "message": "Bu sayfanın sesini indir" }
 }

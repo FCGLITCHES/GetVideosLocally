@@ -68,5 +68,20 @@
   "stepUseTitle": { "message": "Muat turun dari mana-mana halaman" },
   "stepUseClick": { "message": "Pada halaman yang ada video, klik butang GetVideosLocally dan pilih Muat turun video atau Audio sahaja." },
   "stepUseRightClick": { "message": "Atau klik kanan pautan video dan pilih Muat turun dengan GetVideosLocally." },
-  "stepUseSignIn": { "message": "Untuk video peribadi atau khas ahli, hidupkan “Pastikan log masuk saya sentiasa terkini” dalam menu yang sama. Tiada lagi fail kuki." }
+  "stepUseSignIn": { "message": "Untuk video peribadi atau khas ahli, hidupkan “Pastikan log masuk saya sentiasa terkini” dalam menu yang sama. Tiada lagi fail kuki." },
+  "quality": { "message": "Kualiti" },
+  "qualityAuto": { "message": "Auto" },
+  "qualityAutoHint": { "message": "Menggunakan kualiti yang ditetapkan dalam aplikasi." },
+  "queued": { "message": "Disimpan. Ia bermula apabila GetVideosLocally dibuka." },
+  "queueWaiting": {
+    "message": "Menunggu aplikasi: $COUNT$",
+    "placeholders": { "count": { "content": "$1", "example": "2" } }
+  },
+  "queueClear": { "message": "Kosongkan" },
+  "shortcutTip": {
+    "message": "Pintasan: $KEYS$",
+    "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
+  },
+  "commandVideo": { "message": "Muat turun video di halaman ini" },
+  "commandAudio": { "message": "Muat turun audio halaman ini" }
 }
