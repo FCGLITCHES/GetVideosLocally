@@ -3,6 +3,10 @@
 // The last percent each running download reported, so the browser extension
 // can show overall progress on its toolbar button.
 
+// Finished downloads are dropped when the extension asks. With no extension
+// asking, this cap keeps the list small: the oldest entry goes first.
+const MAX_TRACKED = 200;
+
 function createDownloadProgress() {
   const percents = new Map();
 
@@ -10,7 +14,11 @@ function createDownloadProgress() {
   function note(message) {
     if (!message || message.type !== "progress" || typeof message.itemId !== "string") return;
     const percent = Number(message.percent);
-    if (Number.isFinite(percent)) percents.set(message.itemId, Math.min(100, Math.max(0, percent)));
+    if (!Number.isFinite(percent)) return;
+    if (!percents.has(message.itemId) && percents.size >= MAX_TRACKED) {
+      percents.delete(percents.keys().next().value);
+    }
+    percents.set(message.itemId, Math.min(100, Math.max(0, percent)));
   }
 
   // `activeIds`: downloads running now. `waiting`: downloads still queued.
@@ -30,4 +38,4 @@ function createDownloadProgress() {
   return { note, summary };
 }
 
-module.exports = { createDownloadProgress };
+module.exports = { createDownloadProgress, MAX_TRACKED };

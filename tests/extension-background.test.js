@@ -248,6 +248,38 @@ test("waiting links can be cleared, and old ones are dropped", async () => {
   assert.deepEqual(old.saved().queue, []);
 });
 
+test("an old waiting link leaves storage even while the app stays closed", async () => {
+  const { app } = closedApp();
+  const fresh = { url: "https://clips.example/watch/2", kind: "video", at: Date.now() };
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, queue: [{ url: PAGE, kind: "video", at: Date.now() - 8 * 24 * 60 * 60 * 1000 }, fresh] },
+    app,
+  });
+  assert.deepEqual(await worker.send({ type: "refresh" }), { ok: true, queued: 1 });
+  assert.deepEqual(worker.saved().queue, [fresh]);
+  assert.equal(worker.badges.at(-1), "1");
+});
+
+test("links cleared while others are being sent are not sent", async () => {
+  const waiting = ["https://clips.example/watch/1", "https://clips.example/watch/2", "https://clips.example/watch/3"]
+    .map((url, index) => ({ url, kind: "video", at: Date.now() - index }));
+  let worker;
+  let cleared;
+  worker = startWorker({
+    storage: { key: KEY, port: 9875, queue: waiting },
+    app: (request) => {
+      if (request.path === "/extension/hello") return hello(request);
+      // The popup's Clear is pressed while the first link is on its way.
+      if (request.path === "/extension/download" && !cleared) cleared = worker.send({ type: "clear-queue" });
+      return { data: { ok: true } };
+    },
+  });
+  await worker.send({ type: "refresh" });
+  await cleared;
+  assert.deepEqual(worker.posts, [{ url: waiting[0].url, kind: "video" }]);
+  assert.deepEqual(worker.saved().queue, []);
+});
+
 test("when the app has forgotten this browser, a waiting link is filled in instead", async () => {
   const worker = startWorker({
     storage: { key: KEY, port: 9875, queue: [{ url: PAGE, kind: "video", at: Date.now() }] },

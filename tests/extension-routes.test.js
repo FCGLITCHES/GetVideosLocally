@@ -165,6 +165,18 @@ test("overall progress is the average of the running downloads", () => {
   assert.deepEqual(progress.summary(["b"], 0), { active: 1, queued: 0, percent: 0 });
 });
 
+test("with no extension asking, the progress list stays small", () => {
+  const { createDownloadProgress, MAX_TRACKED } = require("../backend/services/download-progress");
+  const progress = createDownloadProgress();
+  for (let index = 0; index < MAX_TRACKED + 50; index += 1) {
+    progress.note({ type: "progress", itemId: `item-${index}`, percent: 40 });
+  }
+  // The oldest entries made room; the newest are still known.
+  assert.deepEqual(progress.summary(["item-0"], 0), { active: 1, queued: 0, percent: 0 });
+  progress.note({ type: "progress", itemId: `item-${MAX_TRACKED + 49}`, percent: 40 });
+  assert.deepEqual(progress.summary([`item-${MAX_TRACKED + 49}`], 0), { active: 1, queued: 0, percent: 40 });
+});
+
 test("a link waits for the app window: 503 tells the extension to open the app instead", async (t) => {
   const { request, userDataPath } = await startApp(t, { windowReady: false });
   addPairing(userDataPath, KEY, "Firefox");

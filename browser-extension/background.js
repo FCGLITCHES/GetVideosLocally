@@ -333,18 +333,22 @@ let flushing = null;
 function flushQueue() {
   if (flushing) return flushing;
   flushing = (async () => {
-    const { queue } = await getState();
-    if (!queue.length) {
-      await chrome.alarms.clear(FLUSH_ALARM);
-      return 0;
-    }
-    const fresh = queue.filter((item) => Date.now() - item.at < QUEUE_MAX_AGE);
+    // Old links are removed from storage first, so they are neither counted
+    // nor sent later.
+    await changeQueue((queue) => {
+      const kept = queue.filter((item) => Date.now() - item.at < QUEUE_MAX_AGE);
+      return kept.length === queue.length ? null : kept;
+    });
+    const { queue: fresh } = await getState();
     if (!fresh.length) {
       await clearQueue();
       return 0;
     }
     const app = await findApp();
-    if (!app.running) return fresh.length;
+    if (!app.running) {
+      await restBadge();
+      return fresh.length;
+    }
     if (!app.connected) {
       // The app no longer knows this browser: give it the newest link to
       // fill in, and let the rest go.
@@ -355,6 +359,9 @@ function flushQueue() {
     }
     let sent = 0;
     for (const item of fresh) {
+      // Cleared in the popup while this was running: do not send it.
+      const { queue: now } = await getState();
+      if (!now.some((other) => sameLink(other, item) && other.at === item.at)) continue;
       const mark = `${item.at}:${item.url}`;
       const result = await postLink(app, item.url, item.kind, { freshen: !freshened.has(mark), quality: item.quality }).catch(() => null);
       freshened.add(mark);
