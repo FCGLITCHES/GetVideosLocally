@@ -1,0 +1,16 @@
+GetVideosLocally browser extension: privacy
+
+The GetVideosLocally browser extension talks only to the GetVideosLocally app on your own computer, at the local address 127.0.0.1. It has no server of its own and sends nothing to the developer or anyone else. It has no analytics, no tracking and no accounts.
+
+When you click its button or menu, it sends the address of that page or link to the app, which downloads it.
+
+If you turn on "Keep my sign-in up to date" for a site, your browser first asks you to allow access to that site. The extension then reads that site's cookies and sends them to the app, which saves them on your computer and uses them only for your downloads from that site. Turning it off stops this and gives the permission back.
+
+At your first download, the extension also asks once, through your browser, whether it may do this for every site. If you allow it, it reads and sends the cookies only of the sites you download from. You can turn any site off in the extension, or take the permission back in your browser's settings.
+
+Links you send while the app is closed wait in the extension's storage on your computer until the app opens. They are removed once sent, when you clear them, or after seven days. The extension also remembers the video quality you pick, and asks the app how far its downloads are to show a percent on its button; the app answers with numbers only.
+
+The extension keeps these on your computer: the key that pairs it with the app, the app's local port, your answer to the sign-in question, and the sites kept up to date or turned off. Removing the extension removes them.
+
+Full policy: https://getvideoslocally.com/privacy#browser-extension
+Questions: https://github.com/FCGLITCHES/GetVideosLocally/issues

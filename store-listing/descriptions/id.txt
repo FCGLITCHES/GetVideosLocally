@@ -1,0 +1,17 @@
+Kirim video apa pun dari browser ke GetVideosLocally, pengunduh video desktop gratis, dengan sekali klik.
+
+• Sekali klik: tekan tombol GetVideosLocally di halaman video lalu pilih Unduh video atau Audio saja. Aplikasi memulai unduhan dengan format dan kualitas yang biasa Anda pakai.
+• Pilih kualitas: Otomatis, 4K, 1080p, 720p, atau 480p, langsung di popup. Pilihan Anda akan diingat.
+• Klik kanan: pilih "Unduh dengan GetVideosLocally" pada tautan atau pemutar video mana pun.
+• Pintasan: tekan Alt+Shift+D untuk mengunduh video di halaman yang sedang Anda buka. Anda bisa mengganti tombolnya di pengaturan browser.
+• Lihat kemajuan: selama aplikasi mengunduh, tombol ekstensi menampilkan persentasenya.
+• Aplikasi tertutup? Tautan Anda disimpan dan dimulai begitu aplikasi dibuka.
+• Tak perlu file cookie lagi: pada unduhan pertama, browser bertanya satu kali apakah ekstensi boleh membaca login Anda. Pilih Izinkan, dan video pribadi, khusus anggota, atau dengan batasan usia langsung bisa diunduh: ekstensi mengirim login setiap situs tempat Anda mengunduh ke aplikasi dan menjaganya tetap terbaru. Anda bisa menonaktifkan situs mana pun di popup.
+
+Dirancang untuk menjaga privasi
+• Ekstensi hanya berkomunikasi dengan aplikasi GetVideosLocally di komputer Anda sendiri (127.0.0.1). Ekstensi tidak punya server dan tidak mengirim apa pun kepada pengembang atau siapa pun.
+• Ekstensi baru terhubung setelah Anda mengonfirmasi di aplikasi.
+• Login hanya dibaca setelah browser meminta izin Anda, dan hanya untuk situs tempat Anda mengunduh atau yang Anda aktifkan sendiri. Anda bisa menonaktifkan situs mana pun.
+• Tautan yang dikirim saat aplikasi tertutup menunggu di penyimpanan ekstensi di komputer Anda, dan dihapus setelah terkirim, saat Anda menghapusnya, atau setelah tujuh hari.
+
+Memerlukan aplikasi GetVideosLocally untuk Windows yang gratis dan sumber terbuka: https://getvideoslocally.com/

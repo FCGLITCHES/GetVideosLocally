@@ -1,0 +1,17 @@
+Lähetä mikä tahansa video selaimesta yhdellä napsautuksella GetVideosLocally-sovellukseen, joka on ilmainen videoiden latausohjelma tietokoneelle.
+
+• Yksi napsautus: paina videosivulla GetVideosLocally-painiketta ja valitse Lataa video tai Vain ääni. Sovellus aloittaa latauksen samalla muodolla ja laadulla, joita yleensä käytät.
+• Valitse laatu: Automaattinen, 4K, 1080p, 720p tai 480p suoraan ponnahdusikkunassa. Valintasi muistetaan.
+• Hiiren kakkospainike: valitse minkä tahansa videolinkin tai soittimen kohdalla ”Lataa GetVideosLocally-sovelluksella”.
+• Pikanäppäin: paina Alt+Shift+D, niin avoinna olevan sivun video ladataan. Voit vaihtaa näppäimet selaimen asetuksista.
+• Näe edistyminen: kun sovellus lataa, laajennuksen painike näyttää prosenttiluvun.
+• Sovellus kiinni? Linkkisi tallennetaan, ja ne alkavat latautua heti, kun sovellus avataan.
+• Ei enää evästetiedostoja: ensimmäisen latauksesi yhteydessä selain kysyy kerran, saako laajennus lukea kirjautumisesi. Valitse Salli, niin yksityiset, vain jäsenille tarkoitetut tai ikärajoitetut videot yksinkertaisesti toimivat: laajennus lähettää sovellukseen kirjautumisesi jokaiselle sivustolle, jolta lataat, ja pitää sen ajan tasalla. Voit poistaa minkä tahansa sivuston käytöstä ponnahdusikkunassa.
+
+Suunniteltu yksityiseksi
+• Laajennus viestii vain oman tietokoneesi GetVideosLocally-sovelluksen kanssa (127.0.0.1). Sillä ei ole palvelinta, eikä se lähetä mitään kehittäjälle eikä kenellekään muulle.
+• Se muodostaa yhteyden vasta, kun olet vahvistanut sen sovelluksessa.
+• Kirjautumisia luetaan vasta, kun selain on kysynyt sinulta luvan, ja vain sivustoilta, joilta lataat tai jotka otat itse käyttöön. Voit poistaa minkä tahansa sivuston käytöstä.
+• Sovelluksen ollessa kiinni lähetetyt linkit odottavat laajennuksen tallennustilassa tietokoneellasi. Ne poistetaan, kun ne on lähetetty, kun tyhjennät ne tai seitsemän päivän kuluttua.
+
+Edellyttää ilmaista, avoimen lähdekoodin GetVideosLocally-sovellusta Windowsille: https://getvideoslocally.com/

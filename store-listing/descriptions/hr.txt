@@ -1,0 +1,17 @@
+Pošaljite bilo koji videozapis iz preglednika u GetVideosLocally, besplatni preuzimatelj videozapisa za računalo, jednim klikom.
+
+• Jedan klik: pritisnite gumb GetVideosLocally na stranici s videozapisom i odaberite Preuzmi videozapis ili Samo zvuk. Aplikacija pokreće preuzimanje u vašem uobičajenom formatu i kvaliteti.
+• Odaberite kvalitetu: Automatski, 4K, 1080p, 720p ili 480p, izravno u izborniku proširenja. Vaš se odabir pamti.
+• Desni klik: odaberite „Preuzmi pomoću GetVideosLocally“ na bilo kojoj poveznici na videozapis ili na video playeru.
+• Prečac: pritisnite Alt+Shift+D da biste preuzeli videozapis sa stranice na kojoj se nalazite. Tipke možete promijeniti u postavkama preglednika.
+• Pratite napredak: dok aplikacija preuzima, gumb proširenja prikazuje postotak.
+• Aplikacija je zatvorena? Vaše se poveznice spremaju i kreću čim se aplikacija otvori.
+• Nema više datoteka s kolačićima: pri prvom preuzimanju preglednik vas jednom pita smije li proširenje čitati vaše prijave. Odaberite Dopusti i privatni videozapisi, oni samo za članove ili s dobnim ograničenjem jednostavno rade: proširenje šalje aplikaciji prijavu za svako web-mjesto s kojeg preuzimate i održava je ažurnom. Bilo koje web-mjesto možete isključiti u izborniku proširenja.
+
+Osmišljeno za privatnost
+• Proširenje komunicira samo s aplikacijom GetVideosLocally na vašem vlastitom računalu (127.0.0.1). Nema poslužitelj i ništa ne šalje programeru ni bilo kome drugome.
+• Povezuje se tek nakon što to potvrdite u aplikaciji.
+• Prijave se čitaju tek nakon što preglednik zatraži vaše dopuštenje, i to samo za web-mjesta s kojih preuzimate ili koja sami uključite. Bilo koje web-mjesto možete isključiti.
+• Poveznice poslane dok je aplikacija zatvorena čekaju u pohrani proširenja na vašem računalu, a uklanjaju se nakon slanja, kada ih sami obrišete ili nakon sedam dana.
+
+Potrebna je besplatna aplikacija otvorenog koda GetVideosLocally za Windows: https://getvideoslocally.com/

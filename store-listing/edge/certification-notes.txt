@@ -1,0 +1,15 @@
+No account or password is needed. The extension is a companion to the free, open-source GetVideosLocally desktop app for Windows (MIT, https://github.com/FCGLITCHES/GetVideosLocally). It only talks to that app on the same computer at 127.0.0.1 (ports 9875-9884). It has no server and no remote code.
+
+HOW TO TEST (Windows)
+1. Install the app: https://github.com/FCGLITCHES/GetVideosLocally/releases/latest (GetVideosLocally-Setup-3.3.2.exe; free, no account). Open it once.
+2. Install the extension. Its setup page opens. Click "Connect to GetVideosLocally", allow the browser to open the getvideoslocally link, then click Connect in the app's window. The setup page shows "Connected".
+3. Open a page with a video, for example https://vimeo.com/1084537 . Click the extension's toolbar button and choose "Download video". The download starts in the app. At this first download the browser asks for access to all websites (used to read the sign-in cookies of sites the user downloads from); with either answer the download goes ahead.
+4. Right-click a video link, or press Alt+Shift+D, for the same without the popup.
+Without the app installed, the popup shows "Let's get you set up" with a link to the app, and nothing is sent anywhere.
+
+PERMISSIONS
+- http://127.0.0.1/*: the only place the extension sends data, the app on the same computer.
+- cookies with optional host permissions (https://*/*, http://*/*): asked at run time from a user click. When allowed, the cookies of the site the user downloads from are posted to the app on 127.0.0.1 so it can download that user's private or members-only videos. They go nowhere else.
+- activeTab, contextMenus, storage, alarms: the current tab's address on click; the right-click item; the pairing key, settings and links waiting for the app; timers to retry while the app is closed and to show progress.
+
+The same package is published in the Chrome Web Store (item ejmadajhmlldookddolefjgeodpgniif).

@@ -1,0 +1,17 @@
+Hantar mana-mana video daripada pelayar anda ke GetVideosLocally, pemuat turun video desktop percuma, dengan satu klik.
+
+• Satu klik: tekan butang GetVideosLocally pada halaman video dan pilih Muat turun video atau Audio sahaja. Apl memulakan muat turun dengan format dan kualiti biasa anda.
+• Pilih kualiti: Auto, 4K, 1080p, 720p atau 480p, terus dalam tetingkap timbul. Pilihan anda akan diingati.
+• Klik kanan: pilih “Muat turun dengan GetVideosLocally” pada mana-mana pautan atau pemain video.
+• Pintasan: tekan Alt+Shift+D untuk memuat turun video pada halaman yang sedang anda buka. Anda boleh menukar kekunci dalam tetapan pelayar anda.
+• Lihat kemajuan: semasa apl memuat turun, butang sambungan menunjukkan peratusnya.
+• Apl ditutup? Pautan anda disimpan dan bermula sebaik sahaja apl dibuka.
+• Tiada lagi fail kuki: pada muat turun pertama anda, pelayar anda bertanya sekali sama ada sambungan boleh membaca log masuk anda. Pilih Benarkan, dan video peribadi, khas ahli atau terhad umur terus boleh dimuat turun: sambungan menghantar log masuk setiap laman tempat anda memuat turun ke apl dan memastikannya sentiasa terkini. Anda boleh mematikan mana-mana laman dalam tetingkap timbul.
+
+Direka untuk menjaga privasi
+• Sambungan hanya berhubung dengan apl GetVideosLocally pada komputer anda sendiri (127.0.0.1). Ia tiada pelayan dan tidak menghantar apa-apa kepada pembangun atau sesiapa pun.
+• Ia hanya bersambung selepas anda mengesahkan dalam apl.
+• Log masuk hanya dibaca selepas pelayar anda meminta kebenaran anda, dan hanya untuk laman tempat anda memuat turun atau yang anda hidupkan sendiri. Anda boleh mematikan mana-mana laman.
+• Pautan yang dihantar semasa apl ditutup menunggu dalam storan sambungan pada komputer anda, dan dibuang selepas dihantar, apabila anda mengosongkannya, atau selepas tujuh hari.
+
+Memerlukan apl GetVideosLocally untuk Windows yang percuma dan sumber terbuka: https://getvideoslocally.com/

@@ -1,0 +1,17 @@
+Send hvilken som helst video fra nettleseren til GetVideosLocally, den gratis videonedlasteren for datamaskinen, med ett klikk.
+
+• Ett klikk: trykk på GetVideosLocally-knappen på en side med en video, og velg Last ned video eller Bare lyd. Appen starter nedlastingen med formatet og kvaliteten du pleier å bruke.
+• Velg kvalitet: Auto, 4K, 1080p, 720p eller 480p, rett i popup-vinduet. Valget ditt huskes.
+• Høyreklikk: velg «Last ned med GetVideosLocally» på en hvilken som helst videolenke eller videospiller.
+• Snarvei: trykk på Alt+Shift+D for å laste ned videoen på siden du er på. Du kan endre tastene i nettleserens innstillinger.
+• Se fremdriften: mens appen laster ned, viser knappen til utvidelsen prosenten.
+• Er appen lukket? Lenkene dine lagres og starter så snart appen åpnes.
+• Slutt på filer med informasjonskapsler: ved den første nedlastingen spør nettleseren én gang om utvidelsen kan lese påloggingene dine. Velg Tillat, så fungerer private videoer, videoer kun for medlemmer eller med aldersgrense uten videre: utvidelsen sender påloggingen for hvert nettsted du laster ned fra, til appen og holder den oppdatert. Du kan slå av et hvilket som helst nettsted i popup-vinduet.
+
+Privat fra grunnen av
+• Utvidelsen kommuniserer bare med GetVideosLocally-appen på din egen datamaskin (127.0.0.1). Den har ingen server og sender ingenting til utvikleren eller noen andre.
+• Den kobler seg til først etter at du har bekreftet i appen.
+• Pålogginger leses først etter at nettleseren har bedt deg om tillatelse, og bare for nettsteder du laster ned fra eller slår på selv. Du kan slå av et hvilket som helst nettsted.
+• Lenker som sendes mens appen er lukket, venter i utvidelsens lagring på datamaskinen din og fjernes når de er sendt, når du tømmer dem, eller etter sju dager.
+
+Krever den gratis GetVideosLocally-appen for Windows, som har åpen kildekode: https://getvideoslocally.com/

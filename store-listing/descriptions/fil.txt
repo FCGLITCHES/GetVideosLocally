@@ -1,0 +1,17 @@
+Ipadala ang kahit anong video mula sa browser mo papunta sa GetVideosLocally, ang libreng desktop video downloader, sa isang click.
+
+• Isang click: pindutin ang button ng GetVideosLocally sa page na may video at piliin ang I-download ang video o Audio lang. Sisimulan ng app ang download gamit ang karaniwan mong format at kalidad.
+• Piliin ang kalidad: Auto, 4K, 1080p, 720p o 480p, doon mismo sa popup. Tinatandaan ang pinili mo.
+• Right-click: piliin ang "I-download gamit ang GetVideosLocally" sa kahit anong video link o player.
+• Shortcut: pindutin ang Alt+Shift+D para i-download ang video sa page na kinaroroonan mo. Mapapalitan mo ang mga key sa settings ng browser mo.
+• Tingnan ang progreso: habang nagda-download ang app, ipinapakita ng button ng extension ang porsyento.
+• Sarado ang app? Naka-save ang mga link mo at magsisimula agad pagbukas ng app.
+• Wala nang cookie file: sa una mong download, isang beses na itatanong ng browser mo kung puwedeng basahin ng extension ang mga pag-sign in mo. Piliin ang Payagan at gagana na lang ang mga private, members-only o age-restricted na video: ipinapadala ng extension sa app ang pag-sign in sa bawat site kung saan ka nagda-download at pinapanatili itong updated. Puwede mong i-off ang kahit anong site sa popup.
+
+Dinisenyo para maging pribado
+• Sa GetVideosLocally app lang sa sarili mong computer (127.0.0.1) nakikipag-ugnayan ang extension. Wala itong server at wala itong ipinapadala sa developer o kaninuman.
+• Kumokonekta lang ito pagkatapos mong kumpirmahin sa app.
+• Binabasa lang ang mga pag-sign in pagkatapos hingin ng browser mo ang pahintulot mo, at para lang sa mga site kung saan ka nagda-download o ikaw mismo ang nag-on. Puwede mong i-off ang kahit anong site.
+• Ang mga link na ipinadala habang sarado ang app ay naghihintay sa storage ng extension sa computer mo, at inaalis kapag naipadala na, kapag binura mo, o pagkalipas ng pitong araw.
+
+Kailangan ang libre at open-source na GetVideosLocally app para sa Windows: https://getvideoslocally.com/

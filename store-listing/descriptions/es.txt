@@ -1,0 +1,17 @@
+Envía cualquier video desde tu navegador a GetVideosLocally, el descargador de video gratuito para computadora, con un clic.
+
+• Un clic: pulsa el botón de GetVideosLocally en una página con video y elige Descargar video o Solo audio. La app empieza la descarga con tu formato y calidad de siempre.
+• Elige la calidad: Auto, 4K, 1080p, 720p o 480p, ahí mismo en el menú de la extensión. Tu elección queda guardada.
+• Clic derecho: elige “Descargar con GetVideosLocally” en cualquier enlace de video o reproductor.
+• Atajo: pulsa Alt+Shift+D para descargar el video de la página en la que estás. Puedes cambiar las teclas en la configuración de tu navegador.
+• Mira el progreso: mientras la app descarga, el botón de la extensión muestra el porcentaje.
+• ¿La app está cerrada? Tus enlaces se guardan y empiezan en cuanto se abre la app.
+• Adiós a los archivos de cookies: en tu primera descarga, tu navegador te pregunta una sola vez si la extensión puede leer tus sesiones. Elige Permitir y los videos privados, solo para miembros o con restricción de edad funcionan sin más: la extensión envía a la app la sesión de cada sitio del que descargas y la mantiene al día. Puedes desactivar cualquier sitio en el menú de la extensión.
+
+Privada por diseño
+• La extensión se comunica solo con la app GetVideosLocally en tu propia computadora (127.0.0.1). No tiene servidor y no envía nada al desarrollador ni a nadie más.
+• Solo se conecta después de que confirmas en la app.
+• Tus sesiones se leen solo después de que tu navegador te pide permiso, y solo para los sitios de los que descargas o que activas tú mismo. Puedes desactivar cualquier sitio.
+• Los enlaces enviados con la app cerrada esperan en el almacenamiento de la extensión en tu computadora, y se eliminan una vez enviados, cuando los borras o después de siete días.
+
+Requiere la app GetVideosLocally para Windows, gratuita y de código abierto: https://getvideoslocally.com/

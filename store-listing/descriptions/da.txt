@@ -1,0 +1,17 @@
+Send enhver video fra din browser til GetVideosLocally, den gratis videodownloader til computeren, med ét klik.
+
+• Ét klik: Tryk på GetVideosLocally-knappen på en side med en video, og vælg Download video eller Kun lyd. Appen starter downloaden med dit sædvanlige format og din sædvanlige kvalitet.
+• Vælg kvaliteten: Auto, 4K, 1080p, 720p eller 480p, direkte i pop op-vinduet. Dit valg bliver husket.
+• Højreklik: Vælg »Download med GetVideosLocally« på et hvilket som helst videolink eller en videoafspiller.
+• Genvej: Tryk på Alt+Shift+D for at downloade videoen på den side, du er på. Du kan ændre tasterne i din browsers indstillinger.
+• Følg med: Mens appen downloader, viser udvidelsens knap procenttallet.
+• Er appen lukket? Dine links bliver gemt og starter, så snart appen åbnes.
+• Slut med cookiefiler: Ved din første download spørger din browser én gang, om udvidelsen må læse dine logins. Vælg Tillad, så virker private videoer, videoer kun for medlemmer eller med aldersgrænse uden videre: Udvidelsen sender dit login for hvert websted, du downloader fra, til appen og holder det opdateret. Du kan slå et hvilket som helst websted fra i pop op-vinduet.
+
+Privat fra bunden
+• Udvidelsen taler kun med GetVideosLocally-appen på din egen computer (127.0.0.1). Den har ingen server og sender intet til udvikleren eller nogen anden.
+• Den opretter først forbindelse, når du har bekræftet i appen.
+• Logins læses først, når din browser har bedt om din tilladelse, og kun for websteder, du downloader fra eller selv slår til. Du kan slå et hvilket som helst websted fra.
+• Links, der sendes, mens appen er lukket, venter i udvidelsens lager på din computer. De fjernes, når de er sendt, når du rydder dem, eller efter syv dage.
+
+Kræver den gratis GetVideosLocally-app til Windows, som har åben kildekode: https://getvideoslocally.com/

@@ -1,0 +1,17 @@
+Senden Sie jedes Video mit einem Klick aus Ihrem Browser an GetVideosLocally, den kostenlosen Video-Downloader für den Desktop.
+
+• Ein Klick: Klicken Sie auf einer Videoseite auf die GetVideosLocally-Schaltfläche und wählen Sie „Video herunterladen“ oder „Nur Audio“. Die App startet den Download mit Ihrem gewohnten Format und Ihrer gewohnten Qualität.
+• Qualität wählen: Auto, 4K, 1080p, 720p oder 480p, direkt im Pop-up. Ihre Auswahl wird gespeichert.
+• Rechtsklick: Wählen Sie bei einem beliebigen Videolink oder Player „Mit GetVideosLocally herunterladen“.
+• Tastenkürzel: Drücken Sie Alt+Shift+D, um das Video auf der aktuellen Seite herunterzuladen. Die Tasten können Sie in den Einstellungen Ihres Browsers ändern.
+• Fortschritt sehen: Während die App herunterlädt, zeigt die Schaltfläche der Erweiterung den Fortschritt in Prozent.
+• App geschlossen? Ihre Links werden gespeichert und starten, sobald die App geöffnet wird.
+• Keine Cookie-Dateien mehr: Bei Ihrem ersten Download fragt Ihr Browser einmalig, ob die Erweiterung Ihre Anmeldungen lesen darf. Wählen Sie „Zulassen“, und private, nur für Mitglieder freigegebene oder altersbeschränkte Videos funktionieren einfach: Die Erweiterung sendet die Anmeldung jeder Website, von der Sie herunterladen, an die App und hält sie aktuell. Im Pop-up können Sie jede Website ausschalten.
+
+Von Grund auf privat
+• Die Erweiterung kommuniziert nur mit der GetVideosLocally-App auf Ihrem eigenen Computer (127.0.0.1). Sie hat keinen Server und sendet nichts an den Entwickler oder an sonst jemanden.
+• Sie verbindet sich erst, nachdem Sie in der App bestätigt haben.
+• Anmeldungen werden erst gelesen, nachdem Ihr Browser Sie um Erlaubnis gefragt hat, und nur für Websites, von denen Sie herunterladen oder die Sie selbst einschalten. Sie können jede Website ausschalten.
+• Links, die bei geschlossener App gesendet werden, warten im Speicher der Erweiterung auf Ihrem Computer. Sie werden entfernt, sobald sie gesendet wurden, wenn Sie sie löschen oder nach sieben Tagen.
+
+Erfordert die kostenlose Open-Source-App GetVideosLocally für Windows: https://getvideoslocally.com/

@@ -1,0 +1,25 @@
+GetVideosLocally is a companion to the free, open-source GetVideosLocally desktop app for Windows (MIT, https://github.com/FCGLITCHES/GetVideosLocally). The add-on only talks to that app on 127.0.0.1 (ports 9875-9884). It has no server.
+
+HOW TO TEST (Windows)
+1. Install the app: https://github.com/FCGLITCHES/GetVideosLocally/releases/latest (GetVideosLocally-Setup-3.3.2.exe; free, no account). Open it once.
+2. Install the add-on. Its setup page opens. Click "Connect to GetVideosLocally", allow Firefox to open the getvideoslocally link, then click Connect in the app's window. The setup page shows "Connected".
+3. Open a page with a video, for example https://vimeo.com/1084537 . Click the add-on's toolbar button and choose "Download video". The download starts in the app. At this first download Firefox asks for access to all websites and to authentication information; with either answer the download goes ahead.
+4. Right-click a video link, or press Alt+Shift+D, for the same without the popup.
+Without the app installed, the popup shows "Let's get you set up" with a link to the app, and nothing is sent anywhere.
+
+SOURCE CODE
+No build step, bundler, minifier or remote code. The package is the source as written; the same files are public at https://github.com/FCGLITCHES/GetVideosLocally/tree/main/browser-extension . Only manifest.json is generated: scripts/build-extension.js copies the Chrome manifest, replaces the background entry with background scripts and adds browser_specific_settings.
+
+PERMISSIONS
+- Host permission http://127.0.0.1/*: the only place the add-on sends data, the app on the same computer.
+- cookies with optional host permissions (https://*/*, http://*/*): asked at run time, from a user click. When allowed, the add-on reads the cookies of the site the user downloads from and posts them to the app on 127.0.0.1, so the app can download that user's private or members-only videos. They go nowhere else.
+- activeTab: reads the address of the current tab when the toolbar button is clicked.
+- contextMenus, storage, alarms: the right-click item; the pairing key, settings and links waiting for the app; timers to retry while the app is closed and to show progress.
+
+DATA (data_collection_permissions)
+- Required browsingActivity and websiteContent: the address of the page or link the user chooses to download is sent to the local app.
+- Optional authenticationInfo: the site cookies above, asked together with the host permission.
+All of it goes only to the app on the same computer; nothing goes to the developer or third parties.
+
+TESTED
+Firefox 162 on Windows 11 against app 3.3.2.
