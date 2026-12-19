@@ -59,6 +59,21 @@ function copyFolderSync(src, dest) {
   }
 }
 
+// The tools a portable build cannot work without.
+const requiredTools = ["yt-dlp.exe", "ffmpeg.exe", "ffprobe.exe", "node.exe"];
+
+function assertBundledTools(resourcesDir) {
+  for (const tool of requiredTools) {
+    const toolPath = path.join(resourcesDir, "bin", tool);
+    const stat = fs.existsSync(toolPath) ? fs.lstatSync(toolPath) : null;
+    if (!stat || !stat.isFile() || stat.size < 1024 * 1024) {
+      throw new Error(
+        `The portable build is missing ${tool} (looked in ${toolPath}). Run "npm run tools:fetch" and build again.`,
+      );
+    }
+  }
+}
+
 function deleteFolderSync(folderPath) {
   if (fs.existsSync(folderPath)) {
     fs.rmSync(folderPath, { recursive: true, force: true });
@@ -144,6 +159,34 @@ try {
     shell: true,
   });
   console.log("✅ Packaging complete\n");
+
+  // Step 4b: make sure the tools are real files inside the package.
+  // When "bin" is a link to another folder (a second checkout sharing one
+  // copy of the tools), the packager copies the link, not the files, and the
+  // zip then ships without yt-dlp, FFmpeg and Node.
+  console.log("📦 Step 4b: Checking the bundled tools...");
+  const packagedResources = path.join(
+    distDir,
+    `${productName}-win32-x64`,
+    "resources",
+  );
+  for (const res of extraResources) {
+    const source = path.join(projectDir, res);
+    if (!fs.existsSync(source)) continue;
+    const target = path.join(packagedResources, res);
+    const isLink =
+      fs.existsSync(target) && fs.lstatSync(target).isSymbolicLink();
+    if (isLink || !fs.existsSync(target)) {
+      fs.rmSync(target, { recursive: true, force: true });
+      fs.cpSync(fs.realpathSync(source), target, {
+        recursive: true,
+        dereference: true,
+      });
+      console.log(`   ✓ ${res}/ copied as real files`);
+    }
+  }
+  assertBundledTools(packagedResources);
+  console.log("✅ Tools are in the package\n");
 
   // Step 5: Set icon
   console.log("🔧 Step 5: Setting icon...");
