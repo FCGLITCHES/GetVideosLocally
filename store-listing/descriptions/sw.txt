@@ -1,0 +1,17 @@
+Tuma video yoyote kutoka kivinjari chako hadi GetVideosLocally, kipakuzi cha video cha kompyuta kisicho na malipo, kwa mbofyo mmoja.
+
+• Mbofyo mmoja: bonyeza kitufe cha GetVideosLocally kwenye ukurasa wenye video kisha uchague Pakua video au Sauti pekee. Programu huanza upakuaji kwa umbizo na ubora wako wa kawaida.
+• Chagua ubora: Otomatiki, 4K, 1080p, 720p au 480p, papo hapo kwenye dirisha ibukizi. Chaguo lako hukumbukwa.
+• Bofya kulia: chagua “Pakua kwa GetVideosLocally” kwenye kiungo chochote cha video au kichezaji.
+• Njia ya mkato: bonyeza Alt+Shift+D ili kupakua video iliyo kwenye ukurasa ulipo. Unaweza kubadilisha vitufe kwenye mipangilio ya kivinjari chako.
+• Ona maendeleo: programu inapopakua, kitufe cha kiendelezi huonyesha asilimia.
+• Programu imefungwa? Viungo vyako huhifadhiwa na huanza mara tu programu inapofunguliwa.
+• Hakuna tena faili za vidakuzi: unapopakua kwa mara ya kwanza, kivinjari chako huuliza mara moja kama kiendelezi kinaweza kusoma kuingia kwako. Chagua Ruhusu, na video za faragha, za wanachama pekee au zenye vikwazo vya umri hufanya kazi tu: kiendelezi hutuma kwenye programu kuingia kwako kwa kila tovuti unakopakua video na kuhakikisha kunasasishwa. Unaweza kuzima tovuti yoyote kwenye dirisha ibukizi.
+
+Imeundwa kulinda faragha
+• Kiendelezi huwasiliana tu na programu ya GetVideosLocally iliyo kwenye kompyuta yako mwenyewe (127.0.0.1). Hakina seva na hakitumi chochote kwa msanidi wala kwa mtu mwingine yeyote.
+• Huunganishwa tu baada ya wewe kuthibitisha kwenye programu.
+• Kuingia kwako husomwa tu baada ya kivinjari chako kukuomba ruhusa, na kwa tovuti unakopakua video au unazowasha mwenyewe pekee. Unaweza kuzima tovuti yoyote.
+• Viungo vinavyotumwa programu ikiwa imefungwa husubiri kwenye hifadhi ya kiendelezi kwenye kompyuta yako, na huondolewa vikishatumwa, unapovifuta, au baada ya siku saba.
+
+Inahitaji programu ya GetVideosLocally ya Windows, isiyo na malipo na ya chanzo huria: https://getvideoslocally.com/

@@ -1,0 +1,17 @@
+Envie qualquer vídeo do seu navegador para o GetVideosLocally, o baixador de vídeos gratuito para computador, com um clique.
+
+• Um clique: clique no botão do GetVideosLocally em uma página com vídeo e escolha Baixar vídeo ou Só áudio. O app começa o download com o formato e a qualidade que você costuma usar.
+• Escolha a qualidade: Auto, 4K, 1080p, 720p ou 480p, direto no menu da extensão. Sua escolha fica salva.
+• Botão direito: escolha “Baixar com o GetVideosLocally” em qualquer link de vídeo ou player.
+• Atalho: pressione Alt+Shift+D para baixar o vídeo da página em que você está. Você pode mudar as teclas nas configurações do navegador.
+• Acompanhe o progresso: enquanto o app baixa, o botão da extensão mostra a porcentagem.
+• App fechado? Seus links ficam salvos e começam assim que o app abrir.
+• Chega de arquivos de cookies: no seu primeiro download, o navegador pergunta uma única vez se a extensão pode ler seus logins. Escolha Permitir e os vídeos privados, exclusivos para membros ou com restrição de idade simplesmente funcionam: a extensão envia ao app o login de cada site de onde você baixa e o mantém atualizado. Você pode desativar qualquer site no menu da extensão.
+
+Feita para ser privada
+• A extensão se comunica apenas com o app GetVideosLocally no seu próprio computador (127.0.0.1). Ela não tem servidor e não envia nada ao desenvolvedor nem a mais ninguém.
+• Ela só se conecta depois que você confirma no app.
+• Os logins só são lidos depois que o navegador pede sua permissão, e só dos sites de onde você baixa ou que você mesmo ativa. Você pode desativar qualquer site.
+• Os links enviados com o app fechado ficam aguardando no armazenamento da extensão no seu computador e são removidos depois de enviados, quando você os apaga ou após sete dias.
+
+Requer o app GetVideosLocally para Windows, gratuito e de código aberto: https://getvideoslocally.com/

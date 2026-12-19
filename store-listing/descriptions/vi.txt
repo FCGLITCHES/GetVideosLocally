@@ -1,0 +1,17 @@
+Gửi bất kỳ video nào từ trình duyệt đến GetVideosLocally, trình tải video miễn phí cho máy tính, chỉ với một cú nhấp.
+
+• Một cú nhấp: nhấn nút GetVideosLocally trên trang có video rồi chọn Tải xuống video hoặc Chỉ âm thanh. Ứng dụng sẽ bắt đầu tải xuống với định dạng và chất lượng bạn thường dùng.
+• Chọn chất lượng: Tự động, 4K, 1080p, 720p hoặc 480p, ngay trong cửa sổ bật lên. Lựa chọn của bạn sẽ được ghi nhớ.
+• Nhấp chuột phải: chọn “Tải xuống bằng GetVideosLocally” trên bất kỳ liên kết video hoặc trình phát nào.
+• Phím tắt: nhấn Alt+Shift+D để tải xuống video trên trang bạn đang xem. Bạn có thể đổi phím trong phần cài đặt của trình duyệt.
+• Xem tiến trình: trong khi ứng dụng tải xuống, nút của tiện ích hiển thị phần trăm.
+• Ứng dụng đang đóng? Các liên kết của bạn được lưu lại và bắt đầu ngay khi ứng dụng mở.
+• Không cần tệp cookie nữa: ở lần tải xuống đầu tiên, trình duyệt sẽ hỏi một lần xem tiện ích có được đọc thông tin đăng nhập của bạn không. Chọn Cho phép là video riêng tư, chỉ dành cho thành viên hoặc giới hạn độ tuổi sẽ tải được ngay: tiện ích gửi thông tin đăng nhập của từng trang bạn tải video về đến ứng dụng và giữ cho thông tin đó luôn mới. Bạn có thể tắt bất kỳ trang nào trong cửa sổ bật lên.
+
+Thiết kế để giữ riêng tư
+• Tiện ích chỉ trao đổi với ứng dụng GetVideosLocally trên chính máy tính của bạn (127.0.0.1). Tiện ích không có máy chủ và không gửi gì cho nhà phát triển hay bất kỳ ai khác.
+• Tiện ích chỉ kết nối sau khi bạn xác nhận trong ứng dụng.
+• Thông tin đăng nhập chỉ được đọc sau khi trình duyệt xin phép bạn, và chỉ với những trang bạn tải video về hoặc tự bật. Bạn có thể tắt bất kỳ trang nào.
+• Các liên kết được gửi khi ứng dụng đang đóng sẽ chờ trong bộ nhớ của tiện ích trên máy tính của bạn, và bị xóa sau khi đã gửi, khi bạn xóa chúng hoặc sau bảy ngày.
+
+Cần có ứng dụng GetVideosLocally miễn phí, mã nguồn mở cho Windows: https://getvideoslocally.com/

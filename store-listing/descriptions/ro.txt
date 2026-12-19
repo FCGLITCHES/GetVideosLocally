@@ -1,0 +1,17 @@
+Trimiteți orice videoclip din browser în GetVideosLocally, programul gratuit pentru descărcarea videoclipurilor pe computer, cu un singur clic.
+
+• Un singur clic: apăsați butonul GetVideosLocally pe o pagină cu un videoclip și alegeți Descărcați videoclipul sau Doar audio. Aplicația pornește descărcarea cu formatul și calitatea dvs. obișnuite.
+• Alegeți calitatea: Auto, 4K, 1080p, 720p sau 480p, direct în meniul extensiei. Alegerea dvs. este reținută.
+• Clic dreapta: alegeți „Descărcați cu GetVideosLocally” pe orice link video sau player video.
+• Scurtătură: apăsați Alt+Shift+D pentru a descărca videoclipul de pe pagina pe care vă aflați. Puteți schimba tastele din setările browserului.
+• Vedeți progresul: cât timp aplicația descarcă, butonul extensiei arată procentul.
+• Aplicația e închisă? Linkurile dvs. sunt salvate și pornesc imediat ce se deschide aplicația.
+• Gata cu fișierele de cookie-uri: la prima descărcare, browserul vă întreabă o singură dată dacă extensia poate citi autentificările dvs. Alegeți Permiteți și videoclipurile private, doar pentru membri sau cu restricție de vârstă merg pur și simplu: extensia trimite aplicației autentificarea de pe fiecare site de pe care descărcați și o păstrează la zi. Puteți dezactiva orice site din meniul extensiei.
+
+Concepută pentru confidențialitate
+• Extensia comunică doar cu aplicația GetVideosLocally de pe propriul dvs. computer (127.0.0.1). Nu are server și nu trimite nimic dezvoltatorului sau altcuiva.
+• Se conectează doar după ce confirmați în aplicație.
+• Autentificările sunt citite doar după ce browserul vă cere permisiunea și doar pentru site-urile de pe care descărcați sau pe care le activați chiar dvs. Puteți dezactiva orice site.
+• Linkurile trimise cât timp aplicația e închisă așteaptă în spațiul de stocare al extensiei, pe computerul dvs., și sunt eliminate după ce au fost trimise, când le ștergeți dvs. sau după șapte zile.
+
+Necesită aplicația GetVideosLocally pentru Windows, gratuită și cu sursă deschisă: https://getvideoslocally.com/

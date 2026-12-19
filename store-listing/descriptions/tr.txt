@@ -1,0 +1,17 @@
+Tarayıcınızdaki herhangi bir videoyu, ücretsiz masaüstü video indirici GetVideosLocally'ye tek tıkla gönderin.
+
+• Tek tık: video sayfasında GetVideosLocally düğmesine basın ve Videoyu indir ya da Yalnızca ses seçeneğini seçin. Uygulama, indirmeyi her zamanki biçim ve kalitenizle başlatır.
+• Kaliteyi seçin: Otomatik, 4K, 1080p, 720p veya 480p; doğrudan açılır pencerede. Seçiminiz hatırlanır.
+• Sağ tık: herhangi bir video bağlantısında veya oynatıcıda “GetVideosLocally ile indir” seçeneğini seçin.
+• Kısayol: bulunduğunuz sayfadaki videoyu indirmek için Alt+Shift+D tuşlarına basın. Tuşları tarayıcınızın ayarlarından değiştirebilirsiniz.
+• İlerlemeyi görün: uygulama indirirken eklentinin düğmesi yüzdeyi gösterir.
+• Uygulama kapalı mı? Bağlantılarınız kaydedilir ve uygulama açılır açılmaz başlar.
+• Artık çerez dosyası yok: ilk indirmenizde tarayıcınız, eklentinin oturumlarınızı okuyup okuyamayacağını bir kez sorar. İzin ver'i seçin; özel, yalnızca üyelere açık veya yaş sınırlı videolar kendiliğinden çalışır: eklenti, indirme yaptığınız her sitenin oturumunu uygulamaya gönderir ve güncel tutar. Açılır pencerede istediğiniz siteyi kapatabilirsiniz.
+
+Gizliliğinizi koruyacak şekilde tasarlandı
+• Eklenti yalnızca kendi bilgisayarınızdaki GetVideosLocally uygulamasıyla (127.0.0.1) konuşur. Sunucusu yoktur; geliştiriciye ya da başka birine hiçbir şey göndermez.
+• Yalnızca siz uygulamada onayladıktan sonra bağlanır.
+• Oturumlar yalnızca tarayıcınız izninizi istedikten sonra ve yalnızca indirme yaptığınız ya da kendiniz açtığınız siteler için okunur. İstediğiniz siteyi kapatabilirsiniz.
+• Uygulama kapalıyken gönderilen bağlantılar, bilgisayarınızda eklentinin depolama alanında bekler; gönderildiklerinde, siz temizlediğinizde ya da yedi gün sonra silinir.
+
+Windows için ücretsiz ve açık kaynaklı GetVideosLocally uygulaması gerekir: https://getvideoslocally.com/

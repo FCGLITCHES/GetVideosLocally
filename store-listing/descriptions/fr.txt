@@ -1,0 +1,17 @@
+Envoyez n’importe quelle vidéo depuis votre navigateur vers GetVideosLocally, le téléchargeur de vidéos gratuit pour ordinateur, en un clic.
+
+• En un clic : appuyez sur le bouton GetVideosLocally sur une page avec une vidéo et choisissez Télécharger la vidéo ou Audio seul. L’application lance le téléchargement avec votre format et votre qualité habituels.
+• Choisissez la qualité : Auto, 4K, 1080p, 720p ou 480p, directement dans le menu de l’extension. Votre choix est mémorisé.
+• Clic droit : choisissez « Télécharger avec GetVideosLocally » sur n’importe quel lien vidéo ou lecteur vidéo.
+• Raccourci : appuyez sur Alt+Shift+D pour télécharger la vidéo de la page où vous êtes. Vous pouvez changer les touches dans les paramètres de votre navigateur.
+• Suivez la progression : pendant que l’application télécharge, le bouton de l’extension affiche le pourcentage.
+• Application fermée ? Vos liens sont enregistrés et démarrent dès que l’application s’ouvre.
+• Fini les fichiers de cookies : à votre premier téléchargement, votre navigateur demande une seule fois si l’extension peut lire vos connexions. Choisissez Autoriser et les vidéos privées, réservées aux membres ou soumises à une limite d’âge fonctionnent, tout simplement : l’extension envoie à l’application la connexion de chaque site depuis lequel vous téléchargez et la garde à jour. Vous pouvez désactiver n’importe quel site dans le menu de l’extension.
+
+Conçue pour respecter votre vie privée
+• L’extension communique uniquement avec l’application GetVideosLocally sur votre propre ordinateur (127.0.0.1). Elle n’a pas de serveur et n’envoie rien au développeur ni à personne d’autre.
+• Elle ne se connecte qu’après votre confirmation dans l’application.
+• Vos connexions ne sont lues qu’après que votre navigateur vous a demandé la permission, et seulement pour les sites depuis lesquels vous téléchargez ou que vous activez vous-même. Vous pouvez désactiver n’importe quel site.
+• Les liens envoyés pendant que l’application est fermée attendent dans le stockage de l’extension, sur votre ordinateur, et sont supprimés une fois envoyés, quand vous les effacez ou au bout de sept jours.
+
+Nécessite l’application GetVideosLocally pour Windows, gratuite et open source : https://getvideoslocally.com/

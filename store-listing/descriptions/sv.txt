@@ -1,0 +1,17 @@
+Skicka vilken video som helst från webbläsaren till GetVideosLocally, den kostnadsfria videonedladdaren för datorn, med ett klick.
+
+• Ett klick: tryck på GetVideosLocally-knappen på en sida med en video och välj Ladda ner video eller Bara ljud. Appen startar nedladdningen med ditt vanliga format och din vanliga kvalitet.
+• Välj kvalitet: Auto, 4K, 1080p, 720p eller 480p, direkt i popupfönstret. Ditt val sparas.
+• Högerklicka: välj ”Ladda ner med GetVideosLocally” på vilken videolänk eller videospelare som helst.
+• Kortkommando: tryck på Alt+Shift+D för att ladda ner videon på sidan du är på. Du kan ändra tangenterna i webbläsarens inställningar.
+• Se hur långt det har gått: medan appen laddar ner visar tilläggets knapp hur många procent som är klara.
+• Är appen stängd? Dina länkar sparas och startar så fort appen öppnas.
+• Inga fler cookie-filer: vid din första nedladdning frågar webbläsaren en gång om tillägget får läsa dina inloggningar. Välj Tillåt så fungerar privata videor, videor bara för medlemmar eller med åldersgräns utan vidare: tillägget skickar inloggningen för varje webbplats du laddar ner från till appen och håller den uppdaterad. Du kan stänga av vilken webbplats som helst i popupfönstret.
+
+Privat från grunden
+• Tillägget kommunicerar bara med GetVideosLocally-appen på din egen dator (127.0.0.1). Det har ingen server och skickar ingenting till utvecklaren eller någon annan.
+• Det ansluter först när du har bekräftat i appen.
+• Inloggningar läses först efter att webbläsaren har bett om din tillåtelse, och bara för webbplatser du laddar ner från eller själv slår på. Du kan stänga av vilken webbplats som helst.
+• Länkar som skickas medan appen är stängd väntar i tilläggets lagring på din dator och tas bort när de har skickats, när du rensar dem eller efter sju dagar.
+
+Kräver den kostnadsfria appen GetVideosLocally för Windows, som har öppen källkod: https://getvideoslocally.com/

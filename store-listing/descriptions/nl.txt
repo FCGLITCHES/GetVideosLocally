@@ -1,0 +1,17 @@
+Stuur elke video met één klik vanuit je browser naar GetVideosLocally, de gratis videodownloader voor je computer.
+
+• Eén klik: druk op een videopagina op de GetVideosLocally-knop en kies Video downloaden of Alleen audio. De app start de download met je gebruikelijke formaat en kwaliteit.
+• Kies de kwaliteit: Auto, 4K, 1080p, 720p of 480p, direct in de pop-up. Je keuze wordt onthouden.
+• Rechtsklikken: kies “Downloaden met GetVideosLocally” op een videolink of videospeler.
+• Sneltoets: druk op Alt+Shift+D om de video te downloaden op de pagina waar je bent. Je kunt de toetsen wijzigen in de instellingen van je browser.
+• Zie de voortgang: terwijl de app downloadt, toont de knop van de extensie het percentage.
+• App gesloten? Je links worden bewaard en starten zodra de app opent.
+• Geen cookiebestanden meer: bij je eerste download vraagt je browser één keer of de extensie je aanmeldingen mag lezen. Kies Toestaan en privévideo’s, video’s alleen voor leden of met leeftijdsgrens werken gewoon: de extensie stuurt de aanmelding van elke site waarvan je downloadt naar de app en houdt die up-to-date. Je kunt elke site uitzetten in de pop-up.
+
+Privacy ingebouwd
+• De extensie praat alleen met de GetVideosLocally-app op je eigen computer (127.0.0.1). Er is geen server en er gaat niets naar de ontwikkelaar of iemand anders.
+• Er wordt pas verbinding gemaakt nadat je dat in de app hebt bevestigd.
+• Aanmeldingen worden pas gelezen nadat je browser je om toestemming heeft gevraagd, en alleen voor sites waarvan je downloadt of die je zelf aanzet. Je kunt elke site uitzetten.
+• Links die worden verstuurd terwijl de app gesloten is, wachten in de opslag van de extensie op je computer. Ze worden verwijderd zodra ze zijn verzonden, wanneer je ze wist of na zeven dagen.
+
+Vereist de gratis opensource-app GetVideosLocally voor Windows: https://getvideoslocally.com/

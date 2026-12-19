@@ -1,0 +1,17 @@
+Pošlete jakékoli video z prohlížeče do GetVideosLocally, bezplatného programu pro stahování videí do počítače, jedním kliknutím.
+
+• Jedno kliknutí: na stránce s videem stiskněte tlačítko GetVideosLocally a zvolte Stáhnout video nebo Jen zvuk. Aplikace spustí stahování ve vašem obvyklém formátu a kvalitě.
+• Vyberte kvalitu: Automaticky, 4K, 1080p, 720p nebo 480p, přímo ve vyskakovacím okně. Vaše volba se zapamatuje.
+• Pravé tlačítko myši: na jakémkoli odkazu na video nebo přehrávači zvolte „Stáhnout pomocí GetVideosLocally“.
+• Zkratka: stisknutím Alt+Shift+D stáhnete video ze stránky, na které právě jste. Klávesy můžete změnit v nastavení prohlížeče.
+• Sledujte průběh: když aplikace stahuje, tlačítko rozšíření ukazuje procenta.
+• Aplikace je zavřená? Vaše odkazy se uloží a spustí se, jakmile se aplikace otevře.
+• Už žádné exportování souborů cookie: při prvním stahování se prohlížeč jednou zeptá, zda rozšíření smí číst vaše přihlášení. Zvolte Povolit a soukromá videa, videa jen pro členy nebo s věkovým omezením prostě fungují: rozšíření posílá do aplikace přihlášení ke každému webu, ze kterého stahujete, a udržuje ho aktuální. Kterýkoli web můžete ve vyskakovacím okně vypnout.
+
+Navrženo s ohledem na soukromí
+• Rozšíření komunikuje pouze s aplikací GetVideosLocally ve vašem vlastním počítači (127.0.0.1). Nemá žádný server a nic neodesílá vývojáři ani nikomu jinému.
+• Připojí se až poté, co to potvrdíte v aplikaci.
+• Přihlášení se čtou až poté, co vás prohlížeč požádá o svolení, a jen u webů, ze kterých stahujete nebo které sami zapnete. Kterýkoli web můžete vypnout.
+• Odkazy odeslané při zavřené aplikaci čekají v úložišti rozšíření ve vašem počítači. Odstraní se po odeslání, když je vymažete, nebo po sedmi dnech.
+
+Vyžaduje bezplatnou aplikaci GetVideosLocally pro Windows s otevřeným zdrojovým kódem: https://getvideoslocally.com/

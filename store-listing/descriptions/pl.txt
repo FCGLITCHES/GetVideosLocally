@@ -1,0 +1,17 @@
+Wyślij dowolny film z przeglądarki do GetVideosLocally, darmowego programu do pobierania filmów na komputer, jednym kliknięciem.
+
+• Jedno kliknięcie: na stronie z filmem naciśnij przycisk GetVideosLocally i wybierz Pobierz film lub Tylko dźwięk. Aplikacja zacznie pobieranie w Twoim zwykłym formacie i jakości.
+• Wybierz jakość: Auto, 4K, 1080p, 720p lub 480p, od razu w okienku rozszerzenia. Twój wybór zostanie zapamiętany.
+• Prawy przycisk myszy: wybierz „Pobierz za pomocą GetVideosLocally” na dowolnym linku do filmu lub odtwarzaczu.
+• Skrót: naciśnij Alt+Shift+D, aby pobrać film ze strony, na której jesteś. Klawisze możesz zmienić w ustawieniach przeglądarki.
+• Widzisz postęp: gdy aplikacja pobiera, przycisk rozszerzenia pokazuje procent.
+• Aplikacja zamknięta? Twoje linki zostaną zapisane, a pobieranie ruszy, gdy tylko aplikacja się otworzy.
+• Koniec z plikami cookie: przy pierwszym pobieraniu przeglądarka zapyta raz, czy rozszerzenie może odczytywać Twoje logowania. Wybierz Zezwól, a filmy prywatne, tylko dla członków lub z ograniczeniem wiekowym po prostu działają: rozszerzenie wysyła do aplikacji logowanie do każdego serwisu, z którego pobierasz, i dba o jego aktualność. Każdy serwis możesz wyłączyć w okienku rozszerzenia.
+
+Prywatność od podstaw
+• Rozszerzenie komunikuje się wyłącznie z aplikacją GetVideosLocally na Twoim własnym komputerze (127.0.0.1). Nie ma serwera i niczego nie wysyła twórcy ani nikomu innemu.
+• Łączy się dopiero wtedy, gdy potwierdzisz to w aplikacji.
+• Logowania są odczytywane dopiero po tym, jak przeglądarka zapyta Cię o zgodę, i tylko dla serwisów, z których pobierasz lub które włączysz samodzielnie. Każdy serwis możesz wyłączyć.
+• Linki wysłane, gdy aplikacja jest zamknięta, czekają w pamięci rozszerzenia na Twoim komputerze. Są usuwane po wysłaniu, gdy je wyczyścisz albo po siedmiu dniach.
+
+Wymaga darmowej aplikacji GetVideosLocally dla Windows o otwartym kodzie źródłowym: https://getvideoslocally.com/

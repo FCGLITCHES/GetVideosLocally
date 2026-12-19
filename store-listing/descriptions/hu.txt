@@ -1,0 +1,17 @@
+Küldjön bármilyen videót a böngészőjéből egyetlen kattintással a GetVideosLocally alkalmazásba, az ingyenes asztali videóletöltőbe.
+
+• Egy kattintás: egy videót tartalmazó oldalon nyomja meg a GetVideosLocally gombot, és válassza a Videó letöltése vagy a Csak hang lehetőséget. Az alkalmazás a megszokott formátumban és minőségben indítja el a letöltést.
+• Válassza ki a minőséget: Automatikus, 4K, 1080p, 720p vagy 480p, közvetlenül a felugró ablakban. A bővítmény megjegyzi a választását.
+• Jobb kattintás: bármely videóhivatkozáson vagy lejátszón válassza a „Letöltés a GetVideosLocally segítségével” lehetőséget.
+• Billentyűparancs: nyomja meg az Alt+Shift+D billentyűket az éppen megnyitott oldalon lévő videó letöltéséhez. A billentyűket a böngésző beállításaiban módosíthatja.
+• Kövesse az állapotot: amíg az alkalmazás letölt, a bővítmény gombja százalékban mutatja, hol tart.
+• Be van zárva az alkalmazás? A bővítmény elmenti a hivatkozásait, és azok elindulnak, amint az alkalmazás megnyílik.
+• Nincs több sütifájl: az első letöltéskor a böngésző egyszer megkérdezi, hogy a bővítmény olvashatja-e a bejelentkezéseit. Válassza az Engedélyezés lehetőséget, és a privát, csak tagoknak szóló vagy korhatáros videók egyszerűen működnek: a bővítmény elküldi az alkalmazásnak minden olyan webhely bejelentkezését, amelyről Ön letölt, és naprakészen tartja. A felugró ablakban bármelyik webhelyet kikapcsolhatja.
+
+Beépített adatvédelem
+• A bővítmény kizárólag a saját számítógépén lévő GetVideosLocally alkalmazással kommunikál (127.0.0.1). Nincs szervere, és semmit nem küld a fejlesztőnek vagy bárki másnak.
+• Csak azután csatlakozik, hogy Ön ezt megerősítette az alkalmazásban.
+• A bejelentkezéseket csak azután olvassa be, hogy a böngésző engedélyt kért Öntől, és csak azokhoz a webhelyekhez, amelyekről letölt, vagy amelyeket saját maga kapcsol be. Bármelyik webhelyet kikapcsolhatja.
+• Az alkalmazás bezárt állapotában küldött hivatkozások a bővítmény tárolójában várnak a számítógépén. A bővítmény eltávolítja őket az elküldés után, ha Ön törli őket, vagy hét nap elteltével.
+
+A használatához szükséges az ingyenes, nyílt forráskódú GetVideosLocally alkalmazás Windowsra: https://getvideoslocally.com/
