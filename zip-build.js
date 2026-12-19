@@ -18,6 +18,18 @@ console.log(`📦 Zipping build folder: ${buildFolder}...`);
 try {
   zip.addLocalFolder(buildFolder);
   zip.writeZip(zipFileName);
+
+  // A zip without the download tools opens but cannot download anything.
+  const written = new Set(
+    new AdmZip(zipFileName).getEntries().map((entry) => entry.entryName),
+  );
+  const missing = ["yt-dlp.exe", "ffmpeg.exe", "ffprobe.exe", "node.exe"].filter(
+    (tool) => !written.has(`resources/bin/${tool}`),
+  );
+  if (missing.length) {
+    fs.rmSync(zipFileName, { force: true });
+    throw new Error(`the zip is missing ${missing.join(", ")}`);
+  }
   console.log(`✅ Successfully created ${zipFileName}`);
 } catch (error) {
   console.error(`❌ Failed to create zip: ${error.message}`);
