@@ -78,14 +78,18 @@ function openSetupPage() {
   window.close();
 }
 
-function showSetup({ kicker, title, text, button, action, getApp = false }) {
+// `line` is the quiet form: a title and a small button side by side.
+function showSetup({ title, text = "", button, action, getApp = false, line = false }) {
   $("setupCard").hidden = false;
-  $("setupKicker").textContent = kicker;
+  $("setupCard").classList.toggle("is-line", line);
   $("setupTitle").textContent = title;
   $("setupText").textContent = text;
   $("setupBtn").textContent = button;
+  $("setupBtn").classList.toggle("primary", !line);
   $("setupBtn").onclick = action;
   $("getAppLink").hidden = !getApp;
+  // Connecting comes first, so it is the one filled button.
+  document.body.classList.toggle("needs-setup", !line);
 }
 
 function showConnection({ running, connected, connecting, hasKey }) {
@@ -93,27 +97,33 @@ function showConnection({ running, connected, connecting, hasKey }) {
   badge.dataset.tone = connected ? "ok" : "";
   $("connectionText").textContent = connected ? msg("connectedShort") : connecting ? msg("connectingShort") : running ? msg("notConnectedShort") : msg("appClosedShort");
   $("setupCard").hidden = true;
+  document.body.classList.remove("needs-setup");
   if (connected) return;
 
   if (connecting) {
-    showSetup({ kicker: msg("setupKicker"), title: msg("setupConnectTitle"), text: msg("connecting"), button: msg("showSteps"), action: openSetupPage });
+    showSetup({ title: msg("setupConnectTitle"), text: msg("connecting"), button: msg("showSteps"), action: openSetupPage });
   } else if (hasKey && !running) {
     // Connected before: the app is just closed.
     showSetup({
-      kicker: "",
       title: msg("closedTitle"),
-      text: msg("closedText"),
       button: msg("openApp"),
+      line: true,
       action: () => {
         void ask({ type: "open-app" });
         window.close();
       },
     });
   } else if (running) {
-    showSetup({ kicker: msg("setupKicker"), title: msg("setupConnectTitle"), text: msg("setupConnectText"), button: msg("connect"), action: openSetupPage });
+    showSetup({ title: msg("setupConnectTitle"), button: msg("connect"), action: openSetupPage });
   } else {
-    showSetup({ kicker: msg("setupKicker"), title: msg("setupStartTitle"), text: msg("setupStartText"), button: msg("setupButton"), action: openSetupPage, getApp: true });
+    showSetup({ title: msg("setupStartTitle"), text: msg("setupStartText"), button: msg("setupButton"), action: openSetupPage, getApp: true });
   }
+}
+
+// The switch says what it does only while it is off: that is when the
+// person decides. Once it is on, the line is one label.
+function showSyncHint() {
+  $("syncHint").hidden = $("syncToggle").checked;
 }
 
 async function init() {
@@ -148,6 +158,7 @@ async function init() {
           .then((answer) => {
             status.syncAll = Boolean(answer?.syncAll);
             if (status.syncAll && !status.syncOff?.includes(domain)) $("syncToggle").checked = true;
+            showSyncHint();
             setStatus(msg("sending"));
           });
       } else {
@@ -177,7 +188,8 @@ async function init() {
   showConnection(status);
   $("downloadVideo").disabled = !web;
   $("downloadAudio").disabled = !web;
-  setUpQuality(status);
+  // Nothing to pick a quality for on a page that cannot be downloaded.
+  if (web) setUpQuality(status);
   showQueue(status.queued || 0);
   void showShortcut();
   $("queueClear").addEventListener("click", async () => {
@@ -188,13 +200,15 @@ async function init() {
   // Sends what is waiting if the app is up by now, and picks up progress.
   void ask({ type: "refresh" }).then((answer) => showQueue(answer?.queued || 0)).catch(() => {});
 
-  if (web) {
-    $("signIn").hidden = false;
+  // Sign-ins go to the app, so the switch waits until the browser is connected.
+  if (web && status.hasKey) {
     $("syncLabel").textContent = msg("syncLabel", [domain]);
     $("syncHint").textContent = msg("syncHint", [domain]);
     const granted = await chrome.permissions.contains(signInAccess(originsFor(domain)));
     const chosen = status.syncAll || status.syncSites?.includes(domain);
     $("syncToggle").checked = Boolean(chosen && !status.syncOff?.includes(domain) && granted);
+    showSyncHint();
+    $("signIn").hidden = false;
 
     $("syncToggle").addEventListener("change", (event) => {
       const enabled = event.target.checked;
@@ -202,9 +216,11 @@ async function init() {
       const permission = enabled
         ? chrome.permissions.request(signInAccess(originsFor(domain)))
         : Promise.resolve(true);
+      showSyncHint();
       void permission.then(async (allowed) => {
         if (!allowed) {
           event.target.checked = false;
+          showSyncHint();
           setStatus(msg("syncNeedsPermission", [domain]), "bad");
           return;
         }
