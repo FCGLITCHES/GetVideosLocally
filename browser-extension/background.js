@@ -6,6 +6,8 @@ if (typeof importScripts === "function" && typeof self.GVL === "undefined") impo
 const { ALL_SITES, PORTS, isWebPage, originsFor, registrableDomain } = self.GVL;
 const msg = (name, substitutions) => chrome.i18n.getMessage(name, substitutions) || name;
 const APP_LINK = "getvideoslocally://";
+// Firefox, where the extension's own pages live at moz-extension://.
+const IS_FIREFOX = chrome.runtime.getURL("").startsWith("moz-extension:");
 
 // ---------- Small helpers ----------
 
@@ -90,27 +92,46 @@ async function findApp(keyOverride) {
   const state = await getState();
   const key = keyOverride || state.key;
   const order = state.port ? [state.port, ...PORTS.filter((port) => port !== state.port)] : PORTS;
-  let running = null;
-  for (const port of order) {
+  // Every port is asked at once. Firefox takes over a second to give up on a
+  // port nothing listens on, and one port after another kept the popup
+  // waiting ten seconds whenever the app was closed.
+  const probes = order.map(async (port) => {
     try {
       const nonce = randomHex(16);
       const { data } = await callApp(port, `/hello?nonce=${nonce}`, { key, timeout: 1200 });
-      if (data?.app !== "GetVideosLocally") continue;
-      if (key && data.connected && data.proof === (await hmacHex(await sha256Hex(key), nonce))) {
-        // Older apps send no list: they take links and sign-ins only.
-        const features = Array.isArray(data.features) ? data.features.filter((name) => typeof name === "string").slice(0, 20) : [];
-        const changes = {};
-        if (port !== state.port) changes.port = port;
-        if (features.join() !== (state.features || []).join()) changes.features = features;
-        if (Object.keys(changes).length) await chrome.storage.local.set(changes);
-        return { running: true, connected: true, port, key, features };
-      }
-      running = running || { running: true, connected: false, port };
+      if (data?.app !== "GetVideosLocally") return null;
+      const connected = Boolean(key && data.connected && data.proof === (await hmacHex(await sha256Hex(key), nonce)));
+      return { port, connected, data };
     } catch (_) {
       // Nothing is listening on this port.
+      return null;
     }
+  });
+  // The connected app is the answer as soon as it speaks. A browser with no
+  // key yet cannot be connected, so any running app will do.
+  const first = await new Promise((resolve) => {
+    let left = probes.length;
+    for (const probe of probes) {
+      void probe.then((answer) => {
+        if (answer && (answer.connected || !key)) resolve(answer);
+        left -= 1;
+        if (!left) resolve(null);
+      });
+    }
+  });
+  if (first?.connected) {
+    const { port, data } = first;
+    // Older apps send no list: they take links and sign-ins only.
+    const features = Array.isArray(data.features) ? data.features.filter((name) => typeof name === "string").slice(0, 20) : [];
+    const changes = {};
+    if (port !== state.port) changes.port = port;
+    if (features.join() !== (state.features || []).join()) changes.features = features;
+    if (Object.keys(changes).length) await chrome.storage.local.set(changes);
+    return { running: true, connected: true, port, key, features };
   }
-  return running || { running: false, connected: false };
+  // Not connected: the first port, in order, where the app answered.
+  const running = first || (await Promise.all(probes)).find(Boolean);
+  return running ? { running: true, connected: false, port: running.port } : { running: false, connected: false };
 }
 
 // Hands a getvideoslocally:// link to the system. Opening it in the current
@@ -118,6 +139,13 @@ async function findApp(keyOverride) {
 // where it is. `tabId` is the extension's own setup page when it asks.
 async function openAppLink(link, tabId) {
   if (tabId !== undefined) {
+    // Firefox shows a blank page in place of a tab sent to a link that no
+    // program takes, which is the case until the app is installed. There the
+    // setup page opens the link in a frame of its own and stays as it is.
+    if (IS_FIREFOX) {
+      const framed = await chrome.tabs.sendMessage(tabId, { type: "open-app-link", link }).catch(() => null);
+      if (framed?.ok) return;
+    }
     await chrome.tabs.update(tabId, { url: link });
     return;
   }
@@ -433,6 +461,13 @@ async function sendLink(url, kind, quality) {
     if (first) await openAppLink(`${APP_LINK}open`);
     void flushSoon().catch(() => {});
     return { ok: true, opened: true, queued: true };
+  }
+  if (IS_FIREFOX && !state.key) {
+    // Never connected, so the app may not be installed yet, and Firefox
+    // would then swap the page in view for a blank one (see openAppLink).
+    // The setup page is the next step either way.
+    await chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html#connect") });
+    return { ok: true, opened: true, setup: true };
   }
   // Not connected: the app opens with the link filled in.
   await openAppLink(downloadLink(url, kind));

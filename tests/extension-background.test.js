@@ -25,8 +25,11 @@ const ALL_SITES = ["https://*/*", "http://*/*"];
 
 // `access` is how the browser's "allow on all sites?" question gets answered:
 // "allow", "deny", or "no-question" when the browser refuses to show it.
-function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies = [] }) {
+// `firefox` runs the worker as Firefox does: its pages live at moz-extension://.
+// `setupPage` is how the extension's setup page answers a message: an answer, or "closed".
+function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies = [], firefox = false, setupPage = { ok: true } }) {
   const opened = [];
+  const framed = [];
   const posts = [];
   const cookiePosts = [];
   const questions = [];
@@ -52,6 +55,11 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
       query: async () => [{ id: 7, url: PAGE }],
       update: async (_id, { url }) => { opened.push(url); },
       create: async ({ url }) => { opened.push(url); },
+      sendMessage: async (id, message) => {
+        if (setupPage === "closed") throw new Error("Could not establish connection. Receiving end does not exist.");
+        framed.push({ id, ...message });
+        return setupPage;
+      },
     },
     action: {
       setBadgeBackgroundColor: async () => {},
@@ -79,19 +87,20 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
       onAlarm: event(),
     },
     contextMenus: { removeAll: (done) => done(), create: () => {}, onClicked: event() },
-    runtime: { id: "extension-id", getURL: (file) => file, onInstalled: event(), onStartup: event(), onMessage: event(), onConnect: event() },
+    runtime: { id: "extension-id", getURL: (file) => (firefox ? `moz-extension://0f3d2c1b/${file}` : file), onInstalled: event(), onStartup: event(), onMessage: event(), onConnect: event() },
   };
   const fetch = async (address, options = {}) => {
     const url = new URL(address);
     const request = {
       path: url.pathname,
+      port: Number(url.port),
       nonce: url.searchParams.get("nonce"),
       key: (options.headers?.Authorization || "").replace(/^Bearer /, "") || null,
       body: options.body ? JSON.parse(options.body) : null,
     };
     if (request.path === "/extension/download") posts.push(request.body);
     if (request.path === "/extension/cookies") cookiePosts.push(request.body);
-    const { status = 200, data = {} } = app(request);
+    const { status = 200, data = {} } = await app(request);
     return { status, json: async () => data };
   };
   const sandbox = {
@@ -112,9 +121,10 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
   for (const file of ["common.js", "background.js"]) {
     vm.runInContext(fs.readFileSync(path.join(EXTENSION, file), "utf8"), sandbox, { filename: file });
   }
-  const send = (message) => new Promise((resolve) => {
+  // `tab` is the page that asks, when it is a tab and not the popup.
+  const send = (message, tab) => new Promise((resolve) => {
     // The answer comes from the worker's own context; copy it into this one.
-    chrome.runtime.onMessage.listeners[0](message, { id: "extension-id" }, (answer) => resolve(JSON.parse(JSON.stringify(answer))));
+    chrome.runtime.onMessage.listeners[0](message, { id: "extension-id", ...(tab ? { tab } : {}) }, (answer) => resolve(JSON.parse(JSON.stringify(answer))));
   });
   // A right-click on a link, as the browser reports it.
   const rightClick = (linkUrl) => chrome.contextMenus.onClicked.listeners[0]({ linkUrl, pageUrl: "https://videos.example/" });
@@ -130,7 +140,7 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
   const alarm = (name) => chrome.alarms.onAlarm.listeners[0]({ name });
   // What the worker has saved, copied out of its own context.
   const saved = () => JSON.parse(JSON.stringify(store));
-  return { send, rightClick, shortcut, alarm, alarms, openPopup, opened, posts, cookiePosts, questions, badges, titles, store, saved };
+  return { send, rightClick, shortcut, alarm, alarms, openPopup, opened, framed, posts, cookiePosts, questions, badges, titles, store, saved };
 }
 
 const SIGN_IN = [{ domain: ".videos.example", path: "/", name: "session", value: "abc", secure: true }];
@@ -557,6 +567,107 @@ test("two downloads at once both keep their site on the list", async () => {
     worker.send({ type: "send", url: "https://clips.example/watch/2", kind: "video" }),
   ]);
   assert.deepEqual(worker.saved().syncSites.sort(), ["clips.example", "videos.example"]);
+});
+
+// A port nothing listens on: some browsers take a second or more to give up on it.
+const never = () => new Promise(() => {});
+
+test("the app is found on a later port without waiting for the dead ports before it", async () => {
+  const worker = startWorker({
+    storage: { key: KEY },
+    app: (request) => (request.port === 9878 ? knownApp(request) : never()),
+  });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, sent: true });
+  assert.equal(worker.saved().port, 9878);
+});
+
+test("a browser that never connected sees a running app at once, whatever the other ports do", async () => {
+  const worker = startWorker({
+    app: (request) => (request.port === 9876 ? hello(request, { connected: false }) : never()),
+  });
+  const status = await worker.send({ type: "status" });
+  assert.equal(status.running, true);
+  assert.equal(status.connected, false);
+});
+
+test("a connected app wins over another copy that answers on an earlier port", async () => {
+  const worker = startWorker({
+    storage: { key: KEY },
+    app: (request) => (request.path !== "/extension/hello" ? { data: { ok: true, status: "saved" } } : hello(request, { connected: request.port === 9877 })),
+  });
+  const status = await worker.send({ type: "status" });
+  assert.equal(status.connected, true);
+  assert.equal(worker.saved().port, 9877);
+});
+
+test("a copy that does not know this browser still counts as running, on the first port that answered", async () => {
+  const worker = startWorker({
+    storage: { key: KEY },
+    app: (request) => {
+      if (![9876, 9879].includes(request.port)) throw new TypeError("Failed to fetch");
+      return hello(request, { connected: false });
+    },
+  });
+  const status = await worker.send({ type: "status" });
+  assert.deepEqual([status.running, status.connected], [true, false]);
+});
+
+// The app as it answers while a browser is being connected: it accepts the new key.
+function acceptingApp(request) {
+  if (request.path !== "/extension/hello") return { data: { ok: true } };
+  const keyHash = crypto.createHash("sha256").update(String(request.key)).digest("hex");
+  return {
+    data: {
+      app: "GetVideosLocally",
+      connected: Boolean(request.key),
+      proof: request.key ? crypto.createHmac("sha256", Buffer.from(keyHash, "hex")).update(request.nonce).digest("hex") : undefined,
+    },
+  };
+}
+
+test("Firefox: connecting opens the app's link in a frame of the setup page, which stays in place", async () => {
+  const worker = startWorker({ firefox: true, app: acceptingApp });
+  assert.deepEqual(await worker.send({ type: "connect" }, { id: 12 }), { ok: true });
+  assert.equal(worker.framed.length, 1);
+  assert.equal(worker.framed[0].id, 12);
+  assert.equal(worker.framed[0].type, "open-app-link");
+  assert.match(worker.framed[0].link, /^getvideoslocally:\/\/connect\?key=[0-9a-f]{64}&browser=/);
+  assert.deepEqual(worker.opened, []);
+  assert.equal(worker.saved().key.length, 64);
+});
+
+test("Firefox: when the setup page does not answer, connecting falls back to the tab itself", async () => {
+  const worker = startWorker({ firefox: true, setupPage: "closed", app: acceptingApp });
+  assert.deepEqual(await worker.send({ type: "connect" }, { id: 12 }), { ok: true });
+  assert.equal(worker.opened.length, 1);
+  assert.match(worker.opened[0], /^getvideoslocally:\/\/connect\?key=/);
+});
+
+test("other browsers connect by sending the setup page's tab to the app's link", async () => {
+  const worker = startWorker({ app: acceptingApp });
+  assert.deepEqual(await worker.send({ type: "connect" }, { id: 12 }), { ok: true });
+  assert.deepEqual(worker.framed, []);
+  assert.match(worker.opened[0], /^getvideoslocally:\/\/connect\?key=/);
+});
+
+test("Firefox: a browser that never connected gets the setup page, and the page in view is left alone", async () => {
+  const worker = startWorker({ firefox: true, app: () => { throw new TypeError("NetworkError"); } });
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, opened: true, setup: true });
+  assert.deepEqual(worker.opened, ["moz-extension://0f3d2c1b/welcome.html#connect"]);
+  assert.deepEqual(worker.posts, []);
+});
+
+test("Firefox: a browser that connected before still opens the closed app and keeps the link", async () => {
+  const worker = startWorker({ firefox: true, storage: { key: KEY, port: 9875 }, app: () => { throw new TypeError("NetworkError"); } });
+  const answer = await worker.send({ type: "send", url: PAGE, kind: "video" });
+  assert.equal(answer.queued, true);
+  assert.deepEqual(worker.opened, ["getvideoslocally://open"]);
+});
+
+test("the setup page only opens links to the app in its frame", () => {
+  const page = fs.readFileSync(path.join(EXTENSION, "welcome.js"), "utf8");
+  assert.match(page, /message\?\.type !== "open-app-link"/);
+  assert.match(page, /startsWith\("getvideoslocally:\/\/"\)/);
 });
 
 test("the popup shows the extension's own version", () => {
