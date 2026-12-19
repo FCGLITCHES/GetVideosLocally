@@ -15,15 +15,13 @@
 
   <main>
     <section id="setupCard" class="setup" hidden>
-      <span id="setupKicker" class="kicker"></span>
       <h1 id="setupTitle"></h1>
       <p id="setupText"></p>
-      <button id="setupBtn" class="primary wide" type="button"></button>
+      <button id="setupBtn" type="button"></button>
       <a id="getAppLink" class="small-link" href="https://getvideoslocally.com/" target="_blank" rel="noopener" data-i18n="getApp" hidden></a>
     </section>
 
     <section class="page">
-      <span class="kicker" data-i18n="thisPage"></span>
       <p id="pageHost" class="page-host"></p>
       <div class="actions">
         <button id="downloadVideo" class="primary" type="button">
@@ -36,7 +34,7 @@
         </button>
       </div>
       <div id="qualityRow" class="quality" hidden>
-        <span id="qualityLabel" class="kicker" data-i18n="quality"></span>
+        <span id="qualityLabel" class="sr-only" data-i18n="quality"></span>
         <div id="qualityChoices" class="chips" role="radiogroup" aria-labelledby="qualityLabel">
           <button type="button" role="radio" data-quality="" data-i18n="qualityAuto"></button>
           <button type="button" role="radio" data-quality="2160">4K</button>
@@ -54,20 +52,17 @@
 
     <section id="signIn" class="sign-in" hidden>
       <label class="switch-row">
-        <span class="switch"><input type="checkbox" id="syncToggle"><span></span></span>
         <span>
-          <strong id="syncLabel"></strong>
+          <span id="syncLabel" class="switch-label"></span>
           <small id="syncHint"></small>
         </span>
+        <span class="switch"><input type="checkbox" id="syncToggle" aria-describedby="syncHint"><span></span></span>
       </label>
     </section>
   </main>
 
   <footer>
-    <span class="tips">
-      <span data-i18n="rightClickTip"></span>
-      <span id="shortcutTip" hidden></span>
-    </span>
+    <span id="shortcutTip" hidden></span>
     <span id="version" class="version"></span>
   </footer>
 

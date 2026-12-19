@@ -1,12 +1,11 @@
 body { width: 340px; }
 
+/* One surface: no bars or cards, only two hairlines between the groups. */
 header {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 1rem 0;
 }
 
 header img { border-radius: 6px; }
@@ -17,36 +16,35 @@ header img { border-radius: 6px; }
   align-items: center;
   gap: 0.35rem;
   margin-inline-start: auto;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: var(--soft);
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.connection[data-tone="ok"] { background: var(--ok-soft); color: var(--ok); }
+.connection[data-tone="ok"] { color: var(--ok); }
 .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: currentColor; }
 
-main { display: grid; gap: 0.75rem; padding: 0.9rem 1rem 0.75rem; }
+main { display: grid; padding: 0.85rem 1rem 0; }
+main > section + section { margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--line); }
+main > section[hidden] + section { margin-top: 0; padding-top: 0; border-top: 0; }
 
-.setup {
-  display: grid;
-  gap: 0.35rem;
-  padding: 0.95rem;
-  border-radius: 16px;
-  background: var(--pink);
-}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.setup .kicker { color: var(--ruby); }
-.setup h1 { margin: 0; font-size: 1.15rem; line-height: 1.25; letter-spacing: -0.02em; }
-.setup p { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.85rem; }
-.wide { width: 100%; }
-.small-link { justify-self: center; margin-top: 0.15rem; color: var(--ruby); font-size: 0.8rem; font-weight: 700; }
+/* Shown until the browser is connected to the app. */
+.setup { display: grid; gap: 0.45rem; }
+.setup h1 { margin: 0; font-size: 1rem; line-height: 1.3; letter-spacing: -0.01em; }
+.setup p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.setup p:empty { display: none; }
+.setup button { width: 100%; margin-top: 0.15rem; }
+.small-link { justify-self: center; color: var(--ruby); font-size: 0.8rem; font-weight: 700; }
+/* The app is only closed: one quiet line, since Download opens it anyway. */
+.setup.is-line { grid-template-columns: 1fr auto; align-items: center; gap: 0.75rem; }
+.setup.is-line h1 { font-size: 0.88rem; font-weight: 700; letter-spacing: 0; }
+.setup.is-line button { width: auto; min-height: 2rem; margin: 0; padding: 0.25rem 0.75rem; font-size: 0.82rem; }
 
 .page-host {
-  margin: 0.1rem 0 0.6rem;
+  margin: 0 0 0.6rem;
   overflow: hidden;
   font-size: 1rem;
   font-weight: 800;
@@ -58,12 +56,17 @@ main { display: grid; gap: 0.75rem; padding: 0.9rem 1rem 0.75rem; }
 
 .actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.5rem; }
 .actions svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* Until the browser is connected, connecting is the one main button. */
+.needs-setup #downloadVideo { border-color: var(--line); background: var(--surface); color: var(--text); }
+.needs-setup #downloadVideo:hover { border-color: var(--muted); }
 
-.quality { display: grid; gap: 0.35rem; margin-top: 0.7rem; }
-.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.chips button { flex: 1 1 auto; min-height: 2rem; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.chips button[aria-checked="true"] { border-color: var(--ruby); background: var(--ruby); color: #ffffff; }
-.chips button[aria-checked="true"]:hover { border-color: var(--ruby-hover); background: var(--ruby-hover); }
+/* The quality choices: one strip, the picked one filled. */
+.quality { margin-top: 0.5rem; }
+.chips { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.chips button { flex: 1 1 auto; min-height: 1.85rem; padding: 0.2rem 0.45rem; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.chips button:hover { background: var(--soft); color: var(--text); }
+.chips button[aria-checked="true"] { background: var(--ruby); color: #ffffff; }
+.chips button[aria-checked="true"]:hover { background: var(--ruby-hover); }
 
 .status { min-height: 1.2rem; margin: 0.55rem 0 0; font-size: 0.85rem; font-weight: 600; }
 .status:empty { display: none; }
@@ -73,12 +76,12 @@ main { display: grid; gap: 0.75rem; padding: 0.9rem 1rem 0.75rem; }
 .queue { display: flex; gap: 0.5rem; align-items: baseline; justify-content: space-between; margin: 0.45rem 0 0; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
 .text-button { min-height: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ruby); font-size: inherit; text-decoration: underline; }
 
-.sign-in { padding: 0.75rem 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.switch-row { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: start; cursor: pointer; }
-.switch-row strong { display: block; font-size: 0.88rem; line-height: 1.35; }
-.switch-row small { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
+/* The sign-in switch: a plain row. What it does is spelled out while it is off. */
+.switch-row { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: start; cursor: pointer; }
+.switch-label { display: block; font-size: 0.85rem; font-weight: 600; line-height: 1.35; }
+.switch-row small { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
 
-.switch { position: relative; display: inline-block; width: 2.3rem; height: 1.35rem; margin-top: 0.1rem; }
+.switch { position: relative; display: inline-block; width: 2.3rem; height: 1.35rem; margin-top: 0.05rem; }
 .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .switch span { position: absolute; inset: 0; border-radius: 999px; background: var(--line); transition: background 0.15s; pointer-events: none; }
 .switch span::after { content: ""; position: absolute; top: 0.18rem; inset-inline-start: 0.18rem; width: 1rem; height: 1rem; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 0.15s; }
@@ -87,6 +90,5 @@ main { display: grid; gap: 0.75rem; padding: 0.9rem 1rem 0.75rem; }
 [dir="rtl"] .switch input:checked + span::after { transform: translateX(-0.95rem); }
 .switch input:focus-visible + span { outline: 2px solid var(--ruby); outline-offset: 2px; }
 
-footer { display: flex; gap: 0.75rem; align-items: flex-end; justify-content: space-between; padding: 0 1rem 0.85rem; color: var(--muted); font-size: 0.76rem; }
-.tips { display: grid; gap: 0.2rem; }
-.version { flex: none; font-variant-numeric: tabular-nums; direction: ltr; }
+footer { display: flex; gap: 0.75rem; align-items: baseline; justify-content: space-between; padding: 0.75rem 1rem 0.8rem; color: var(--muted); font-size: 0.74rem; }
+.version { flex: none; margin-inline-start: auto; font-variant-numeric: tabular-nums; direction: ltr; }
