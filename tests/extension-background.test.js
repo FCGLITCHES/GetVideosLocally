@@ -11,6 +11,8 @@ const test = require("node:test");
 const vm = require("node:vm");
 
 const EXTENSION = path.join(__dirname, "..", "browser-extension");
+const MANIFEST = JSON.parse(fs.readFileSync(path.join(EXTENSION, "manifest.json"), "utf8"));
+const { firefoxManifest } = require("../scripts/build-extension.js");
 const KEY = "ab".repeat(32);
 const PAGE = "https://videos.example/watch?v=1";
 
@@ -33,6 +35,7 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
   const posts = [];
   const cookiePosts = [];
   const questions = [];
+  const dataQuestions = [];
   const badges = [];
   const titles = [];
   const alarms = new Set();
@@ -68,13 +71,22 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
     },
     commands: { onCommand: event() },
     permissions: {
-      contains: async ({ origins }) => ALL_SITES.every((origin) => granted.has(origin)) || origins.every((origin) => granted.has(origin)),
-      remove: async ({ origins }) => { for (const origin of origins) granted.delete(origin); return true; },
-      request: async ({ origins }) => {
+      // Kinds of data (Firefox) are kept next to the sites, as "data:<kind>".
+      contains: async ({ origins = [], data_collection: kinds = [] }) => kinds.every((kind) => granted.has(`data:${kind}`)) &&
+        (ALL_SITES.every((origin) => granted.has(origin)) || origins.every((origin) => granted.has(origin))),
+      remove: async ({ origins = [], data_collection: kinds = [] }) => {
+        for (const origin of origins) granted.delete(origin);
+        for (const kind of kinds) granted.delete(`data:${kind}`);
+        for (const listener of permissionEvents.onRemoved.listeners) listener({ origins, data_collection: kinds });
+        return true;
+      },
+      request: async ({ origins, data_collection: kinds }) => {
         questions.push([...origins]);
+        dataQuestions.push(kinds ? [...kinds] : null);
         if (access === "no-question") throw new Error("This function must be called during a user gesture");
         if (access !== "allow") return false;
         for (const origin of origins) granted.add(origin);
+        for (const kind of kinds || []) granted.add(`data:${kind}`);
         for (const listener of permissionEvents.onAdded.listeners) listener({ origins });
         return true;
       },
@@ -87,7 +99,15 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
       onAlarm: event(),
     },
     contextMenus: { removeAll: (done) => done(), create: () => {}, onClicked: event() },
-    runtime: { id: "extension-id", getURL: (file) => (firefox ? `moz-extension://0f3d2c1b/${file}` : file), onInstalled: event(), onStartup: event(), onMessage: event(), onConnect: event() },
+    runtime: {
+      id: "extension-id",
+      getURL: (file) => (firefox ? `moz-extension://0f3d2c1b/${file}` : file),
+      // Only the Firefox build lists kinds of data in its manifest.
+      getManifest: () => (firefox ? firefoxManifest(MANIFEST) : MANIFEST),
+      onInstalled: event(), onStartup: event(),
+      onMessage: event(),
+      onConnect: event(),
+    },
   };
   const fetch = async (address, options = {}) => {
     const url = new URL(address);
@@ -140,7 +160,9 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
   const alarm = (name) => chrome.alarms.onAlarm.listeners[0]({ name });
   // What the worker has saved, copied out of its own context.
   const saved = () => JSON.parse(JSON.stringify(store));
-  return { send, rightClick, shortcut, alarm, alarms, openPopup, opened, framed, posts, cookiePosts, questions, badges, titles, store, saved };
+  // The person takes a permission back in the browser's own settings.
+  const takeBack = (permissions) => chrome.permissions.remove(permissions);
+  return { send, rightClick, shortcut, alarm, alarms, openPopup, takeBack, dataQuestions, opened, framed, posts, cookiePosts, questions, badges, titles, store, saved };
 }
 
 const SIGN_IN = [{ domain: ".videos.example", path: "/", name: "session", value: "abc", secure: true }];
@@ -662,6 +684,30 @@ test("Firefox: a browser that connected before still opens the closed app and ke
   const answer = await worker.send({ type: "send", url: PAGE, kind: "video" });
   assert.equal(answer.queued, true);
   assert.deepEqual(worker.opened, ["getvideoslocally://open"]);
+});
+
+test("Firefox: the sign-in question also names the kind of data, and other browsers are asked for sites only", async () => {
+  const firefox = startWorker({ firefox: true, storage: { key: KEY, port: 9875 }, app: knownApp, access: "allow", cookies: SIGN_IN });
+  firefox.rightClick(PAGE);
+  await until(() => firefox.cookiePosts.length === 1);
+  assert.deepEqual(firefox.dataQuestions, [["authenticationInfo"]]);
+  assert.equal(firefox.saved().syncAll, true);
+
+  const other = startWorker({ storage: { key: KEY, port: 9875 }, app: knownApp, access: "allow", cookies: SIGN_IN });
+  other.rightClick(PAGE);
+  await until(() => other.cookiePosts.length === 1);
+  assert.deepEqual(other.dataQuestions, [null]);
+});
+
+test("Firefox: when sign-in details are taken back in the browser, no sign-in is sent any more", async () => {
+  const worker = startWorker({ firefox: true, storage: { key: KEY, port: 9875 }, app: knownApp, access: "allow", cookies: SIGN_IN });
+  worker.rightClick(PAGE);
+  await until(() => worker.cookiePosts.length === 1);
+  await worker.takeBack({ data_collection: ["authenticationInfo"] });
+  await until(() => worker.saved().syncAll === false);
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, sent: true });
+  assert.equal(worker.cookiePosts.length, 1);
+  assert.equal(worker.posts.length, 2);
 });
 
 test("the setup page only opens links to the app in its frame", () => {

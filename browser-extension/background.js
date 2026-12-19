@@ -3,7 +3,7 @@
 // Chrome loads this as a service worker; Firefox loads common.js first.
 if (typeof importScripts === "function" && typeof self.GVL === "undefined") importScripts("common.js");
 
-const { ALL_SITES, PORTS, isWebPage, originsFor, registrableDomain } = self.GVL;
+const { ALL_SITES, PORTS, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
 const msg = (name, substitutions) => chrome.i18n.getMessage(name, substitutions) || name;
 const APP_LINK = "getvideoslocally://";
 // Firefox, where the extension's own pages live at moz-extension://.
@@ -188,7 +188,7 @@ async function flashBadge(text) {
 async function isSyncOn(domain) {
   const { syncSites, syncAll, syncOff } = await getState();
   if (syncOff.includes(domain) || !(syncAll || syncSites.includes(domain))) return false;
-  return chrome.permissions.contains({ origins: originsFor(domain) });
+  return chrome.permissions.contains(signInAccess(originsFor(domain)));
 }
 
 // The saved site lists change one at a time, so two downloads at once do not
@@ -209,7 +209,7 @@ const rememberSite = (domain) =>
 // Keeps syncAll in step with what the browser really allows, also when the
 // person changes the extension's site access in the browser's own settings.
 async function refreshAllSites() {
-  const allowed = await chrome.permissions.contains({ origins: ALL_SITES });
+  const allowed = await chrome.permissions.contains(signInAccess(ALL_SITES));
   const { syncAll } = await getState();
   if (allowed !== syncAll) await chrome.storage.local.set(allowed ? { syncAll: true, syncAsked: true } : { syncAll: false });
   return allowed;
@@ -227,7 +227,7 @@ function askForSignInsOnce() {
     if (state.syncAsked || !state.key) return;
     let granted;
     try {
-      granted = await chrome.permissions.request({ origins: ALL_SITES });
+      granted = await chrome.permissions.request(signInAccess(ALL_SITES));
     } catch (_) {
       return;
     }
@@ -685,7 +685,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
     },
     // The popup's answer to the one-time sign-in question.
     "sync-all": async () => {
-      const allowed = Boolean(message.granted) && (await chrome.permissions.contains({ origins: ALL_SITES }));
+      const allowed = Boolean(message.granted) && (await chrome.permissions.contains(signInAccess(ALL_SITES)));
       await chrome.storage.local.set({ syncAsked: true, syncAll: allowed });
       accessSettled();
       return { ok: true, syncAll: allowed };

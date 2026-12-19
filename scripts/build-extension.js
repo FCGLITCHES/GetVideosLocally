@@ -33,12 +33,18 @@ function firefoxManifest(chrome) {
   manifest.browser_specific_settings = {
     gecko: {
       id: FIREFOX_ID,
-      strict_min_version: "128.0",
-      // What Firefox tells people at install (required by addons.mozilla.org).
-      // The link of the page being downloaded, and that site's sign-in cookies
-      // when the user allows it, go to the GetVideosLocally app on the same
-      // computer. Nothing goes to us or to anyone else.
-      data_collection_permissions: { required: ["browsingActivity", "websiteContent"] },
+      // 140 is the first Firefox that knows data_collection_permissions.
+      strict_min_version: "140.0",
+      // What Firefox tells people about data that leaves the extension
+      // (required by addons.mozilla.org). All of it goes to the
+      // GetVideosLocally app on the same computer and nowhere else.
+      // Required, shown at install: the address of the page or link being
+      // downloaded. Optional, asked together with access to the sites (see
+      // signInAccess in common.js): the sign-in cookies of those sites.
+      data_collection_permissions: {
+        required: ["browsingActivity", "websiteContent"],
+        optional: ["authenticationInfo"],
+      },
     },
   };
   return manifest;

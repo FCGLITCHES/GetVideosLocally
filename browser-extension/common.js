@@ -37,5 +37,21 @@
   // the sign-in of each site a person downloads from can stay up to date.
   const ALL_SITES = ["https://*/*", "http://*/*"];
 
-  root.GVL = { ALL_SITES, PORTS, isWebPage, originsFor, registrableDomain };
+  // What the browser is asked for before a site's sign-in may be read: the
+  // sites themselves and, in Firefox, the kind of data that then leaves the
+  // extension for the app. The Firefox build lists it as optional in its
+  // manifest (data_collection_permissions); other browsers have no such list.
+  const DATA_KINDS = (() => {
+    try {
+      const kinds = chrome.runtime.getManifest().browser_specific_settings?.gecko?.data_collection_permissions?.optional;
+      return Array.isArray(kinds) ? kinds : [];
+    } catch (_) {
+      return [];
+    }
+  })();
+  function signInAccess(origins) {
+    return DATA_KINDS.length ? { origins, data_collection: DATA_KINDS } : { origins };
+  }
+
+  root.GVL = { ALL_SITES, PORTS, isWebPage, originsFor, registrableDomain, signInAccess };
 })(typeof self !== "undefined" ? self : globalThis);

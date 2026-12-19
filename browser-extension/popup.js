@@ -1,6 +1,6 @@
 "use strict";
 
-const { ALL_SITES, isWebPage, originsFor, registrableDomain } = self.GVL;
+const { ALL_SITES, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
 const msg = (name, substitutions) => chrome.i18n.getMessage(name, substitutions) || name;
 const $ = (id) => document.getElementById(id);
 
@@ -142,7 +142,7 @@ async function init() {
       if (firstAsk) {
         status.syncAsked = true;
         setStatus(msg("syncNeedsPermission", [domain]));
-        void chrome.permissions.request({ origins: ALL_SITES })
+        void chrome.permissions.request(signInAccess(ALL_SITES))
           .catch(() => false)
           .then((granted) => ask({ type: "sync-all", granted }))
           .then((answer) => {
@@ -192,7 +192,7 @@ async function init() {
     $("signIn").hidden = false;
     $("syncLabel").textContent = msg("syncLabel", [domain]);
     $("syncHint").textContent = msg("syncHint", [domain]);
-    const granted = await chrome.permissions.contains({ origins: originsFor(domain) });
+    const granted = await chrome.permissions.contains(signInAccess(originsFor(domain)));
     const chosen = status.syncAll || status.syncSites?.includes(domain);
     $("syncToggle").checked = Boolean(chosen && !status.syncOff?.includes(domain) && granted);
 
@@ -200,7 +200,7 @@ async function init() {
       const enabled = event.target.checked;
       // The permission prompt must open straight from the click.
       const permission = enabled
-        ? chrome.permissions.request({ origins: originsFor(domain) })
+        ? chrome.permissions.request(signInAccess(originsFor(domain)))
         : Promise.resolve(true);
       void permission.then(async (allowed) => {
         if (!allowed) {

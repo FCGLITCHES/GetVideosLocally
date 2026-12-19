@@ -252,10 +252,14 @@ test("the extension tries the same ports the app may use, and ships for Chrome a
   const firefox = firefoxManifest(manifest);
   assert.deepEqual(firefox.background, { scripts: ["common.js", "background.js"] });
   assert.ok(firefox.browser_specific_settings.gecko.id);
-  // Firefox shows this at install: the page's link and the site's cookies go to the app.
+  // Firefox shows the first at install (the page's link goes to the app) and
+  // asks for the second together with access to the sites (their cookies).
   assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions, {
     required: ["browsingActivity", "websiteContent"],
+    optional: ["authenticationInfo"],
   });
+  // The first Firefox that knows that list.
+  assert.equal(firefox.browser_specific_settings.gecko.strict_min_version, "140.0");
   assert.equal(manifest.browser_specific_settings, undefined);
 });
 
