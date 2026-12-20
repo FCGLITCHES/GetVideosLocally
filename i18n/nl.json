@@ -1283,5 +1283,9 @@
   "New in the browser extension": "Nieuw in de browserextensie",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Met versie 1.1 van de extensie kiest u de kwaliteit, en de knop toont hoe ver de downloads zijn. Uw browser werkt de extensie vanzelf bij.",
   "TikTok photo posts": "TikTok-fotoberichten",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-fotolinks worden nu gedownload: als video van de foto’s met hun geluid, of alleen het geluid."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-fotolinks worden nu gedownload: als video van de foto’s met hun geluid, of alleen het geluid.",
+  "A clearer Following list": "Een duidelijkere lijst met gevolgde kanalen",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Elk gevolgd kanaal toont zijn afbeelding, formaat, kwaliteit en hoeveel video's het heeft gedownload. Een lange lijst toont de eerste drie, met een knop voor de rest.",
+  "Following on other sites": "Volgen op andere sites",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Accounts op TikTok, Twitch, SoundCloud en andere sites tonen hun afbeelding en naam, en bij het downloaden van hun laatste video's worden nu de nieuwste gekozen."
 }

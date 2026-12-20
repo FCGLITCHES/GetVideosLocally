@@ -1283,5 +1283,9 @@
   "New in the browser extension": "Νέα στην επέκταση του προγράμματος περιήγησης",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Η έκδοση 1.1 της επέκτασης σάς επιτρέπει να επιλέγετε την ποιότητα και δείχνει την πρόοδο των λήψεων στο κουμπί της. Το πρόγραμμα περιήγησης την ενημερώνει μόνο του.",
   "TikTok photo posts": "Αναρτήσεις φωτογραφιών TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Οι σύνδεσμοι φωτογραφιών του TikTok κατεβαίνουν πλέον: ως βίντεο με τις φωτογραφίες και τον ήχο τους ή μόνο ως ήχος."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Οι σύνδεσμοι φωτογραφιών του TikTok κατεβαίνουν πλέον: ως βίντεο με τις φωτογραφίες και τον ήχο τους ή μόνο ως ήχος.",
+  "A clearer Following list": "Πιο καθαρή λίστα καναλιών που ακολουθείτε",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Κάθε κανάλι που ακολουθείτε δείχνει την εικόνα του, τη μορφή, την ποιότητα και πόσα βίντεο έχει κατεβάσει. Μια μεγάλη λίστα δείχνει τα τρία πρώτα, με ένα κουμπί για τα υπόλοιπα.",
+  "Following on other sites": "Παρακολούθηση σε άλλους ιστότοπους",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Οι λογαριασμοί σε TikTok, Twitch, SoundCloud και άλλους ιστότοπους δείχνουν την εικόνα και το όνομά τους, και η λήψη των τελευταίων βίντεό τους επιλέγει πλέον τα πιο πρόσφατα."
 }

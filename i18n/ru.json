@@ -1353,5 +1353,9 @@
   "New in the browser extension": "Новое в расширении для браузера",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Версия 1.1 расширения позволяет выбрать качество и показывает ход загрузок на своей кнопке. Браузер обновляет его сам.",
   "TikTok photo posts": "Публикации с фото в TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Ссылки на фото в TikTok теперь скачиваются: как видео из фотографий с их звуком или только звук."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Ссылки на фото в TikTok теперь скачиваются: как видео из фотографий с их звуком или только звук.",
+  "A clearer Following list": "Более наглядный список отслеживаемых",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "У каждого отслеживаемого канала показаны его изображение, формат, качество и число загруженных видео. Длинный список показывает первые три канала и кнопку для остальных.",
+  "Following on other sites": "Отслеживание на других сайтах",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Аккаунты TikTok, Twitch, SoundCloud и других сайтов показывают своё изображение и имя, а при загрузке их последних видео теперь выбираются самые новые."
 }

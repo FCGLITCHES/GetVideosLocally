@@ -1353,5 +1353,9 @@
   "New in the browser extension": "Novinky v rozšírení prehliadača",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Verzia 1.1 rozšírenia umožňuje vybrať kvalitu a na svojom tlačidle ukazuje priebeh sťahovania. Prehliadač ju aktualizuje sám.",
   "TikTok photo posts": "Fotopríspevky z TikToku",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Odkazy na fotky z TikToku sa teraz sťahujú: ako video z fotiek so zvukom alebo iba ako zvuk."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Odkazy na fotky z TikToku sa teraz sťahujú: ako video z fotiek so zvukom alebo iba ako zvuk.",
+  "A clearer Following list": "Prehľadnejší zoznam sledovaných kanálov",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Každý sledovaný kanál ukazuje svoj obrázok, formát, kvalitu a počet stiahnutých videí. Dlhý zoznam ukáže prvé tri a tlačidlo pre zvyšok.",
+  "Following on other sites": "Sledovanie na ďalších weboch",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Účty na TikToku, Twitchi, SoundCloude a ďalších weboch ukazujú svoj obrázok a meno a pri sťahovaní najnovších videí sa teraz vyberajú naozaj tie najnovšie."
 }

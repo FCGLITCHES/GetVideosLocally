@@ -1283,5 +1283,9 @@
   "New in the browser extension": "Nytt i webbläsartillägget",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Version 1.1 av tillägget låter dig välja kvalitet och visar på sin knapp hur långt nedladdningarna har kommit. Webbläsaren uppdaterar det själv.",
   "TikTok photo posts": "TikTok-bildinlägg",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-bildlänkar kan nu laddas ned: som en video av bilderna med deras ljud, eller bara ljudet."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-bildlänkar kan nu laddas ned: som en video av bilderna med deras ljud, eller bara ljudet.",
+  "A clearer Following list": "En tydligare lista över kanaler du följer",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Varje kanal du följer visar sin bild, format, kvalitet och hur många videor den har laddat ned. En lång lista visar de tre första, med en knapp för resten.",
+  "Following on other sites": "Följ på andra webbplatser",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Konton på TikTok, Twitch, SoundCloud och andra webbplatser visar sin bild och sitt namn, och när deras senaste videor laddas ned väljs nu de nyaste."
 }

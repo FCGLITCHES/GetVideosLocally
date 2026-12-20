@@ -1178,5 +1178,9 @@
   "New in the browser extension": "Điểm mới trong tiện ích mở rộng trình duyệt",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Phiên bản 1.1 của tiện ích cho phép bạn chọn chất lượng và hiển thị tiến trình tải xuống trên nút của nó. Trình duyệt sẽ tự cập nhật tiện ích.",
   "TikTok photo posts": "Bài đăng ảnh TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Liên kết ảnh TikTok giờ đã tải xuống được: dưới dạng video từ các ảnh kèm âm thanh, hoặc chỉ âm thanh."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Liên kết ảnh TikTok giờ đã tải xuống được: dưới dạng video từ các ảnh kèm âm thanh, hoặc chỉ âm thanh.",
+  "A clearer Following list": "Danh sách Đang theo dõi rõ ràng hơn",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Mỗi kênh bạn theo dõi hiển thị ảnh, định dạng, chất lượng và số video đã tải xuống. Danh sách dài hiển thị ba mục đầu tiên, kèm một nút để xem phần còn lại.",
+  "Following on other sites": "Theo dõi trên các trang khác",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Tài khoản trên TikTok, Twitch, SoundCloud và các trang khác hiển thị ảnh và tên của mình, và khi tải xuống các video mới nhất của họ, giờ đây những video mới nhất sẽ được chọn."
 }

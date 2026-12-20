@@ -7482,17 +7482,17 @@ const UPDATE_LAST_SEEN_KEY = 'gvl_lastSeenVersion';
 const UPDATE_POPUP_DELAY_MS = 2500;
 // The server stamps the running version into <html data-app-version>; this is
 // only a fallback. Keep the changelog below in step with each release.
-const DEFAULT_APP_VERSION = '3.3.2';
+const DEFAULT_APP_VERSION = '3.3.3';
 const FALLBACK_APP_CHANGELOG = {
-    version: '3.3.2',
-    title: t("What's new in {version}", { version: '3.3.2' }),
+    version: '3.3.3',
+    title: t("What's new in {version}", { version: '3.3.3' }),
     date: 'December 2026',
     required: false,
     badge: '',
     summary: '',
     items: [
-        { icon: 'fa-puzzle-piece', title: t("New in the browser extension"), desc: t("Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.") },
-        { icon: 'fa-images', title: t("TikTok photo posts"), desc: t("TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.") }
+        { icon: 'fa-rss', title: t("A clearer Following list"), desc: t("Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.") },
+        { icon: 'fa-globe', title: t("Following on other sites"), desc: t("Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.") }
     ]
 };
 let updatePopupTimer = null;

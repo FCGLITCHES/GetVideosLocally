@@ -1283,5 +1283,9 @@
   "New in the browser extension": "ब्राउज़र एक्सटेंशन में नया",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "एक्सटेंशन के संस्करण 1.1 में आप गुणवत्ता चुन सकते हैं और इसके बटन पर डाउनलोड की प्रगति दिखती है। आपका ब्राउज़र इसे अपने आप अपडेट करता है।",
   "TikTok photo posts": "TikTok फ़ोटो पोस्ट",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok फ़ोटो लिंक अब डाउनलोड होते हैं: आवाज़ के साथ फ़ोटो के वीडियो के रूप में, या केवल आवाज़ के रूप में।"
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok फ़ोटो लिंक अब डाउनलोड होते हैं: आवाज़ के साथ फ़ोटो के वीडियो के रूप में, या केवल आवाज़ के रूप में।",
+  "A clearer Following list": "फ़ॉलो की गई सूची अब ज़्यादा साफ़",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "आपका फ़ॉलो किया हर चैनल अपनी तस्वीर, फ़ॉर्मैट, क्वालिटी और डाउनलोड किए गए वीडियो की संख्या दिखाता है। लंबी सूची में पहले तीन दिखते हैं, बाक़ी के लिए एक बटन होता है।",
+  "Following on other sites": "दूसरी साइटों पर फ़ॉलो करना",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud और दूसरी साइटों के अकाउंट अपनी तस्वीर और नाम दिखाते हैं, और उनके नवीनतम वीडियो डाउनलोड करते समय अब सबसे नए वीडियो ही चुने जाते हैं।"
 }

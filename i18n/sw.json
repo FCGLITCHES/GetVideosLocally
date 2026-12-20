@@ -1283,5 +1283,9 @@
   "New in the browser extension": "Mapya katika kiendelezi cha kivinjari",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Toleo la 1.1 la kiendelezi linakuwezesha kuchagua ubora na linaonyesha maendeleo ya upakuaji kwenye kitufe chake. Kivinjari chako hukisasisha chenyewe.",
   "TikTok photo posts": "Machapisho ya picha ya TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Viungo vya picha vya TikTok sasa vinapakuliwa: kama video ya picha pamoja na sauti yake, au sauti pekee."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Viungo vya picha vya TikTok sasa vinapakuliwa: kama video ya picha pamoja na sauti yake, au sauti pekee.",
+  "A clearer Following list": "Orodha ya Unazofuata iliyo wazi zaidi",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Kila chaneli unayofuata inaonyesha picha yake, muundo, ubora na idadi ya video ilizopakua. Orodha ndefu inaonyesha tatu za kwanza, pamoja na kitufe cha kuonyesha zilizobaki.",
+  "Following on other sites": "Kufuata kwenye tovuti nyingine",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Akaunti za TikTok, Twitch, SoundCloud na tovuti nyingine zinaonyesha picha na jina lake, na kupakua video zao za hivi karibuni sasa huchagua zilizo mpya zaidi."
 }

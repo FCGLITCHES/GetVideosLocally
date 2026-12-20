@@ -1178,5 +1178,9 @@
   "New in the browser extension": "브라우저 확장 프로그램의 새로운 기능",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "확장 프로그램 1.1 버전에서는 화질을 고를 수 있고, 버튼에 다운로드 진행률이 표시됩니다. 브라우저가 자동으로 업데이트합니다.",
   "TikTok photo posts": "TikTok 사진 게시물",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "이제 TikTok 사진 링크를 다운로드할 수 있습니다. 사진과 소리를 합친 동영상으로, 또는 소리만 받을 수 있습니다."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "이제 TikTok 사진 링크를 다운로드할 수 있습니다. 사진과 소리를 합친 동영상으로, 또는 소리만 받을 수 있습니다.",
+  "A clearer Following list": "더 보기 쉬워진 팔로우 목록",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "팔로우 중인 각 채널에 사진, 형식, 화질, 다운로드한 동영상 수가 표시됩니다. 목록이 길면 처음 세 개만 표시되고 나머지는 버튼으로 볼 수 있습니다.",
+  "Following on other sites": "다른 사이트 팔로우",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud 등 다른 사이트의 계정에도 사진과 이름이 표시되며, 최신 동영상을 다운로드할 때 이제 가장 새로운 동영상이 선택됩니다."
 }

@@ -1283,5 +1283,9 @@
   "New in the browser extension": "تازه‌ها در افزونهٔ مرورگر",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "نسخهٔ ۱٫۱ افزونه به شما امکان می‌دهد کیفیت را انتخاب کنید و پیشرفت دانلود را روی دکمه‌اش نشان می‌دهد. مرورگرتان خودش آن را به‌روز می‌کند.",
   "TikTok photo posts": "پست‌های عکس TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "پیوندهای عکس TikTok اکنون دانلود می‌شوند: به‌صورت ویدیویی از عکس‌ها با صدایشان، یا فقط صدا."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "پیوندهای عکس TikTok اکنون دانلود می‌شوند: به‌صورت ویدیویی از عکس‌ها با صدایشان، یا فقط صدا.",
+  "A clearer Following list": "فهرست دنبال‌شده‌های واضح‌تر",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "هر کانالی که دنبال می‌کنید تصویر، قالب، کیفیت و تعداد ویدیوهای دانلودشده‌اش را نشان می‌دهد. فهرست طولانی سه مورد اول را نشان می‌دهد و دکمه‌ای برای بقیه دارد.",
+  "Following on other sites": "دنبال کردن در سایت‌های دیگر",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "حساب‌های TikTok، Twitch، SoundCloud و سایت‌های دیگر تصویر و نام خود را نشان می‌دهند و هنگام دانلود آخرین ویدیوهایشان اکنون جدیدترین‌ها انتخاب می‌شوند."
 }

@@ -1283,5 +1283,9 @@
   "New in the browser extension": "Bago sa browser extension",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Sa bersyon 1.1 ng extension, mapipili ninyo ang kalidad at ipinapakita ng button nito ang progreso ng mga download. Kusa itong ina-update ng inyong browser.",
   "TikTok photo posts": "Mga photo post sa TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Nada-download na ang mga photo link ng TikTok: bilang video ng mga larawan na may tunog, o tunog lang."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Nada-download na ang mga photo link ng TikTok: bilang video ng mga larawan na may tunog, o tunog lang.",
+  "A clearer Following list": "Mas malinaw na listahan ng Fina-follow",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Ipinapakita ng bawat channel na fina-follow mo ang larawan, format, kalidad at kung ilang video na ang na-download nito. Ipinapakita ng mahabang listahan ang unang tatlo, na may button para sa iba pa.",
+  "Following on other sites": "Pag-follow sa ibang site",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Ipinapakita ng mga account sa TikTok, Twitch, SoundCloud at iba pang site ang kanilang larawan at pangalan, at ang pag-download ng mga pinakabago nilang video ay pumipili na ngayon ng mga pinakabago."
 }

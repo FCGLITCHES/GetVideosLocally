@@ -1318,5 +1318,9 @@
   "New in the browser extension": "Nouveautés de l’extension de navigateur",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "La version 1.1 de l’extension permet de choisir la qualité et affiche la progression des téléchargements sur son bouton. Votre navigateur la met à jour tout seul.",
   "TikTok photo posts": "Publications photo TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Les liens de photos TikTok se téléchargent désormais : en vidéo des photos avec leur son, ou le son seul."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Les liens de photos TikTok se téléchargent désormais : en vidéo des photos avec leur son, ou le son seul.",
+  "A clearer Following list": "Une liste des suivis plus claire",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Chaque chaîne suivie affiche son image, son format, sa qualité et le nombre de vidéos téléchargées. Une longue liste affiche les trois premières, avec un bouton pour le reste.",
+  "Following on other sites": "Suivre sur d’autres sites",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Les comptes TikTok, Twitch, SoundCloud et d’autres sites affichent leur image et leur nom, et le téléchargement de leurs dernières vidéos choisit désormais les plus récentes."
 }
