@@ -92,6 +92,43 @@
         return `${t('Checked {time}', { time: when })} · ${found}`;
     }
 
+    // What the coloured dot beside the status line shows.
+    function followState(subscription) {
+        if (subscription.checking) return 'checking';
+        if (subscription.paused) return 'paused';
+        if (subscription.lastResult?.ok === false) return 'failed';
+        return Number(subscription.lastResult?.newCount) > 0 ? 'new' : 'ok';
+    }
+
+    const AUDIO_FORMATS = new Set(['mp3', 'wav', 'm4a', 'opus', 'flac']);
+    const VIDEO_QUALITY_NAMES = { 4320: '8K', 2160: '4K', 1440: '2K' };
+
+    // The small tags under a followed channel's name: the format and quality
+    // its videos download in, how often it is checked and how many videos it
+    // has downloaded so far.
+    function followTags(subscription, t) {
+        const tags = [];
+        const format = String(subscription.format || '').toLowerCase();
+        if (format) tags.push({ kind: 'format', text: format.toUpperCase() });
+        const quality = String(subscription.quality || '');
+        if (quality === 'highest') {
+            tags.push({ kind: 'quality', text: t('Best') });
+        } else if (/^\d+$/.test(quality)) {
+            tags.push({ kind: 'quality', text: AUDIO_FORMATS.has(format) ? `${quality} kbps` : VIDEO_QUALITY_NAMES[quality] || `${quality}p` });
+        }
+        const every = {
+            1: t('Every hour'),
+            3: t('Every 3 hours'),
+            6: t('Every 6 hours'),
+            12: t('Every 12 hours'),
+            24: t('Once a day')
+        }[subscription.checkEveryHours];
+        if (every) tags.push({ kind: 'schedule', text: every });
+        const total = Number(subscription.totalQueued) || 0;
+        if (total > 0) tags.push({ kind: 'total', text: t('Downloaded: {count}', { count: total }) });
+        return tags;
+    }
+
     // "YouTube", or the site's address without "www.".
     function followSiteName(subscription) {
         if (subscription.site === 'youtube') return 'YouTube';
@@ -99,7 +136,7 @@
         return parsed ? parsed.hostname.replace(/^www\./i, '') : '';
     }
 
-    const api = { followTarget, canFollow, followStatusText, followSiteName, timeAgo };
+    const api = { followTarget, canFollow, followStatusText, followSiteName, followState, followTags, timeAgo };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.subscriptionLinks = api;
 })(typeof window === 'undefined' ? globalThis : window);

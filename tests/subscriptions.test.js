@@ -6,8 +6,8 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const { followTarget, canFollow, followStatusText, followSiteName } = require("../public/subscription-links");
-const { parseRecentEntries } = require("../backend/services/playlist-service");
+const { followTarget, canFollow, followStatusText, followSiteName, followState, followTags } = require("../public/subscription-links");
+const { parseRecentEntries, pickCollectionImage } = require("../backend/services/playlist-service");
 const {
   createSubscriptionService,
   readyEntries,
@@ -75,6 +75,7 @@ function fakeLister(listings = {}) {
       return maxActive;
     },
     fail: null,
+    image: null,
     async list({ url, limit }) {
       calls.push({ url, limit });
       active += 1;
@@ -82,7 +83,7 @@ function fakeLister(listings = {}) {
       await new Promise((resolve) => setImmediate(resolve));
       active -= 1;
       if (this.fail) throw this.fail;
-      return { entries: (this.listings[url] || []).slice(0, limit), title: "Example Channel", isCollection: true };
+      return { entries: (this.listings[url] || []).slice(0, limit), title: "Example Channel", isCollection: true, image: this.image };
     },
   };
 }
@@ -499,4 +500,109 @@ test("asking to check while a check of the same subscription waits does not list
   lister.calls.length = 0;
   await Promise.all([service.checkNow(id), service.checkNow(id)]);
   assert.equal(lister.calls.length, 1);
+});
+
+// ---------- Pictures and tags in the Following list ----------
+
+const AVATAR = "https://yt3.googleusercontent.com/ytc/abc=s900-c-k-c0x00ffffff-no-rj";
+const CHANNEL_PICTURES = [
+  { id: "0", url: "https://yt3.googleusercontent.com/banner=w1060-fcrop64", width: 1060, height: 175 },
+  { id: "banner_uncropped", url: "https://yt3.googleusercontent.com/banner=s0" },
+  { id: "7", url: AVATAR, width: 900, height: 900 },
+  { id: "avatar_uncropped", url: "https://yt3.googleusercontent.com/ytc/abc=s0" },
+];
+
+test("a channel shows its square picture, never a banner, and asks for a small copy", () => {
+  assert.equal(pickCollectionImage(CHANNEL_PICTURES, { isChannel: true }), "https://yt3.googleusercontent.com/ytc/abc=s176-c-k-c0x00ffffff-no-rj");
+  // Only banners: no picture, so the icon stays.
+  assert.equal(pickCollectionImage(CHANNEL_PICTURES.slice(0, 2), { isChannel: true }), null);
+  // No sizes given: the one named as the avatar, again as a small copy.
+  assert.equal(pickCollectionImage([CHANNEL_PICTURES[1], CHANNEL_PICTURES[3]], { isChannel: true }), "https://yt3.googleusercontent.com/ytc/abc=s176");
+});
+
+test("a playlist shows a cover of a sensible size", () => {
+  const covers = [
+    { url: "https://i.ytimg.com/vi/x/small.jpg", width: 168, height: 94 },
+    { url: "https://i.ytimg.com/vi/x/medium.jpg", width: 246, height: 138 },
+    { url: "https://i.ytimg.com/vi/x/large.jpg", width: 336, height: 188 },
+  ];
+  assert.equal(pickCollectionImage(covers), "https://i.ytimg.com/vi/x/medium.jpg");
+  assert.equal(pickCollectionImage(covers.slice(0, 1)), "https://i.ytimg.com/vi/x/small.jpg");
+});
+
+test("pictures that are not web addresses are ignored", () => {
+  const junk = [
+    { url: "javascript:alert(1)", width: 300, height: 300 },
+    { url: "http://example.com/a.jpg", width: 300, height: 300 },
+    { url: `https://example.com/${"a".repeat(2100)}`, width: 300, height: 300 },
+    { width: 300, height: 300 },
+    null,
+  ];
+  assert.equal(pickCollectionImage(junk, { isChannel: true }), null);
+  assert.equal(pickCollectionImage(junk), null);
+  assert.equal(pickCollectionImage("NA"), null);
+  assert.equal(pickCollectionImage(undefined), null);
+});
+
+test("the listing reads the pictures line and it never counts as a video", () => {
+  const stdout = [
+    "aaaaaaaaaaa\tNA\tnot_live\tUC123\tExample\tExample - Videos\tFirst video",
+    `#collection\t${JSON.stringify(CHANNEL_PICTURES)}`,
+    "",
+  ].join("\n");
+  const parsed = parseRecentEntries(stdout, CHANNEL_VIDEOS);
+  assert.deepEqual(parsed.entries.map((entry) => entry.id), ["aaaaaaaaaaa"]);
+  assert.equal(parsed.image, "https://yt3.googleusercontent.com/ytc/abc=s176-c-k-c0x00ffffff-no-rj");
+  // A site that lists no pictures prints "NA".
+  const none = parseRecentEntries("aaaaaaaaaaa\tNA\tnot_live\tUC123\tExample\tExample - Videos\tFirst video\n#collection\tNA", CHANNEL_VIDEOS);
+  assert.equal(none.image, null);
+  assert.equal(none.entries.length, 1);
+});
+
+test("a followed channel keeps its picture, picks up a new one at a check, and still has it after a restart", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  lister.image = "https://example.com/first.jpg";
+  const { service, filePath } = makeService({ lister });
+  const followed = await service.follow(followRequest());
+  assert.equal(followed.image, "https://example.com/first.jpg");
+
+  lister.image = "https://example.com/second.jpg";
+  assert.equal((await service.checkNow(followed.id)).image, "https://example.com/second.jpg");
+  // A check that names no picture keeps the one it has; an address that is not https is not kept.
+  lister.image = null;
+  assert.equal((await service.checkNow(followed.id)).image, "https://example.com/second.jpg");
+  lister.image = "http://example.com/plain.jpg";
+  assert.equal((await service.checkNow(followed.id)).image, "https://example.com/second.jpg");
+
+  const { service: restarted } = makeService({ filePath, lister });
+  await restarted.ready;
+  assert.equal(restarted.list()[0].image, "https://example.com/second.jpg");
+});
+
+test("a list saved before pictures existed opens with none", async () => {
+  const filePath = tempFile();
+  fs.writeFileSync(filePath, JSON.stringify({ version: 1, subscriptions: [{ id: "sub_old", url: CHANNEL_VIDEOS, title: "Old", kind: "channel", site: "youtube", format: "mp4" }] }));
+  const { service } = makeService({ filePath });
+  await service.ready;
+  assert.equal(service.list()[0].image, null);
+});
+
+test("the tags say the format, the quality, how often it is checked and how many videos it downloaded", () => {
+  const fill = (text, vars = {}) => text.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m));
+  const t = (text, vars) => fill(text, vars);
+  const texts = (subscription) => followTags(subscription, t).map((tag) => `${tag.kind}:${tag.text}`);
+  assert.deepEqual(texts({ format: "mp4", quality: "2160", checkEveryHours: 6, totalQueued: 27 }), ["format:MP4", "quality:4K", "schedule:Every 6 hours", "total:Downloaded: 27"]);
+  assert.deepEqual(texts({ format: "mkv", quality: "1080", checkEveryHours: 24, totalQueued: 0 }), ["format:MKV", "quality:1080p", "schedule:Once a day"]);
+  assert.deepEqual(texts({ format: "mp3", quality: "320", checkEveryHours: 1 }), ["format:MP3", "quality:320 kbps", "schedule:Every hour"]);
+  assert.deepEqual(texts({ format: "flac", quality: "highest", checkEveryHours: 3 }), ["format:FLAC", "quality:Best", "schedule:Every 3 hours"]);
+  assert.deepEqual(texts({}), []);
+});
+
+test("the dot shows checking, paused, failed, new or nothing new", () => {
+  assert.equal(followState({ checking: true, paused: true }), "checking");
+  assert.equal(followState({ paused: true, lastResult: { ok: false } }), "paused");
+  assert.equal(followState({ lastResult: { ok: false, error: "429" } }), "failed");
+  assert.equal(followState({ lastResult: { ok: true, newCount: 2 } }), "new");
+  assert.equal(followState({ lastResult: { ok: true, newCount: 0 } }), "ok");
+  assert.equal(followState({}), "ok");
 });

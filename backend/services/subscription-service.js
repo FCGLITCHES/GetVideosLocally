@@ -45,6 +45,11 @@ function clampChoice(value, choices, fallback) {
   return choices.includes(number) ? number : fallback;
 }
 
+// A picture address worth keeping: a web address of a sensible length.
+function cleanImage(value) {
+  return typeof value === "string" && /^https:\/\//i.test(value) && value.length <= 2000 ? value : null;
+}
+
 function shortError(error) {
   return String(error?.message || error || "Unknown error").split("\n")[0].slice(0, 300);
 }
@@ -150,6 +155,7 @@ function normalizeStored(raw) {
     url: raw.url,
     sourceUrl: typeof raw.sourceUrl === "string" ? raw.sourceUrl : raw.url,
     title: typeof raw.title === "string" && raw.title ? raw.title : raw.url,
+    image: cleanImage(raw.image),
     site: typeof raw.site === "string" ? raw.site : null,
     kind: raw.kind === "channel" ? "channel" : "playlist",
     format: SUPPORTED_FORMATS.includes(raw.format) ? raw.format : "mp4",
@@ -171,7 +177,7 @@ function normalizeStored(raw) {
 
 function createSubscriptionService({
   filePath,
-  // ({ url, limit, subscription }) -> { entries: [{ id, url, liveStatus, title }], title, isCollection }
+  // ({ url, limit, subscription }) -> { entries: [{ id, url, liveStatus, title }], title, isCollection, image }
   listEntries,
   // (subscription, entry) -> itemId; throws when the download could not be queued.
   queueDownload,
@@ -224,6 +230,7 @@ function createSubscriptionService({
       id: subscription.id,
       url: subscription.url,
       title: subscription.title,
+      image: subscription.image,
       site: subscription.site,
       kind: subscription.kind,
       format: subscription.format,
@@ -264,14 +271,16 @@ function createSubscriptionService({
   async function listAll(subscription) {
     const entries = [];
     let title = null;
+    let image = null;
     let isCollection = false;
     for (const url of listingUrls(subscription)) {
       const result = await listEntries({ url, limit: listLimit(subscription), subscription });
       entries.push(...(result?.entries || []));
       title = title || result?.title || null;
+      image = image || cleanImage(result?.image);
       isCollection = isCollection || result?.isCollection === true;
     }
-    return { entries: readyEntries(entries, { includeShorts: subscription.includeShorts || subscription.url.endsWith("/shorts") }), title, isCollection, raw: entries };
+    return { entries: readyEntries(entries, { includeShorts: subscription.includeShorts || subscription.url.endsWith("/shorts") }), title, image, isCollection, raw: entries };
   }
 
   // Queues entries one by one. Returns the IDs that made it into the queue; an
@@ -320,6 +329,7 @@ function createSubscriptionService({
       url: target.url,
       sourceUrl: String(request.url).trim(),
       title: target.url,
+      image: null,
       site: target.site,
       kind: target.kind,
       format: request.format,
@@ -348,6 +358,7 @@ function createSubscriptionService({
       throw uiException(uiMessage("You already follow this."));
     }
     subscription.title = listing.title || target.url;
+    subscription.image = listing.image;
     subscription.seenIds = mergeSeenIds([], listing.entries.map((entry) => entry.id));
     subscription.lastCheckedAt = new Date(now()).toISOString();
     subscriptions.set(subscription.id, subscription);
@@ -402,6 +413,8 @@ function createSubscriptionService({
     try {
       const listing = await listAll(subscription);
       if (!subscriptions.has(id)) return null; // unfollowed meanwhile
+      // A channel that changed its picture shows the new one after a check.
+      if (listing.image) subscription.image = listing.image;
       const listedIds = listing.entries.map((entry) => entry.id);
       if (!subscription.baselineDone) {
         subscription.seenIds = mergeSeenIds(subscription.seenIds, listedIds);

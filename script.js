@@ -3718,22 +3718,62 @@ document.addEventListener('DOMContentLoaded', () => {
         return button;
     }
 
-    function buildFollowingRow(subscription) {
+    const FOLLOWING_TAG_ICONS = { schedule: 'fa-clock', total: 'fa-download' };
+
+    // The channel's picture, or the playlist's cover. The icon behind it shows
+    // until the picture loads, and stays when there is none.
+    function buildFollowingArt(subscription, existingArt) {
+        const isChannel = subscription.kind === 'channel';
+        const image = typeof subscription.image === 'string' && /^https:\/\//i.test(subscription.image) ? subscription.image : '';
+        const reusable = existingArt?.get(subscription.id);
+        if (reusable && reusable.dataset.image === image && reusable.dataset.kind === subscription.kind) return reusable;
+        const art = document.createElement('div');
+        art.className = `following-art ${isChannel ? 'following-art-channel' : 'following-art-playlist'}`;
+        art.dataset.image = image;
+        art.dataset.kind = subscription.kind;
+        art.setAttribute('aria-hidden', 'true');
+        const glyph = document.createElement('i');
+        glyph.className = `fas ${isChannel ? 'fa-user' : 'fa-list'}`;
+        art.appendChild(glyph);
+        if (image) {
+            const picture = document.createElement('img');
+            picture.alt = '';
+            picture.decoding = 'async';
+            picture.referrerPolicy = 'no-referrer';
+            picture.addEventListener('error', () => picture.remove(), { once: true });
+            picture.src = image;
+            art.appendChild(picture);
+        }
+        return art;
+    }
+
+    function buildFollowingRow(subscription, existingArt) {
         const row = document.createElement('li');
         row.className = 'following-item';
         row.classList.toggle('is-paused', subscription.paused === true);
         row.dataset.id = subscription.id;
+        row.dataset.state = subscriptionLinks.followState(subscription);
 
         const text = document.createElement('div');
         text.className = 'following-item-text';
+        const heading = document.createElement('div');
+        heading.className = 'following-item-heading';
         const name = document.createElement('span');
         name.className = 'following-item-title';
         name.dir = 'auto';
         name.translate = false;
         name.textContent = subscription.title || subscription.url;
         name.title = subscription.title || subscription.url;
+        const kind = document.createElement('span');
+        kind.className = 'following-kind';
+        kind.textContent = subscription.kind === 'channel' ? t('Channel') : t('Playlist');
+        heading.append(name, kind);
         const meta = document.createElement('span');
         meta.className = 'following-item-meta';
+        const dot = document.createElement('span');
+        dot.className = 'following-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        meta.append(dot);
         const site = document.createElement('span');
         site.className = 'following-item-site';
         site.translate = false;
@@ -3744,7 +3784,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (subscription.lastResult?.ok === false && subscription.lastResult.error) status.title = subscription.lastResult.error;
         if (site.textContent) meta.append(site, document.createTextNode(' · '));
         meta.append(status);
-        text.append(name, meta);
+        const tags = document.createElement('div');
+        tags.className = 'following-item-tags';
+        for (const tag of subscriptionLinks.followTags(subscription, t)) {
+            const chip = document.createElement('span');
+            chip.className = `following-tag following-tag-${tag.kind}`;
+            if (FOLLOWING_TAG_ICONS[tag.kind]) {
+                const glyph = document.createElement('i');
+                glyph.className = `fas ${FOLLOWING_TAG_ICONS[tag.kind]}`;
+                glyph.setAttribute('aria-hidden', 'true');
+                chip.appendChild(glyph);
+            }
+            chip.append(tag.text);
+            tags.appendChild(chip);
+        }
+        text.append(heading, meta, tags);
 
         const actions = document.createElement('div');
         actions.className = 'following-item-actions';
@@ -3755,7 +3809,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : createFollowingButton('pause', 'fa-pause', t('Pause following')),
             createFollowingButton('unfollow', 'fa-xmark', t('Unfollow'))
         );
-        row.append(text, actions);
+        row.append(buildFollowingArt(subscription, existingArt), text, actions);
         return row;
     }
 
@@ -3764,7 +3818,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const focused = document.activeElement?.closest?.('.following-item [data-action]');
         const keepFocus = focused ? { id: focused.closest('.following-item').dataset.id, action: focused.dataset.action } : null;
         followingPanel.hidden = followedChannels.length === 0;
-        followingList.replaceChildren(...followedChannels.map(buildFollowingRow));
+        // A picture already on screen is kept, so it does not blink on each refresh.
+        const existingArt = new Map(Array.from(followingList.children, (item) => [item.dataset.id, item.querySelector('.following-art')]));
+        followingList.replaceChildren(...followedChannels.map((subscription) => buildFollowingRow(subscription, existingArt)));
         if (keepFocus) {
             const row = Array.from(followingList.children).find((item) => item.dataset.id === keepFocus.id);
             const swapped = { pause: 'resume', resume: 'pause' }[keepFocus.action];
