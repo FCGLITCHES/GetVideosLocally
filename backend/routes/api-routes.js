@@ -54,6 +54,15 @@ function registerApiRoutes(
         res.status(500).json({ error: tr("Could not update the usage statistics setting.") });
       }
     });
+
+    // The support popup was shown, dismissed or its donate button used. Only
+    // the action and two counts arrive here, and the statistics service turns
+    // the counts into ranges. Nothing is recorded while statistics are off.
+    app.post("/api/usage-stats/support-prompt", (req, res) => {
+      const { action, completed, timesShown } = req.body || {};
+      const recorded = usageTelemetry.recordSupportPrompt({ action, completed, timesShown });
+      res.json({ recorded });
+    });
   }
 
   app.post("/api/send-support-email", async (req, res) => {

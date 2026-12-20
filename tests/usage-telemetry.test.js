@@ -5,19 +5,24 @@ const os = require("node:os");
 const path = require("node:path");
 const {
   DEFAULT_ENDPOINT,
+  FAILURE_REASONS,
   MAX_BATCH,
   MAX_QUEUE,
   STATE_FILE_NAME,
+  askBucket,
   buildDownloadProps,
   buildPayload,
+  buildSupportPromptProps,
   createUsageTelemetry,
   describeSystem,
+  downloadsBucket,
   durationBucket,
   extensionBrowserBucket,
   platformFromUrl,
   resolveEndpoint,
   sizeBucket,
 } = require("../backend/services/usage-telemetry");
+const { SIGNATURES, matchSignatures } = require("../backend/services/diagnostics-report");
 
 const PACKAGED_ENV = Object.freeze({ GVL_APP_PACKAGED: "1" });
 const SYSTEM = Object.freeze({ os: "windows", os_version: "11", arch: "x64", locale: "en" });
@@ -211,6 +216,7 @@ test("opting in records a launch and sends a minimal payload", async () => {
     in_playlist: false,
     platform: "instagram",
     error_category: "cookies",
+    error_reason: "unrecognised",
     duration_bucket: "under_1m",
   });
   assert.doesNotMatch(options.body, /instagram\.com|private-code|reel/);
@@ -363,4 +369,98 @@ test("launches say whether the extension is connected, by browser family only", 
   await broken.client.setEnabled(true);
   await broken.client.flush();
   assert.deepEqual(broken.fetchImpl.calls[0].body.events[0].props, { ...SYSTEM, extension: "none" });
+});
+
+test("a failed download carries a coarse reason, never the error text", () => {
+  // Every failure signature the diagnostics report knows has a place in the allowlist.
+  for (const { id } of SIGNATURES) {
+    assert.ok(FAILURE_REASONS.includes(id.replace(/-/g, "_")), `${id} is not an allowed failure reason`);
+  }
+  const reason = (message) =>
+    buildDownloadProps({
+      result: "failed",
+      url: "https://example.com/watch/1",
+      format: "mp4",
+      errorReason: matchSignatures(message)[0]?.id,
+    }).error_reason;
+  assert.equal(reason("ERROR: Unsupported URL"), "unsupported_url");
+  assert.equal(reason("ERROR: [generic] 1: No video formats found!"), "no_video_found");
+  assert.equal(reason("ERROR: This video is DRM protected"), "drm_protected");
+  assert.equal(reason("ERROR: [x] 1: Video unavailable"), "content_unavailable");
+  assert.equal(reason("something nobody has seen before"), "unrecognised");
+  assert.equal(
+    buildDownloadProps({ result: "failed", format: "mp4", errorReason: "C:\\Users\\someone\\video.mp4" }).error_reason,
+    "unrecognised",
+  );
+  // Only failures have a reason.
+  assert.equal("error_reason" in buildDownloadProps({ result: "success", format: "mp4", errorReason: "network" }), false);
+});
+
+test("a download request is recorded once, by site family only", async () => {
+  const { client, fetchImpl } = createClient();
+  await client.init();
+  await client.setEnabled(true);
+  assert.equal(
+    client.recordDownloadStarted({
+      url: "https://www.youtube.com/playlist?list=PRIVATE-LIST",
+      format: "mp3",
+      isPlaylist: true,
+    }),
+    true,
+  );
+  await client.flush();
+  const { options, body } = fetchImpl.calls[0];
+  assert.deepEqual(body.events.map((event) => event.name), ["app_open", "download_started"]);
+  assert.deepEqual(body.events[1].props, { media: "audio", in_playlist: true, platform: "youtube" });
+  assert.doesNotMatch(options.body, /youtube\.com|PRIVATE-LIST|playlist\?/);
+  await client.shutdown();
+});
+
+test("the support popup is recorded as an action and two ranges", async () => {
+  assert.equal(downloadsBucket(0), "under_3");
+  assert.equal(downloadsBucket(3), "3_9");
+  assert.equal(downloadsBucket(10), "10_49");
+  assert.equal(downloadsBucket(99), "50_99");
+  assert.equal(downloadsBucket(100), "100_plus");
+  assert.equal(downloadsBucket("many"), "under_3");
+  assert.equal(askBucket(1), "1");
+  assert.equal(askBucket(3), "3");
+  assert.equal(askBucket(9), "4_plus");
+  assert.equal(askBucket(undefined), "1");
+  assert.equal(buildSupportPromptProps({ action: "opened a link", completed: 5, timesShown: 1 }), null);
+
+  const { client, fetchImpl } = createClient();
+  await client.init();
+  // Nothing is kept while statistics are off.
+  assert.equal(client.recordSupportPrompt({ action: "shown", completed: 3, timesShown: 1 }), false);
+  await client.setEnabled(true);
+  assert.equal(client.recordSupportPrompt({ action: "shown", completed: 12, timesShown: 2 }), true);
+  assert.equal(client.recordSupportPrompt({ action: "donate", completed: 12, timesShown: 2 }), true);
+  assert.equal(client.recordSupportPrompt({ action: "anything else", completed: 12, timesShown: 2 }), false);
+  await client.flush();
+  const { body } = fetchImpl.calls[0];
+  assert.deepEqual(
+    body.events.filter((event) => event.name === "support_prompt").map((event) => event.props),
+    [
+      { action: "shown", downloads_bucket: "10_49", ask: "2" },
+      { action: "donate", downloads_bucket: "10_49", ask: "2" },
+    ],
+  );
+  await client.shutdown();
+});
+
+test("events queued before a restart are kept, including the new ones", async () => {
+  const first = createClient({ fetchImpl: fakeFetch(() => ({ ok: false, status: 503 })) });
+  await first.client.init();
+  await first.client.setEnabled(true);
+  first.client.recordDownloadStarted({ url: "https://vimeo.com/1", format: "mp4" });
+  first.client.recordSupportPrompt({ action: "dismissed", completed: 4, timesShown: 1 });
+  await first.client.shutdown();
+
+  const second = createClient({ userDataPath: first.userDataPath });
+  await second.client.init();
+  const names = second.client._getState().queue.map((event) => event.name);
+  assert.ok(names.includes("download_started"));
+  assert.ok(names.includes("support_prompt"));
+  await second.client.shutdown();
 });

@@ -208,3 +208,26 @@ test('the popup shows the download count and offers only "Maybe later" as a way 
     // Names of systems are not sent to the translators.
     for (const name of ['Windows', 'Linux', 'macOS']) assert.ok(popup.includes(`<span data-i18n-skip>${name}</span>`));
 });
+
+test('the popup reports shown, donate and dismissed to the statistics service', () => {
+    const now = clock();
+    const prompt = createSupportPrompt({ storage: storage(), now });
+    assert.equal(prompt.timesShown, 0);
+    prompt.markShown();
+    prompt.markShown();
+    assert.equal(prompt.timesShown, 2);
+
+    const root = path.join(__dirname, '..');
+    const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
+    const script = read('script.js');
+    const routes = read('backend/routes/api-routes.js');
+    assert.ok(routes.includes('app.post("/api/usage-stats/support-prompt"'), 'the local route exists');
+    assert.match(script, /supportPrompt\.markShown\(\);\s*supportPopupOpen = true;\s*reportSupportPrompt\('shown', supportPrompt\);/);
+    assert.match(script, /supportPrompt\.markDonated\(\);\s*reportSupportPrompt\('donate', supportPrompt\);\s*closeSupportPopup\(\{ donated: true \}\);/);
+    // Closing any other way is a dismissal, and it is reported once.
+    assert.match(script, /if \(supportPopupOpen && !donated\) reportSupportPrompt\('dismissed', supportPrompt\);\s*supportPopupOpen = false;/);
+    // Only the action and two counts are sent to the local backend.
+    const start = script.indexOf('function reportSupportPrompt(');
+    const body = script.slice(start, script.indexOf('\n}\n', start));
+    assert.match(body, /JSON\.stringify\(\{ action, completed: supportPrompt\.completed, timesShown: supportPrompt\.timesShown \}\)/);
+});

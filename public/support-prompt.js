@@ -74,7 +74,11 @@
             persist();
         }
 
-        return { recordCompleted, due, markShown, markDonated, get completed() { return state.completed; } };
+        return {
+            recordCompleted, due, markShown, markDonated,
+            get completed() { return state.completed; },
+            get timesShown() { return state.timesShown; }
+        };
     }
 
     if (typeof module === 'object' && module.exports) module.exports = { createSupportPrompt };
