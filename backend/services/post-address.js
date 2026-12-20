@@ -18,6 +18,9 @@ function linkedinPostAddress(value) {
   } catch (_) {
     return value;
   }
+  // Only a plain web link is rewritten; anything else stays as it is, so it
+  // is refused the same way as before.
+  if (!["http:", "https:"].includes(parsed.protocol) || parsed.username || parsed.password) return value;
   const host = parsed.hostname.toLowerCase();
   if (host !== "linkedin.com" && !host.endsWith(".linkedin.com")) return value;
   // "/feed/update/..." is already a post's own address.
