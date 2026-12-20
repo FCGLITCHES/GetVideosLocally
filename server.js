@@ -39,6 +39,7 @@ const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cook
 const { createExtensionRouter, listPairings: listExtensionPairings } = require("./backend/routes/extension-routes");
 const { createDownloadProgress } = require("./backend/services/download-progress");
 const tiktokPhoto = require("./backend/services/tiktok-photo");
+const { postAddress } = require("./backend/services/post-address");
 // Ports the browser extension tries, in order. Keep in step with
 // browser-extension/background.js.
 const EXTENSION_PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
@@ -1736,8 +1737,9 @@ const env = loadEnv(process.env);
       selectedPlaylistItems,
       ...settings
     } = requestData;
-    // A TikTok "/photo/" link is read under its "/video/" form.
-    const videoUrl = tiktokPhoto.tiktokVideoAddress(requestedUrl);
+    // A TikTok "/photo/" link is read under its "/video/" form, and a LinkedIn
+    // feed link under the address of the post it shows.
+    const videoUrl = postAddress(requestedUrl);
     // Set when the link came from the browser extension; the card shows its icon.
     const fromBrowser =
       typeof settings.fromBrowser === "string" ? settings.fromBrowser.slice(0, 40) : "";

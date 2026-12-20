@@ -8,7 +8,7 @@ const {
 } = require("../config/download-config");
 const { readJsonFile, writeJsonAtomic } = require("../utils/json-file");
 const { assertMediaUrl } = require("../utils/media-url");
-const { tiktokVideoAddress } = require("./tiktok-photo");
+const { postAddress } = require("./post-address");
 
 const CACHE_VERSION = 1;
 const DEFAULT_CACHE_TTL_MS = 5 * 60 * 1000;
@@ -147,8 +147,9 @@ function createMetadataService({
   }
 
   async function getVideoInfo(clientId, requestedUrl, itemId) {
-    // A TikTok "/photo/" link is read under its "/video/" form.
-    const videoUrl = tiktokVideoAddress(requestedUrl);
+    // A TikTok "/photo/" link is read under its "/video/" form, and a LinkedIn
+    // feed link under the address of the post it shows.
+    const videoUrl = postAddress(requestedUrl);
     assertMediaUrl(videoUrl, true);
     await ready;
 
