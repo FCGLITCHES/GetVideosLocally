@@ -126,6 +126,7 @@
   "Cannot delete the downloads root folder": "ไม่สามารถลบโฟลเดอร์รากของการดาวน์โหลดได้",
   "Changelog": "บันทึกการเปลี่ยนแปลง",
   "Changes apply when you save.": "การเปลี่ยนแปลงจะมีผลเมื่อคุณบันทึก",
+  "Channel": "ช่อง",
   "Check for and install the latest tool versions": "ตรวจหาและติดตั้งเครื่องมือเวอร์ชันล่าสุด",
   "Check for updates": "ตรวจหาการอัปเดต",
   "Check now": "ตรวจสอบตอนนี้",
@@ -287,6 +288,7 @@
   "Download with explicit creator permission": "ดาวน์โหลดโดยได้รับอนุญาตจากผู้สร้างอย่างชัดเจน",
   "Download your own content anytime": "ดาวน์โหลดเนื้อหาของคุณเองได้ทุกเมื่อ",
   "Downloaded": "ดาวน์โหลดแล้ว",
+  "Downloaded: {count}": "ดาวน์โหลดแล้ว: {count}",
   "Downloading": "กำลังดาวน์โหลด",
   "Downloading in {quality}p with highest bitrate ({container})...": "กำลังดาวน์โหลดที่ {quality}p ด้วยบิตเรตสูงสุด ({container})...",
   "Downloading in highest available quality ({container})...": "กำลังดาวน์โหลดในคุณภาพสูงสุดที่มี ({container})...",
@@ -703,6 +705,7 @@
   "Setup progress": "ความคืบหน้าการตั้งค่า",
   "Share anonymous usage statistics": "แชร์สถิติการใช้งานแบบไม่ระบุตัวตน",
   "Share publicly or sell": "เผยแพร่สู่สาธารณะหรือขาย",
+  "Show {count} more": "แสดงอีก {count} รายการ",
   "Show a system notification when done": "แสดงการแจ้งเตือนของระบบเมื่อเสร็จ",
   "Show GetVideosLocally": "แสดง GetVideosLocally",
   "Show the setup health check": "แสดงการตรวจสุขภาพการตั้งค่า",
@@ -1053,6 +1056,7 @@
   "Open the extensions page": "เปิดหน้าส่วนขยาย",
   "Sends videos here in one click": "ส่งวิดีโอมาที่นี่ได้ในคลิกเดียว",
   "Set it up · about 2 minutes": "ตั้งค่า · ประมาณ 2 นาที",
+  "Show less": "แสดงน้อยลง",
   "Show the extension folder": "แสดงโฟลเดอร์ส่วนขยาย",
   "Stays on this computer. Nothing goes online": "อยู่ในคอมพิวเตอร์เครื่องนี้เท่านั้น ไม่มีอะไรส่งขึ้นออนไลน์",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "ส่วนขยาย GetVideosLocally ใน {browser} ต้องการเชื่อมต่อกับแอปนี้",
@@ -1174,5 +1178,9 @@
   "New in the browser extension": "มีอะไรใหม่ในส่วนขยายเบราว์เซอร์",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "ส่วนขยายเวอร์ชัน 1.1 ให้คุณเลือกคุณภาพได้ และแสดงความคืบหน้าการดาวน์โหลดบนปุ่มของส่วนขยาย เบราว์เซอร์จะอัปเดตให้เอง",
   "TikTok photo posts": "โพสต์รูปภาพของ TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "ตอนนี้ดาวน์โหลดลิงก์รูปภาพของ TikTok ได้แล้ว: เป็นวิดีโอจากรูปภาพพร้อมเสียง หรือเฉพาะเสียง"
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "ตอนนี้ดาวน์โหลดลิงก์รูปภาพของ TikTok ได้แล้ว: เป็นวิดีโอจากรูปภาพพร้อมเสียง หรือเฉพาะเสียง",
+  "A clearer Following list": "รายการกำลังติดตามที่ชัดเจนขึ้น",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "แต่ละช่องที่คุณติดตามจะแสดงรูปภาพ รูปแบบ คุณภาพ และจำนวนวิดีโอที่ดาวน์โหลดแล้ว รายการที่ยาวจะแสดงสามรายการแรก พร้อมปุ่มสำหรับดูรายการที่เหลือ",
+  "Following on other sites": "การติดตามบนเว็บไซต์อื่น",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "บัญชีบน TikTok, Twitch, SoundCloud และเว็บไซต์อื่นจะแสดงรูปภาพและชื่อ และเมื่อดาวน์โหลดวิดีโอล่าสุดของบัญชีเหล่านั้น ตอนนี้จะเลือกวิดีโอที่ใหม่ที่สุด"
 }

@@ -148,6 +148,7 @@
   "Cannot delete the downloads root folder": "Folder akar muat turun tidak boleh dipadamkan",
   "Changelog": "Log Perubahan",
   "Changes apply when you save.": "Perubahan berkuat kuasa apabila anda menyimpan.",
+  "Channel": "Saluran",
   "Check for and install the latest tool versions": "Semak dan pasang versi alat terkini",
   "Check for updates": "Semak kemas kini",
   "Check now": "Semak sekarang",
@@ -313,6 +314,7 @@
   "Download with explicit creator permission": "Muat turun dengan kebenaran jelas pencipta",
   "Download your own content anytime": "Muat turun kandungan anda sendiri bila-bila masa",
   "Downloaded": "Dimuat turun",
+  "Downloaded: {count}": "Dimuat turun: {count}",
   "Downloading": "Memuat turun",
   "Downloading in {quality}p with highest bitrate ({container})...": "Memuat turun dalam {quality}p dengan kadar bit tertinggi ({container})...",
   "Downloading in highest available quality ({container})...": "Memuat turun dalam kualiti tertinggi yang ada ({container})...",
@@ -735,6 +737,7 @@
   "Setup progress": "Kemajuan persediaan",
   "Share anonymous usage statistics": "Kongsi statistik penggunaan tanpa nama",
   "Share publicly or sell": "Berkongsi secara umum atau menjual",
+  "Show {count} more": "Tunjukkan {count} lagi",
   "Show a system notification when done": "Papar pemberitahuan sistem apabila selesai",
   "Show GetVideosLocally": "Tunjukkan GetVideosLocally",
   "Show the setup health check": "Tunjukkan semakan kesihatan persediaan",
@@ -1115,6 +1118,7 @@
   "Open the extensions page": "Buka halaman sambungan",
   "Sends videos here in one click": "Hantar video ke sini dengan satu klik",
   "Set it up · about 2 minutes": "Sediakan · kira-kira 2 minit",
+  "Show less": "Tunjukkan kurang",
   "Show the extension folder": "Tunjukkan folder sambungan",
   "Stays on this computer. Nothing goes online": "Kekal pada komputer ini. Tiada apa-apa dihantar ke dalam talian",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Sambungan GetVideosLocally dalam {browser} mahu bersambung ke apl ini.",
@@ -1242,5 +1246,9 @@
   "New in the browser extension": "Baharu dalam sambungan pelayar",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Versi 1.1 sambungan membolehkan anda memilih kualiti dan menunjukkan kemajuan muat turun pada butangnya. Pelayar anda mengemas kininya sendiri.",
   "TikTok photo posts": "Siaran foto TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Pautan foto TikTok kini boleh dimuat turun: sebagai video foto bersama bunyinya, atau bunyi sahaja."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Pautan foto TikTok kini boleh dimuat turun: sebagai video foto bersama bunyinya, atau bunyi sahaja.",
+  "A clearer Following list": "Senarai Diikuti yang lebih jelas",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Setiap saluran yang anda ikuti memaparkan gambar, format, kualiti dan bilangan video yang telah dimuat turun. Senarai yang panjang memaparkan tiga yang pertama, dengan butang untuk selebihnya.",
+  "Following on other sites": "Mengikuti di laman lain",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Akaun di TikTok, Twitch, SoundCloud dan laman lain memaparkan gambar dan namanya, dan apabila memuat turun video terbaharunya, kini video yang paling baharu dipilih."
 }

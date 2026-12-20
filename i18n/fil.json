@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "Hindi maaaring burahin ang pangunahing folder ng mga download",
   "Changelog": "Changelog",
   "Changes apply when you save.": "Magkakabisa ang mga pagbabago kapag nag-save ka.",
+  "Channel": "Channel",
   "Check for and install the latest tool versions": "Tingnan at i-install ang pinakabagong bersyon ng mga tool",
   "Check for updates": "Tingnan kung may update",
   "Check now": "Tingnan ngayon",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "Mag-download nang may hayagang pahintulot ng creator",
   "Download your own content anytime": "I-download ang sarili mong nilalaman anumang oras",
   "Downloaded": "Na-download",
+  "Downloaded: {count}": "Na-download: {count}",
   "Downloading": "Dina-download",
   "Downloading in {quality}p with highest bitrate ({container})...": "Dina-download sa {quality}p na may pinakamataas na bitrate ({container})...",
   "Downloading in highest available quality ({container})...": "Dina-download sa pinakamataas na available na kalidad ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "Progreso ng setup",
   "Share anonymous usage statistics": "Magbahagi ng anonymous na istatistika ng paggamit",
   "Share publicly or sell": "Ibahagi sa publiko o ibenta",
+  "Show {count} more": "Ipakita ang {count} pa",
   "Show a system notification when done": "Magpakita ng system notification kapag tapos na",
   "Show GetVideosLocally": "Ipakita ang GetVideosLocally",
   "Show the setup health check": "Ipakita ang setup health check",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "Buksan ang extensions page",
   "Sends videos here in one click": "Ipinapadala rito ang mga video sa isang click",
   "Set it up · about 2 minutes": "I-set up · mga 2 minuto",
+  "Show less": "Ipakita ang mas kaunti",
   "Show the extension folder": "Ipakita ang folder ng extension",
   "Stays on this computer. Nothing goes online": "Nananatili sa computer na ito. Walang napupunta online",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Gustong kumonekta sa app na ito ng GetVideosLocally extension sa {browser}.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "Bago sa browser extension",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Sa bersyon 1.1 ng extension, mapipili ninyo ang kalidad at ipinapakita ng button nito ang progreso ng mga download. Kusa itong ina-update ng inyong browser.",
   "TikTok photo posts": "Mga photo post sa TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Nada-download na ang mga photo link ng TikTok: bilang video ng mga larawan na may tunog, o tunog lang."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Nada-download na ang mga photo link ng TikTok: bilang video ng mga larawan na may tunog, o tunog lang.",
+  "A clearer Following list": "Mas malinaw na listahan ng Fina-follow",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Ipinapakita ng bawat channel na fina-follow mo ang larawan, format, kalidad at kung ilang video na ang na-download nito. Ipinapakita ng mahabang listahan ang unang tatlo, na may button para sa iba pa.",
+  "Following on other sites": "Pag-follow sa ibang site",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Ipinapakita ng mga account sa TikTok, Twitch, SoundCloud at iba pang site ang kanilang larawan at pangalan, at ang pag-download ng mga pinakabago nilang video ay pumipili na ngayon ng mga pinakabago."
 }

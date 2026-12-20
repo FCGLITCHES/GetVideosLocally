@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "பதிவிறக்கங்களின் மூலக் கோப்புறையை நீக்க முடியாது",
   "Changelog": "மாற்றப்பதிவு",
   "Changes apply when you save.": "நீங்கள் சேமிக்கும்போது மாற்றங்கள் பொருந்தும்.",
+  "Channel": "சேனல்",
   "Check for and install the latest tool versions": "கருவிகளின் சமீபத்திய பதிப்புகளைச் சரிபார்த்து நிறுவு",
   "Check for updates": "புதுப்பிப்புகளைச் சரிபார்",
   "Check now": "இப்போதே சரிபார்",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "படைப்பாளரின் வெளிப்படையான அனுமதியுடன் பதிவிறக்கவும்",
   "Download your own content anytime": "உங்கள் சொந்த உள்ளடக்கத்தை எப்போது வேண்டுமானாலும் பதிவிறக்குங்கள்",
   "Downloaded": "பதிவிறக்கப்பட்டது",
+  "Downloaded: {count}": "பதிவிறக்கியவை: {count}",
   "Downloading": "பதிவிறக்குகிறது",
   "Downloading in {quality}p with highest bitrate ({container})...": "அதிக பிட்ரேட்டுடன் {quality}p தரத்தில் பதிவிறக்குகிறது ({container})...",
   "Downloading in highest available quality ({container})...": "கிடைக்கக்கூடிய உயர்ந்த தரத்தில் பதிவிறக்குகிறது ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "அமைவு முன்னேற்றம்",
   "Share anonymous usage statistics": "பெயரில்லாப் பயன்பாட்டுப் புள்ளிவிவரங்களைப் பகிர்",
   "Share publicly or sell": "பொதுவில் பகிர்தல் அல்லது விற்றல்",
+  "Show {count} more": "மேலும் {count} காட்டு",
   "Show a system notification when done": "முடிந்ததும் கணினி அறிவிப்பைக் காட்டு",
   "Show GetVideosLocally": "GetVideosLocally-ஐக் காட்டு",
   "Show the setup health check": "அமைவு நலச் சரிபார்ப்பைக் காட்டு",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "நீட்டிப்புகள் பக்கத்தைத் திற",
   "Sends videos here in one click": "ஒரே கிளிக்கில் வீடியோக்களை இங்கே அனுப்பும்",
   "Set it up · about 2 minutes": "அமைக்கவும் · சுமார் 2 நிமிடங்கள்",
+  "Show less": "குறைவாகக் காட்டு",
   "Show the extension folder": "நீட்டிப்புக் கோப்புறையைக் காட்டு",
   "Stays on this computer. Nothing goes online": "இந்தக் கணினியிலேயே இருக்கும். எதுவும் ஆன்லைனில் செல்லாது",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "{browser} உலாவியில் உள்ள GetVideosLocally நீட்டிப்பு இந்த ஆப்ஸுடன் இணைய விரும்புகிறது.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "உலாவி நீட்டிப்பில் புதியவை",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "நீட்டிப்பின் 1.1 பதிப்பில் தரத்தைத் தேர்வு செய்யலாம்; அதன் பொத்தானில் பதிவிறக்க முன்னேற்றம் தெரியும். உங்கள் உலாவி அதைத் தானாகவே புதுப்பிக்கும்.",
   "TikTok photo posts": "TikTok புகைப்பட இடுகைகள்",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok புகைப்பட இணைப்புகள் இப்போது பதிவிறக்கமாகும்: ஒலியுடன் கூடிய புகைப்படங்களின் வீடியோவாக, அல்லது ஒலி மட்டும்."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok புகைப்பட இணைப்புகள் இப்போது பதிவிறக்கமாகும்: ஒலியுடன் கூடிய புகைப்படங்களின் வீடியோவாக, அல்லது ஒலி மட்டும்.",
+  "A clearer Following list": "தெளிவான பின்தொடர்பவை பட்டியல்",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "நீங்கள் பின்தொடரும் ஒவ்வொரு சேனலும் அதன் படம், வடிவம், தரம் மற்றும் எத்தனை வீடியோக்கள் பதிவிறக்கப்பட்டன என்பதைக் காட்டுகிறது. நீளமான பட்டியல் முதல் மூன்றைக் காட்டும்; மீதமுள்ளவற்றுக்கு ஒரு பொத்தான் உள்ளது.",
+  "Following on other sites": "பிற தளங்களில் பின்தொடர்தல்",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud மற்றும் பிற தளங்களின் கணக்குகள் அவற்றின் படத்தையும் பெயரையும் காட்டுகின்றன; அவற்றின் சமீபத்திய வீடியோக்களைப் பதிவிறக்கும்போது இப்போது மிகப் புதியவை தேர்ந்தெடுக்கப்படுகின்றன."
 }

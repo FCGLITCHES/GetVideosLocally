@@ -67,6 +67,7 @@ const {
 const {
   createPlaylistService,
 } = require("./backend/services/playlist-service");
+const { findPagePicture } = require("./backend/services/page-picture");
 const {
   createDownloadCompletionService,
   getUniqueFolderPath,
@@ -955,15 +956,23 @@ const env = loadEnv(process.env);
   }
   const subscriptionService = createSubscriptionService({
     filePath: path.join(writableDataRoot, "subscriptions.json"),
-    listEntries: ({ url: listUrl, limit, subscription }) =>
-      playlistService.listRecentEntries(subscriptionClientId(subscription.clientId), listUrl, {
+    listEntries: async ({ url: listUrl, limit, subscription }) => {
+      // yt-dlp names a channel's picture only for YouTube. For other sites the
+      // page is asked for it, while the listing runs.
+      const pagePicture = subscription.site === "youtube" ? null : findPagePicture(listUrl);
+      const listing = await playlistService.listRecentEntries(subscriptionClientId(subscription.clientId), listUrl, {
         limit,
         itemId: `subscription_${subscription.id}_${Date.now()}`,
-      }),
+      });
+      if (listing && !listing.image && pagePicture) listing.image = await pagePicture;
+      return listing;
+    },
     queueDownload: async (subscription, entry) => {
       if (!entry.url) throw new Error("The listing gave no link for this video.");
       const itemId = await handleDownloadRequest(subscriptionClientId(subscription.clientId), {
         ...subscription.settings,
+        // Lets the finished download count on the followed row.
+        followId: subscription.id,
         url: entry.url,
         format: subscription.format,
         quality: subscription.quality,
@@ -991,6 +1000,16 @@ const env = loadEnv(process.env);
     logger,
   });
   await subscriptionService.ready;
+
+  // A finished download that a followed channel or playlist started adds one
+  // to the "Downloaded" number on its row.
+  function noteFollowDownload(itemData) {
+    const followId = itemData?.settings?.followId;
+    if (typeof followId !== "string" || !followId) return;
+    subscriptionService.noteDownloaded(followId).catch((error) => {
+      logger.warn("[Subscriptions] Could not count a finished download:", error.message);
+    });
+  }
 
 
   function applyQueueProfile(profileName) {
@@ -3434,6 +3453,7 @@ const env = loadEnv(process.env);
         });
 
         await downloadCompletionService.sendAndRecord(clientId, payload);
+        noteFollowDownload(itemData);
         usageTelemetry.recordDownloadFinished({
           result: "success",
           url: videoUrl,
@@ -4168,6 +4188,7 @@ const env = loadEnv(process.env);
             message: tr("Download complete!"),
           });
           await downloadCompletionService.sendAndRecord(clientId, payload);
+          noteFollowDownload(itemData);
           usageTelemetry.recordDownloadFinished({
             result: "success",
             url: videoUrl,

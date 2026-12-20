@@ -203,6 +203,7 @@
   "Cannot delete the downloads root folder": "لا يمكن حذف المجلد الرئيسي للتنزيلات",
   "Changelog": "سجل التغييرات",
   "Changes apply when you save.": "تُطبَّق التغييرات عند الحفظ.",
+  "Channel": "قناة",
   "Check for and install the latest tool versions": "التحقق من أحدث إصدارات الأدوات وتثبيتها",
   "Check for updates": "التحقق من التحديثات",
   "Check now": "تحقق الآن",
@@ -378,6 +379,7 @@
   "Download with explicit creator permission": "التنزيل بإذن صريح من صانع المحتوى",
   "Download your own content anytime": "نزّل محتواك الخاص في أي وقت",
   "Downloaded": "تم التنزيل",
+  "Downloaded: {count}": "تم التنزيل: {count}",
   "Downloading": "جارٍ التنزيل",
   "Downloading in {quality}p with highest bitrate ({container})...": "جارٍ التنزيل بدقة {quality}p وبأعلى معدل بت ({container})...",
   "Downloading in highest available quality ({container})...": "جارٍ التنزيل بأعلى جودة متاحة ({container})...",
@@ -815,6 +817,7 @@
   "Setup progress": "تقدم الإعداد",
   "Share anonymous usage statistics": "مشاركة إحصاءات استخدام مجهولة",
   "Share publicly or sell": "المشاركة العلنية أو البيع",
+  "Show {count} more": "عرض {count} أخرى",
   "Show a system notification when done": "إظهار إشعار من النظام عند الانتهاء",
   "Show GetVideosLocally": "إظهار GetVideosLocally",
   "Show the setup health check": "إظهار فحص سلامة الإعداد",
@@ -1270,6 +1273,7 @@
   "Open the extensions page": "افتح صفحة الإضافات",
   "Sends videos here in one click": "ترسل الفيديوهات إلى هنا بنقرة واحدة",
   "Set it up · about 2 minutes": "الإعداد · نحو دقيقتين",
+  "Show less": "عرض أقل",
   "Show the extension folder": "إظهار مجلد الإضافة",
   "Stays on this computer. Nothing goes online": "تبقى على هذا الكمبيوتر. لا شيء يُرسل عبر الإنترنت",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "تريد إضافة GetVideosLocally في {browser} الاتصال بهذا التطبيق.",
@@ -1419,5 +1423,9 @@
   "New in the browser extension": "الجديد في إضافة المتصفح",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "الإصدار 1.1 من الإضافة يتيح لك اختيار الجودة ويعرض تقدّم التنزيل على زرّها. يحدّثها متصفحك تلقائيًا.",
   "TikTok photo posts": "منشورات الصور في TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "روابط صور TikTok تُنزَّل الآن: كفيديو من الصور مع صوتها، أو كصوت فقط."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "روابط صور TikTok تُنزَّل الآن: كفيديو من الصور مع صوتها، أو كصوت فقط.",
+  "A clearer Following list": "قائمة متابعة أوضح",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "كل قناة تتابعها تعرض صورتها وصيغتها وجودتها وعدد الفيديوهات التي نزّلتها. القائمة الطويلة تعرض أول ثلاث، مع زر لعرض الباقي.",
+  "Following on other sites": "المتابعة على مواقع أخرى",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "الحسابات على TikTok وTwitch وSoundCloud ومواقع أخرى تعرض صورتها واسمها، وعند تنزيل أحدث فيديوهاتها تُختار الآن الأحدث فعلاً."
 }

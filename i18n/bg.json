@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "Основната папка за изтегляния не може да се изтрие",
   "Changelog": "Списък с промените",
   "Changes apply when you save.": "Промените се прилагат при запазване.",
+  "Channel": "Канал",
   "Check for and install the latest tool versions": "Проверка и инсталиране на най-новите версии на инструментите",
   "Check for updates": "Проверка за обновления",
   "Check now": "Проверка сега",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "Изтегляне с изричното разрешение на автора",
   "Download your own content anytime": "Изтегляйте собственото си съдържание по всяко време",
   "Downloaded": "Изтеглено",
+  "Downloaded: {count}": "Изтеглени: {count}",
   "Downloading": "Изтегляне",
   "Downloading in {quality}p with highest bitrate ({container})...": "Изтегляне в {quality}p с най-висок битрейт ({container})...",
   "Downloading in highest available quality ({container})...": "Изтегляне в най-високото налично качество ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "Напредък на настройването",
   "Share anonymous usage statistics": "Споделяне на анонимна статистика за използването",
   "Share publicly or sell": "Публично споделяне или продажба",
+  "Show {count} more": "Показване на още {count}",
   "Show a system notification when done": "Показване на системно известие при приключване",
   "Show GetVideosLocally": "Показване на GetVideosLocally",
   "Show the setup health check": "Показване на проверката на настройката",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "Отворете страницата с разширения",
   "Sends videos here in one click": "Изпраща видеа тук с едно щракване",
   "Set it up · about 2 minutes": "Настройка · около 2 минути",
+  "Show less": "Показване на по-малко",
   "Show the extension folder": "Показване на папката на разширението",
   "Stays on this computer. Nothing goes online": "Остава на този компютър. Нищо не излиза онлайн",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Разширението GetVideosLocally за {browser} иска да се свърже с това приложение.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "Ново в разширението за браузъра",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Версия 1.1 на разширението ви позволява да изберете качеството и показва напредъка на изтеглянията върху бутона си. Браузърът го обновява сам.",
   "TikTok photo posts": "Публикации със снимки в TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Връзките към снимки в TikTok вече се изтеглят: като видео от снимките със звука им или само като звук."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Връзките към снимки в TikTok вече се изтеглят: като видео от снимките със звука им или само като звук.",
+  "A clearer Following list": "По-ясен списък със следвани канали",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Всеки следван канал показва своята снимка, формат, качество и колко видеа е изтеглил. Дългият списък показва първите три, с бутон за останалите.",
+  "Following on other sites": "Следване в други сайтове",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Акаунтите в TikTok, Twitch, SoundCloud и други сайтове показват своята снимка и име, а при изтегляне на последните им видеа вече се избират най-новите."
 }

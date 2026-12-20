@@ -387,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const followShortsLabel = document.getElementById('followShortsLabel');
     const followingPanel = document.getElementById('followingPanel');
     const followingList = document.getElementById('followingList');
+    const followingToggle = document.getElementById('followingToggle');
     const startYoutubeDownloadBtn = document.getElementById('startYoutubeDownloadBtn');
     const youtubeStatusDiv = document.getElementById('status');
     const failureHelpPanel = document.getElementById('failureHelpPanel');
@@ -3594,6 +3595,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let singleHiddenForChannel = false;
     let followRequestInFlight = false;
     let followedChannels = [];
+    // A long list starts folded: the first few, then a "Show more" button.
+    const FOLLOWING_FOLDED_COUNT = 3;
+    let followingExpanded = false;
+    let retryFailedArt = false;
     let followRefreshTimer = 0;
 
     function isFollowSelected() {
@@ -3691,7 +3696,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await window.localApiAuth.authorizedFetch('/api/subscriptions');
             if (!response.ok) return;
             const data = await response.json();
-            followedChannels = Array.isArray(data.items) ? data.items : [];
+            const items = Array.isArray(data.items) ? data.items : [];
+            // A channel followed just now goes last, so open the list rather than hide it.
+            if (followedChannels.length && items.length > followedChannels.length) followingExpanded = true;
+            followedChannels = items;
+            retryFailedArt = true;
             renderFollowingList();
         } catch (error) {
             console.warn('Could not load followed channels:', error);
@@ -3718,22 +3727,70 @@ document.addEventListener('DOMContentLoaded', () => {
         return button;
     }
 
-    function buildFollowingRow(subscription) {
+    const FOLLOWING_TAG_ICONS = { schedule: 'fa-clock', total: 'fa-download' };
+
+    // The channel's picture, or the playlist's cover. The icon behind it shows
+    // until the picture loads, and stays when there is none.
+    function buildFollowingArt(subscription, existingArt) {
+        const isChannel = subscriptionLinks.followIsChannel(subscription);
+        const shape = isChannel ? 'channel' : 'playlist';
+        const image = typeof subscription.image === 'string' && /^https:\/\//i.test(subscription.image) ? subscription.image : '';
+        const reusable = existingArt?.get(subscription.id);
+        // A picture that failed to load is tried again after a check or when the connection returns.
+        const retry = retryFailedArt && reusable?.dataset.failed === '1';
+        if (reusable && !retry && reusable.dataset.image === image && reusable.dataset.kind === shape) return reusable;
+        const art = document.createElement('div');
+        art.className = `following-art ${isChannel ? 'following-art-channel' : 'following-art-playlist'}`;
+        art.dataset.image = image;
+        art.dataset.kind = shape;
+        art.setAttribute('aria-hidden', 'true');
+        // With no picture, the site's own logo says more than a plain icon.
+        const logo = subscriptionLinks.followSiteIcon(subscription);
+        const glyph = document.createElement('i');
+        glyph.className = logo ? `fa-brands ${logo}` : `fas ${isChannel ? 'fa-user' : 'fa-list'}`;
+        art.appendChild(glyph);
+        if (image) {
+            const picture = document.createElement('img');
+            picture.alt = '';
+            picture.decoding = 'async';
+            picture.referrerPolicy = 'no-referrer';
+            picture.addEventListener('error', () => {
+                picture.remove();
+                art.dataset.failed = '1';
+            }, { once: true });
+            picture.src = image;
+            art.appendChild(picture);
+        }
+        return art;
+    }
+
+    function buildFollowingRow(subscription, existingArt) {
         const row = document.createElement('li');
         row.className = 'following-item';
         row.classList.toggle('is-paused', subscription.paused === true);
         row.dataset.id = subscription.id;
+        row.dataset.state = subscriptionLinks.followState(subscription);
 
         const text = document.createElement('div');
         text.className = 'following-item-text';
+        const heading = document.createElement('div');
+        heading.className = 'following-item-heading';
         const name = document.createElement('span');
         name.className = 'following-item-title';
         name.dir = 'auto';
         name.translate = false;
-        name.textContent = subscription.title || subscription.url;
-        name.title = subscription.title || subscription.url;
+        name.textContent = subscriptionLinks.followTitle(subscription);
+        name.title = name.textContent;
+        const kind = document.createElement('span');
+        kind.className = 'following-kind';
+        kind.textContent = subscriptionLinks.followIsChannel(subscription) ? t('Channel') : t('Playlist');
+        heading.append(name, kind);
         const meta = document.createElement('span');
         meta.className = 'following-item-meta';
+        const dot = document.createElement('span');
+        dot.className = 'following-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        meta.append(dot);
         const site = document.createElement('span');
         site.className = 'following-item-site';
         site.translate = false;
@@ -3744,7 +3801,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (subscription.lastResult?.ok === false && subscription.lastResult.error) status.title = subscription.lastResult.error;
         if (site.textContent) meta.append(site, document.createTextNode(' · '));
         meta.append(status);
-        text.append(name, meta);
+        const tags = document.createElement('div');
+        tags.className = 'following-item-tags';
+        for (const tag of subscriptionLinks.followTags(subscription, t)) {
+            const chip = document.createElement('span');
+            chip.className = `following-tag following-tag-${tag.kind}`;
+            if (FOLLOWING_TAG_ICONS[tag.kind]) {
+                const glyph = document.createElement('i');
+                glyph.className = `fas ${FOLLOWING_TAG_ICONS[tag.kind]}`;
+                glyph.setAttribute('aria-hidden', 'true');
+                chip.appendChild(glyph);
+            }
+            chip.append(tag.text);
+            tags.appendChild(chip);
+        }
+        text.append(heading, meta, tags);
 
         const actions = document.createElement('div');
         actions.className = 'following-item-actions';
@@ -3755,7 +3826,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : createFollowingButton('pause', 'fa-pause', t('Pause following')),
             createFollowingButton('unfollow', 'fa-xmark', t('Unfollow'))
         );
-        row.append(text, actions);
+        row.append(buildFollowingArt(subscription, existingArt), text, actions);
         return row;
     }
 
@@ -3764,7 +3835,22 @@ document.addEventListener('DOMContentLoaded', () => {
         const focused = document.activeElement?.closest?.('.following-item [data-action]');
         const keepFocus = focused ? { id: focused.closest('.following-item').dataset.id, action: focused.dataset.action } : null;
         followingPanel.hidden = followedChannels.length === 0;
-        followingList.replaceChildren(...followedChannels.map(buildFollowingRow));
+        // A picture already on screen is kept, so it does not blink on each refresh.
+        const existingArt = new Map(Array.from(followingList.children, (item) => [item.dataset.id, item.querySelector('.following-art')]));
+        const foldedCount = Math.max(0, followedChannels.length - FOLLOWING_FOLDED_COUNT);
+        const shown = followingExpanded || !foldedCount ? followedChannels : followedChannels.slice(0, FOLLOWING_FOLDED_COUNT);
+        followingList.replaceChildren(...shown.map((subscription) => buildFollowingRow(subscription, existingArt)));
+        retryFailedArt = false;
+        if (followingToggle) {
+            followingToggle.hidden = foldedCount === 0;
+            followingToggle.setAttribute('aria-expanded', String(followingExpanded));
+            const icon = document.createElement('i');
+            icon.className = `fas ${followingExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}`;
+            icon.setAttribute('aria-hidden', 'true');
+            const label = document.createElement('span');
+            label.textContent = followingExpanded ? t('Show less') : t('Show {count} more', { count: foldedCount });
+            followingToggle.replaceChildren(icon, label);
+        }
         if (keepFocus) {
             const row = Array.from(followingList.children).find((item) => item.dataset.id === keepFocus.id);
             const swapped = { pause: 'resume', resume: 'pause' }[keepFocus.action];
@@ -3777,7 +3863,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function handleFollowingAction(id, action) {
         const subscription = followedChannels.find((item) => item.id === id);
         if (!subscription) return;
-        const title = subscription.title || subscription.url;
+        const title = subscriptionLinks.followTitle(subscription);
         const path = `/api/subscriptions/${encodeURIComponent(id)}`;
         try {
             let response;
@@ -3818,6 +3904,19 @@ document.addEventListener('DOMContentLoaded', () => {
         } finally {
             await loadSubscriptions();
         }
+    }
+
+    window.addEventListener('online', () => {
+        if (!followedChannels.length) return;
+        retryFailedArt = true;
+        renderFollowingList();
+    });
+
+    if (followingToggle) {
+        followingToggle.addEventListener('click', () => {
+            followingExpanded = !followingExpanded;
+            renderFollowingList();
+        });
     }
 
     if (followingList) {
@@ -7383,17 +7482,17 @@ const UPDATE_LAST_SEEN_KEY = 'gvl_lastSeenVersion';
 const UPDATE_POPUP_DELAY_MS = 2500;
 // The server stamps the running version into <html data-app-version>; this is
 // only a fallback. Keep the changelog below in step with each release.
-const DEFAULT_APP_VERSION = '3.3.2';
+const DEFAULT_APP_VERSION = '3.3.3';
 const FALLBACK_APP_CHANGELOG = {
-    version: '3.3.2',
-    title: t("What's new in {version}", { version: '3.3.2' }),
+    version: '3.3.3',
+    title: t("What's new in {version}", { version: '3.3.3' }),
     date: 'December 2026',
     required: false,
     badge: '',
     summary: '',
     items: [
-        { icon: 'fa-puzzle-piece', title: t("New in the browser extension"), desc: t("Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.") },
-        { icon: 'fa-images', title: t("TikTok photo posts"), desc: t("TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.") }
+        { icon: 'fa-rss', title: t("A clearer Following list"), desc: t("Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.") },
+        { icon: 'fa-globe', title: t("Following on other sites"), desc: t("Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.") }
     ]
 };
 let updatePopupTimer = null;

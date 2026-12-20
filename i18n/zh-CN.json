@@ -126,6 +126,7 @@
   "Cannot delete the downloads root folder": "无法删除下载根文件夹",
   "Changelog": "更新日志",
   "Changes apply when you save.": "更改将在保存后生效。",
+  "Channel": "频道",
   "Check for and install the latest tool versions": "检查并安装最新版本的工具",
   "Check for updates": "检查更新",
   "Check now": "立即检查",
@@ -287,6 +288,7 @@
   "Download with explicit creator permission": "经创作者明确许可后下载",
   "Download your own content anytime": "随时下载你自己的内容",
   "Downloaded": "已下载",
+  "Downloaded: {count}": "已下载：{count}",
   "Downloading": "下载中",
   "Downloading in {quality}p with highest bitrate ({container})...": "正在以 {quality}p 最高码率下载（{container}）……",
   "Downloading in highest available quality ({container})...": "正在以最高可用画质下载（{container}）……",
@@ -703,6 +705,7 @@
   "Setup progress": "设置进度",
   "Share anonymous usage statistics": "分享匿名使用统计",
   "Share publicly or sell": "公开分享或出售",
+  "Show {count} more": "再显示 {count} 个",
   "Show a system notification when done": "完成时显示系统通知",
   "Show GetVideosLocally": "显示 GetVideosLocally",
   "Show the setup health check": "显示设置健康检查",
@@ -1053,6 +1056,7 @@
   "Open the extensions page": "打开扩展程序页面",
   "Sends videos here in one click": "一键将视频发送到这里",
   "Set it up · about 2 minutes": "开始设置 · 约 2 分钟",
+  "Show less": "收起",
   "Show the extension folder": "显示扩展程序文件夹",
   "Stays on this computer. Nothing goes online": "只保存在这台电脑上，不会上传到网络",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "{browser} 中的 GetVideosLocally 扩展程序想要连接到此应用。",
@@ -1174,5 +1178,9 @@
   "New in the browser extension": "浏览器扩展程序的新功能",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "扩展程序 1.1 版可以选择画质，并在其按钮上显示下载进度。浏览器会自动更新它。",
   "TikTok photo posts": "TikTok 图文帖子",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "现在可以下载 TikTok 图片链接：保存为带声音的图片视频，或只保存声音。"
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "现在可以下载 TikTok 图片链接：保存为带声音的图片视频，或只保存声音。",
+  "A clearer Following list": "更清晰的关注列表",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "你关注的每个频道都会显示头像、格式、画质和已下载的视频数量。列表较长时只显示前三个，其余的可通过按钮展开。",
+  "Following on other sites": "关注其他网站",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud 等网站的账号现在会显示头像和名称，下载其最新视频时也会正确选取最新的视频。"
 }

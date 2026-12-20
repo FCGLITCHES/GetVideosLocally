@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "Kan ikke slette rotmappen for nedlastinger",
   "Changelog": "Endringslogg",
   "Changes apply when you save.": "Endringene trer i kraft når du lagrer.",
+  "Channel": "Kanal",
   "Check for and install the latest tool versions": "Se etter og installer de nyeste verktøyversjonene",
   "Check for updates": "Se etter oppdateringer",
   "Check now": "Sjekk nå",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "Last ned med uttrykkelig tillatelse fra skaperen",
   "Download your own content anytime": "Last ned ditt eget innhold når som helst",
   "Downloaded": "Lastet ned",
+  "Downloaded: {count}": "Lastet ned: {count}",
   "Downloading": "Laster ned",
   "Downloading in {quality}p with highest bitrate ({container})...": "Laster ned i {quality}p med høyeste bitrate ({container}) ...",
   "Downloading in highest available quality ({container})...": "Laster ned i høyeste tilgjengelige kvalitet ({container}) ...",
@@ -751,6 +753,7 @@
   "Setup progress": "Framdrift i oppsettet",
   "Share anonymous usage statistics": "Del anonym bruksstatistikk",
   "Share publicly or sell": "Dele offentlig eller selge",
+  "Show {count} more": "Vis {count} til",
   "Show a system notification when done": "Vis et systemvarsel når det er ferdig",
   "Show GetVideosLocally": "Vis GetVideosLocally",
   "Show the setup health check": "Vis helsesjekken for oppsettet",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "Åpne utvidelsessiden",
   "Sends videos here in one click": "Sender videoer hit med ett klikk",
   "Set it up · about 2 minutes": "Sett det opp · omtrent 2 minutter",
+  "Show less": "Vis færre",
   "Show the extension folder": "Vis utvidelsesmappen",
   "Stays on this computer. Nothing goes online": "Blir på denne datamaskinen. Ingenting sendes på nettet",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "GetVideosLocally-utvidelsen i {browser} vil koble til denne appen.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "Nytt i nettleserutvidelsen",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Versjon 1.1 av utvidelsen lar deg velge kvaliteten og viser på knappen sin hvor langt nedlastingene har kommet. Nettleseren oppdaterer den selv.",
   "TikTok photo posts": "TikTok-bildeinnlegg",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-bildelenker kan nå lastes ned: som en video av bildene med lyden, eller bare lyden."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-bildelenker kan nå lastes ned: som en video av bildene med lyden, eller bare lyden.",
+  "A clearer Following list": "En tydeligere liste over kanaler du følger",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Hver kanal du følger, viser bildet sitt, format, kvalitet og hvor mange videoer den har lastet ned. En lang liste viser de tre første, med en knapp for resten.",
+  "Following on other sites": "Følg på andre nettsteder",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Kontoer på TikTok, Twitch, SoundCloud og andre nettsteder viser bildet og navnet sitt, og når de nyeste videoene deres lastes ned, velges nå de nyeste."
 }

@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "پوشهٔ اصلی دانلودها را نمی‌توان حذف کرد",
   "Changelog": "تاریخچهٔ تغییرات",
   "Changes apply when you save.": "تغییرات با ذخیره کردن اعمال می‌شوند.",
+  "Channel": "کانال",
   "Check for and install the latest tool versions": "بررسی و نصب جدیدترین نسخهٔ ابزارها",
   "Check for updates": "بررسی به‌روزرسانی‌ها",
   "Check now": "اکنون بررسی کن",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "دانلود با اجازهٔ صریح سازنده",
   "Download your own content anytime": "محتوای خودتان را هر زمان دانلود کنید",
   "Downloaded": "دانلودشده",
+  "Downloaded: {count}": "دانلودشده: {count}",
   "Downloading": "در حال دانلود",
   "Downloading in {quality}p with highest bitrate ({container})...": "در حال دانلود با کیفیت {quality}p و بیشترین نرخ بیت ({container})...",
   "Downloading in highest available quality ({container})...": "در حال دانلود با بالاترین کیفیت موجود ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "پیشرفت راه‌اندازی",
   "Share anonymous usage statistics": "به اشتراک‌گذاری آمار استفادهٔ ناشناس",
   "Share publicly or sell": "انتشار عمومی یا فروش",
+  "Show {count} more": "نمایش {count} مورد دیگر",
   "Show a system notification when done": "نمایش اعلان سیستم پس از پایان",
   "Show GetVideosLocally": "نمایش GetVideosLocally",
   "Show the setup health check": "نمایش بررسی سلامت راه‌اندازی",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "صفحهٔ افزونه‌ها را باز کنید",
   "Sends videos here in one click": "ویدیوها را با یک کلیک به اینجا می‌فرستد",
   "Set it up · about 2 minutes": "راه‌اندازی · حدود ۲ دقیقه",
+  "Show less": "نمایش کمتر",
   "Show the extension folder": "نمایش پوشهٔ افزونه",
   "Stays on this computer. Nothing goes online": "روی همین رایانه می‌ماند. چیزی آنلاین نمی‌رود",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "افزونهٔ GetVideosLocally در {browser} می‌خواهد به این برنامه وصل شود.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "تازه‌ها در افزونهٔ مرورگر",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "نسخهٔ ۱٫۱ افزونه به شما امکان می‌دهد کیفیت را انتخاب کنید و پیشرفت دانلود را روی دکمه‌اش نشان می‌دهد. مرورگرتان خودش آن را به‌روز می‌کند.",
   "TikTok photo posts": "پست‌های عکس TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "پیوندهای عکس TikTok اکنون دانلود می‌شوند: به‌صورت ویدیویی از عکس‌ها با صدایشان، یا فقط صدا."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "پیوندهای عکس TikTok اکنون دانلود می‌شوند: به‌صورت ویدیویی از عکس‌ها با صدایشان، یا فقط صدا.",
+  "A clearer Following list": "فهرست دنبال‌شده‌های واضح‌تر",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "هر کانالی که دنبال می‌کنید تصویر، قالب، کیفیت و تعداد ویدیوهای دانلودشده‌اش را نشان می‌دهد. فهرست طولانی سه مورد اول را نشان می‌دهد و دکمه‌ای برای بقیه دارد.",
+  "Following on other sites": "دنبال کردن در سایت‌های دیگر",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "حساب‌های TikTok، Twitch، SoundCloud و سایت‌های دیگر تصویر و نام خود را نشان می‌دهند و هنگام دانلود آخرین ویدیوهایشان اکنون جدیدترین‌ها انتخاب می‌شوند."
 }

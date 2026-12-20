@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "ڈاؤن لوڈز کا روٹ فولڈر حذف نہیں کیا جا سکتا",
   "Changelog": "تبدیلیوں کی فہرست",
   "Changes apply when you save.": "تبدیلیاں محفوظ کرنے پر لاگو ہوں گی۔",
+  "Channel": "چینل",
   "Check for and install the latest tool versions": "ٹولز کے تازہ ترین ورژن چیک کریں اور انسٹال کریں",
   "Check for updates": "اپ ڈیٹس چیک کریں",
   "Check now": "ابھی چیک کریں",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "تخلیق کار کی صریح اجازت کے ساتھ ڈاؤن لوڈ کریں",
   "Download your own content anytime": "اپنا مواد کبھی بھی ڈاؤن لوڈ کریں",
   "Downloaded": "ڈاؤن لوڈ شدہ",
+  "Downloaded: {count}": "ڈاؤن لوڈ شدہ: {count}",
   "Downloading": "ڈاؤن لوڈ ہو رہا ہے",
   "Downloading in {quality}p with highest bitrate ({container})...": "{quality}p میں سب سے زیادہ بٹ ریٹ کے ساتھ ڈاؤن لوڈ ہو رہا ہے ({container})...",
   "Downloading in highest available quality ({container})...": "دستیاب اعلیٰ ترین معیار میں ڈاؤن لوڈ ہو رہا ہے ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "سیٹ اپ کی پیش رفت",
   "Share anonymous usage statistics": "گمنام استعمال کے اعداد و شمار شیئر کریں",
   "Share publicly or sell": "عوامی طور پر شیئر کرنا یا بیچنا",
+  "Show {count} more": "مزید {count} دکھائیں",
   "Show a system notification when done": "مکمل ہونے پر سسٹم نوٹیفکیشن دکھائیں",
   "Show GetVideosLocally": "GetVideosLocally دکھائیں",
   "Show the setup health check": "سیٹ اپ ہیلتھ چیک دکھائیں",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "ایکسٹینشنز کا صفحہ کھولیں",
   "Sends videos here in one click": "ایک کلک میں ویڈیوز یہاں بھیجتی ہے",
   "Set it up · about 2 minutes": "سیٹ اپ کریں · تقریباً 2 منٹ",
+  "Show less": "کم دکھائیں",
   "Show the extension folder": "ایکسٹینشن فولڈر دکھائیں",
   "Stays on this computer. Nothing goes online": "اسی کمپیوٹر پر رہتا ہے۔ کچھ بھی آن لائن نہیں جاتا",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "{browser} میں GetVideosLocally ایکسٹینشن اس ایپ سے منسلک ہونا چاہتی ہے۔",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "براؤزر ایکسٹینشن میں نیا",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "ایکسٹینشن کے ورژن 1.1 میں آپ کوالٹی چن سکتے ہیں اور اس کے بٹن پر ڈاؤن لوڈ کی پیش رفت نظر آتی ہے۔ آپ کا براؤزر اسے خود اپ ڈیٹ کرتا ہے۔",
   "TikTok photo posts": "TikTok فوٹو پوسٹس",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok فوٹو لنکس اب ڈاؤن لوڈ ہوتے ہیں: آواز کے ساتھ تصاویر کی ویڈیو کے طور پر، یا صرف آواز۔"
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok فوٹو لنکس اب ڈاؤن لوڈ ہوتے ہیں: آواز کے ساتھ تصاویر کی ویڈیو کے طور پر، یا صرف آواز۔",
+  "A clearer Following list": "فالو کیے گئے چینلز کی زیادہ واضح فہرست",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "آپ کا فالو کیا ہوا ہر چینل اپنی تصویر، فارمیٹ، کوالٹی اور ڈاؤن لوڈ کی گئی ویڈیوز کی تعداد دکھاتا ہے۔ لمبی فہرست پہلے تین دکھاتی ہے اور باقی کے لیے ایک بٹن ہوتا ہے۔",
+  "Following on other sites": "دوسری سائٹس پر فالو کرنا",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok، Twitch، SoundCloud اور دوسری سائٹس کے اکاؤنٹس اپنی تصویر اور نام دکھاتے ہیں، اور ان کی تازہ ترین ویڈیوز ڈاؤن لوڈ کرتے وقت اب سب سے نئی ویڈیوز ہی منتخب ہوتی ہیں۔"
 }

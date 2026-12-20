@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "Δεν είναι δυνατή η διαγραφή του ριζικού φακέλου λήψεων",
   "Changelog": "Αρχείο αλλαγών",
   "Changes apply when you save.": "Οι αλλαγές εφαρμόζονται όταν αποθηκεύσετε.",
+  "Channel": "Κανάλι",
   "Check for and install the latest tool versions": "Έλεγχος και εγκατάσταση των πιο πρόσφατων εκδόσεων των εργαλείων",
   "Check for updates": "Έλεγχος για ενημερώσεις",
   "Check now": "Έλεγχος τώρα",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "Λήψη με ρητή άδεια του δημιουργού",
   "Download your own content anytime": "Κατεβάστε το δικό σας περιεχόμενο οποιαδήποτε στιγμή",
   "Downloaded": "Έχει ληφθεί",
+  "Downloaded: {count}": "Λήψεις: {count}",
   "Downloading": "Λήψη σε εξέλιξη",
   "Downloading in {quality}p with highest bitrate ({container})...": "Λήψη σε {quality}p με τον υψηλότερο ρυθμό bit ({container})...",
   "Downloading in highest available quality ({container})...": "Λήψη στην υψηλότερη διαθέσιμη ποιότητα ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "Πρόοδος ρύθμισης",
   "Share anonymous usage statistics": "Κοινοποίηση ανώνυμων στατιστικών χρήσης",
   "Share publicly or sell": "Δημόσια κοινοποίηση ή πώληση",
+  "Show {count} more": "Εμφάνιση {count} ακόμη",
   "Show a system notification when done": "Εμφάνιση ειδοποίησης συστήματος όταν ολοκληρωθεί",
   "Show GetVideosLocally": "Εμφάνιση του GetVideosLocally",
   "Show the setup health check": "Εμφάνιση του ελέγχου υγείας της ρύθμισης",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "Ανοίξτε τη σελίδα επεκτάσεων",
   "Sends videos here in one click": "Στέλνει βίντεο εδώ με ένα κλικ",
   "Set it up · about 2 minutes": "Ρύθμιση · περίπου 2 λεπτά",
+  "Show less": "Εμφάνιση λιγότερων",
   "Show the extension folder": "Εμφάνιση του φακέλου της επέκτασης",
   "Stays on this computer. Nothing goes online": "Μένει σε αυτόν τον υπολογιστή. Τίποτα δεν πάει στο διαδίκτυο",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Η επέκταση GetVideosLocally στο {browser} θέλει να συνδεθεί με αυτήν την εφαρμογή.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "Νέα στην επέκταση του προγράμματος περιήγησης",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Η έκδοση 1.1 της επέκτασης σάς επιτρέπει να επιλέγετε την ποιότητα και δείχνει την πρόοδο των λήψεων στο κουμπί της. Το πρόγραμμα περιήγησης την ενημερώνει μόνο του.",
   "TikTok photo posts": "Αναρτήσεις φωτογραφιών TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Οι σύνδεσμοι φωτογραφιών του TikTok κατεβαίνουν πλέον: ως βίντεο με τις φωτογραφίες και τον ήχο τους ή μόνο ως ήχος."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Οι σύνδεσμοι φωτογραφιών του TikTok κατεβαίνουν πλέον: ως βίντεο με τις φωτογραφίες και τον ήχο τους ή μόνο ως ήχος.",
+  "A clearer Following list": "Πιο καθαρή λίστα καναλιών που ακολουθείτε",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Κάθε κανάλι που ακολουθείτε δείχνει την εικόνα του, τη μορφή, την ποιότητα και πόσα βίντεο έχει κατεβάσει. Μια μεγάλη λίστα δείχνει τα τρία πρώτα, με ένα κουμπί για τα υπόλοιπα.",
+  "Following on other sites": "Παρακολούθηση σε άλλους ιστότοπους",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Οι λογαριασμοί σε TikTok, Twitch, SoundCloud και άλλους ιστότοπους δείχνουν την εικόνα και το όνομά τους, και η λήψη των τελευταίων βίντεό τους επιλέγει πλέον τα πιο πρόσφατα."
 }

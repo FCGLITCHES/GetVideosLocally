@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "De hoofdmap voor downloads kan niet worden verwijderd",
   "Changelog": "Wijzigingslogboek",
   "Changes apply when you save.": "Wijzigingen worden toegepast wanneer je opslaat.",
+  "Channel": "Kanaal",
   "Check for and install the latest tool versions": "De nieuwste versies van de hulpprogramma's zoeken en installeren",
   "Check for updates": "Controleren op updates",
   "Check now": "Nu controleren",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "Downloaden met uitdrukkelijke toestemming van de maker",
   "Download your own content anytime": "Je eigen inhoud op elk moment downloaden",
   "Downloaded": "Gedownload",
+  "Downloaded: {count}": "Gedownload: {count}",
   "Downloading": "Downloaden",
   "Downloading in {quality}p with highest bitrate ({container})...": "Downloaden in {quality}p met de hoogste bitrate ({container})...",
   "Downloading in highest available quality ({container})...": "Downloaden in de hoogste beschikbare kwaliteit ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "Voortgang van de installatie",
   "Share anonymous usage statistics": "Anonieme gebruiksstatistieken delen",
   "Share publicly or sell": "Openbaar delen of verkopen",
+  "Show {count} more": "Nog {count} tonen",
   "Show a system notification when done": "Een systeemmelding tonen wanneer het klaar is",
   "Show GetVideosLocally": "GetVideosLocally tonen",
   "Show the setup health check": "De installatiecontrole tonen",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "De extensiepagina openen",
   "Sends videos here in one click": "Stuurt video’s met één klik hierheen",
   "Set it up · about 2 minutes": "Instellen · ongeveer 2 minuten",
+  "Show less": "Minder tonen",
   "Show the extension folder": "Extensiemap tonen",
   "Stays on this computer. Nothing goes online": "Blijft op deze computer. Er gaat niets online",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "De GetVideosLocally-extensie in {browser} wil verbinding maken met deze app.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "Nieuw in de browserextensie",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Met versie 1.1 van de extensie kiest u de kwaliteit, en de knop toont hoe ver de downloads zijn. Uw browser werkt de extensie vanzelf bij.",
   "TikTok photo posts": "TikTok-fotoberichten",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-fotolinks worden nu gedownload: als video van de foto’s met hun geluid, of alleen het geluid."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-fotolinks worden nu gedownload: als video van de foto’s met hun geluid, of alleen het geluid.",
+  "A clearer Following list": "Een duidelijkere lijst met gevolgde kanalen",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Elk gevolgd kanaal toont zijn afbeelding, formaat, kwaliteit en hoeveel video's het heeft gedownload. Een lange lijst toont de eerste drie, met een knop voor de rest.",
+  "Following on other sites": "Volgen op andere sites",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Accounts op TikTok, Twitch, SoundCloud en andere sites tonen hun afbeelding en naam, en bij het downloaden van hun laatste video's worden nu de nieuwste gekozen."
 }

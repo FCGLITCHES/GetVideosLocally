@@ -170,6 +170,7 @@
   "Cannot delete the downloads root folder": "Korijenska mapa preuzimanja ne može se izbrisati",
   "Changelog": "Popis promjena",
   "Changes apply when you save.": "Promjene se primjenjuju kad spremite.",
+  "Channel": "Kanal",
   "Check for and install the latest tool versions": "Provjeri i instaliraj najnovije verzije alata",
   "Check for updates": "Provjeri ažuriranja",
   "Check now": "Provjeri sada",
@@ -339,6 +340,7 @@
   "Download with explicit creator permission": "Preuzimanje uz izričito dopuštenje autora",
   "Download your own content anytime": "Vlastiti sadržaj preuzmite kad god želite",
   "Downloaded": "Preuzeto",
+  "Downloaded: {count}": "Preuzeto: {count}",
   "Downloading": "Preuzimanje",
   "Downloading in {quality}p with highest bitrate ({container})...": "Preuzima se u kvaliteti {quality}p s najvišom brzinom prijenosa ({container})...",
   "Downloading in highest available quality ({container})...": "Preuzima se u najvišoj dostupnoj kvaliteti ({container})...",
@@ -767,6 +769,7 @@
   "Setup progress": "Napredak postavljanja",
   "Share anonymous usage statistics": "Dijeli anonimnu statistiku korištenja",
   "Share publicly or sell": "Javno dijeljenje ili prodaja",
+  "Show {count} more": "Prikaži još {count}",
   "Show a system notification when done": "Prikaži obavijest sustava kad završi",
   "Show GetVideosLocally": "Prikaži GetVideosLocally",
   "Show the setup health check": "Prikaži provjeru ispravnosti postavljanja",
@@ -1177,6 +1180,7 @@
   "Open the extensions page": "Otvorite stranicu proširenja",
   "Sends videos here in one click": "Šalje videozapise ovamo jednim klikom",
   "Set it up · about 2 minutes": "Postavite · oko 2 minute",
+  "Show less": "Prikaži manje",
   "Show the extension folder": "Prikaži mapu proširenja",
   "Stays on this computer. Nothing goes online": "Ostaje na ovom računalu. Ništa ne ide na internet",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Proširenje GetVideosLocally želi povezati {browser} s ovom aplikacijom.",
@@ -1314,5 +1318,9 @@
   "New in the browser extension": "Novo u proširenju preglednika",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Verzija 1.1 proširenja omogućuje odabir kvalitete i na svom gumbu prikazuje napredak preuzimanja. Preglednik je ažurira sam.",
   "TikTok photo posts": "TikTok objave s fotografijama",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Poveznice na TikTok fotografije sada se preuzimaju: kao video od fotografija s njihovim zvukom ili samo kao zvuk."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Poveznice na TikTok fotografije sada se preuzimaju: kao video od fotografija s njihovim zvukom ili samo kao zvuk.",
+  "A clearer Following list": "Pregledniji popis praćenih kanala",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Svaki praćeni kanal prikazuje svoju sliku, format, kvalitetu i broj preuzetih videozapisa. Dugačak popis prikazuje prva tri, s gumbom za ostale.",
+  "Following on other sites": "Praćenje na drugim stranicama",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Računi na TikToku, Twitchu, SoundCloudu i drugim stranicama prikazuju svoju sliku i ime, a pri preuzimanju njihovih najnovijih videozapisa sada se biraju zaista najnoviji."
 }

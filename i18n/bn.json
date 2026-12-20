@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "ডাউনলোডের মূল ফোল্ডার মুছে ফেলা যাবে না",
   "Changelog": "পরিবর্তনের তালিকা",
   "Changes apply when you save.": "সংরক্ষণ করলে পরিবর্তনগুলো প্রয়োগ হবে।",
+  "Channel": "চ্যানেল",
   "Check for and install the latest tool versions": "টুলগুলোর সর্বশেষ সংস্করণ খুঁজুন ও ইনস্টল করুন",
   "Check for updates": "আপডেট খুঁজুন",
   "Check now": "এখনই খুঁজুন",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "নির্মাতার সুস্পষ্ট অনুমতি নিয়ে ডাউনলোড করুন",
   "Download your own content anytime": "নিজের কনটেন্ট যেকোনো সময় ডাউনলোড করুন",
   "Downloaded": "ডাউনলোড হয়েছে",
+  "Downloaded: {count}": "ডাউনলোড হয়েছে: {count}",
   "Downloading": "ডাউনলোড হচ্ছে",
   "Downloading in {quality}p with highest bitrate ({container})...": "সর্বোচ্চ বিটরেটে {quality}p-তে ডাউনলোড হচ্ছে ({container})...",
   "Downloading in highest available quality ({container})...": "সর্বোচ্চ উপলব্ধ মানে ডাউনলোড হচ্ছে ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "সেটআপের অগ্রগতি",
   "Share anonymous usage statistics": "বেনামি ব্যবহারের পরিসংখ্যান শেয়ার করুন",
   "Share publicly or sell": "প্রকাশ্যে শেয়ার করা বা বিক্রি করা",
+  "Show {count} more": "আরও {count}টি দেখান",
   "Show a system notification when done": "শেষ হলে সিস্টেম বিজ্ঞপ্তি দেখান",
   "Show GetVideosLocally": "GetVideosLocally দেখান",
   "Show the setup health check": "সেটআপ স্বাস্থ্য পরীক্ষা দেখান",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "এক্সটেনশন পেজ খুলুন",
   "Sends videos here in one click": "এক ক্লিকে ভিডিও এখানে পাঠায়",
   "Set it up · about 2 minutes": "সেট আপ করুন · প্রায় 2 মিনিট",
+  "Show less": "কম দেখান",
   "Show the extension folder": "এক্সটেনশন ফোল্ডার দেখান",
   "Stays on this computer. Nothing goes online": "এই কম্পিউটারেই থাকে। কিছুই অনলাইনে যায় না",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "{browser} থেকে GetVideosLocally এক্সটেনশন এই অ্যাপের সাথে সংযুক্ত হতে চাইছে।",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "ব্রাউজার এক্সটেনশনে নতুন",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "এক্সটেনশনের 1.1 সংস্করণে আপনি মান বেছে নিতে পারেন এবং এর বোতামে ডাউনলোডের অগ্রগতি দেখা যায়। আপনার ব্রাউজার নিজেই এটি আপডেট করে।",
   "TikTok photo posts": "TikTok ফটো পোস্ট",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok ফটো লিংক এখন ডাউনলোড হয়: শব্দসহ ছবিগুলোর ভিডিও হিসেবে, অথবা শুধু শব্দ হিসেবে।"
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok ফটো লিংক এখন ডাউনলোড হয়: শব্দসহ ছবিগুলোর ভিডিও হিসেবে, অথবা শুধু শব্দ হিসেবে।",
+  "A clearer Following list": "আরও পরিষ্কার অনুসরণ তালিকা",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "আপনার অনুসরণ করা প্রতিটি চ্যানেল তার ছবি, ফরম্যাট, মান এবং কতগুলো ভিডিও ডাউনলোড হয়েছে তা দেখায়। লম্বা তালিকায় প্রথম তিনটি দেখা যায়, বাকিগুলোর জন্য একটি বোতাম থাকে।",
+  "Following on other sites": "অন্যান্য সাইটে অনুসরণ",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud ও অন্যান্য সাইটের অ্যাকাউন্ট তাদের ছবি ও নাম দেখায়, আর তাদের সর্বশেষ ভিডিও ডাউনলোড করার সময় এখন সবচেয়ে নতুনগুলোই বেছে নেওয়া হয়।"
 }

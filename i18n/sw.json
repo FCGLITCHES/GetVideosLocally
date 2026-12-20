@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "Haiwezi kufuta folda kuu ya vipakuliwa",
   "Changelog": "Orodha ya mabadiliko",
   "Changes apply when you save.": "Mabadiliko yanatumika ukihifadhi.",
+  "Channel": "Chaneli",
   "Check for and install the latest tool versions": "Kagua na usakinishe matoleo mapya ya zana",
   "Check for updates": "Kagua masasisho",
   "Check now": "Kagua sasa",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "Pakua kwa ruhusa ya wazi ya muundaji",
   "Download your own content anytime": "Pakua maudhui yako mwenyewe wakati wowote",
   "Downloaded": "Imepakuliwa",
+  "Downloaded: {count}": "Zilizopakuliwa: {count}",
   "Downloading": "Inapakua",
   "Downloading in {quality}p with highest bitrate ({container})...": "Inapakua kwa {quality}p na kasi ya biti ya juu zaidi ({container})...",
   "Downloading in highest available quality ({container})...": "Inapakua kwa ubora wa juu zaidi unaopatikana ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "Maendeleo ya usanidi",
   "Share anonymous usage statistics": "Shiriki takwimu zisizo na jina za matumizi",
   "Share publicly or sell": "Kushiriki hadharani au kuuza",
+  "Show {count} more": "Onyesha {count} zaidi",
   "Show a system notification when done": "Onyesha arifa ya mfumo ukimaliza",
   "Show GetVideosLocally": "Onyesha GetVideosLocally",
   "Show the setup health check": "Onyesha ukaguzi wa afya ya usanidi",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "Fungua ukurasa wa viendelezi",
   "Sends videos here in one click": "Hutuma video hapa kwa mbofyo mmoja",
   "Set it up · about 2 minutes": "Weka mipangilio · takriban dakika 2",
+  "Show less": "Onyesha chache",
   "Show the extension folder": "Onyesha folda ya kiendelezi",
   "Stays on this computer. Nothing goes online": "Hubaki kwenye kompyuta hii. Hakuna kinachoenda mtandaoni",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Kiendelezi cha GetVideosLocally kwenye {browser} kinataka kuunganishwa na programu hii.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "Mapya katika kiendelezi cha kivinjari",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Toleo la 1.1 la kiendelezi linakuwezesha kuchagua ubora na linaonyesha maendeleo ya upakuaji kwenye kitufe chake. Kivinjari chako hukisasisha chenyewe.",
   "TikTok photo posts": "Machapisho ya picha ya TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Viungo vya picha vya TikTok sasa vinapakuliwa: kama video ya picha pamoja na sauti yake, au sauti pekee."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Viungo vya picha vya TikTok sasa vinapakuliwa: kama video ya picha pamoja na sauti yake, au sauti pekee.",
+  "A clearer Following list": "Orodha ya Unazofuata iliyo wazi zaidi",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Kila chaneli unayofuata inaonyesha picha yake, muundo, ubora na idadi ya video ilizopakua. Orodha ndefu inaonyesha tatu za kwanza, pamoja na kitufe cha kuonyesha zilizobaki.",
+  "Following on other sites": "Kufuata kwenye tovuti nyingine",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Akaunti za TikTok, Twitch, SoundCloud na tovuti nyingine zinaonyesha picha na jina lake, na kupakua video zao za hivi karibuni sasa huchagua zilizo mpya zaidi."
 }

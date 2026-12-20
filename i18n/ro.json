@@ -170,6 +170,7 @@
   "Cannot delete the downloads root folder": "Folderul rădăcină al descărcărilor nu poate fi șters",
   "Changelog": "Jurnal de modificări",
   "Changes apply when you save.": "Modificările se aplică după ce salvați.",
+  "Channel": "Canal",
   "Check for and install the latest tool versions": "Verifică și instalează cele mai recente versiuni ale instrumentelor",
   "Check for updates": "Verifică actualizările",
   "Check now": "Verifică acum",
@@ -339,6 +340,7 @@
   "Download with explicit creator permission": "Descărcare cu permisiunea explicită a autorului",
   "Download your own content anytime": "Descărcați-vă propriul conținut oricând",
   "Downloaded": "Descărcat",
+  "Downloaded: {count}": "Descărcate: {count}",
   "Downloading": "Se descarcă",
   "Downloading in {quality}p with highest bitrate ({container})...": "Se descarcă în {quality}p cu cea mai mare rată de biți ({container})...",
   "Downloading in highest available quality ({container})...": "Se descarcă în cea mai bună calitate disponibilă ({container})...",
@@ -767,6 +769,7 @@
   "Setup progress": "Progresul configurării",
   "Share anonymous usage statistics": "Partajează statistici anonime de utilizare",
   "Share publicly or sell": "Distribuirea publică sau vânzarea",
+  "Show {count} more": "Afișează încă {count}",
   "Show a system notification when done": "Afișează o notificare de sistem la final",
   "Show GetVideosLocally": "Afișează GetVideosLocally",
   "Show the setup health check": "Afișează verificarea stării configurației",
@@ -1177,6 +1180,7 @@
   "Open the extensions page": "Deschideți pagina de extensii",
   "Sends videos here in one click": "Trimite videoclipuri aici cu un clic",
   "Set it up · about 2 minutes": "Configurați · cam 2 minute",
+  "Show less": "Afișează mai puține",
   "Show the extension folder": "Afișați folderul extensiei",
   "Stays on this computer. Nothing goes online": "Rămâne pe acest computer. Nimic nu ajunge online",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Extensia GetVideosLocally din {browser} vrea să se conecteze la această aplicație.",
@@ -1314,5 +1318,9 @@
   "New in the browser extension": "Noutăți în extensia de browser",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Versiunea 1.1 a extensiei vă lasă să alegeți calitatea și arată progresul descărcărilor pe butonul ei. Browserul o actualizează singur.",
   "TikTok photo posts": "Postări cu fotografii de pe TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Linkurile cu fotografii de pe TikTok se descarcă acum: ca videoclip din fotografii cu sunetul lor sau doar sunetul."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Linkurile cu fotografii de pe TikTok se descarcă acum: ca videoclip din fotografii cu sunetul lor sau doar sunetul.",
+  "A clearer Following list": "O listă de urmăriri mai clară",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Fiecare canal urmărit își arată imaginea, formatul, calitatea și câte videoclipuri a descărcat. O listă lungă arată primele trei, cu un buton pentru rest.",
+  "Following on other sites": "Urmărire pe alte site-uri",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Conturile de pe TikTok, Twitch, SoundCloud și alte site-uri își arată imaginea și numele, iar la descărcarea ultimelor lor videoclipuri sunt alese acum cele mai noi."
 }

@@ -170,6 +170,7 @@
   "Cannot delete the downloads root folder": "לא ניתן למחוק את תיקיית ההורדות הראשית",
   "Changelog": "יומן שינויים",
   "Changes apply when you save.": "השינויים יחולו כשתשמור.",
+  "Channel": "ערוץ",
   "Check for and install the latest tool versions": "בדוק והתקן את גרסאות הכלים העדכניות ביותר",
   "Check for updates": "בדוק אם יש עדכונים",
   "Check now": "בדוק עכשיו",
@@ -339,6 +340,7 @@
   "Download with explicit creator permission": "הורדה באישור מפורש של היוצר",
   "Download your own content anytime": "הורד את התוכן שלך בכל עת",
   "Downloaded": "הורד",
+  "Downloaded: {count}": "הורדו: {count}",
   "Downloading": "מוריד",
   "Downloading in {quality}p with highest bitrate ({container})...": "מוריד ב-{quality}p בקצב הסיביות הגבוה ביותר ({container})...",
   "Downloading in highest available quality ({container})...": "מוריד באיכות הגבוהה ביותר הזמינה ({container})...",
@@ -767,6 +769,7 @@
   "Setup progress": "התקדמות ההגדרה",
   "Share anonymous usage statistics": "שתף נתוני שימוש אנונימיים",
   "Share publicly or sell": "שיתוף ברבים או מכירה",
+  "Show {count} more": "הצגת {count} נוספים",
   "Show a system notification when done": "הצג התראת מערכת בסיום",
   "Show GetVideosLocally": "הצג את GetVideosLocally",
   "Show the setup health check": "הצג את בדיקת תקינות ההגדרה",
@@ -1177,6 +1180,7 @@
   "Open the extensions page": "פתח את דף התוספים",
   "Sends videos here in one click": "שולח סרטונים לכאן בלחיצה אחת",
   "Set it up · about 2 minutes": "הגדרה · כ-2 דקות",
+  "Show less": "הצגת פחות",
   "Show the extension folder": "הצגת תיקיית התוסף",
   "Stays on this computer. Nothing goes online": "נשאר במחשב הזה. שום דבר לא עולה לרשת",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "התוסף GetVideosLocally ‏({browser}) מבקש להתחבר לאפליקציה הזו.",
@@ -1314,5 +1318,9 @@
   "New in the browser extension": "חדש בתוסף הדפדפן",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "גרסה 1.1 של התוסף מאפשרת לבחור את האיכות ומציגה את התקדמות ההורדות על הכפתור שלו. הדפדפן מעדכן אותו בעצמו.",
   "TikTok photo posts": "פוסטים של תמונות ב-TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "קישורי תמונות של TikTok יורדים עכשיו: כסרטון של התמונות עם הצליל שלהן, או כצליל בלבד."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "קישורי תמונות של TikTok יורדים עכשיו: כסרטון של התמונות עם הצליל שלהן, או כצליל בלבד.",
+  "A clearer Following list": "רשימת מעקב ברורה יותר",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "כל ערוץ במעקב מציג את התמונה שלו, הפורמט, האיכות וכמה סרטונים הורדו ממנו. רשימה ארוכה מציגה את שלושת הראשונים, עם כפתור להצגת השאר.",
+  "Following on other sites": "מעקב באתרים אחרים",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "חשבונות ב-TikTok, ב-Twitch, ב-SoundCloud ובאתרים אחרים מציגים את התמונה והשם שלהם, והורדת הסרטונים האחרונים שלהם בוחרת כעת את החדשים ביותר."
 }

@@ -181,6 +181,7 @@
   "Cannot delete the downloads root folder": "Nie można usunąć głównego folderu pobierania",
   "Changelog": "Lista zmian",
   "Changes apply when you save.": "Zmiany zostaną zastosowane po zapisaniu.",
+  "Channel": "Kanał",
   "Check for and install the latest tool versions": "Sprawdź i zainstaluj najnowsze wersje narzędzi",
   "Check for updates": "Sprawdź aktualizacje",
   "Check now": "Sprawdź teraz",
@@ -352,6 +353,7 @@
   "Download with explicit creator permission": "Pobieranie za wyraźną zgodą twórcy",
   "Download your own content anytime": "Pobieraj własne treści w dowolnym momencie",
   "Downloaded": "Pobrano",
+  "Downloaded: {count}": "Pobrano: {count}",
   "Downloading": "Pobieranie",
   "Downloading in {quality}p with highest bitrate ({container})...": "Pobieranie w {quality}p z najwyższym bitrate ({container})...",
   "Downloading in highest available quality ({container})...": "Pobieranie w najwyższej dostępnej jakości ({container})...",
@@ -783,6 +785,7 @@
   "Setup progress": "Postęp konfiguracji",
   "Share anonymous usage statistics": "Udostępniaj anonimowe statystyki użycia",
   "Share publicly or sell": "Publiczne udostępnianie lub sprzedaż",
+  "Show {count} more": "Pokaż więcej ({count})",
   "Show a system notification when done": "Pokaż powiadomienie systemowe po zakończeniu",
   "Show GetVideosLocally": "Pokaż GetVideosLocally",
   "Show the setup health check": "Pokaż kontrolę konfiguracji",
@@ -1208,6 +1211,7 @@
   "Open the extensions page": "Otwórz stronę rozszerzeń",
   "Sends videos here in one click": "Wysyła filmy tutaj jednym kliknięciem",
   "Set it up · about 2 minutes": "Skonfiguruj · ok. 2 minuty",
+  "Show less": "Pokaż mniej",
   "Show the extension folder": "Pokaż folder rozszerzenia",
   "Stays on this computer. Nothing goes online": "Zostaje na tym komputerze. Nic nie trafia do sieci",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Rozszerzenie GetVideosLocally chce połączyć {browser} z tą aplikacją.",
@@ -1349,5 +1353,9 @@
   "New in the browser extension": "Nowości w rozszerzeniu przeglądarki",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Wersja 1.1 rozszerzenia pozwala wybrać jakość i pokazuje postęp pobierania na swoim przycisku. Przeglądarka aktualizuje je sama.",
   "TikTok photo posts": "Posty ze zdjęciami z TikToka",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Linki do zdjęć z TikToka można już pobierać: jako film ze zdjęć z ich dźwiękiem albo sam dźwięk."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Linki do zdjęć z TikToka można już pobierać: jako film ze zdjęć z ich dźwiękiem albo sam dźwięk.",
+  "A clearer Following list": "Czytelniejsza lista obserwowanych",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Każdy obserwowany kanał pokazuje swój obraz, format, jakość i liczbę pobranych filmów. Długa lista pokazuje pierwsze trzy, z przyciskiem do reszty.",
+  "Following on other sites": "Obserwowanie w innych serwisach",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Konta w serwisach TikTok, Twitch, SoundCloud i innych pokazują swój obraz i nazwę, a przy pobieraniu ich ostatnich filmów wybierane są teraz najnowsze."
 }

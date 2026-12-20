@@ -126,6 +126,7 @@
   "Cannot delete the downloads root folder": "無法刪除下載根資料夾",
   "Changelog": "更新記錄",
   "Changes apply when you save.": "變更會在你儲存後生效。",
+  "Channel": "頻道",
   "Check for and install the latest tool versions": "檢查並安裝最新版本的工具",
   "Check for updates": "檢查更新",
   "Check now": "立即檢查",
@@ -287,6 +288,7 @@
   "Download with explicit creator permission": "經創作者明確許可後下載",
   "Download your own content anytime": "隨時下載你自己的內容",
   "Downloaded": "已下載",
+  "Downloaded: {count}": "已下載：{count}",
   "Downloading": "下載中",
   "Downloading in {quality}p with highest bitrate ({container})...": "正在以 {quality}p 最高位元率下載（{container}）...",
   "Downloading in highest available quality ({container})...": "正在以最高可用畫質下載（{container}）...",
@@ -703,6 +705,7 @@
   "Setup progress": "設定進度",
   "Share anonymous usage statistics": "分享匿名使用統計資料",
   "Share publicly or sell": "公開分享或販售",
+  "Show {count} more": "再顯示 {count} 個",
   "Show a system notification when done": "完成時顯示系統通知",
   "Show GetVideosLocally": "顯示 GetVideosLocally",
   "Show the setup health check": "顯示設定健康檢查",
@@ -1053,6 +1056,7 @@
   "Open the extensions page": "開啟擴充功能頁面",
   "Sends videos here in one click": "一鍵將影片傳送到這裡",
   "Set it up · about 2 minutes": "開始設定 · 約 2 分鐘",
+  "Show less": "收合",
   "Show the extension folder": "顯示擴充功能資料夾",
   "Stays on this computer. Nothing goes online": "只保存在這台電腦上，不會上傳到網路",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "{browser} 中的 GetVideosLocally 擴充功能想要連線到這個應用程式。",
@@ -1174,5 +1178,9 @@
   "New in the browser extension": "瀏覽器擴充功能的新功能",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "擴充功能 1.1 版可以選擇畫質，並在其按鈕上顯示下載進度。瀏覽器會自動更新它。",
   "TikTok photo posts": "TikTok 圖片貼文",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "現在可以下載 TikTok 圖片連結：儲存為帶聲音的圖片影片，或只儲存聲音。"
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "現在可以下載 TikTok 圖片連結：儲存為帶聲音的圖片影片，或只儲存聲音。",
+  "A clearer Following list": "更清楚的追蹤清單",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "你追蹤的每個頻道都會顯示圖片、格式、畫質和已下載的影片數量。清單較長時只顯示前三個，其餘可用按鈕展開。",
+  "Following on other sites": "追蹤其他網站",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud 等網站的帳號現在會顯示圖片和名稱，下載其最新影片時也會正確選取最新的影片。"
 }

@@ -6,8 +6,8 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const { followTarget, canFollow, followStatusText, followSiteName } = require("../public/subscription-links");
-const { parseRecentEntries } = require("../backend/services/playlist-service");
+const { followTarget, canFollow, followStatusText, followSiteName, followSiteIcon, followIsChannel, followTitle, followState, followTags } = require("../public/subscription-links");
+const { parseRecentEntries, pickCollectionImage } = require("../backend/services/playlist-service");
 const {
   createSubscriptionService,
   readyEntries,
@@ -18,6 +18,7 @@ const {
   dueSubscriptions,
   msUntilNextDue,
   listingUrls,
+  listsNewestFirst,
   STARTUP_DELAY_MS,
 } = require("../backend/services/subscription-service");
 
@@ -75,6 +76,7 @@ function fakeLister(listings = {}) {
       return maxActive;
     },
     fail: null,
+    image: null,
     async list({ url, limit }) {
       calls.push({ url, limit });
       active += 1;
@@ -82,7 +84,7 @@ function fakeLister(listings = {}) {
       await new Promise((resolve) => setImmediate(resolve));
       active -= 1;
       if (this.fail) throw this.fail;
-      return { entries: (this.listings[url] || []).slice(0, limit), title: "Example Channel", isCollection: true };
+      return { entries: (this.listings[url] || []).slice(0, limit), title: "Example Channel", isCollection: true, image: this.image };
     },
   };
 }
@@ -172,8 +174,8 @@ test("other sites are offered Follow only for links that look like a collection"
 
 test("listing lines give entries, a channel name and whether the link is a collection", () => {
   const stdout = [
-    "aaaaaaaaaaa\tNA\tnot_live\tUCx\tExample\tExample - Videos\tFirst",
-    "bbbbbbbbbbb\thttps://www.youtube.com/watch?v=bbbbbbbbbbb\tis_upcoming\tUCx\tExample\tExample - Videos\tPremiere",
+    "aaaaaaaaaaa\tNA\tnot_live\tUCx\tExample\tExample - Videos\tNA\tFirst",
+    "bbbbbbbbbbb\thttps://www.youtube.com/watch?v=bbbbbbbbbbb\tis_upcoming\tUCx\tExample\tExample - Videos\t1797620067\tPremiere",
     "WARNING: something unrelated",
     "",
   ].join("\n");
@@ -184,8 +186,11 @@ test("listing lines give entries, a channel name and whether the link is a colle
     ["aaaaaaaaaaa", "https://www.youtube.com/watch?v=aaaaaaaaaaa", "not_live"],
     ["bbbbbbbbbbb", "https://www.youtube.com/watch?v=bbbbbbbbbbb", "is_upcoming"],
   ]);
-  const single = parseRecentEntries("v1\thttps://example.com/v/1\tNA\tNA\tSomeone\tNA\tA clip", "https://example.com/v/1");
+  // The upload time is kept where the listing knows it, and the title after it stays whole.
+  assert.deepEqual(parsed.entries.map((entry) => [entry.uploadedAt, entry.title]), [[null, "First"], [1797620067, "Premiere"]]);
+  const single = parseRecentEntries("v1\thttps://example.com/v/1\tNA\tNA\tSomeone\tNA\tNA\tA clip", "https://example.com/v/1");
   assert.equal(single.isCollection, false);
+  assert.equal(single.entries[0].title, "A clip");
 });
 
 // ---------- Seen IDs ----------
@@ -265,6 +270,113 @@ test("'also download the latest 3' queues the newest three, oldest first, with t
   const other = makeService({ lister: fakeLister({ "https://www.youtube.com/@other/videos": [video("z")] }) });
   await other.service.follow(followRequest({ url: "https://www.youtube.com/@other", downloadLatest: 7 }));
   assert.equal(other.queue.length, 0);
+});
+
+test("an account on another site lists newest first, a playlist oldest first, and upload times settle it", () => {
+  const plain = (...ids) => ids.map((id) => ({ id }));
+  const dated = (...times) => times.map((uploadedAt, index) => ({ id: `v${index}`, uploadedAt }));
+  const tiktok = { kind: "playlist", site: null, url: "https://www.tiktok.com/@nasa" };
+  const twitch = { kind: "playlist", site: null, url: "https://www.twitch.tv/nasa/videos" };
+  const list = { kind: "playlist", site: null, url: "https://www.ted.com/playlists/171/the_most_popular_talks_of_all" };
+  const youtubeList = { kind: "playlist", site: "youtube", url: "https://www.youtube.com/playlist?list=PL123" };
+  const youtubeChannel = { kind: "channel", site: "youtube", url: CHANNEL_VIDEOS };
+  // No upload times: the kind of link decides.
+  assert.equal(listsNewestFirst(tiktok, plain("c", "b", "a")), true);
+  assert.equal(listsNewestFirst(twitch, plain("c", "b", "a")), true);
+  assert.equal(listsNewestFirst(youtubeChannel, plain("c", "b", "a")), true);
+  assert.equal(listsNewestFirst(list, plain("a", "b", "c")), false);
+  assert.equal(listsNewestFirst(youtubeList, plain("a", "b", "c")), false);
+  // Upload times win over the kind of link, either way.
+  assert.equal(listsNewestFirst(list, dated(300, 200, 100)), true);
+  assert.equal(listsNewestFirst(tiktok, dated(100, 200, 300)), false);
+  // One video out of place (a pinned one, say) does not flip the answer.
+  assert.equal(listsNewestFirst(list, dated(50, 300, 200, 100)), true);
+  // A single time, or times that say nothing, fall back to the kind of link.
+  assert.equal(listsNewestFirst(tiktok, dated(100)), true);
+  assert.equal(listsNewestFirst(list, dated(100, 100)), false);
+});
+
+test("on another site 'also download the latest 3' takes the newest three, and a check downloads new uploads oldest first", async () => {
+  const account = "https://www.tiktok.com/@example";
+  const clip = (id) => ({ id, url: `https://www.tiktok.com/@example/video/${id}`, liveStatus: null, title: `Clip ${id}` });
+  const lister = fakeLister({ [account]: ["e", "d", "c", "b", "a"].map(clip) });
+  const { service, queue } = makeService({ lister });
+  const { id, kind } = await service.follow(followRequest({ url: account, downloadLatest: 3 }));
+  assert.equal(kind, "playlist");
+  assert.deepEqual(queue.map((item) => item.id), ["c", "d", "e"]);
+
+  lister.listings[account] = ["g", "f", "e", "d", "c", "b", "a"].map(clip);
+  await service.checkNow(id);
+  assert.deepEqual(queue.map((item) => item.id), ["c", "d", "e", "f", "g"]);
+
+  // A list on another site keeps its own order: the newest are at the end.
+  const listUrl = "https://example.com/playlist/42";
+  const other = makeService({ lister: fakeLister({ [listUrl]: ["a", "b", "c", "d"].map(clip) }) });
+  await other.service.follow(followRequest({ url: listUrl, downloadLatest: 3 }));
+  assert.deepEqual(other.queue.map((item) => item.id), ["b", "c", "d"]);
+});
+
+test("the downloaded number counts finished downloads, not videos sent to download", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: ["c", "b", "a"].map((id) => video(id)) });
+  const { service, queue, filePath } = makeService({ lister });
+  const { id } = await service.follow(followRequest({ downloadLatest: 3 }));
+  assert.equal(queue.length, 3);
+  assert.equal(service.list()[0].totalDownloaded, 0);
+
+  // Two finish; the third fails or is cancelled and is never reported.
+  assert.equal(await service.noteDownloaded(id), true);
+  assert.equal(await service.noteDownloaded(id), true);
+  assert.equal(service.list()[0].totalDownloaded, 2);
+  // A download from something no longer followed changes nothing.
+  assert.equal(await service.noteDownloaded("sub_gone"), false);
+  assert.equal(await service.noteDownloaded(undefined), false);
+
+  const reopened = makeService({ filePath, lister }).service;
+  await reopened.ready;
+  assert.equal(reopened.list()[0].totalDownloaded, 2);
+});
+
+test("a downloaded count that could not be written is written again shortly", async () => {
+  const filePath = tempFile();
+  const clock = fakeClock();
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  let failing = false;
+  const { writeJsonAtomic } = require("../backend/utils/json-file");
+  const service = createSubscriptionService({
+    filePath,
+    listEntries: (request) => lister.list(request),
+    queueDownload: async () => "x",
+    now: clock.now,
+    setTimer: (fn, ms) => clock.setTimer(fn, ms),
+    clearTimer: (timer) => clock.clearTimer(timer),
+    logger: silentLogger,
+    writeJson: async (...args) => {
+      if (failing) throw new Error("disk is full");
+      return writeJsonAtomic(...args);
+    },
+  });
+  const { id } = await service.follow(followRequest());
+  failing = true;
+  assert.equal(await service.noteDownloaded(id), true);
+  assert.equal(service.list()[0].totalDownloaded, 1);
+  assert.equal(JSON.parse(fs.readFileSync(filePath, "utf8")).subscriptions[0].totalDownloaded, 0);
+
+  failing = false;
+  clock.advance(30 * 1000);
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  assert.equal(JSON.parse(fs.readFileSync(filePath, "utf8")).subscriptions[0].totalDownloaded, 1);
+});
+
+test("a list saved by an earlier version keeps the number it showed", async () => {
+  const filePath = tempFile();
+  fs.writeFileSync(filePath, JSON.stringify({ version: 1, subscriptions: [
+    { id: "sub_old", url: CHANNEL_VIDEOS, title: "Old", site: "youtube", kind: "channel", format: "mp4", totalQueued: 12 },
+    { id: "sub_new", url: "https://www.youtube.com/@other/videos", title: "New", site: "youtube", kind: "channel", format: "mp4", totalQueued: 9, totalDownloaded: 4, createdAt: "2026-12-02T00:00:00.000Z" },
+  ] }));
+  const { service } = makeService({ filePath });
+  await service.ready;
+  assert.deepEqual(service.list().map((item) => [item.id, item.totalDownloaded]), [["sub_old", 12], ["sub_new", 4]]);
+  assert.equal("totalQueued" in service.list()[0], false);
 });
 
 test("a check queues each new upload once and never again", async () => {
@@ -430,7 +542,8 @@ test("the status line says when the last check ran and what it found", () => {
   assert.equal(followStatusText({ checking: true }, now, t), "Checking for new videos…");
   assert.equal(followStatusText({ lastCheckedAt: null }, now, t), "Not checked yet");
   assert.equal(followSiteName({ site: "youtube", url: CHANNEL_VIDEOS }), "YouTube");
-  assert.equal(followSiteName({ site: null, url: "https://www.vimeo.com/channels/x/videos" }), "vimeo.com");
+  assert.equal(followSiteName({ site: null, url: "https://www.vimeo.com/channels/x/videos" }), "Vimeo");
+  assert.equal(followSiteName({ site: null, url: "https://video.example.org/c/x/videos" }), "video.example.org");
 });
 
 // ---------- The checker ----------
@@ -499,4 +612,152 @@ test("asking to check while a check of the same subscription waits does not list
   lister.calls.length = 0;
   await Promise.all([service.checkNow(id), service.checkNow(id)]);
   assert.equal(lister.calls.length, 1);
+});
+
+// ---------- Pictures and tags in the Following list ----------
+
+const AVATAR = "https://yt3.googleusercontent.com/ytc/abc=s900-c-k-c0x00ffffff-no-rj";
+const CHANNEL_PICTURES = [
+  { id: "0", url: "https://yt3.googleusercontent.com/banner=w1060-fcrop64", width: 1060, height: 175 },
+  { id: "banner_uncropped", url: "https://yt3.googleusercontent.com/banner=s0" },
+  { id: "7", url: AVATAR, width: 900, height: 900 },
+  { id: "avatar_uncropped", url: "https://yt3.googleusercontent.com/ytc/abc=s0" },
+];
+
+test("a channel shows its square picture, never a banner, and asks for a small copy", () => {
+  assert.equal(pickCollectionImage(CHANNEL_PICTURES, { isChannel: true }), "https://yt3.googleusercontent.com/ytc/abc=s176-c-k-c0x00ffffff-no-rj");
+  // Only banners: no picture, so the icon stays.
+  assert.equal(pickCollectionImage(CHANNEL_PICTURES.slice(0, 2), { isChannel: true }), null);
+  // No sizes given: the one named as the avatar, again as a small copy.
+  assert.equal(pickCollectionImage([CHANNEL_PICTURES[1], CHANNEL_PICTURES[3]], { isChannel: true }), "https://yt3.googleusercontent.com/ytc/abc=s176");
+});
+
+test("a playlist shows a cover of a sensible size", () => {
+  const covers = [
+    { url: "https://i.ytimg.com/vi/x/small.jpg", width: 168, height: 94 },
+    { url: "https://i.ytimg.com/vi/x/medium.jpg", width: 246, height: 138 },
+    { url: "https://i.ytimg.com/vi/x/large.jpg", width: 336, height: 188 },
+  ];
+  assert.equal(pickCollectionImage(covers), "https://i.ytimg.com/vi/x/medium.jpg");
+  assert.equal(pickCollectionImage(covers.slice(0, 1)), "https://i.ytimg.com/vi/x/small.jpg");
+});
+
+test("pictures that are not web addresses are ignored", () => {
+  const junk = [
+    { url: "javascript:alert(1)", width: 300, height: 300 },
+    { url: "http://example.com/a.jpg", width: 300, height: 300 },
+    { url: `https://example.com/${"a".repeat(2100)}`, width: 300, height: 300 },
+    { width: 300, height: 300 },
+    null,
+  ];
+  assert.equal(pickCollectionImage(junk, { isChannel: true }), null);
+  assert.equal(pickCollectionImage(junk), null);
+  assert.equal(pickCollectionImage("NA"), null);
+  assert.equal(pickCollectionImage(undefined), null);
+});
+
+test("the listing reads the pictures line and it never counts as a video", () => {
+  const stdout = [
+    "aaaaaaaaaaa\tNA\tnot_live\tUC123\tExample\tExample - Videos\tNA\tFirst video",
+    `#collection\t${JSON.stringify(CHANNEL_PICTURES)}`,
+    "",
+  ].join("\n");
+  const parsed = parseRecentEntries(stdout, CHANNEL_VIDEOS);
+  assert.deepEqual(parsed.entries.map((entry) => entry.id), ["aaaaaaaaaaa"]);
+  assert.equal(parsed.image, "https://yt3.googleusercontent.com/ytc/abc=s176-c-k-c0x00ffffff-no-rj");
+  // A site that lists no pictures prints "NA".
+  const none = parseRecentEntries("aaaaaaaaaaa\tNA\tnot_live\tUC123\tExample\tExample - Videos\tNA\tFirst video\n#collection\tNA", CHANNEL_VIDEOS);
+  assert.equal(none.image, null);
+  assert.equal(none.entries.length, 1);
+});
+
+test("a followed channel keeps its picture, picks up a new one at a check, and still has it after a restart", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  lister.image = "https://example.com/first.jpg";
+  const { service, filePath } = makeService({ lister });
+  const followed = await service.follow(followRequest());
+  assert.equal(followed.image, "https://example.com/first.jpg");
+
+  lister.image = "https://example.com/second.jpg";
+  assert.equal((await service.checkNow(followed.id)).image, "https://example.com/second.jpg");
+  // A check that names no picture keeps the one it has; an address that is not https is not kept.
+  lister.image = null;
+  assert.equal((await service.checkNow(followed.id)).image, "https://example.com/second.jpg");
+  lister.image = "http://example.com/plain.jpg";
+  assert.equal((await service.checkNow(followed.id)).image, "https://example.com/second.jpg");
+
+  const { service: restarted } = makeService({ filePath, lister });
+  await restarted.ready;
+  assert.equal(restarted.list()[0].image, "https://example.com/second.jpg");
+});
+
+test("a list saved before pictures existed opens with none", async () => {
+  const filePath = tempFile();
+  fs.writeFileSync(filePath, JSON.stringify({ version: 1, subscriptions: [{ id: "sub_old", url: CHANNEL_VIDEOS, title: "Old", kind: "channel", site: "youtube", format: "mp4" }] }));
+  const { service } = makeService({ filePath });
+  await service.ready;
+  assert.equal(service.list()[0].image, null);
+});
+
+test("the tags say the format, the quality, how often it is checked and how many videos it downloaded", () => {
+  const fill = (text, vars = {}) => text.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m));
+  const t = (text, vars) => fill(text, vars);
+  const texts = (subscription) => followTags(subscription, t).map((tag) => `${tag.kind}:${tag.text}`);
+  assert.deepEqual(texts({ format: "mp4", quality: "2160", checkEveryHours: 6, totalDownloaded: 27 }), ["format:MP4", "quality:4K", "schedule:Every 6 hours", "total:Downloaded: 27"]);
+  assert.deepEqual(texts({ format: "mkv", quality: "1080", checkEveryHours: 24, totalDownloaded: 0 }), ["format:MKV", "quality:1080p", "schedule:Once a day"]);
+  assert.deepEqual(texts({ format: "mp3", quality: "320", checkEveryHours: 1 }), ["format:MP3", "quality:320 kbps", "schedule:Every hour"]);
+  assert.deepEqual(texts({ format: "flac", quality: "highest", checkEveryHours: 3 }), ["format:FLAC", "quality:Best", "schedule:Every 3 hours"]);
+  assert.deepEqual(texts({}), []);
+});
+
+test("the dot shows checking, paused, failed, new or nothing new", () => {
+  assert.equal(followState({ checking: true, paused: true }), "checking");
+  assert.equal(followState({ paused: true, lastResult: { ok: false } }), "paused");
+  assert.equal(followState({ lastResult: { ok: false, error: "429" } }), "failed");
+  assert.equal(followState({ lastResult: { ok: true, newCount: 2 } }), "new");
+  assert.equal(followState({ lastResult: { ok: true, newCount: 0 } }), "ok");
+  assert.equal(followState({}), "ok");
+});
+
+test("an account on another site reads as a channel, a list as a playlist", () => {
+  const other = (url) => ({ url, kind: "playlist", site: null });
+  for (const url of ["https://www.tiktok.com/@nasa", "https://www.twitch.tv/nasa/videos", "https://soundcloud.com/nasa", "https://kick.com/xqc/videos", "https://vimeo.com/user/123", "https://space.bilibili.com/208259"]) {
+    assert.equal(followIsChannel(other(url)), true, url);
+  }
+  for (const url of ["https://soundcloud.com/nasa/sets/golden-record", "https://www.dailymotion.com/playlist/x6hynp", "https://www.ted.com/playlists/171/the_most_popular_talks_of_all", "https://example.org/watch?list=abc", "https://example.org/a/b/c"]) {
+    assert.equal(followIsChannel(other(url)), false, url);
+  }
+  assert.equal(followIsChannel({ url: CHANNEL_VIDEOS, kind: "channel", site: "youtube" }), true);
+  assert.equal(followIsChannel({ url: "https://www.youtube.com/playlist?list=PL1", kind: "playlist", site: "youtube" }), false);
+});
+
+test("a follow with no name from the site is named from its link", () => {
+  const named = (url, title = url) => followTitle({ url, title, kind: "playlist", site: null });
+  assert.equal(named("https://www.tiktok.com/@nasa", "NASA"), "NASA");
+  assert.equal(named("https://www.tiktok.com/@nasa"), "@nasa");
+  assert.equal(named("https://www.twitch.tv/nasa/videos"), "nasa");
+  assert.equal(named("https://www.twitch.tv/nasa/videos", "nasa - All Videos sorted by Date"), "nasa");
+  assert.equal(named("https://kick.com/xqc/videos", "xQc - Videos sorted by Date"), "xQc");
+  assert.equal(named("https://soundcloud.com/nasa", "NASA (All)"), "NASA");
+  assert.equal(named("https://soundcloud.com/nasa/sets/best", "Best (All)"), "Best (All)");
+  assert.equal(named("https://soundcloud.com/nasa/sets/golden-record"), "golden record");
+  assert.equal(named("https://www.ted.com/playlists/171/the_most_popular_talks_of_all"), "the most popular talks of all");
+  assert.equal(named("https://space.bilibili.com/208259"), "space.bilibili.com");
+  assert.equal(named("https://example.org/c/caf%C3%A9"), "café");
+  // Names in other scripts count as names; a bare number still does not.
+  assert.equal(named("https://example.org/c/%E6%97%A5%E6%9C%AC%E8%AA%9E"), "日本語");
+  assert.equal(named("https://example.org/c/12345"), "example.org");
+  assert.equal(followTitle({ url: "not a link", title: "" }), "not a link");
+});
+
+test("known sites show their name and logo, others their address and no logo", () => {
+  const at = (url) => ({ url, kind: "playlist", site: null });
+  assert.equal(followSiteName(at("https://www.tiktok.com/@nasa")), "TikTok");
+  assert.equal(followSiteIcon(at("https://www.tiktok.com/@nasa")), "fa-tiktok");
+  assert.equal(followSiteName(at("https://m.twitch.tv/nasa")), "Twitch");
+  assert.equal(followSiteIcon(at("https://x.com/nasa")), "fa-x-twitter");
+  assert.equal(followSiteName(at("https://kick.com/xqc")), "Kick");
+  assert.equal(followSiteIcon(at("https://kick.com/xqc")), null);
+  assert.equal(followSiteIcon(at("https://nottiktok.com/@nasa")), null);
+  assert.equal(followSiteIcon({ url: CHANNEL_VIDEOS, kind: "channel", site: "youtube" }), "fa-youtube");
 });

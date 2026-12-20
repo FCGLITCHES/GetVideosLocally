@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "डाउनलोडचे मूळ फोल्डर हटवता येत नाही",
   "Changelog": "चेंजलॉग",
   "Changes apply when you save.": "बदल जतन केल्यावर लागू होतात.",
+  "Channel": "चॅनेल",
   "Check for and install the latest tool versions": "टूल्सच्या नवीन आवृत्त्या तपासा आणि इंस्टॉल करा",
   "Check for updates": "अपडेट तपासा",
   "Check now": "आता तपासा",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "निर्मात्याच्या स्पष्ट परवानगीने डाउनलोड करा",
   "Download your own content anytime": "तुमचा स्वतःचा मजकूर केव्हाही डाउनलोड करा",
   "Downloaded": "डाउनलोड झाले",
+  "Downloaded: {count}": "डाउनलोड केलेले: {count}",
   "Downloading": "डाउनलोड होत आहे",
   "Downloading in {quality}p with highest bitrate ({container})...": "{quality}p मध्ये सर्वाधिक बिटरेटसह डाउनलोड होत आहे ({container})...",
   "Downloading in highest available quality ({container})...": "उपलब्ध सर्वोत्तम गुणवत्तेत डाउनलोड होत आहे ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "सेटअपची प्रगती",
   "Share anonymous usage statistics": "अनामिक वापराची आकडेवारी शेअर करा",
   "Share publicly or sell": "सार्वजनिकरित्या शेअर करणे किंवा विकणे",
+  "Show {count} more": "आणखी {count} दाखवा",
   "Show a system notification when done": "पूर्ण झाल्यावर सिस्टम सूचना दाखवा",
   "Show GetVideosLocally": "GetVideosLocally दाखवा",
   "Show the setup health check": "सेटअपची आरोग्य तपासणी दाखवा",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "एक्सटेन्शन्स पेज उघडा",
   "Sends videos here in one click": "एका क्लिकमध्ये व्हिडिओ इथे पाठवते",
   "Set it up · about 2 minutes": "सेट अप करा · सुमारे 2 मिनिटे",
+  "Show less": "कमी दाखवा",
   "Show the extension folder": "एक्सटेन्शन फोल्डर दाखवा",
   "Stays on this computer. Nothing goes online": "या कॉम्प्युटरवरच राहते. काहीही ऑनलाइन जात नाही",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "GetVideosLocally एक्सटेन्शन ({browser}) या अॅपशी कनेक्ट होऊ इच्छिते.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "ब्राउझर एक्सटेन्शनमध्ये नवीन",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "एक्सटेन्शनच्या 1.1 आवृत्तीत तुम्ही गुणवत्ता निवडू शकता आणि त्याच्या बटणावर डाउनलोडची प्रगती दिसते. तुमचा ब्राउझर ते आपोआप अपडेट करतो.",
   "TikTok photo posts": "TikTok फोटो पोस्ट",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok फोटो लिंक आता डाउनलोड होतात: आवाजासह फोटोंचा व्हिडिओ म्हणून, किंवा फक्त आवाज म्हणून."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok फोटो लिंक आता डाउनलोड होतात: आवाजासह फोटोंचा व्हिडिओ म्हणून, किंवा फक्त आवाज म्हणून.",
+  "A clearer Following list": "फॉलो केलेल्यांची अधिक स्पष्ट यादी",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "तुम्ही फॉलो करत असलेले प्रत्येक चॅनेल त्याचे चित्र, फॉरमॅट, गुणवत्ता आणि किती व्हिडिओ डाउनलोड झाले ते दाखवते. लांब यादीत पहिले तीन दिसतात, उरलेल्यांसाठी एक बटण असते.",
+  "Following on other sites": "इतर साइटवर फॉलो करणे",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud आणि इतर साइटवरील खाती त्यांचे चित्र आणि नाव दाखवतात, आणि त्यांचे नवीनतम व्हिडिओ डाउनलोड करताना आता सर्वात नवीन व्हिडिओच निवडले जातात."
 }

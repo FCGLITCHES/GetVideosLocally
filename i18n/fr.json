@@ -170,6 +170,7 @@
   "Cannot delete the downloads root folder": "Impossible de supprimer le dossier racine des téléchargements",
   "Changelog": "Historique des versions",
   "Changes apply when you save.": "Les modifications s’appliquent quand vous enregistrez.",
+  "Channel": "Chaîne",
   "Check for and install the latest tool versions": "Rechercher et installer les dernières versions des outils",
   "Check for updates": "Rechercher des mises à jour",
   "Check now": "Vérifier maintenant",
@@ -339,6 +340,7 @@
   "Download with explicit creator permission": "Télécharger avec l’autorisation explicite du créateur",
   "Download your own content anytime": "Téléchargez vos propres contenus à tout moment",
   "Downloaded": "Téléchargé",
+  "Downloaded: {count}": "Téléchargées : {count}",
   "Downloading": "Téléchargement",
   "Downloading in {quality}p with highest bitrate ({container})...": "Téléchargement en {quality}p avec le débit le plus élevé ({container})...",
   "Downloading in highest available quality ({container})...": "Téléchargement dans la meilleure qualité disponible ({container})...",
@@ -767,6 +769,7 @@
   "Setup progress": "Progression de la configuration",
   "Share anonymous usage statistics": "Partager des statistiques d’utilisation anonymes",
   "Share publicly or sell": "Partager publiquement ou vendre",
+  "Show {count} more": "Afficher {count} de plus",
   "Show a system notification when done": "Afficher une notification système à la fin",
   "Show GetVideosLocally": "Afficher GetVideosLocally",
   "Show the setup health check": "Afficher la vérification de la configuration",
@@ -1177,6 +1180,7 @@
   "Open the extensions page": "Ouvrez la page des extensions",
   "Sends videos here in one click": "Envoie les vidéos ici en un clic",
   "Set it up · about 2 minutes": "Configurer · environ 2 minutes",
+  "Show less": "Afficher moins",
   "Show the extension folder": "Afficher le dossier de l’extension",
   "Stays on this computer. Nothing goes online": "Tout reste sur cet ordinateur. Rien ne part en ligne",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "L’extension GetVideosLocally de {browser} souhaite se connecter à cette application.",
@@ -1314,5 +1318,9 @@
   "New in the browser extension": "Nouveautés de l’extension de navigateur",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "La version 1.1 de l’extension permet de choisir la qualité et affiche la progression des téléchargements sur son bouton. Votre navigateur la met à jour tout seul.",
   "TikTok photo posts": "Publications photo TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Les liens de photos TikTok se téléchargent désormais : en vidéo des photos avec leur son, ou le son seul."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Les liens de photos TikTok se téléchargent désormais : en vidéo des photos avec leur son, ou le son seul.",
+  "A clearer Following list": "Une liste des suivis plus claire",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Chaque chaîne suivie affiche son image, son format, sa qualité et le nombre de vidéos téléchargées. Une longue liste affiche les trois premières, avec un bouton pour le reste.",
+  "Following on other sites": "Suivre sur d’autres sites",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Les comptes TikTok, Twitch, SoundCloud et d’autres sites affichent leur image et leur nom, et le téléchargement de leurs dernières vidéos choisit désormais les plus récentes."
 }

@@ -181,6 +181,7 @@
   "Cannot delete the downloads root folder": "Koreňový priečinok pre stiahnuté súbory sa nedá odstrániť",
   "Changelog": "Zoznam zmien",
   "Changes apply when you save.": "Zmeny sa použijú po uložení.",
+  "Channel": "Kanál",
   "Check for and install the latest tool versions": "Skontrolovať a nainštalovať najnovšie verzie nástrojov",
   "Check for updates": "Skontrolovať aktualizácie",
   "Check now": "Skontrolovať teraz",
@@ -352,6 +353,7 @@
   "Download with explicit creator permission": "Sťahovať s výslovným súhlasom tvorcu",
   "Download your own content anytime": "Svoj vlastný obsah si môžete stiahnuť kedykoľvek",
   "Downloaded": "Stiahnuté",
+  "Downloaded: {count}": "Stiahnuté: {count}",
   "Downloading": "Sťahuje sa",
   "Downloading in {quality}p with highest bitrate ({container})...": "Sťahuje sa v kvalite {quality}p s najvyššou dátovou rýchlosťou ({container})...",
   "Downloading in highest available quality ({container})...": "Sťahuje sa v najvyššej dostupnej kvalite ({container})...",
@@ -783,6 +785,7 @@
   "Setup progress": "Priebeh nastavenia",
   "Share anonymous usage statistics": "Zdieľať anonymné štatistiky používania",
   "Share publicly or sell": "Zverejniť alebo predať",
+  "Show {count} more": "Zobraziť ďalšie ({count})",
   "Show a system notification when done": "Po dokončení zobraziť systémové oznámenie",
   "Show GetVideosLocally": "Zobraziť GetVideosLocally",
   "Show the setup health check": "Zobraziť kontrolu stavu nastavenia",
@@ -1208,6 +1211,7 @@
   "Open the extensions page": "Otvoriť stránku rozšírení",
   "Sends videos here in one click": "Posiela videá sem jedným kliknutím",
   "Set it up · about 2 minutes": "Nastaviť · asi 2 minúty",
+  "Show less": "Zobraziť menej",
   "Show the extension folder": "Zobraziť priečinok rozšírenia",
   "Stays on this computer. Nothing goes online": "Zostáva v tomto počítači. Nič nejde na internet",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Rozšírenie GetVideosLocally chce pripojiť {browser} k tejto aplikácii.",
@@ -1349,5 +1353,9 @@
   "New in the browser extension": "Novinky v rozšírení prehliadača",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Verzia 1.1 rozšírenia umožňuje vybrať kvalitu a na svojom tlačidle ukazuje priebeh sťahovania. Prehliadač ju aktualizuje sám.",
   "TikTok photo posts": "Fotopríspevky z TikToku",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Odkazy na fotky z TikToku sa teraz sťahujú: ako video z fotiek so zvukom alebo iba ako zvuk."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Odkazy na fotky z TikToku sa teraz sťahujú: ako video z fotiek so zvukom alebo iba ako zvuk.",
+  "A clearer Following list": "Prehľadnejší zoznam sledovaných kanálov",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Každý sledovaný kanál ukazuje svoj obrázok, formát, kvalitu a počet stiahnutých videí. Dlhý zoznam ukáže prvé tri a tlačidlo pre zvyšok.",
+  "Following on other sites": "Sledovanie na ďalších weboch",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Účty na TikToku, Twitchi, SoundCloude a ďalších weboch ukazujú svoj obrázok a meno a pri sťahovaní najnovších videí sa teraz vyberajú naozaj tie najnovšie."
 }

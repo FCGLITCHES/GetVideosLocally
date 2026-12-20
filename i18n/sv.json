@@ -159,6 +159,7 @@
   "Cannot delete the downloads root folder": "Det går inte att ta bort rotmappen för nedladdningar",
   "Changelog": "Ändringslogg",
   "Changes apply when you save.": "Ändringarna tillämpas när du sparar.",
+  "Channel": "Kanal",
   "Check for and install the latest tool versions": "Sök efter och installera de senaste verktygsversionerna",
   "Check for updates": "Sök efter uppdateringar",
   "Check now": "Kontrollera nu",
@@ -326,6 +327,7 @@
   "Download with explicit creator permission": "Ladda ner med uttryckligt tillstånd från skaparen",
   "Download your own content anytime": "Ladda ner ditt eget innehåll när du vill",
   "Downloaded": "Nedladdad",
+  "Downloaded: {count}": "Nedladdade: {count}",
   "Downloading": "Laddar ner",
   "Downloading in {quality}p with highest bitrate ({container})...": "Laddar ner i {quality}p med högsta bithastighet ({container})...",
   "Downloading in highest available quality ({container})...": "Laddar ner i högsta tillgängliga kvalitet ({container})...",
@@ -751,6 +753,7 @@
   "Setup progress": "Förlopp för konfigurationen",
   "Share anonymous usage statistics": "Dela anonym användningsstatistik",
   "Share publicly or sell": "Dela offentligt eller sälja",
+  "Show {count} more": "Visa {count} till",
   "Show a system notification when done": "Visa en systemavisering när det är klart",
   "Show GetVideosLocally": "Visa GetVideosLocally",
   "Show the setup health check": "Visa hälsokontrollen av konfigurationen",
@@ -1146,6 +1149,7 @@
   "Open the extensions page": "Öppna tilläggssidan",
   "Sends videos here in one click": "Skickar videor hit med ett klick",
   "Set it up · about 2 minutes": "Konfigurera · cirka 2 minuter",
+  "Show less": "Visa färre",
   "Show the extension folder": "Visa tilläggsmappen",
   "Stays on this computer. Nothing goes online": "Stannar på den här datorn. Inget skickas ut på nätet",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "GetVideosLocally-tillägget i {browser} vill ansluta till den här appen.",
@@ -1279,5 +1283,9 @@
   "New in the browser extension": "Nytt i webbläsartillägget",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Version 1.1 av tillägget låter dig välja kvalitet och visar på sin knapp hur långt nedladdningarna har kommit. Webbläsaren uppdaterar det själv.",
   "TikTok photo posts": "TikTok-bildinlägg",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-bildlänkar kan nu laddas ned: som en video av bilderna med deras ljud, eller bara ljudet."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-bildlänkar kan nu laddas ned: som en video av bilderna med deras ljud, eller bara ljudet.",
+  "A clearer Following list": "En tydligare lista över kanaler du följer",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Varje kanal du följer visar sin bild, format, kvalitet och hur många videor den har laddat ned. En lång lista visar de tre första, med en knapp för resten.",
+  "Following on other sites": "Följ på andra webbplatser",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Konton på TikTok, Twitch, SoundCloud och andra webbplatser visar sin bild och sitt namn, och när deras senaste videor laddas ned väljs nu de nyaste."
 }

@@ -126,6 +126,7 @@
   "Cannot delete the downloads root folder": "Folder utama unduhan tidak dapat dihapus",
   "Changelog": "Catatan perubahan",
   "Changes apply when you save.": "Perubahan diterapkan saat Anda menyimpan.",
+  "Channel": "Kanal",
   "Check for and install the latest tool versions": "Periksa dan pasang versi terbaru alat",
   "Check for updates": "Periksa pembaruan",
   "Check now": "Periksa sekarang",
@@ -287,6 +288,7 @@
   "Download with explicit creator permission": "Unduh dengan izin tegas dari kreator",
   "Download your own content anytime": "Unduh konten Anda sendiri kapan saja",
   "Downloaded": "Diunduh",
+  "Downloaded: {count}": "Diunduh: {count}",
   "Downloading": "Mengunduh",
   "Downloading in {quality}p with highest bitrate ({container})...": "Mengunduh dalam {quality}p dengan bitrate tertinggi ({container})...",
   "Downloading in highest available quality ({container})...": "Mengunduh dalam kualitas tertinggi yang tersedia ({container})...",
@@ -703,6 +705,7 @@
   "Setup progress": "Progres pengaturan",
   "Share anonymous usage statistics": "Bagikan statistik penggunaan anonim",
   "Share publicly or sell": "Membagikan ke publik atau menjual",
+  "Show {count} more": "Tampilkan {count} lagi",
   "Show a system notification when done": "Tampilkan notifikasi sistem saat selesai",
   "Show GetVideosLocally": "Tampilkan GetVideosLocally",
   "Show the setup health check": "Tampilkan pemeriksaan kesehatan pengaturan",
@@ -1053,6 +1056,7 @@
   "Open the extensions page": "Buka halaman ekstensi",
   "Sends videos here in one click": "Kirim video ke sini dengan sekali klik",
   "Set it up · about 2 minutes": "Siapkan · sekitar 2 menit",
+  "Show less": "Tampilkan lebih sedikit",
   "Show the extension folder": "Tampilkan folder ekstensi",
   "Stays on this computer. Nothing goes online": "Tetap di komputer ini. Tidak ada yang dikirim online",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Ekstensi GetVideosLocally di {browser} ingin terhubung ke aplikasi ini.",
@@ -1174,5 +1178,9 @@
   "New in the browser extension": "Baru di ekstensi browser",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Versi 1.1 ekstensi memungkinkan Anda memilih kualitas dan menampilkan kemajuan unduhan pada tombolnya. Browser Anda memperbaruinya sendiri.",
   "TikTok photo posts": "Postingan foto TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Tautan foto TikTok kini dapat diunduh: sebagai video dari foto beserta suaranya, atau suaranya saja."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Tautan foto TikTok kini dapat diunduh: sebagai video dari foto beserta suaranya, atau suaranya saja.",
+  "A clearer Following list": "Daftar Diikuti yang lebih jelas",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Setiap kanal yang Anda ikuti menampilkan gambar, format, kualitas, dan jumlah video yang telah diunduh. Daftar yang panjang menampilkan tiga yang pertama, dengan tombol untuk sisanya.",
+  "Following on other sites": "Mengikuti di situs lain",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Akun di TikTok, Twitch, SoundCloud, dan situs lain menampilkan gambar dan namanya, dan saat mengunduh video terbarunya kini yang dipilih adalah yang paling baru."
 }

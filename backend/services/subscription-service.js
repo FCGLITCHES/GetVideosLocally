@@ -15,7 +15,7 @@
 const { randomUUID } = require("crypto");
 const { readJsonFile, writeJsonAtomic } = require("../utils/json-file");
 const { tr, uiMessage, uiException } = require("../utils/ui-message");
-const { followTarget } = require("../../public/subscription-links");
+const { followTarget, followIsChannel } = require("../../public/subscription-links");
 
 const FILE_VERSION = 1;
 const HOUR_MS = 60 * 60 * 1000;
@@ -30,6 +30,10 @@ const PLAYLIST_LIST_LIMIT = 500;
 // Seen IDs kept per subscription beyond the ones the last listing showed.
 const SEEN_ID_LIMIT = 3000;
 const STARTUP_DELAY_MS = 60 * 1000;
+// A downloaded count that could not be written is written again after this
+// long, a few times, so a restart does not lose it.
+const SAVE_RETRY_MS = 30 * 1000;
+const SAVE_RETRY_LIMIT = 5;
 const BETWEEN_CHECKS_MS = 15 * 1000;
 // The longest a timer waits before the due list is looked at again.
 const MAX_TIMER_MS = HOUR_MS;
@@ -43,6 +47,11 @@ const NOT_READY_LIVE_STATUSES = new Set(["is_live", "is_upcoming", "post_live"])
 function clampChoice(value, choices, fallback) {
   const number = Number(value);
   return choices.includes(number) ? number : fallback;
+}
+
+// A picture address worth keeping: a web address of a sensible length.
+function cleanImage(value) {
+  return typeof value === "string" && /^https:\/\//i.test(value) && value.length <= 2000 ? value : null;
 }
 
 function shortError(error) {
@@ -92,16 +101,34 @@ function mergeSeenIds(previous, listedIds, limit = SEEN_ID_LIMIT) {
   return [...listed, ...older].slice(0, Math.max(limit, listed.length));
 }
 
-// Downloads start oldest first. A channel lists newest first; a playlist lists
-// in its own order, which already runs old to new.
-function inDownloadOrder(subscription, entries) {
-  return subscription.kind === "channel" ? [...entries].reverse() : [...entries];
+// Whether a listing runs newest first. The upload times decide when the
+// listing gives them (TikTok, Kick and Odysee do). Without them, a channel, or
+// an account on another site, is taken to list newest first, and a playlist to
+// list in its own order, which runs old to new.
+function listsNewestFirst(subscription, entries) {
+  let newerFirst = 0;
+  let olderFirst = 0;
+  let previous = null;
+  for (const entry of entries || []) {
+    const time = entry?.uploadedAt;
+    if (!Number.isFinite(time)) continue;
+    if (previous !== null && time < previous) newerFirst += 1;
+    if (previous !== null && time > previous) olderFirst += 1;
+    previous = time;
+  }
+  if (newerFirst !== olderFirst) return newerFirst > olderFirst;
+  return subscription.kind === "channel" || followIsChannel(subscription);
+}
+
+// Downloads start oldest first.
+function inDownloadOrder(entries, newestFirst) {
+  return newestFirst ? [...entries].reverse() : [...entries];
 }
 
 // The newest `count` entries, for "Also download the latest N now".
-function latestEntries(subscription, entries, count) {
+function latestEntries(entries, count, newestFirst) {
   if (count <= 0) return [];
-  return subscription.kind === "channel" ? entries.slice(0, count) : entries.slice(-count);
+  return newestFirst ? entries.slice(0, count) : entries.slice(-count);
 }
 
 function nextCheckAt(subscription) {
@@ -134,6 +161,7 @@ function cleanSettings(settings) {
   for (const key of [
     "url", "clientId", "format", "quality", "downloadFolder", "playlistAction", "selectedPlaylistItems",
     "scheduledFor", "previewTitle", "checkEveryHours", "includeShorts", "downloadLatest", "concurrency",
+    "followId",
   ]) {
     delete copy[key];
   }
@@ -143,6 +171,13 @@ function cleanSettings(settings) {
   return copy;
 }
 
+// Finished downloads so far. Lists saved by 3.3.2 and earlier counted every
+// video sent to download instead; that number is kept as the starting point.
+function storedDownloadCount(raw) {
+  const count = Number.isFinite(raw.totalDownloaded) ? raw.totalDownloaded : raw.totalQueued;
+  return Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
+}
+
 function normalizeStored(raw) {
   if (!raw || typeof raw !== "object" || typeof raw.id !== "string" || typeof raw.url !== "string") return null;
   return {
@@ -150,6 +185,7 @@ function normalizeStored(raw) {
     url: raw.url,
     sourceUrl: typeof raw.sourceUrl === "string" ? raw.sourceUrl : raw.url,
     title: typeof raw.title === "string" && raw.title ? raw.title : raw.url,
+    image: cleanImage(raw.image),
     site: typeof raw.site === "string" ? raw.site : null,
     kind: raw.kind === "channel" ? "channel" : "playlist",
     format: SUPPORTED_FORMATS.includes(raw.format) ? raw.format : "mp4",
@@ -165,15 +201,17 @@ function normalizeStored(raw) {
     paused: raw.paused === true,
     baselineDone: raw.baselineDone !== false,
     seenIds: Array.isArray(raw.seenIds) ? raw.seenIds.filter((id) => typeof id === "string") : [],
-    totalQueued: Number.isFinite(raw.totalQueued) ? raw.totalQueued : 0,
+    totalDownloaded: storedDownloadCount(raw),
   };
 }
 
 function createSubscriptionService({
   filePath,
-  // ({ url, limit, subscription }) -> { entries: [{ id, url, liveStatus, title }], title, isCollection }
+  // ({ url, limit, subscription }) -> { entries: [{ id, url, liveStatus, title }], title, isCollection, image }
   listEntries,
   // (subscription, entry) -> itemId; throws when the download could not be queued.
+  // Whoever runs the download calls noteDownloaded(subscription.id) once its
+  // file is saved.
   queueDownload,
   // (url) -> throws when the link may not be used (blocked site, bad address).
   checkUrl = () => {},
@@ -185,6 +223,7 @@ function createSubscriptionService({
   startupDelayMs = STARTUP_DELAY_MS,
   betweenChecksMs = BETWEEN_CHECKS_MS,
   logger = require("../utils/logger").logger,
+  writeJson = writeJsonAtomic,
 }) {
   const subscriptions = new Map();
   let timer = null;
@@ -212,10 +251,25 @@ function createSubscriptionService({
   })();
 
   async function save() {
-    await writeJsonAtomic(filePath, {
+    await writeJson(filePath, {
       version: FILE_VERSION,
       subscriptions: Array.from(subscriptions.values()),
     });
+  }
+
+  let saveRetryTimer = null;
+  function saveAgainSoon(triesLeft = SAVE_RETRY_LIMIT) {
+    if (saveRetryTimer || triesLeft <= 0) return;
+    saveRetryTimer = setTimer(async () => {
+      saveRetryTimer = null;
+      try {
+        await save();
+      } catch (error) {
+        logger.error("[Subscriptions] Could not save the followed list:", error.message);
+        saveAgainSoon(triesLeft - 1);
+      }
+    }, SAVE_RETRY_MS);
+    saveRetryTimer?.unref?.();
   }
 
   function publicView(subscription) {
@@ -224,6 +278,7 @@ function createSubscriptionService({
       id: subscription.id,
       url: subscription.url,
       title: subscription.title,
+      image: subscription.image,
       site: subscription.site,
       kind: subscription.kind,
       format: subscription.format,
@@ -237,7 +292,7 @@ function createSubscriptionService({
       paused: subscription.paused,
       checking: checking.has(subscription.id),
       nextCheckAt: next === null ? null : new Date(next).toISOString(),
-      totalQueued: subscription.totalQueued,
+      totalDownloaded: subscription.totalDownloaded,
     };
   }
 
@@ -264,14 +319,16 @@ function createSubscriptionService({
   async function listAll(subscription) {
     const entries = [];
     let title = null;
+    let image = null;
     let isCollection = false;
     for (const url of listingUrls(subscription)) {
       const result = await listEntries({ url, limit: listLimit(subscription), subscription });
       entries.push(...(result?.entries || []));
       title = title || result?.title || null;
+      image = image || cleanImage(result?.image);
       isCollection = isCollection || result?.isCollection === true;
     }
-    return { entries: readyEntries(entries, { includeShorts: subscription.includeShorts || subscription.url.endsWith("/shorts") }), title, isCollection, raw: entries };
+    return { entries: readyEntries(entries, { includeShorts: subscription.includeShorts || subscription.url.endsWith("/shorts") }), title, image, isCollection, raw: entries };
   }
 
   // Queues entries one by one. Returns the IDs that made it into the queue; an
@@ -320,6 +377,7 @@ function createSubscriptionService({
       url: target.url,
       sourceUrl: String(request.url).trim(),
       title: target.url,
+      image: null,
       site: target.site,
       kind: target.kind,
       format: request.format,
@@ -335,7 +393,7 @@ function createSubscriptionService({
       paused: false,
       baselineDone: true,
       seenIds: [],
-      totalQueued: 0,
+      totalDownloaded: 0,
     };
 
     // Everything already uploaded counts as seen, so only what comes after
@@ -348,14 +406,15 @@ function createSubscriptionService({
       throw uiException(uiMessage("You already follow this."));
     }
     subscription.title = listing.title || target.url;
+    subscription.image = listing.image;
     subscription.seenIds = mergeSeenIds([], listing.entries.map((entry) => entry.id));
     subscription.lastCheckedAt = new Date(now()).toISOString();
     subscriptions.set(subscription.id, subscription);
 
     const latestCount = clampChoice(request.downloadLatest, DOWNLOAD_LATEST_CHOICES, 0);
-    const latest = inDownloadOrder(subscription, latestEntries(subscription, listing.entries, latestCount));
+    const newestFirst = listsNewestFirst(subscription, listing.entries);
+    const latest = inDownloadOrder(latestEntries(listing.entries, latestCount, newestFirst), newestFirst);
     const { queued } = await queueEntries(subscription, latest);
-    subscription.totalQueued += queued.length;
     subscription.lastResult = { ok: true, newCount: queued.length, at: subscription.lastCheckedAt };
     await save();
     changed();
@@ -402,13 +461,18 @@ function createSubscriptionService({
     try {
       const listing = await listAll(subscription);
       if (!subscriptions.has(id)) return null; // unfollowed meanwhile
+      // A channel that changed its picture shows the new one after a check.
+      if (listing.image) subscription.image = listing.image;
       const listedIds = listing.entries.map((entry) => entry.id);
       if (!subscription.baselineDone) {
         subscription.seenIds = mergeSeenIds(subscription.seenIds, listedIds);
         subscription.baselineDone = true;
         result = { ok: true, newCount: 0 };
       } else {
-        const fresh = inDownloadOrder(subscription, unseenEntries(listing.entries, subscription.seenIds));
+        const fresh = inDownloadOrder(
+          unseenEntries(listing.entries, subscription.seenIds),
+          listsNewestFirst(subscription, listing.entries),
+        );
         const { queued, lastError } = await queueEntries(subscription, fresh);
         const queuedSet = new Set(queued);
         const notQueued = new Set(fresh.map((entry) => entry.id).filter((entryId) => !queuedSet.has(entryId)));
@@ -416,7 +480,6 @@ function createSubscriptionService({
           subscription.seenIds,
           listedIds.filter((entryId) => !notQueued.has(entryId)),
         );
-        subscription.totalQueued += queued.length;
         result = notQueued.size && !queued.length
           ? { ok: false, newCount: 0, error: shortError(lastError) }
           : { ok: true, newCount: queued.length };
@@ -437,6 +500,23 @@ function createSubscriptionService({
     }
     changed();
     return publicView(subscription);
+  }
+
+  // A download this subscription started has finished and its file is saved.
+  // Failed and cancelled downloads never get here, so they are not counted.
+  async function noteDownloaded(id) {
+    await ready;
+    const subscription = subscriptions.get(String(id || ""));
+    if (!subscription) return false;
+    subscription.totalDownloaded += 1;
+    try {
+      await save();
+    } catch (error) {
+      logger.error("[Subscriptions] Could not save the followed list:", error.message);
+      saveAgainSoon();
+    }
+    changed();
+    return true;
   }
 
   // Runs one check on the shared chain. Asking again while it waits returns
@@ -512,6 +592,8 @@ function createSubscriptionService({
     stopped = true;
     if (timer) clearTimer(timer);
     timer = null;
+    if (saveRetryTimer) clearTimer(saveRetryTimer);
+    saveRetryTimer = null;
   }
 
   return {
@@ -521,6 +603,7 @@ function createSubscriptionService({
     update,
     unfollow,
     checkNow,
+    noteDownloaded,
     start,
     stop,
     // For tests.
@@ -539,6 +622,7 @@ module.exports = {
   dueSubscriptions,
   msUntilNextDue,
   listingUrls,
+  listsNewestFirst,
   inDownloadOrder,
   latestEntries,
   CHECK_EVERY_HOURS_CHOICES,

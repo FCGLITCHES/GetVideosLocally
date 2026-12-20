@@ -181,6 +181,7 @@
   "Cannot delete the downloads root folder": "Нельзя удалить корневую папку загрузок",
   "Changelog": "Список изменений",
   "Changes apply when you save.": "Изменения применятся после сохранения.",
+  "Channel": "Канал",
   "Check for and install the latest tool versions": "Проверить и установить последние версии инструментов",
   "Check for updates": "Проверить обновления",
   "Check now": "Проверить сейчас",
@@ -352,6 +353,7 @@
   "Download with explicit creator permission": "Загружать с прямого разрешения автора",
   "Download your own content anytime": "Загружайте собственный контент в любое время",
   "Downloaded": "Загружено",
+  "Downloaded: {count}": "Загружено: {count}",
   "Downloading": "Загрузка",
   "Downloading in {quality}p with highest bitrate ({container})...": "Загрузка в {quality}p с максимальным битрейтом ({container})...",
   "Downloading in highest available quality ({container})...": "Загрузка в максимально доступном качестве ({container})...",
@@ -783,6 +785,7 @@
   "Setup progress": "Ход настройки",
   "Share anonymous usage statistics": "Делиться анонимной статистикой использования",
   "Share publicly or sell": "Публиковать или продавать",
+  "Show {count} more": "Показать ещё {count}",
   "Show a system notification when done": "Показывать системное уведомление по завершении",
   "Show GetVideosLocally": "Показать GetVideosLocally",
   "Show the setup health check": "Показать проверку настройки",
@@ -1208,6 +1211,7 @@
   "Open the extensions page": "Открыть страницу расширений",
   "Sends videos here in one click": "Отправляет видео сюда в один клик",
   "Set it up · about 2 minutes": "Настроить · около 2 минут",
+  "Show less": "Показать меньше",
   "Show the extension folder": "Показать папку расширения",
   "Stays on this computer. Nothing goes online": "Всё остаётся на этом компьютере. Ничего не уходит в сеть",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "Расширение GetVideosLocally хочет подключить {browser} к этому приложению.",
@@ -1349,5 +1353,9 @@
   "New in the browser extension": "Новое в расширении для браузера",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Версия 1.1 расширения позволяет выбрать качество и показывает ход загрузок на своей кнопке. Браузер обновляет его сам.",
   "TikTok photo posts": "Публикации с фото в TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Ссылки на фото в TikTok теперь скачиваются: как видео из фотографий с их звуком или только звук."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Ссылки на фото в TikTok теперь скачиваются: как видео из фотографий с их звуком или только звук.",
+  "A clearer Following list": "Более наглядный список отслеживаемых",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "У каждого отслеживаемого канала показаны его изображение, формат, качество и число загруженных видео. Длинный список показывает первые три канала и кнопку для остальных.",
+  "Following on other sites": "Отслеживание на других сайтах",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Аккаунты TikTok, Twitch, SoundCloud и других сайтов показывают своё изображение и имя, а при загрузке их последних видео теперь выбираются самые новые."
 }

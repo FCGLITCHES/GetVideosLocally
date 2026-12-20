@@ -170,6 +170,7 @@
   "Cannot delete the downloads root folder": "No se puede eliminar la carpeta raíz de descargas",
   "Changelog": "Registro de cambios",
   "Changes apply when you save.": "Los cambios se aplican al guardar.",
+  "Channel": "Canal",
   "Check for and install the latest tool versions": "Buscar e instalar las últimas versiones de las herramientas",
   "Check for updates": "Buscar actualizaciones",
   "Check now": "Comprobar ahora",
@@ -339,6 +340,7 @@
   "Download with explicit creator permission": "Descargar con el permiso expreso del creador",
   "Download your own content anytime": "Descarga tu propio contenido cuando quieras",
   "Downloaded": "Descargado",
+  "Downloaded: {count}": "Descargados: {count}",
   "Downloading": "Descargando",
   "Downloading in {quality}p with highest bitrate ({container})...": "Descargando en {quality}p con la tasa de bits más alta ({container})...",
   "Downloading in highest available quality ({container})...": "Descargando en la máxima calidad disponible ({container})...",
@@ -767,6 +769,7 @@
   "Setup progress": "Progreso de la configuración",
   "Share anonymous usage statistics": "Compartir estadísticas de uso anónimas",
   "Share publicly or sell": "Compartir públicamente o vender",
+  "Show {count} more": "Mostrar {count} más",
   "Show a system notification when done": "Mostrar una notificación del sistema al terminar",
   "Show GetVideosLocally": "Mostrar GetVideosLocally",
   "Show the setup health check": "Mostrar la comprobación de estado de la configuración",
@@ -1177,6 +1180,7 @@
   "Open the extensions page": "Abre la página de extensiones",
   "Sends videos here in one click": "Envía videos aquí con un clic",
   "Set it up · about 2 minutes": "Configurar · unos 2 minutos",
+  "Show less": "Mostrar menos",
   "Show the extension folder": "Mostrar la carpeta de la extensión",
   "Stays on this computer. Nothing goes online": "Se queda en esta computadora. Nada sale a internet",
   "The GetVideosLocally extension in {browser} wants to connect to this app.": "La extensión de GetVideosLocally en {browser} quiere conectarse a esta app.",
@@ -1314,5 +1318,9 @@
   "New in the browser extension": "Novedades en la extensión del navegador",
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "La versión 1.1 de la extensión le permite elegir la calidad y muestra el progreso de las descargas en su botón. Su navegador la actualiza por sí solo.",
   "TikTok photo posts": "Publicaciones de fotos de TikTok",
-  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Los enlaces de fotos de TikTok ya se descargan: como un vídeo de las fotos con su sonido o solo como sonido."
+  "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Los enlaces de fotos de TikTok ya se descargan: como un vídeo de las fotos con su sonido o solo como sonido.",
+  "A clearer Following list": "Una lista de Siguiendo más clara",
+  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Cada canal que sigues muestra su imagen, formato, calidad y cuántos videos ha descargado. Una lista larga muestra los tres primeros, con un botón para el resto.",
+  "Following on other sites": "Seguir en otros sitios",
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Las cuentas de TikTok, Twitch, SoundCloud y otros sitios muestran su imagen y su nombre, y al descargar sus últimos videos ahora se eligen los más recientes."
 }
