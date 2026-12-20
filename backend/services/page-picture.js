@@ -83,18 +83,20 @@ function decodeEntities(text) {
     .replace(/&amp;/g, "&");
 }
 
-function metaContent(html, names) {
+// Every value the page gives for these names, in the order of the names.
+function metaContents(html, names) {
   const tags = html.match(/<meta\b[^>]{0,4000}>/gi) || [];
+  const values = [];
   for (const name of names) {
     for (const tag of tags) {
       const key = /\b(?:property|name)\s*=\s*["']([^"']+)["']/i.exec(tag);
       if (!key || key[1].toLowerCase() !== name) continue;
       const content = /\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tag);
       const value = content ? decodeEntities(content[1] ?? content[2]).trim() : "";
-      if (value) return value;
+      if (value) values.push(value);
     }
   }
-  return "";
+  return values;
 }
 
 // TikTok sets no og:image on an account page; the picture is in the page's data.
@@ -135,7 +137,9 @@ function pictureFromHtml(html, pageUrl) {
   }
   const candidates = [];
   if (host === "tiktok.com" || host.endsWith(".tiktok.com")) candidates.push(tiktokAvatar(text));
-  candidates.push(metaContent(text, ["og:image", "og:image:secure_url", "twitter:image", "twitter:image:src"]));
+  // Each is tried in turn: a page may name its site icon first and the
+  // account's picture second.
+  candidates.push(...metaContents(text, ["og:image", "og:image:secure_url", "twitter:image", "twitter:image:src"]));
   for (const candidate of candidates) {
     const cleaned = cleanPictureUrl(candidate, pageUrl);
     if (cleaned) return cleaned;
@@ -189,24 +193,35 @@ function readPage(parsed, { get, lookup, timeoutMs }) {
       },
       (response) => {
         const status = response.statusCode || 0;
+        // A body that is not wanted is dropped with its connection, not read.
         if (status >= 300 && status < 400 && response.headers.location) {
-          response.resume();
-          return finish({ redirect: response.headers.location });
+          finish({ redirect: response.headers.location });
+          request.destroy();
+          return undefined;
         }
         if (status !== 200 || !/html/i.test(String(response.headers["content-type"] || ""))) {
-          response.resume();
-          return finish({});
+          finish({});
+          request.destroy();
+          return undefined;
         }
         const chunks = [];
         let size = 0;
+        let done = false;
         const body = unpack(response);
-        const end = () => finish({ html: Buffer.concat(chunks).toString("utf8") });
+        const end = () => {
+          if (done) return;
+          done = true;
+          finish({ html: Buffer.concat(chunks).toString("utf8") });
+        };
         body.on("data", (chunk) => {
+          if (done) return;
           chunks.push(chunk);
           size += chunk.length;
           // The tags wanted sit near the top; a huge page is cut, not refused.
+          // Nothing more is read or unpacked after the cut.
           if (size >= MAX_PAGE_BYTES) {
             end();
+            if (body !== response) body.destroy();
             request.destroy();
           }
         });

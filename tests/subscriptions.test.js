@@ -713,6 +713,9 @@ test("a follow with no name from the site is named from its link", () => {
   assert.equal(named("https://www.ted.com/playlists/171/the_most_popular_talks_of_all"), "the most popular talks of all");
   assert.equal(named("https://space.bilibili.com/208259"), "space.bilibili.com");
   assert.equal(named("https://example.org/c/caf%C3%A9"), "café");
+  // Names in other scripts count as names; a bare number still does not.
+  assert.equal(named("https://example.org/c/%E6%97%A5%E6%9C%AC%E8%AA%9E"), "日本語");
+  assert.equal(named("https://example.org/c/12345"), "example.org");
   assert.equal(followTitle({ url: "not a link", title: "" }), "not a link");
 });
 

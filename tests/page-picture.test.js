@@ -55,6 +55,65 @@ test("only addresses on the public internet are read", () => {
   assert.equal(checkPageUrl("https://www.tiktok.com/@nasa").hostname, "www.tiktok.com");
 });
 
+test("a site icon named first does not hide the picture named after it", () => {
+  const url = "https://example.com/@someone";
+  const html = '<meta property="og:image" content="/favicon.ico"><meta name="twitter:image" content="/avatars/someone.jpg">';
+  assert.equal(pictureFromHtml(html, url), "https://example.com/avatars/someone.jpg");
+  const logoFirst = '<meta property="og:image" content="https://cdn.example.com/site-logo.png"><meta property="og:image" content="https://cdn.example.com/u/1.png">';
+  assert.equal(pictureFromHtml(logoFirst, url), "https://cdn.example.com/u/1.png");
+});
+
+test("a huge page is cut once, and nothing sent after the cut is kept", async () => {
+  let destroyed = 0;
+  let destroyedByTheEnd = null;
+  const get = (url, options, onResponse) => {
+    const request = new EventEmitter();
+    request.destroy = () => {
+      destroyed += 1;
+    };
+    setImmediate(() => {
+      const response = new EventEmitter();
+      response.statusCode = 200;
+      response.headers = { "content-type": "text/html" };
+      response.pipe = (stream) => stream;
+      onResponse(response);
+      response.emit("data", Buffer.from('<meta property="og:image" content="https://cdn.example.com/first.png">'));
+      response.emit("data", Buffer.alloc(1600000, 0x20));
+      // More arrives after the cut, as it does from an unpacker's buffer.
+      for (let i = 0; i < 50; i += 1) response.emit("data", Buffer.alloc(1000000, 0x20));
+      response.emit("data", Buffer.from('<meta property="og:image" content="https://cdn.example.com/late.png">'));
+      response.emit("end");
+      destroyedByTheEnd = destroyed;
+    });
+    return request;
+  };
+  assert.equal(await findPagePicture("https://example.com/@someone", { get, lookup() {} }), "https://cdn.example.com/first.png");
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(destroyedByTheEnd, 1);
+});
+
+test("a redirect or a page that is not HTML is dropped, not read", async () => {
+  let destroyed = 0;
+  const get = (url, options, onResponse) => {
+    const request = new EventEmitter();
+    request.destroy = () => {
+      destroyed += 1;
+    };
+    setImmediate(() => {
+      const response = new EventEmitter();
+      response.statusCode = 200;
+      response.headers = { "content-type": "application/octet-stream" };
+      response.resume = () => {
+        throw new Error("the body must not be read");
+      };
+      onResponse(response);
+    });
+    return request;
+  };
+  assert.equal(await findPagePicture("https://example.com/@someone", { get, lookup() {} }), null);
+  assert.equal(destroyed, 1);
+});
+
 // A stand-in for https.get that answers from a table of pages.
 function fakeGet(pages, seen = []) {
   return (url, options, onResponse) => {

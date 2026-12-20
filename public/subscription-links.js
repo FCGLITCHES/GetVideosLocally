@@ -227,7 +227,7 @@
         if (handle) return handle;
         const isChannel = followIsChannel(subscription);
         // An account's name comes first in the link; a list's own name comes last.
-        const named = (isChannel ? parts : [...parts].reverse()).find((part) => /[^\d\W]/u.test(part));
+        const named = (isChannel ? parts : [...parts].reverse()).find((part) => /\p{L}/u.test(part));
         if (!named) return parsed.hostname.replace(/^www\./i, '');
         return isChannel ? named : named.replace(/[-_]+/g, ' ').trim();
     }
