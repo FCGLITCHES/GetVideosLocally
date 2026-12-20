@@ -63,6 +63,27 @@ test("a site icon named first does not hide the picture named after it", () => {
   assert.equal(pictureFromHtml(logoFirst, url), "https://cdn.example.com/u/1.png");
 });
 
+test("a broken character code spoils only its own picture, and a picture on the local network is refused", () => {
+  const url = "https://example.com/@someone";
+  const html = '<meta property="og:image" content="https://cdn.example.com/avatar.png"><meta property="og:image" content="&#1114112;">';
+  assert.equal(pictureFromHtml(html, url), "https://cdn.example.com/avatar.png");
+  assert.equal(pictureFromHtml('<meta property="og:image" content="&#xFFFFFFFF;">', url), null);
+  for (const inside of ["https://192.168.1.10/a.png", "https://router.local/a.png", "https://intranet/a.png", "https://cdn.example.com:8443/a.png", "https://[::1]/a.png"]) {
+    assert.equal(pictureFromHtml(`<meta property="og:image" content="${inside}">`, url), null, inside);
+  }
+});
+
+test("a site that answers too slowly costs the picture, not the wait", async () => {
+  const get = () => {
+    const request = new EventEmitter();
+    request.destroy = () => {};
+    return request; // never answers
+  };
+  const started = Date.now();
+  assert.equal(await findPagePicture("https://example.com/@someone", { get, lookup() {}, timeoutMs: 60000, budgetMs: 40 }), null);
+  assert.ok(Date.now() - started < 2000);
+});
+
 test("a huge page is cut once, and nothing sent after the cut is kept", async () => {
   let destroyed = 0;
   let destroyedByTheEnd = null;

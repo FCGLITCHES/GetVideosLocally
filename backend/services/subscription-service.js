@@ -30,6 +30,10 @@ const PLAYLIST_LIST_LIMIT = 500;
 // Seen IDs kept per subscription beyond the ones the last listing showed.
 const SEEN_ID_LIMIT = 3000;
 const STARTUP_DELAY_MS = 60 * 1000;
+// A downloaded count that could not be written is written again after this
+// long, a few times, so a restart does not lose it.
+const SAVE_RETRY_MS = 30 * 1000;
+const SAVE_RETRY_LIMIT = 5;
 const BETWEEN_CHECKS_MS = 15 * 1000;
 // The longest a timer waits before the due list is looked at again.
 const MAX_TIMER_MS = HOUR_MS;
@@ -219,6 +223,7 @@ function createSubscriptionService({
   startupDelayMs = STARTUP_DELAY_MS,
   betweenChecksMs = BETWEEN_CHECKS_MS,
   logger = require("../utils/logger").logger,
+  writeJson = writeJsonAtomic,
 }) {
   const subscriptions = new Map();
   let timer = null;
@@ -246,10 +251,25 @@ function createSubscriptionService({
   })();
 
   async function save() {
-    await writeJsonAtomic(filePath, {
+    await writeJson(filePath, {
       version: FILE_VERSION,
       subscriptions: Array.from(subscriptions.values()),
     });
+  }
+
+  let saveRetryTimer = null;
+  function saveAgainSoon(triesLeft = SAVE_RETRY_LIMIT) {
+    if (saveRetryTimer || triesLeft <= 0) return;
+    saveRetryTimer = setTimer(async () => {
+      saveRetryTimer = null;
+      try {
+        await save();
+      } catch (error) {
+        logger.error("[Subscriptions] Could not save the followed list:", error.message);
+        saveAgainSoon(triesLeft - 1);
+      }
+    }, SAVE_RETRY_MS);
+    saveRetryTimer?.unref?.();
   }
 
   function publicView(subscription) {
@@ -493,6 +513,7 @@ function createSubscriptionService({
       await save();
     } catch (error) {
       logger.error("[Subscriptions] Could not save the followed list:", error.message);
+      saveAgainSoon();
     }
     changed();
     return true;
@@ -571,6 +592,8 @@ function createSubscriptionService({
     stopped = true;
     if (timer) clearTimer(timer);
     timer = null;
+    if (saveRetryTimer) clearTimer(saveRetryTimer);
+    saveRetryTimer = null;
   }
 
   return {

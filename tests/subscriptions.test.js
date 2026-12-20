@@ -336,6 +336,37 @@ test("the downloaded number counts finished downloads, not videos sent to downlo
   assert.equal(reopened.list()[0].totalDownloaded, 2);
 });
 
+test("a downloaded count that could not be written is written again shortly", async () => {
+  const filePath = tempFile();
+  const clock = fakeClock();
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: [video("a")] });
+  let failing = false;
+  const { writeJsonAtomic } = require("../backend/utils/json-file");
+  const service = createSubscriptionService({
+    filePath,
+    listEntries: (request) => lister.list(request),
+    queueDownload: async () => "x",
+    now: clock.now,
+    setTimer: (fn, ms) => clock.setTimer(fn, ms),
+    clearTimer: (timer) => clock.clearTimer(timer),
+    logger: silentLogger,
+    writeJson: async (...args) => {
+      if (failing) throw new Error("disk is full");
+      return writeJsonAtomic(...args);
+    },
+  });
+  const { id } = await service.follow(followRequest());
+  failing = true;
+  assert.equal(await service.noteDownloaded(id), true);
+  assert.equal(service.list()[0].totalDownloaded, 1);
+  assert.equal(JSON.parse(fs.readFileSync(filePath, "utf8")).subscriptions[0].totalDownloaded, 0);
+
+  failing = false;
+  clock.advance(30 * 1000);
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  assert.equal(JSON.parse(fs.readFileSync(filePath, "utf8")).subscriptions[0].totalDownloaded, 1);
+});
+
 test("a list saved by an earlier version keeps the number it showed", async () => {
   const filePath = tempFile();
   fs.writeFileSync(filePath, JSON.stringify({ version: 1, subscriptions: [

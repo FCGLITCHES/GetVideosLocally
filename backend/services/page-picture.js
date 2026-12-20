@@ -15,6 +15,9 @@ const MAX_PAGE_BYTES = 1536 * 1024;
 const MAX_IMAGE_URL_LENGTH = 2000;
 const MAX_REDIRECTS = 3;
 const TIMEOUT_MS = 8000;
+// The longest a whole search may take, redirects and second pages included. A
+// slow site costs a follow its picture, never its check.
+const TOTAL_BUDGET_MS = 12000;
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
@@ -72,10 +75,15 @@ function publicLookup(hostname, options, callback) {
   });
 }
 
+// A numbered character, or nothing when the number names none.
+function numbered(code) {
+  return Number.isInteger(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
+}
+
 function decodeEntities(text) {
   return String(text)
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, digits) => String.fromCodePoint(Number(digits)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => numbered(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, digits) => numbered(Number(digits)))
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
     .replace(/&lt;/g, "<")
@@ -118,7 +126,9 @@ function cleanPictureUrl(value, pageUrl) {
   } catch {
     return null;
   }
-  if (parsed.protocol !== "https:" || parsed.username || parsed.password) return null;
+  // The window loads this address, so it must be one the app itself would read:
+  // https, no sign-in, the usual port, and not a machine on the local network.
+  if (!checkPageUrl(parsed.href)) return null;
   // A site-wide icon or logo says nothing about the channel: some sites put
   // their own logo on every page that has no picture.
   const file = parsed.pathname.split("/").pop() || "";
@@ -254,11 +264,23 @@ function pagesToAsk(pageUrl) {
 // The picture for a channel or playlist page, or null. Never throws: a follow
 // works the same without a picture.
 async function findPagePicture(pageUrl, options = {}) {
-  for (const page of pagesToAsk(pageUrl)) {
-    const picture = await pictureOfPage(page, options);
-    if (picture) return picture;
+  let timer;
+  const outOfTime = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(null), options.budgetMs ?? TOTAL_BUDGET_MS);
+    timer.unref?.();
+  });
+  const search = (async () => {
+    for (const page of pagesToAsk(pageUrl)) {
+      const picture = await pictureOfPage(page, options);
+      if (picture) return picture;
+    }
+    return null;
+  })();
+  try {
+    return await Promise.race([search, outOfTime]);
+  } finally {
+    clearTimeout(timer);
   }
-  return null;
 }
 
 async function pictureOfPage(pageUrl, { get = https.get, lookup = publicLookup, timeoutMs = TIMEOUT_MS } = {}) {
