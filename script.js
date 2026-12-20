@@ -3598,6 +3598,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // A long list starts folded: the first few, then a "Show more" button.
     const FOLLOWING_FOLDED_COUNT = 3;
     let followingExpanded = false;
+    let retryFailedArt = false;
     let followRefreshTimer = 0;
 
     function isFollowSelected() {
@@ -3699,6 +3700,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // A channel followed just now goes last, so open the list rather than hide it.
             if (followedChannels.length && items.length > followedChannels.length) followingExpanded = true;
             followedChannels = items;
+            retryFailedArt = true;
             renderFollowingList();
         } catch (error) {
             console.warn('Could not load followed channels:', error);
@@ -3734,7 +3736,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const shape = isChannel ? 'channel' : 'playlist';
         const image = typeof subscription.image === 'string' && /^https:\/\//i.test(subscription.image) ? subscription.image : '';
         const reusable = existingArt?.get(subscription.id);
-        if (reusable && reusable.dataset.image === image && reusable.dataset.kind === shape) return reusable;
+        // A picture that failed to load is tried again after a check or when the connection returns.
+        const retry = retryFailedArt && reusable?.dataset.failed === '1';
+        if (reusable && !retry && reusable.dataset.image === image && reusable.dataset.kind === shape) return reusable;
         const art = document.createElement('div');
         art.className = `following-art ${isChannel ? 'following-art-channel' : 'following-art-playlist'}`;
         art.dataset.image = image;
@@ -3750,7 +3754,10 @@ document.addEventListener('DOMContentLoaded', () => {
             picture.alt = '';
             picture.decoding = 'async';
             picture.referrerPolicy = 'no-referrer';
-            picture.addEventListener('error', () => picture.remove(), { once: true });
+            picture.addEventListener('error', () => {
+                picture.remove();
+                art.dataset.failed = '1';
+            }, { once: true });
             picture.src = image;
             art.appendChild(picture);
         }
@@ -3833,6 +3840,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const foldedCount = Math.max(0, followedChannels.length - FOLLOWING_FOLDED_COUNT);
         const shown = followingExpanded || !foldedCount ? followedChannels : followedChannels.slice(0, FOLLOWING_FOLDED_COUNT);
         followingList.replaceChildren(...shown.map((subscription) => buildFollowingRow(subscription, existingArt)));
+        retryFailedArt = false;
         if (followingToggle) {
             followingToggle.hidden = foldedCount === 0;
             followingToggle.setAttribute('aria-expanded', String(followingExpanded));
@@ -3897,6 +3905,12 @@ document.addEventListener('DOMContentLoaded', () => {
             await loadSubscriptions();
         }
     }
+
+    window.addEventListener('online', () => {
+        if (!followedChannels.length) return;
+        retryFailedArt = true;
+        renderFollowingList();
+    });
 
     if (followingToggle) {
         followingToggle.addEventListener('click', () => {
