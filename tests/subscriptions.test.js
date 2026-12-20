@@ -18,6 +18,7 @@ const {
   dueSubscriptions,
   msUntilNextDue,
   listingUrls,
+  listsNewestFirst,
   STARTUP_DELAY_MS,
 } = require("../backend/services/subscription-service");
 
@@ -173,8 +174,8 @@ test("other sites are offered Follow only for links that look like a collection"
 
 test("listing lines give entries, a channel name and whether the link is a collection", () => {
   const stdout = [
-    "aaaaaaaaaaa\tNA\tnot_live\tUCx\tExample\tExample - Videos\tFirst",
-    "bbbbbbbbbbb\thttps://www.youtube.com/watch?v=bbbbbbbbbbb\tis_upcoming\tUCx\tExample\tExample - Videos\tPremiere",
+    "aaaaaaaaaaa\tNA\tnot_live\tUCx\tExample\tExample - Videos\tNA\tFirst",
+    "bbbbbbbbbbb\thttps://www.youtube.com/watch?v=bbbbbbbbbbb\tis_upcoming\tUCx\tExample\tExample - Videos\t1797620067\tPremiere",
     "WARNING: something unrelated",
     "",
   ].join("\n");
@@ -185,8 +186,11 @@ test("listing lines give entries, a channel name and whether the link is a colle
     ["aaaaaaaaaaa", "https://www.youtube.com/watch?v=aaaaaaaaaaa", "not_live"],
     ["bbbbbbbbbbb", "https://www.youtube.com/watch?v=bbbbbbbbbbb", "is_upcoming"],
   ]);
-  const single = parseRecentEntries("v1\thttps://example.com/v/1\tNA\tNA\tSomeone\tNA\tA clip", "https://example.com/v/1");
+  // The upload time is kept where the listing knows it, and the title after it stays whole.
+  assert.deepEqual(parsed.entries.map((entry) => [entry.uploadedAt, entry.title]), [[null, "First"], [1797620067, "Premiere"]]);
+  const single = parseRecentEntries("v1\thttps://example.com/v/1\tNA\tNA\tSomeone\tNA\tNA\tA clip", "https://example.com/v/1");
   assert.equal(single.isCollection, false);
+  assert.equal(single.entries[0].title, "A clip");
 });
 
 // ---------- Seen IDs ----------
@@ -266,6 +270,82 @@ test("'also download the latest 3' queues the newest three, oldest first, with t
   const other = makeService({ lister: fakeLister({ "https://www.youtube.com/@other/videos": [video("z")] }) });
   await other.service.follow(followRequest({ url: "https://www.youtube.com/@other", downloadLatest: 7 }));
   assert.equal(other.queue.length, 0);
+});
+
+test("an account on another site lists newest first, a playlist oldest first, and upload times settle it", () => {
+  const plain = (...ids) => ids.map((id) => ({ id }));
+  const dated = (...times) => times.map((uploadedAt, index) => ({ id: `v${index}`, uploadedAt }));
+  const tiktok = { kind: "playlist", site: null, url: "https://www.tiktok.com/@nasa" };
+  const twitch = { kind: "playlist", site: null, url: "https://www.twitch.tv/nasa/videos" };
+  const list = { kind: "playlist", site: null, url: "https://www.ted.com/playlists/171/the_most_popular_talks_of_all" };
+  const youtubeList = { kind: "playlist", site: "youtube", url: "https://www.youtube.com/playlist?list=PL123" };
+  const youtubeChannel = { kind: "channel", site: "youtube", url: CHANNEL_VIDEOS };
+  // No upload times: the kind of link decides.
+  assert.equal(listsNewestFirst(tiktok, plain("c", "b", "a")), true);
+  assert.equal(listsNewestFirst(twitch, plain("c", "b", "a")), true);
+  assert.equal(listsNewestFirst(youtubeChannel, plain("c", "b", "a")), true);
+  assert.equal(listsNewestFirst(list, plain("a", "b", "c")), false);
+  assert.equal(listsNewestFirst(youtubeList, plain("a", "b", "c")), false);
+  // Upload times win over the kind of link, either way.
+  assert.equal(listsNewestFirst(list, dated(300, 200, 100)), true);
+  assert.equal(listsNewestFirst(tiktok, dated(100, 200, 300)), false);
+  // One video out of place (a pinned one, say) does not flip the answer.
+  assert.equal(listsNewestFirst(list, dated(50, 300, 200, 100)), true);
+  // A single time, or times that say nothing, fall back to the kind of link.
+  assert.equal(listsNewestFirst(tiktok, dated(100)), true);
+  assert.equal(listsNewestFirst(list, dated(100, 100)), false);
+});
+
+test("on another site 'also download the latest 3' takes the newest three, and a check downloads new uploads oldest first", async () => {
+  const account = "https://www.tiktok.com/@example";
+  const clip = (id) => ({ id, url: `https://www.tiktok.com/@example/video/${id}`, liveStatus: null, title: `Clip ${id}` });
+  const lister = fakeLister({ [account]: ["e", "d", "c", "b", "a"].map(clip) });
+  const { service, queue } = makeService({ lister });
+  const { id, kind } = await service.follow(followRequest({ url: account, downloadLatest: 3 }));
+  assert.equal(kind, "playlist");
+  assert.deepEqual(queue.map((item) => item.id), ["c", "d", "e"]);
+
+  lister.listings[account] = ["g", "f", "e", "d", "c", "b", "a"].map(clip);
+  await service.checkNow(id);
+  assert.deepEqual(queue.map((item) => item.id), ["c", "d", "e", "f", "g"]);
+
+  // A list on another site keeps its own order: the newest are at the end.
+  const listUrl = "https://example.com/playlist/42";
+  const other = makeService({ lister: fakeLister({ [listUrl]: ["a", "b", "c", "d"].map(clip) }) });
+  await other.service.follow(followRequest({ url: listUrl, downloadLatest: 3 }));
+  assert.deepEqual(other.queue.map((item) => item.id), ["b", "c", "d"]);
+});
+
+test("the downloaded number counts finished downloads, not videos sent to download", async () => {
+  const lister = fakeLister({ [CHANNEL_VIDEOS]: ["c", "b", "a"].map((id) => video(id)) });
+  const { service, queue, filePath } = makeService({ lister });
+  const { id } = await service.follow(followRequest({ downloadLatest: 3 }));
+  assert.equal(queue.length, 3);
+  assert.equal(service.list()[0].totalDownloaded, 0);
+
+  // Two finish; the third fails or is cancelled and is never reported.
+  assert.equal(await service.noteDownloaded(id), true);
+  assert.equal(await service.noteDownloaded(id), true);
+  assert.equal(service.list()[0].totalDownloaded, 2);
+  // A download from something no longer followed changes nothing.
+  assert.equal(await service.noteDownloaded("sub_gone"), false);
+  assert.equal(await service.noteDownloaded(undefined), false);
+
+  const reopened = makeService({ filePath, lister }).service;
+  await reopened.ready;
+  assert.equal(reopened.list()[0].totalDownloaded, 2);
+});
+
+test("a list saved by an earlier version keeps the number it showed", async () => {
+  const filePath = tempFile();
+  fs.writeFileSync(filePath, JSON.stringify({ version: 1, subscriptions: [
+    { id: "sub_old", url: CHANNEL_VIDEOS, title: "Old", site: "youtube", kind: "channel", format: "mp4", totalQueued: 12 },
+    { id: "sub_new", url: "https://www.youtube.com/@other/videos", title: "New", site: "youtube", kind: "channel", format: "mp4", totalQueued: 9, totalDownloaded: 4, createdAt: "2026-12-02T00:00:00.000Z" },
+  ] }));
+  const { service } = makeService({ filePath });
+  await service.ready;
+  assert.deepEqual(service.list().map((item) => [item.id, item.totalDownloaded]), [["sub_old", 12], ["sub_new", 4]]);
+  assert.equal("totalQueued" in service.list()[0], false);
 });
 
 test("a check queues each new upload once and never again", async () => {
@@ -547,7 +627,7 @@ test("pictures that are not web addresses are ignored", () => {
 
 test("the listing reads the pictures line and it never counts as a video", () => {
   const stdout = [
-    "aaaaaaaaaaa\tNA\tnot_live\tUC123\tExample\tExample - Videos\tFirst video",
+    "aaaaaaaaaaa\tNA\tnot_live\tUC123\tExample\tExample - Videos\tNA\tFirst video",
     `#collection\t${JSON.stringify(CHANNEL_PICTURES)}`,
     "",
   ].join("\n");
@@ -555,7 +635,7 @@ test("the listing reads the pictures line and it never counts as a video", () =>
   assert.deepEqual(parsed.entries.map((entry) => entry.id), ["aaaaaaaaaaa"]);
   assert.equal(parsed.image, "https://yt3.googleusercontent.com/ytc/abc=s176-c-k-c0x00ffffff-no-rj");
   // A site that lists no pictures prints "NA".
-  const none = parseRecentEntries("aaaaaaaaaaa\tNA\tnot_live\tUC123\tExample\tExample - Videos\tFirst video\n#collection\tNA", CHANNEL_VIDEOS);
+  const none = parseRecentEntries("aaaaaaaaaaa\tNA\tnot_live\tUC123\tExample\tExample - Videos\tNA\tFirst video\n#collection\tNA", CHANNEL_VIDEOS);
   assert.equal(none.image, null);
   assert.equal(none.entries.length, 1);
 });
@@ -592,8 +672,8 @@ test("the tags say the format, the quality, how often it is checked and how many
   const fill = (text, vars = {}) => text.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m));
   const t = (text, vars) => fill(text, vars);
   const texts = (subscription) => followTags(subscription, t).map((tag) => `${tag.kind}:${tag.text}`);
-  assert.deepEqual(texts({ format: "mp4", quality: "2160", checkEveryHours: 6, totalQueued: 27 }), ["format:MP4", "quality:4K", "schedule:Every 6 hours", "total:Downloaded: 27"]);
-  assert.deepEqual(texts({ format: "mkv", quality: "1080", checkEveryHours: 24, totalQueued: 0 }), ["format:MKV", "quality:1080p", "schedule:Once a day"]);
+  assert.deepEqual(texts({ format: "mp4", quality: "2160", checkEveryHours: 6, totalDownloaded: 27 }), ["format:MP4", "quality:4K", "schedule:Every 6 hours", "total:Downloaded: 27"]);
+  assert.deepEqual(texts({ format: "mkv", quality: "1080", checkEveryHours: 24, totalDownloaded: 0 }), ["format:MKV", "quality:1080p", "schedule:Once a day"]);
   assert.deepEqual(texts({ format: "mp3", quality: "320", checkEveryHours: 1 }), ["format:MP3", "quality:320 kbps", "schedule:Every hour"]);
   assert.deepEqual(texts({ format: "flac", quality: "highest", checkEveryHours: 3 }), ["format:FLAC", "quality:Best", "schedule:Every 3 hours"]);
   assert.deepEqual(texts({}), []);

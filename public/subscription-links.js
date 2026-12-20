@@ -124,7 +124,7 @@
             24: t('Once a day')
         }[subscription.checkEveryHours];
         if (every) tags.push({ kind: 'schedule', text: every });
-        const total = Number(subscription.totalQueued) || 0;
+        const total = Number(subscription.totalDownloaded) || 0;
         if (total > 0) tags.push({ kind: 'total', text: t('Downloaded: {count}', { count: total }) });
         return tags;
     }

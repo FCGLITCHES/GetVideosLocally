@@ -971,6 +971,8 @@ const env = loadEnv(process.env);
       if (!entry.url) throw new Error("The listing gave no link for this video.");
       const itemId = await handleDownloadRequest(subscriptionClientId(subscription.clientId), {
         ...subscription.settings,
+        // Lets the finished download count on the followed row.
+        followId: subscription.id,
         url: entry.url,
         format: subscription.format,
         quality: subscription.quality,
@@ -998,6 +1000,16 @@ const env = loadEnv(process.env);
     logger,
   });
   await subscriptionService.ready;
+
+  // A finished download that a followed channel or playlist started adds one
+  // to the "Downloaded" number on its row.
+  function noteFollowDownload(itemData) {
+    const followId = itemData?.settings?.followId;
+    if (typeof followId !== "string" || !followId) return;
+    subscriptionService.noteDownloaded(followId).catch((error) => {
+      logger.warn("[Subscriptions] Could not count a finished download:", error.message);
+    });
+  }
 
 
   function applyQueueProfile(profileName) {
@@ -3441,6 +3453,7 @@ const env = loadEnv(process.env);
         });
 
         await downloadCompletionService.sendAndRecord(clientId, payload);
+        noteFollowDownload(itemData);
         usageTelemetry.recordDownloadFinished({
           result: "success",
           url: videoUrl,
@@ -4175,6 +4188,7 @@ const env = loadEnv(process.env);
             message: tr("Download complete!"),
           });
           await downloadCompletionService.sendAndRecord(clientId, payload);
+          noteFollowDownload(itemData);
           usageTelemetry.recordDownloadFinished({
             result: "success",
             url: videoUrl,

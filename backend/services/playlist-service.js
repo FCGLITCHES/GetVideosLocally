@@ -22,6 +22,8 @@ const RECENT_ENTRIES_TEMPLATE = [
   "%(playlist_id|)s",
   "%(playlist_uploader,playlist_channel,channel,uploader|)s",
   "%(playlist_title|)s",
+  // When the video went up, where a quick listing knows it.
+  "%(release_timestamp,timestamp|)s",
   "%(title|)s",
 ].join("\t");
 // Printed once per listing, after the entries: the pictures of the channel or
@@ -66,7 +68,7 @@ function pickCollectionImage(thumbnails, { isChannel = false } = {}) {
 }
 
 // Reads the lines printed with RECENT_ENTRIES_TEMPLATE and RECENT_COLLECTION_TEMPLATE.
-// -> { entries: [{ id, url, liveStatus, title }], title, isCollection, image }
+// -> { entries: [{ id, url, liveStatus, uploadedAt, title }], title, isCollection, image }
 function parseRecentEntries(stdout, collectionUrl) {
   const isYouTube = detectSiteKeyFromUrl(collectionUrl) === "youtube";
   const entries = [];
@@ -84,7 +86,7 @@ function parseRecentEntries(stdout, collectionUrl) {
       continue;
     }
     if (!line.includes("\t")) continue;
-    const [rawId, rawUrl, liveStatus, playlistId, rawUploader, rawPlaylistTitle, ...titleParts] = line.split("\t");
+    const [rawId, rawUrl, liveStatus, playlistId, rawUploader, rawPlaylistTitle, rawTime, ...titleParts] = line.split("\t");
     const id = cleanField(rawId);
     if (!id || /\s/.test(id)) continue;
     if (cleanField(playlistId)) isCollection = true;
@@ -96,7 +98,14 @@ function parseRecentEntries(stdout, collectionUrl) {
       : isYouTube && /^[\w-]{11}$/.test(id)
         ? `https://www.youtube.com/watch?v=${id}`
         : null;
-    entries.push({ id, url, liveStatus: cleanField(liveStatus) || null, title: cleanField(titleParts.join("\t")) || null });
+    const time = Number(cleanField(rawTime));
+    entries.push({
+      id,
+      url,
+      liveStatus: cleanField(liveStatus) || null,
+      uploadedAt: Number.isFinite(time) && time > 0 ? time : null,
+      title: cleanField(titleParts.join("\t")) || null,
+    });
   }
   const isChannel = isYouTube && /\/(?:@[^/]+|channel\/[^/]+|c\/[^/]+|user\/[^/]+)\/(?:videos|shorts|streams)$/i.test(collectionUrl);
   // A channel tab's playlist title reads "Name - Videos"; the channel name is better.
