@@ -33,6 +33,7 @@ const { createManagedTool } = require("./backend/services/tool-store");
 const {
   collectDiagnostics,
   inspectCookies,
+  matchSignatures,
   summarizeCookieHealth,
 } = require("./backend/services/diagnostics-report");
 const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cookie-storage");
@@ -208,6 +209,16 @@ const env = loadEnv(process.env);
   usageTelemetry.init().catch((error) =>
     logger.warn("[usage-telemetry] init failed:", error.message),
   );
+  // Why a download failed, as a label for usage statistics: the first failure
+  // signature found in the error text. Links are taken out first, so a word in
+  // an address cannot match, and only the label leaves this function.
+  const failureReasonForStats = (error) =>
+    matchSignatures(
+      [error?.message, error?.stderr]
+        .filter((part) => typeof part === "string")
+        .join("\n")
+        .replace(/https?:\/\/\S+/gi, ""),
+    )[0]?.id || null;
 
   const PAUSED_JOBS_FILE = path.join(writableDataRoot, "paused_jobs.json");
   const SCHEDULED_JOBS_FILE = path.join(writableDataRoot, "scheduled_jobs.json");
@@ -1750,6 +1761,13 @@ const env = loadEnv(process.env);
         message: tr("Missing video URL."),
       });
     }
+    // Counted before the link is checked, so a link the app turns away still
+    // shows up as an attempt. One event per request: a playlist counts once.
+    usageTelemetry.recordDownloadStarted({
+      url: videoUrl,
+      format,
+      isPlaylist: playlistAction === "full",
+    });
 
     try {
       assertMediaUrl(videoUrl, true);
@@ -3546,6 +3564,7 @@ const env = loadEnv(process.env);
           format,
           isPlaylistItem: itemData.isPlaylistItem === true,
           errorCategory: classification.category,
+          errorReason: failureReasonForStats(error),
           durationSeconds: itemProcInfo.videoInfo?.duration,
         });
       } else {
@@ -4192,6 +4211,7 @@ const env = loadEnv(process.env);
         format,
         isPlaylistItem: itemData.isPlaylistItem === true,
         errorCategory: classification.category,
+        errorReason: failureReasonForStats(error),
       });
     } finally {
       activeProcesses.delete(itemId);

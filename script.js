@@ -138,6 +138,16 @@ async function setUsageStatsOnServer(enabled) {
     }
 }
 
+// Tells the statistics service what happened to the support popup: 'shown',
+// 'donate' or 'dismissed'. It is dropped there while statistics are off.
+function reportSupportPrompt(action, supportPrompt) {
+    window.localApiAuth.authorizedFetch('/api/usage-stats/support-prompt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, completed: supportPrompt.completed, timesShown: supportPrompt.timesShown })
+    }).catch(() => {});
+}
+
 // Every request about statistics goes through this queue, so the backend gets
 // the user's answers in order and status checks cannot overtake them.
 const usageStatsSender = window.usageStatsConsent.createChoiceSender(
@@ -258,6 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let supportPopupTimer = null;
     // Set by a finished download, so that coming back to the window can ask as well.
     let supportPopupWaiting = false;
+    // True while the support popup is on screen.
+    let supportPopupOpen = false;
     const dismissedDownloadItems = downloadDismissals.dismissed;
     let removalRetryTimer;
     window.__GVL_ACTIVE_DOWNLOAD_COUNT = 0;
@@ -5350,8 +5362,11 @@ document.addEventListener('DOMContentLoaded', () => {
         scheduleSupportPopupCheck();
     }
 
-    function closeSupportPopup() {
+    // Every way of closing the popup other than the donate button counts as "dismissed".
+    function closeSupportPopup({ donated = false } = {}) {
         if (!supportModal) return;
+        if (supportPopupOpen && !donated) reportSupportPrompt('dismissed', supportPrompt);
+        supportPopupOpen = false;
         closeModalWithFocusRestore(supportModal);
     }
 
@@ -5397,6 +5412,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         supportPopupWaiting = false;
         supportPrompt.markShown();
+        supportPopupOpen = true;
+        reportSupportPrompt('shown', supportPrompt);
         fillSupportPopup();
         openModalWithFocus(supportModal, supportModalDonateBtn || closeSupportModalBtn);
         countUpSupportPopup();
@@ -5420,7 +5437,8 @@ document.addEventListener('DOMContentLoaded', () => {
             supportModalDonateBtn.addEventListener('click', () => {
                 window.open(SUPPORT_DONATION_URL, '_blank', 'noopener,noreferrer');
                 supportPrompt.markDonated();
-                closeSupportPopup();
+                reportSupportPrompt('donate', supportPrompt);
+                closeSupportPopup({ donated: true });
             });
         }
 

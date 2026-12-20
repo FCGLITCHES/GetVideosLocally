@@ -10,8 +10,9 @@
 // that change keep their choice. Only coarse, allowlisted
 // values leave the machine: app version, install channel, OS family/major
 // version, CPU architecture, UI language, whether the browser extension is
-// connected and in which browser family, and per-download outcome buckets.
-// Source URLs, titles, file names, paths, usernames, hostnames and cookies are
+// connected and in which browser family, that a download was asked for,
+// per-download outcome buckets with a coarse failure reason, and whether the
+// support prompt was shown, dismissed or its donate button used. Source URLs, titles, file names, paths, usernames, hostnames and cookies are
 // never included. The install ID is a random UUID created on opt-in and
 // deleted on opt-out.
 
@@ -57,6 +58,39 @@ const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const OFF_VALUES = new Set(["0", "false", "off", "no", "disabled"]);
 const EXTENSION_BROWSERS = Object.freeze(["chrome", "edge", "brave", "opera", "vivaldi", "firefox", "other"]);
+const EVENT_NAMES = Object.freeze([
+  "app_open",
+  "app_update",
+  "download_started",
+  "download_finished",
+  "support_prompt",
+]);
+// Why a download failed, as the ID of the first failure signature the
+// diagnostics report recognises in the error text (hyphens become
+// underscores). "unrecognised" is a failure that matches none of them.
+const FAILURE_REASONS = Object.freeze([
+  "binary_replaced",
+  "youtube_bot_check",
+  "cookies_rejected",
+  "js_challenge",
+  "no_formats",
+  "stream_forbidden",
+  "rate_limited",
+  "content_unavailable",
+  "geo_blocked",
+  "drm_protected",
+  "network",
+  "ffmpeg_failed",
+  "disk_full",
+  "file_access",
+  "bad_filename",
+  "no_video_found",
+  "unsupported_url",
+  "extractor_broken",
+  "tool_launch",
+  "unrecognised",
+]);
+const SUPPORT_PROMPT_ACTIONS = Object.freeze(["shown", "donate", "dismissed"]);
 
 function platformFromUrl(value) {
   let hostname;
@@ -115,6 +149,28 @@ function sizeBucket(bytes) {
   if (value < 100 * megabyte) return "10_100mb";
   if (value < 1024 * megabyte) return "100mb_1gb";
   return "over_1gb";
+}
+
+function failureReasonBucket(value) {
+  const reason = String(value || "").trim().toLowerCase().replace(/-/g, "_");
+  return FAILURE_REASONS.includes(reason) ? reason : "unrecognised";
+}
+
+// How many downloads this install has finished, as a range.
+function downloadsBucket(count) {
+  const value = Number(count);
+  if (!Number.isFinite(value) || value < 3) return "under_3";
+  if (value < 10) return "3_9";
+  if (value < 50) return "10_49";
+  if (value < 100) return "50_99";
+  return "100_plus";
+}
+
+// Which time the support prompt is being shown: the first, second, third, or later.
+function askBucket(timesShown) {
+  const value = Math.floor(Number(timesShown));
+  if (!Number.isFinite(value) || value <= 1) return "1";
+  return value >= 4 ? "4_plus" : String(value);
 }
 
 function fileSize(filePath, fsImpl = fs) {
@@ -214,6 +270,7 @@ function buildDownloadProps({
   format,
   isPlaylistItem = false,
   errorCategory,
+  errorReason,
   durationSeconds,
   sizeBytes,
 } = {}) {
@@ -228,6 +285,7 @@ function buildDownloadProps({
     props.error_category = ERROR_CATEGORY_VALUES.has(errorCategory)
       ? errorCategory
       : "unknown";
+    props.error_reason = failureReasonBucket(errorReason);
   }
   const duration = durationBucket(durationSeconds);
   if (duration) props.duration_bucket = duration;
@@ -236,6 +294,24 @@ function buildDownloadProps({
     if (size) props.size_bucket = size;
   }
   return props;
+}
+
+// A download was asked for. One event per request, so a playlist counts once.
+function buildDownloadStartedProps({ url, format, isPlaylist = false } = {}) {
+  return {
+    media: mediaFromFormat(format),
+    in_playlist: isPlaylist === true,
+    platform: platformFromUrl(url),
+  };
+}
+
+function buildSupportPromptProps({ action, completed, timesShown } = {}) {
+  if (!SUPPORT_PROMPT_ACTIONS.includes(action)) return null;
+  return {
+    action,
+    downloads_bucket: downloadsBucket(completed),
+    ask: askBucket(timesShown),
+  };
 }
 
 function buildPayload({ installId, appVersion, channel, events }) {
@@ -259,7 +335,7 @@ function sanitizeLoadedState(raw) {
         .filter(
           (event) =>
             event &&
-            ["app_open", "app_update", "download_finished"].includes(event.name) &&
+            EVENT_NAMES.includes(event.name) &&
             typeof event.at === "string" &&
             VERSION_PATTERN.test(String(event.v || "")) &&
             event.props &&
@@ -415,20 +491,30 @@ function createUsageTelemetry({
     return getStatus();
   }
 
-  function recordDownloadFinished(details) {
-    if (!canRecord()) return false;
-    const props = buildDownloadProps(details);
-    if (!props) return false;
-    const recorded = enqueue("download_finished", props);
-    if (recorded) {
-      if (downloadTimer) timers.clearTimeout(downloadTimer);
-      downloadTimer = unref(timers.setTimeout(() => {
-        downloadTimer = null;
-        void flush();
-      }, DOWNLOAD_FLUSH_DEBOUNCE_MS));
-    }
+  // Sends what is queued a minute after the last recorded event.
+  function flushSoon() {
+    if (downloadTimer) timers.clearTimeout(downloadTimer);
+    downloadTimer = unref(timers.setTimeout(() => {
+      downloadTimer = null;
+      void flush();
+    }, DOWNLOAD_FLUSH_DEBOUNCE_MS));
+  }
+
+  function record(name, props) {
+    if (!canRecord() || !props) return false;
+    const recorded = enqueue(name, props);
+    if (recorded) flushSoon();
     return recorded;
   }
+
+  const recordDownloadStarted = (details) =>
+    record("download_started", buildDownloadStartedProps(details));
+
+  const recordDownloadFinished = (details) =>
+    record("download_finished", buildDownloadProps(details));
+
+  const recordSupportPrompt = (details) =>
+    record("support_prompt", buildSupportPromptProps(details));
 
   async function send(batch, batchVersion, timeoutMs) {
     if (typeof fetchImpl !== "function") return "retry";
@@ -522,7 +608,9 @@ function createUsageTelemetry({
   return {
     init,
     setEnabled,
+    recordDownloadStarted,
     recordDownloadFinished,
+    recordSupportPrompt,
     flush,
     shutdown,
     getStatus,
@@ -535,19 +623,27 @@ function createUsageTelemetry({
 module.exports = {
   DEFAULT_ENDPOINT,
   DOWNLOAD_RESULTS,
+  EVENT_NAMES,
+  FAILURE_REASONS,
   MAX_BATCH,
   MAX_QUEUE,
   PLATFORMS,
   STATE_FILE_NAME,
+  SUPPORT_PROMPT_ACTIONS,
+  askBucket,
   buildDownloadProps,
+  buildDownloadStartedProps,
   buildPayload,
+  buildSupportPromptProps,
   createUsageTelemetry,
   describeSystem,
   detectChannel,
+  downloadsBucket,
   durationBucket,
   EXTENSION_BROWSERS,
   extensionBrowserBucket,
   extensionProps,
+  failureReasonBucket,
   fileSize,
   isLoopbackUrl,
   languageOnly,
