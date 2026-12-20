@@ -194,8 +194,8 @@ test("the ffmpeg command joins every picture with the sound", () => {
 
 test("the server reads a photo link as a post and makes a video only when no video is offered", () => {
   const server = fs.readFileSync(path.join(__dirname, "..", "server.js"), "utf8");
-  assert.match(server, /const videoUrl = tiktokPhoto\.tiktokVideoAddress\(requestedUrl\);/);
+  assert.match(server, /const videoUrl = postAddress\(requestedUrl\);/);
   assert.match(server, /tiktokPhoto\.isTikTokPost\(videoUrl\) &&\s+videoInfo\.hasVideo !== true/);
   const metadata = fs.readFileSync(path.join(__dirname, "..", "backend", "services", "metadata-service.js"), "utf8");
-  assert.match(metadata, /const videoUrl = tiktokVideoAddress\(requestedUrl\);/);
+  assert.match(metadata, /const videoUrl = postAddress\(requestedUrl\);/);
 });
