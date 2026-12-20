@@ -10663,6 +10663,11 @@ html[data-script="urdu"] .gvl-select-option {
     border-radius: 8px;
 }
 
+/* A site's logo, shown when there is no picture, reads better a little larger. */
+.following-art .fa-brands {
+    font-size: 1.3rem;
+}
+
 .following-art img {
     position: absolute;
     inset: 0;
@@ -10816,9 +10821,38 @@ html[data-script="urdu"] .gvl-select-option {
     color: var(--error-color);
 }
 
-.following-action:focus-visible {
+.following-action:focus-visible,
+.following-toggle:focus-visible {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
+}
+
+/* "Show 4 more" under a long list. */
+.following-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.following-toggle[hidden] {
+    display: none;
+}
+
+.following-toggle:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
 }
 
 .following-action:disabled {

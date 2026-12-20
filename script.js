@@ -387,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const followShortsLabel = document.getElementById('followShortsLabel');
     const followingPanel = document.getElementById('followingPanel');
     const followingList = document.getElementById('followingList');
+    const followingToggle = document.getElementById('followingToggle');
     const startYoutubeDownloadBtn = document.getElementById('startYoutubeDownloadBtn');
     const youtubeStatusDiv = document.getElementById('status');
     const failureHelpPanel = document.getElementById('failureHelpPanel');
@@ -3594,6 +3595,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let singleHiddenForChannel = false;
     let followRequestInFlight = false;
     let followedChannels = [];
+    // A long list starts folded: the first few, then a "Show more" button.
+    const FOLLOWING_FOLDED_COUNT = 3;
+    let followingExpanded = false;
     let followRefreshTimer = 0;
 
     function isFollowSelected() {
@@ -3691,7 +3695,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await window.localApiAuth.authorizedFetch('/api/subscriptions');
             if (!response.ok) return;
             const data = await response.json();
-            followedChannels = Array.isArray(data.items) ? data.items : [];
+            const items = Array.isArray(data.items) ? data.items : [];
+            // A channel followed just now goes last, so open the list rather than hide it.
+            if (followedChannels.length && items.length > followedChannels.length) followingExpanded = true;
+            followedChannels = items;
             renderFollowingList();
         } catch (error) {
             console.warn('Could not load followed channels:', error);
@@ -3723,17 +3730,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // The channel's picture, or the playlist's cover. The icon behind it shows
     // until the picture loads, and stays when there is none.
     function buildFollowingArt(subscription, existingArt) {
-        const isChannel = subscription.kind === 'channel';
+        const isChannel = subscriptionLinks.followIsChannel(subscription);
+        const shape = isChannel ? 'channel' : 'playlist';
         const image = typeof subscription.image === 'string' && /^https:\/\//i.test(subscription.image) ? subscription.image : '';
         const reusable = existingArt?.get(subscription.id);
-        if (reusable && reusable.dataset.image === image && reusable.dataset.kind === subscription.kind) return reusable;
+        if (reusable && reusable.dataset.image === image && reusable.dataset.kind === shape) return reusable;
         const art = document.createElement('div');
         art.className = `following-art ${isChannel ? 'following-art-channel' : 'following-art-playlist'}`;
         art.dataset.image = image;
-        art.dataset.kind = subscription.kind;
+        art.dataset.kind = shape;
         art.setAttribute('aria-hidden', 'true');
+        // With no picture, the site's own logo says more than a plain icon.
+        const logo = subscriptionLinks.followSiteIcon(subscription);
         const glyph = document.createElement('i');
-        glyph.className = `fas ${isChannel ? 'fa-user' : 'fa-list'}`;
+        glyph.className = logo ? `fa-brands ${logo}` : `fas ${isChannel ? 'fa-user' : 'fa-list'}`;
         art.appendChild(glyph);
         if (image) {
             const picture = document.createElement('img');
@@ -3762,11 +3772,11 @@ document.addEventListener('DOMContentLoaded', () => {
         name.className = 'following-item-title';
         name.dir = 'auto';
         name.translate = false;
-        name.textContent = subscription.title || subscription.url;
-        name.title = subscription.title || subscription.url;
+        name.textContent = subscriptionLinks.followTitle(subscription);
+        name.title = name.textContent;
         const kind = document.createElement('span');
         kind.className = 'following-kind';
-        kind.textContent = subscription.kind === 'channel' ? t('Channel') : t('Playlist');
+        kind.textContent = subscriptionLinks.followIsChannel(subscription) ? t('Channel') : t('Playlist');
         heading.append(name, kind);
         const meta = document.createElement('span');
         meta.className = 'following-item-meta';
@@ -3820,7 +3830,19 @@ document.addEventListener('DOMContentLoaded', () => {
         followingPanel.hidden = followedChannels.length === 0;
         // A picture already on screen is kept, so it does not blink on each refresh.
         const existingArt = new Map(Array.from(followingList.children, (item) => [item.dataset.id, item.querySelector('.following-art')]));
-        followingList.replaceChildren(...followedChannels.map((subscription) => buildFollowingRow(subscription, existingArt)));
+        const foldedCount = Math.max(0, followedChannels.length - FOLLOWING_FOLDED_COUNT);
+        const shown = followingExpanded || !foldedCount ? followedChannels : followedChannels.slice(0, FOLLOWING_FOLDED_COUNT);
+        followingList.replaceChildren(...shown.map((subscription) => buildFollowingRow(subscription, existingArt)));
+        if (followingToggle) {
+            followingToggle.hidden = foldedCount === 0;
+            followingToggle.setAttribute('aria-expanded', String(followingExpanded));
+            const icon = document.createElement('i');
+            icon.className = `fas ${followingExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}`;
+            icon.setAttribute('aria-hidden', 'true');
+            const label = document.createElement('span');
+            label.textContent = followingExpanded ? t('Show less') : t('Show {count} more', { count: foldedCount });
+            followingToggle.replaceChildren(icon, label);
+        }
         if (keepFocus) {
             const row = Array.from(followingList.children).find((item) => item.dataset.id === keepFocus.id);
             const swapped = { pause: 'resume', resume: 'pause' }[keepFocus.action];
@@ -3833,7 +3855,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function handleFollowingAction(id, action) {
         const subscription = followedChannels.find((item) => item.id === id);
         if (!subscription) return;
-        const title = subscription.title || subscription.url;
+        const title = subscriptionLinks.followTitle(subscription);
         const path = `/api/subscriptions/${encodeURIComponent(id)}`;
         try {
             let response;
@@ -3874,6 +3896,13 @@ document.addEventListener('DOMContentLoaded', () => {
         } finally {
             await loadSubscriptions();
         }
+    }
+
+    if (followingToggle) {
+        followingToggle.addEventListener('click', () => {
+            followingExpanded = !followingExpanded;
+            renderFollowingList();
+        });
     }
 
     if (followingList) {

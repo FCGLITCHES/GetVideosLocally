@@ -67,6 +67,7 @@ const {
 const {
   createPlaylistService,
 } = require("./backend/services/playlist-service");
+const { findPagePicture } = require("./backend/services/page-picture");
 const {
   createDownloadCompletionService,
   getUniqueFolderPath,
@@ -955,11 +956,17 @@ const env = loadEnv(process.env);
   }
   const subscriptionService = createSubscriptionService({
     filePath: path.join(writableDataRoot, "subscriptions.json"),
-    listEntries: ({ url: listUrl, limit, subscription }) =>
-      playlistService.listRecentEntries(subscriptionClientId(subscription.clientId), listUrl, {
+    listEntries: async ({ url: listUrl, limit, subscription }) => {
+      // yt-dlp names a channel's picture only for YouTube. For other sites the
+      // page is asked for it, while the listing runs.
+      const pagePicture = subscription.site === "youtube" ? null : findPagePicture(listUrl);
+      const listing = await playlistService.listRecentEntries(subscriptionClientId(subscription.clientId), listUrl, {
         limit,
         itemId: `subscription_${subscription.id}_${Date.now()}`,
-      }),
+      });
+      if (listing && !listing.image && pagePicture) listing.image = await pagePicture;
+      return listing;
+    },
     queueDownload: async (subscription, entry) => {
       if (!entry.url) throw new Error("The listing gave no link for this video.");
       const itemId = await handleDownloadRequest(subscriptionClientId(subscription.clientId), {

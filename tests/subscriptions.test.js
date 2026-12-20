@@ -6,7 +6,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const { followTarget, canFollow, followStatusText, followSiteName, followState, followTags } = require("../public/subscription-links");
+const { followTarget, canFollow, followStatusText, followSiteName, followSiteIcon, followIsChannel, followTitle, followState, followTags } = require("../public/subscription-links");
 const { parseRecentEntries, pickCollectionImage } = require("../backend/services/playlist-service");
 const {
   createSubscriptionService,
@@ -431,7 +431,8 @@ test("the status line says when the last check ran and what it found", () => {
   assert.equal(followStatusText({ checking: true }, now, t), "Checking for new videos…");
   assert.equal(followStatusText({ lastCheckedAt: null }, now, t), "Not checked yet");
   assert.equal(followSiteName({ site: "youtube", url: CHANNEL_VIDEOS }), "YouTube");
-  assert.equal(followSiteName({ site: null, url: "https://www.vimeo.com/channels/x/videos" }), "vimeo.com");
+  assert.equal(followSiteName({ site: null, url: "https://www.vimeo.com/channels/x/videos" }), "Vimeo");
+  assert.equal(followSiteName({ site: null, url: "https://video.example.org/c/x/videos" }), "video.example.org");
 });
 
 // ---------- The checker ----------
@@ -605,4 +606,44 @@ test("the dot shows checking, paused, failed, new or nothing new", () => {
   assert.equal(followState({ lastResult: { ok: true, newCount: 2 } }), "new");
   assert.equal(followState({ lastResult: { ok: true, newCount: 0 } }), "ok");
   assert.equal(followState({}), "ok");
+});
+
+test("an account on another site reads as a channel, a list as a playlist", () => {
+  const other = (url) => ({ url, kind: "playlist", site: null });
+  for (const url of ["https://www.tiktok.com/@nasa", "https://www.twitch.tv/nasa/videos", "https://soundcloud.com/nasa", "https://kick.com/xqc/videos", "https://vimeo.com/user/123", "https://space.bilibili.com/208259"]) {
+    assert.equal(followIsChannel(other(url)), true, url);
+  }
+  for (const url of ["https://soundcloud.com/nasa/sets/golden-record", "https://www.dailymotion.com/playlist/x6hynp", "https://www.ted.com/playlists/171/the_most_popular_talks_of_all", "https://example.org/watch?list=abc", "https://example.org/a/b/c"]) {
+    assert.equal(followIsChannel(other(url)), false, url);
+  }
+  assert.equal(followIsChannel({ url: CHANNEL_VIDEOS, kind: "channel", site: "youtube" }), true);
+  assert.equal(followIsChannel({ url: "https://www.youtube.com/playlist?list=PL1", kind: "playlist", site: "youtube" }), false);
+});
+
+test("a follow with no name from the site is named from its link", () => {
+  const named = (url, title = url) => followTitle({ url, title, kind: "playlist", site: null });
+  assert.equal(named("https://www.tiktok.com/@nasa", "NASA"), "NASA");
+  assert.equal(named("https://www.tiktok.com/@nasa"), "@nasa");
+  assert.equal(named("https://www.twitch.tv/nasa/videos"), "nasa");
+  assert.equal(named("https://www.twitch.tv/nasa/videos", "nasa - All Videos sorted by Date"), "nasa");
+  assert.equal(named("https://kick.com/xqc/videos", "xQc - Videos sorted by Date"), "xQc");
+  assert.equal(named("https://soundcloud.com/nasa", "NASA (All)"), "NASA");
+  assert.equal(named("https://soundcloud.com/nasa/sets/best", "Best (All)"), "Best (All)");
+  assert.equal(named("https://soundcloud.com/nasa/sets/golden-record"), "golden record");
+  assert.equal(named("https://www.ted.com/playlists/171/the_most_popular_talks_of_all"), "the most popular talks of all");
+  assert.equal(named("https://space.bilibili.com/208259"), "space.bilibili.com");
+  assert.equal(named("https://example.org/c/caf%C3%A9"), "café");
+  assert.equal(followTitle({ url: "not a link", title: "" }), "not a link");
+});
+
+test("known sites show their name and logo, others their address and no logo", () => {
+  const at = (url) => ({ url, kind: "playlist", site: null });
+  assert.equal(followSiteName(at("https://www.tiktok.com/@nasa")), "TikTok");
+  assert.equal(followSiteIcon(at("https://www.tiktok.com/@nasa")), "fa-tiktok");
+  assert.equal(followSiteName(at("https://m.twitch.tv/nasa")), "Twitch");
+  assert.equal(followSiteIcon(at("https://x.com/nasa")), "fa-x-twitter");
+  assert.equal(followSiteName(at("https://kick.com/xqc")), "Kick");
+  assert.equal(followSiteIcon(at("https://kick.com/xqc")), null);
+  assert.equal(followSiteIcon(at("https://nottiktok.com/@nasa")), null);
+  assert.equal(followSiteIcon({ url: CHANNEL_VIDEOS, kind: "channel", site: "youtube" }), "fa-youtube");
 });
