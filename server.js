@@ -4434,6 +4434,10 @@ const env = loadEnv(process.env);
     const cookieFilePath = await getCookiesPath();
 
     let cookieArgs = [];
+    // Whether this link's own site got saved cookies. A file holding only
+    // other sites' cookies is passed too, but says nothing about this site's
+    // sign-in, so errors are explained as if no cookies were sent.
+    let sentSiteCookies = false;
     if (cookieFilePath) {
       try {
         const stats = fs.statSync(cookieFilePath);
@@ -4451,6 +4455,7 @@ const env = loadEnv(process.env);
           const site = siteForUrl(requestUrl);
           const hasSiteSignIn =
             Boolean(requestUrl) && hasCookiesForUrl(cookieText, requestUrl);
+          sentSiteCookies = hasSiteSignIn;
           logger.info(
             `[${itemId}] ✅ Using saved cookies${hasSiteSignIn ? ` (includes ${site.label})` : ""}`,
           );
@@ -5285,7 +5290,7 @@ const env = loadEnv(process.env);
           reject(
             createClassifiedError({
               code: undefined,
-              hasCookies: cookieArgs.includes("--cookies"),
+              hasCookies: sentSiteCookies,
               message: errorMsg.substring(0, 400),
               ...(errorText && errorText.message.length <= 400
                 ? { messageKey: errorText.messageKey, messageVars: errorText.messageVars }

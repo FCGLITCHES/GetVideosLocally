@@ -9,6 +9,7 @@ const {
   browserPlaylistAction,
   isYouTubeListingPage,
   withBrowserLink,
+  withoutStartedLinks,
 } = require("../public/download-links");
 
 test("links are read from any mix of lines, spaces and separators", () => {
@@ -116,4 +117,17 @@ test("links sent from the browser collect in the field instead of replacing it",
   assert.deepEqual(withBrowserLink(`${a} ${b}`, a), [a, b]);
   // Words without a link (a half-typed search) are replaced.
   assert.deepEqual(withBrowserLink("cat videos", b), [b]);
+});
+
+test("a finished batch leaves only links that did not start or arrived meanwhile", () => {
+  const a = "https://www.youtube.com/watch?v=a";
+  const b = "https://www.youtube.com/watch?v=b";
+  const c = "https://www.tiktok.com/@x/video/1";
+  assert.equal(withoutStartedLinks(`${a} ${b}`, [a, b]), "");
+  assert.equal(withoutStartedLinks(`${a} ${b}`, [a]), b);
+  // C came from the browser while A and B were being sent.
+  assert.equal(withoutStartedLinks(`${a} ${b} ${c}`, [a, b]), c);
+  // The field was replaced with other links: left alone.
+  assert.equal(withoutStartedLinks(c, [a, b]), null);
+  assert.equal(withoutStartedLinks(`${a} ${b}`, []), null);
 });

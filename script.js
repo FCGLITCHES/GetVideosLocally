@@ -641,7 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Several links pasted into the field at once are queued one by one.
-    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage, withBrowserLink } = window.downloadLinks;
+    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage, withBrowserLink, withoutStartedLinks } = window.downloadLinks;
     const batchLinksHint = document.getElementById('batchLinksHint');
 
     function getBatchUrls() {
@@ -3499,36 +3499,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // Queue every link in the field. Whole playlists and channels download in
     // full; there is no item picker when several links start together.
     async function startBatchDownload(urls, format, quality, playlistConcurrency, singleConcurrency) {
-        // Links typed while this batch is being sent are not part of it.
-        const submittedText = youtubeUrlInput.value;
-        const fieldUnchanged = () => youtubeUrlInput.value === submittedText;
-        let started = 0;
         let lastError = null;
-        const notStarted = [];
+        const startedLinks = [];
         for (const link of urls) {
             const playlistAction = batchPlaylistAction(link);
             try {
                 const accepted = await startDownloadCommon(link, format, quality, 'youtube', playlistAction,
                     playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency, { batch: true, previewTitle: link });
-                if (accepted) started += 1;
-                else notStarted.push(link);
+                if (accepted) startedLinks.push(link);
             } catch (error) {
                 lastError = error;
-                notStarted.push(link);
             }
         }
+        const started = startedLinks.length;
+        // Take the started links out of the field, so Start does not queue or
+        // schedule them a second time. Links that did not start, and links
+        // added while this batch was sent (from the browser), stay.
+        const clearStarted = () => {
+            const left = withoutStartedLinks(youtubeUrlInput.value, startedLinks);
+            if (left !== null) setUrlFieldText(left);
+        };
         if (started === urls.length) {
             showStatus(t.plural(started, '{count} link added to the queue.', '{count} links added to the queue.'), 'youtube', 'success');
             // The list is still on the clipboard; do not paste it back into the emptied field.
             lastClipboardUrl = (await readClipboardText()).trim();
-            if (fieldUnchanged()) setUrlFieldText('');
+            clearStarted();
         } else if (lastError && started === 0) {
             throw lastError;
         } else {
             showStatus(t('{started} of {total} links were added. The others could not be started.', { started, total: urls.length }), 'youtube', 'error');
-            // Leave only the links that did not start, so Start does not queue
-            // or schedule the others a second time.
-            if (started && fieldUnchanged()) setUrlFieldText(notStarted.join(' '));
+            clearStarted();
         }
     }
 

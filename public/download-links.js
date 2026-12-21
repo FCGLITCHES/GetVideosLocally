@@ -73,6 +73,16 @@
         return waiting.includes(url) ? waiting : [...waiting, url];
     }
 
+    // The field once a batch has been sent: the links that started are taken
+    // out and anything added meanwhile (a link from the browser) stays. Null
+    // when the field holds none of them, so it is left as it is.
+    function withoutStartedLinks(fieldText, started) {
+        const done = new Set(started);
+        const links = extractDownloadUrls(fieldText);
+        if (!links.some((link) => done.has(link))) return null;
+        return links.filter((link) => !done.has(link)).join(' ');
+    }
+
     // YouTube pages that only list videos: the home page, search results and
     // feeds. Sent from the browser, they would download a whole feed, so the
     // app asks for the video itself instead.
@@ -83,7 +93,7 @@
         return /^\/?$|^\/results\/?$|^\/feed(\/|$)/i.test(parsed.pathname);
     }
 
-    const api = { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage, withBrowserLink };
+    const api = { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage, withBrowserLink, withoutStartedLinks };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.downloadLinks = api;
 })(typeof window === 'undefined' ? globalThis : window);
