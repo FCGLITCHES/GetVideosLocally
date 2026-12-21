@@ -8,6 +8,7 @@ const {
   batchPlaylistAction,
   browserPlaylistAction,
   isYouTubeListingPage,
+  withBrowserLink,
 } = require("../public/download-links");
 
 test("links are read from any mix of lines, spaces and separators", () => {
@@ -105,4 +106,14 @@ test("YouTube's home page, search and feeds are not videos to download", () => {
     "https://vimeo.com/", "not a link"]) {
     assert.equal(isYouTubeListingPage(url), false, url);
   }
+});
+
+test("links sent from the browser collect in the field instead of replacing it", () => {
+  const a = "https://www.youtube.com/watch?v=a";
+  const b = "https://www.tiktok.com/@x/video/1";
+  assert.deepEqual(withBrowserLink("", a), [a]);
+  assert.deepEqual(withBrowserLink(a, b), [a, b]);
+  assert.deepEqual(withBrowserLink(`${a} ${b}`, a), [a, b]);
+  // Words without a link (a half-typed search) are replaced.
+  assert.deepEqual(withBrowserLink("cat videos", b), [b]);
 });

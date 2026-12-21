@@ -1287,5 +1287,18 @@
   "A clearer Following list": "మరింత స్పష్టమైన ఫాలో జాబితా",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "మీరు ఫాలో చేసే ప్రతి ఛానెల్ దాని చిత్రం, ఫార్మాట్, నాణ్యత మరియు ఎన్ని వీడియోలు డౌన్‌లోడ్ అయ్యాయో చూపిస్తుంది. పొడవైన జాబితా మొదటి మూడింటిని చూపిస్తుంది, మిగతా వాటి కోసం ఒక బటన్ ఉంటుంది.",
   "Following on other sites": "ఇతర సైట్‌లలో ఫాలో చేయడం",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud మరియు ఇతర సైట్‌లలోని ఖాతాలు వాటి చిత్రం మరియు పేరును చూపిస్తాయి, మరియు వాటి తాజా వీడియోలను డౌన్‌లోడ్ చేసేటప్పుడు ఇప్పుడు సరికొత్తవే ఎంపికవుతాయి."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud మరియు ఇతర సైట్‌లలోని ఖాతాలు వాటి చిత్రం మరియు పేరును చూపిస్తాయి, మరియు వాటి తాజా వీడియోలను డౌన్‌లోడ్ చేసేటప్పుడు ఇప్పుడు సరికొత్తవే ఎంపికవుతాయి.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "మీ బ్రౌజర్ నుండి వచ్చిన లింక్‌లు సిద్ధం: {count}. అన్నింటినీ డౌన్‌లోడ్ చేయడానికి \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కండి.",
+    "other": "మీ బ్రౌజర్ నుండి వచ్చిన లింక్‌లు సిద్ధం: {count}. అన్నింటినీ డౌన్‌లోడ్ చేయడానికి \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కండి."
+  },
+  "Help when YouTube blocks your network": "YouTube మీ నెట్‌వర్క్‌ను అడ్డుకున్నప్పుడు సహాయం",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "ఇలాగే జరుగుతుంటే, కుకీల సహాయకంతో ప్రైవేట్ విండో నుండి కుకీలను దిగుమతి చేయండి.",
+  "Off. Browser links collect in the link box until you press Start.": "ఆఫ్. \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కే వరకు బ్రౌజర్ లింక్‌లు లింక్ బాక్స్‌లో చేరుతూ ఉంటాయి.",
+  "Or wait an hour or so, then retry.": "లేదా సుమారు ఒక గంట ఆగి, మళ్లీ ప్రయత్నించండి.",
+  "Turn off any VPN or proxy and retry.": "ఏదైనా VPN లేదా ప్రాక్సీని ఆఫ్ చేసి మళ్లీ ప్రయత్నించండి.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "మీరు బాట్ కాదని నిర్ధారించమని YouTube అడిగినప్పుడు, క్లిక్ చేయడానికి ఏమీ లేని విండోను తెరవడానికి బదులు, ఏం చేయాలో యాప్ ఇప్పుడు చెబుతుంది.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube ప్రస్తుతం మీ నెట్‌వర్క్ నుండి డౌన్‌లోడ్‌లను అడ్డుకుంటోంది. ఏదైనా VPN లేదా ప్రాక్సీని ఆఫ్ చేయండి, లేదా కాసేపు ఆగండి, తర్వాత మళ్లీ ప్రయత్నించండి. ఇలాగే జరుగుతుంటే, ప్రైవేట్ విండో నుండి కుకీలను దిగుమతి చేయండి.",
+  "YouTube is blocking your network for now.": "YouTube ప్రస్తుతం మీ నెట్‌వర్క్‌ను అడ్డుకుంటోంది.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "VPN, షేర్ చేసిన నెట్‌వర్క్ లేదా వరుసగా ఎన్నో డౌన్‌లోడ్‌ల తర్వాత, YouTube కొన్నిసార్లు ఒక నెట్‌వర్క్ నుండి డౌన్‌లోడ్‌లను ఆపేస్తుంది. విండోలో పూర్తి చేయాల్సిన తనిఖీ ఏదీ లేదు."
 }

@@ -65,6 +65,14 @@
         }
     }
 
+    // A link sent from the browser joins the links already in the field, so
+    // several can be collected and started together with one Start. Text
+    // without a link is replaced.
+    function withBrowserLink(fieldText, url) {
+        const waiting = extractDownloadUrls(fieldText);
+        return waiting.includes(url) ? waiting : [...waiting, url];
+    }
+
     // YouTube pages that only list videos: the home page, search results and
     // feeds. Sent from the browser, they would download a whole feed, so the
     // app asks for the video itself instead.
@@ -75,7 +83,7 @@
         return /^\/?$|^\/results\/?$|^\/feed(\/|$)/i.test(parsed.pathname);
     }
 
-    const api = { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage };
+    const api = { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage, withBrowserLink };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.downloadLinks = api;
 })(typeof window === 'undefined' ? globalThis : window);

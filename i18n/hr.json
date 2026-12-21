@@ -1322,5 +1322,19 @@
   "A clearer Following list": "Pregledniji popis praćenih kanala",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Svaki praćeni kanal prikazuje svoju sliku, format, kvalitetu i broj preuzetih videozapisa. Dugačak popis prikazuje prva tri, s gumbom za ostale.",
   "Following on other sites": "Praćenje na drugim stranicama",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Računi na TikToku, Twitchu, SoundCloudu i drugim stranicama prikazuju svoju sliku i ime, a pri preuzimanju njihovih najnovijih videozapisa sada se biraju zaista najnoviji."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Računi na TikToku, Twitchu, SoundCloudu i drugim stranicama prikazuju svoju sliku i ime, a pri preuzimanju njihovih najnovijih videozapisa sada se biraju zaista najnoviji.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Poveznice iz preglednika spremne za preuzimanje: {count}. Pritisnite „Započni preuzimanje” da biste ih preuzeli sve.",
+    "few": "Poveznice iz preglednika spremne za preuzimanje: {count}. Pritisnite „Započni preuzimanje” da biste ih preuzeli sve.",
+    "other": "Poveznice iz preglednika spremne za preuzimanje: {count}. Pritisnite „Započni preuzimanje” da biste ih preuzeli sve."
+  },
+  "Help when YouTube blocks your network": "Pomoć kada YouTube blokira vašu mrežu",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Ako se to ponavlja, uvezite kolačiće iz privatnog prozora pomoću pomoćnika za kolačiće.",
+  "Off. Browser links collect in the link box until you press Start.": "Isključeno. Poveznice iz preglednika skupljaju se u polju za poveznice dok ne pritisnete „Započni preuzimanje”.",
+  "Or wait an hour or so, then retry.": "Ili pričekajte otprilike sat vremena pa pokušajte ponovno.",
+  "Turn off any VPN or proxy and retry.": "Isključite VPN ili proxy i pokušajte ponovno.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Kada vas YouTube zatraži da potvrdite da niste bot, aplikacija sada kaže što učiniti, umjesto da otvori prozor u kojem nema ničega za kliknuti.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube zasad blokira preuzimanja s vaše mreže. Isključite VPN ili proxy ili malo pričekajte pa pokušajte ponovno. Ako se to ponavlja, uvezite kolačiće iz privatnog prozora.",
+  "YouTube is blocking your network for now.": "YouTube zasad blokira vašu mrežu.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube ponekad zaustavi preuzimanja s neke mreže, često s VPN-a, dijeljene mreže ili nakon mnogo preuzimanja zaredom. U prozoru nema provjere koju biste trebali dovršiti."
 }

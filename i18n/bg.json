@@ -1287,5 +1287,18 @@
   "A clearer Following list": "По-ясен списък със следвани канали",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Всеки следван канал показва своята снимка, формат, качество и колко видеа е изтеглил. Дългият списък показва първите три, с бутон за останалите.",
   "Following on other sites": "Следване в други сайтове",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Акаунтите в TikTok, Twitch, SoundCloud и други сайтове показват своята снимка и име, а при изтегляне на последните им видеа вече се избират най-новите."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Акаунтите в TikTok, Twitch, SoundCloud и други сайтове показват своята снимка и име, а при изтегляне на последните им видеа вече се избират най-новите.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Връзки от браузъра, готови за изтегляне: {count}. Натиснете „Започване на изтеглянето“, за да ги изтеглите всички.",
+    "other": "Връзки от браузъра, готови за изтегляне: {count}. Натиснете „Започване на изтеглянето“, за да ги изтеглите всички."
+  },
+  "Help when YouTube blocks your network": "Помощ, когато YouTube блокира мрежата ви",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Ако продължава, импортирайте бисквитки от частен прозорец с помощника за бисквитки.",
+  "Off. Browser links collect in the link box until you press Start.": "Изключено. Връзките от браузъра се събират в полето за връзки, докато натиснете „Започване на изтеглянето“.",
+  "Or wait an hour or so, then retry.": "Или изчакайте около час и опитайте отново.",
+  "Turn off any VPN or proxy and retry.": "Изключете VPN или прокси и опитайте отново.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Когато YouTube ви помоли да потвърдите, че не сте бот, приложението вече казва какво да направите, вместо да отваря прозорец без нищо за натискане.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube засега блокира изтеглянията от вашата мрежа. Изключете VPN или прокси или изчакайте малко и опитайте отново. Ако продължава, импортирайте бисквитки от частен прозорец.",
+  "YouTube is blocking your network for now.": "YouTube засега блокира мрежата ви.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube понякога спира изтеглянията от дадена мрежа, често VPN, споделена мрежа или след много изтегляния подред. Няма проверка, която да завършите в прозорец."
 }

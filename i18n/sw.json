@@ -1287,5 +1287,18 @@
   "A clearer Following list": "Orodha ya Unazofuata iliyo wazi zaidi",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Kila chaneli unayofuata inaonyesha picha yake, muundo, ubora na idadi ya video ilizopakua. Orodha ndefu inaonyesha tatu za kwanza, pamoja na kitufe cha kuonyesha zilizobaki.",
   "Following on other sites": "Kufuata kwenye tovuti nyingine",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Akaunti za TikTok, Twitch, SoundCloud na tovuti nyingine zinaonyesha picha na jina lake, na kupakua video zao za hivi karibuni sasa huchagua zilizo mpya zaidi."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Akaunti za TikTok, Twitch, SoundCloud na tovuti nyingine zinaonyesha picha na jina lake, na kupakua video zao za hivi karibuni sasa huchagua zilizo mpya zaidi.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Viungo kutoka kwenye kivinjari chako viko tayari: {count}. Bonyeza \"Anza Kupakua\" ili kuvipakua vyote.",
+    "other": "Viungo kutoka kwenye kivinjari chako viko tayari: {count}. Bonyeza \"Anza Kupakua\" ili kuvipakua vyote."
+  },
+  "Help when YouTube blocks your network": "Msaada YouTube inapozuia mtandao wako",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Ikiendelea kutokea, leta vidakuzi kutoka kwenye dirisha la faragha ukitumia kisaidizi cha vidakuzi.",
+  "Off. Browser links collect in the link box until you press Start.": "Imezimwa. Viungo kutoka kwenye kivinjari vinakusanyika kwenye kisanduku cha viungo hadi ubonyeze \"Anza Kupakua\".",
+  "Or wait an hour or so, then retry.": "Au subiri kama saa moja, kisha ujaribu tena.",
+  "Turn off any VPN or proxy and retry.": "Zima VPN au proksi yoyote kisha ujaribu tena.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube inapokuomba uthibitishe kuwa wewe si roboti, sasa programu inakuambia la kufanya, badala ya kufungua dirisha lisilo na chochote cha kubofya.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube inazuia upakuaji kutoka kwenye mtandao wako kwa sasa. Zima VPN au proksi yoyote, au subiri kidogo, kisha ujaribu tena. Ikiendelea kutokea, leta vidakuzi kutoka kwenye dirisha la faragha.",
+  "YouTube is blocking your network for now.": "YouTube inazuia mtandao wako kwa sasa.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Wakati mwingine YouTube husimamisha upakuaji kutoka kwenye mtandao fulani, mara nyingi VPN, mtandao wa pamoja, au baada ya kupakua mara nyingi mfululizo. Hakuna ukaguzi wa kukamilisha kwenye dirisha."
 }

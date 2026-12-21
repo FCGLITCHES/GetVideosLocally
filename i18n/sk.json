@@ -1357,5 +1357,20 @@
   "A clearer Following list": "Prehľadnejší zoznam sledovaných kanálov",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Každý sledovaný kanál ukazuje svoj obrázok, formát, kvalitu a počet stiahnutých videí. Dlhý zoznam ukáže prvé tri a tlačidlo pre zvyšok.",
   "Following on other sites": "Sledovanie na ďalších weboch",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Účty na TikToku, Twitchi, SoundCloude a ďalších weboch ukazujú svoj obrázok a meno a pri sťahovaní najnovších videí sa teraz vyberajú naozaj tie najnovšie."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Účty na TikToku, Twitchi, SoundCloude a ďalších weboch ukazujú svoj obrázok a meno a pri sťahovaní najnovších videí sa teraz vyberajú naozaj tie najnovšie.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Odkazy z prehliadača pripravené na stiahnutie: {count}. Všetky stiahnete tlačidlom „Začať sťahovať“.",
+    "few": "Odkazy z prehliadača pripravené na stiahnutie: {count}. Všetky stiahnete tlačidlom „Začať sťahovať“.",
+    "many": "Odkazy z prehliadača pripravené na stiahnutie: {count}. Všetky stiahnete tlačidlom „Začať sťahovať“.",
+    "other": "Odkazy z prehliadača pripravené na stiahnutie: {count}. Všetky stiahnete tlačidlom „Začať sťahovať“."
+  },
+  "Help when YouTube blocks your network": "Pomoc, keď YouTube blokuje vašu sieť",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Ak sa to opakuje, importujte súbory cookie zo súkromného okna pomocou pomocníka pre súbory cookie.",
+  "Off. Browser links collect in the link box until you press Start.": "Vypnuté. Odkazy z prehliadača sa zbierajú v poli pre odkazy, kým nestlačíte „Začať sťahovať“.",
+  "Or wait an hour or so, then retry.": "Alebo asi hodinu počkajte a skúste to znova.",
+  "Turn off any VPN or proxy and retry.": "Vypnite VPN alebo proxy a skúste to znova.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Keď vás YouTube požiada o potvrdenie, že nie ste robot, aplikácia teraz povie, čo robiť, namiesto toho, aby otvorila okno, v ktorom nie je na čo kliknúť.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube teraz blokuje sťahovanie z vašej siete. Vypnite VPN alebo proxy, alebo chvíľu počkajte, a skúste to znova. Ak sa to opakuje, importujte súbory cookie zo súkromného okna.",
+  "YouTube is blocking your network for now.": "YouTube teraz blokuje vašu sieť.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube niekedy zastaví sťahovanie z určitej siete, často z VPN, zo zdieľanej siete alebo po mnohých sťahovaniach za sebou. V okne nie je žiadna kontrola na dokončenie."
 }

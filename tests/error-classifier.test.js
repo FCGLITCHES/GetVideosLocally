@@ -64,19 +64,38 @@ test("a yt-dlp binary swapped mid-run is a retryable tooling error", () => {
   assert.equal(result.retryable, true);
 });
 
-test("the bot-check help opens the verification window before generic login help", () => {
+function loadFailureHelp() {
   const renderer = fs.readFileSync(path.join(__dirname, "..", "script.js"), "utf8");
   const start = renderer.indexOf("    function buildFailureHelpConfig(");
   const end = renderer.indexOf("    function showFailureHelp(", start);
   const context = {};
   vm.runInNewContext(`${renderer.slice(start, end)}; this.build = buildFailureHelpConfig;`, context);
+  return context.build;
+}
+
+test("the bot-check help opens the verification window before generic login help", () => {
+  const build = loadFailureHelp();
   const { userMessage } = classifyRuntimeError({
-    message: "Sign in to confirm you're not a bot",
+    message: "ERROR: Unable to download webpage: got a captcha page",
+    hasCookies: false,
+    siteKey: "generic",
+  });
+  const help = build(userMessage);
+  assert.equal(help.id, "bot_check");
+  assert.equal(typeof help.action, "function");
+  assert.equal(build("This video is private").id, "private_video");
+});
+
+test("YouTube's network block gets its own help, with no verification window", () => {
+  const build = loadFailureHelp();
+  const { userMessage } = classifyRuntimeError({
+    message: "ERROR: [youtube] abc: Sign in to confirm you're not a bot.",
     hasCookies: false,
     siteKey: "youtube",
   });
-  const help = context.build(userMessage);
-  assert.equal(help.id, "bot_check");
+  const help = build(userMessage);
+  assert.equal(help.id, "youtube_blocked");
+  assert.match(help.steps.join(" "), /VPN/);
   assert.equal(typeof help.action, "function");
-  assert.equal(context.build("This video is private").id, "private_video");
+  assert.doesNotMatch(help.action.toString(), /openVerificationFlow/);
 });
