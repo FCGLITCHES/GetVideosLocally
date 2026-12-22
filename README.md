@@ -6,6 +6,8 @@
 
 **A free, open-source Windows desktop app for downloading, processing, and converting video and audio from 1,000+ supported sites, with quality options up to 8K.**
 
+For Windows 10 and 11 (64-bit). Every download can be [checked against its checksum](#check-your-download).
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![Electron](https://img.shields.io/badge/Electron-45.7.0-47848F.svg)](https://www.electronjs.org/)
@@ -89,6 +91,16 @@ scoop install getvideoslocally/getvideoslocally
 ```
 
 **System requirements:** Windows 10/11 (64-bit), an internet connection, and sufficient local storage for the selected media.
+
+### Check your download
+
+On the [releases page](https://github.com/FCGLITCHES/GetVideosLocally/releases), each file has a SHA-256 checksum next to it. To check the file you downloaded, run this in PowerShell with the file's own name, then compare the result with the checksum on the page:
+
+```powershell
+Get-FileHash "$HOME\Downloads\GetVideosLocally.Setup.3.3.2.exe" -Algorithm SHA256
+```
+
+If the two match, the file is the one that was published.
 
 ## Screenshots
 
