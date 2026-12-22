@@ -1287,5 +1287,18 @@
   "A clearer Following list": "فهرست دنبال‌شده‌های واضح‌تر",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "هر کانالی که دنبال می‌کنید تصویر، قالب، کیفیت و تعداد ویدیوهای دانلودشده‌اش را نشان می‌دهد. فهرست طولانی سه مورد اول را نشان می‌دهد و دکمه‌ای برای بقیه دارد.",
   "Following on other sites": "دنبال کردن در سایت‌های دیگر",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "حساب‌های TikTok، Twitch، SoundCloud و سایت‌های دیگر تصویر و نام خود را نشان می‌دهند و هنگام دانلود آخرین ویدیوهایشان اکنون جدیدترین‌ها انتخاب می‌شوند."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "حساب‌های TikTok، Twitch، SoundCloud و سایت‌های دیگر تصویر و نام خود را نشان می‌دهند و هنگام دانلود آخرین ویدیوهایشان اکنون جدیدترین‌ها انتخاب می‌شوند.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "پیوندهای آماده از مرورگر شما: {count}. برای دانلود همه، «شروع دانلود» را بزنید.",
+    "other": "پیوندهای آماده از مرورگر شما: {count}. برای دانلود همه، «شروع دانلود» را بزنید."
+  },
+  "Help when YouTube blocks your network": "کمک وقتی YouTube شبکهٔ شما را مسدود می‌کند",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "اگر تکرار شد، با کمک‌کنندهٔ کوکی، کوکی‌ها را از یک پنجرهٔ ناشناس وارد کنید.",
+  "Off. Browser links collect in the link box until you press Start.": "خاموش. پیوندهای مرورگر تا زدن «شروع دانلود» در کادر پیوندها جمع می‌شوند.",
+  "Or wait an hour or so, then retry.": "یا حدود یک ساعت صبر کنید و دوباره امتحان کنید.",
+  "Turn off any VPN or proxy and retry.": "هر VPN یا پروکسی را خاموش کنید و دوباره امتحان کنید.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "وقتی YouTube از شما می‌خواهد تأیید کنید ربات نیستید، برنامه اکنون می‌گوید چه کنید، به‌جای باز کردن پنجره‌ای که چیزی برای کلیک ندارد.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube فعلاً دانلودها از شبکهٔ شما را مسدود کرده است. هر VPN یا پروکسی را خاموش کنید، یا کمی صبر کنید، سپس دوباره امتحان کنید. اگر تکرار شد، کوکی‌ها را از یک پنجرهٔ ناشناس وارد کنید.",
+  "YouTube is blocking your network for now.": "YouTube فعلاً شبکهٔ شما را مسدود کرده است.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube گاهی دانلودها از یک شبکه را متوقف می‌کند، اغلب VPN، شبکهٔ مشترک یا پس از دانلودهای پشت‌سرهم. هیچ بررسی‌ای برای انجام در پنجره وجود ندارد."
 }

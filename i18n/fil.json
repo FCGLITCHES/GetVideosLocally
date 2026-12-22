@@ -1287,5 +1287,18 @@
   "A clearer Following list": "Mas malinaw na listahan ng Fina-follow",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Ipinapakita ng bawat channel na fina-follow mo ang larawan, format, kalidad at kung ilang video na ang na-download nito. Ipinapakita ng mahabang listahan ang unang tatlo, na may button para sa iba pa.",
   "Following on other sites": "Pag-follow sa ibang site",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Ipinapakita ng mga account sa TikTok, Twitch, SoundCloud at iba pang site ang kanilang larawan at pangalan, at ang pag-download ng mga pinakabago nilang video ay pumipili na ngayon ng mga pinakabago."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Ipinapakita ng mga account sa TikTok, Twitch, SoundCloud at iba pang site ang kanilang larawan at pangalan, at ang pag-download ng mga pinakabago nilang video ay pumipili na ngayon ng mga pinakabago.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Mga link mula sa browser mo na handa na: {count}. Pindutin ang \"Simulang Mag-download\" para i-download lahat.",
+    "other": "Mga link mula sa browser mo na handa na: {count}. Pindutin ang \"Simulang Mag-download\" para i-download lahat."
+  },
+  "Help when YouTube blocks your network": "Tulong kapag hinaharang ng YouTube ang network mo",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Kung paulit-ulit itong nangyayari, mag-import ng cookies mula sa private window gamit ang cookies helper.",
+  "Off. Browser links collect in the link box until you press Start.": "Naka-off. Naiipon ang mga link mula sa browser sa kahon ng link hanggang pindutin mo ang \"Simulang Mag-download\".",
+  "Or wait an hour or so, then retry.": "O maghintay nang mga isang oras, saka subukang muli.",
+  "Turn off any VPN or proxy and retry.": "I-off ang anumang VPN o proxy at subukang muli.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Kapag hiniling ng YouTube na kumpirmahin mong hindi ka bot, sinasabi na ngayon ng app kung ano ang gagawin, sa halip na magbukas ng window na walang mapipindot.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "Hinaharang muna ng YouTube ang mga download mula sa network mo. I-off ang anumang VPN o proxy, o maghintay nang kaunti, saka subukang muli. Kung paulit-ulit itong nangyayari, mag-import ng cookies mula sa private window.",
+  "YouTube is blocking your network for now.": "Hinaharang muna ng YouTube ang network mo.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Minsan pinahihinto ng YouTube ang mga download mula sa isang network, kadalasan VPN, shared network, o pagkatapos ng maraming sunod-sunod na download. Walang check na kailangang tapusin sa isang window."
 }

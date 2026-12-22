@@ -1182,5 +1182,17 @@
   "A clearer Following list": "更清晰的关注列表",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "你关注的每个频道都会显示头像、格式、画质和已下载的视频数量。列表较长时只显示前三个，其余的可通过按钮展开。",
   "Following on other sites": "关注其他网站",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud 等网站的账号现在会显示头像和名称，下载其最新视频时也会正确选取最新的视频。"
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud 等网站的账号现在会显示头像和名称，下载其最新视频时也会正确选取最新的视频。",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "other": "来自浏览器的链接已就绪：{count} 个。按“开始下载”即可全部下载。"
+  },
+  "Help when YouTube blocks your network": "YouTube 屏蔽你的网络时的帮助",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "如果仍然出现，请用 Cookie 助手从隐私窗口导入 Cookie。",
+  "Off. Browser links collect in the link box until you press Start.": "已关闭。浏览器发来的链接会汇集到链接框中，直到你按“开始下载”。",
+  "Or wait an hour or so, then retry.": "或者等一小时左右再重试。",
+  "Turn off any VPN or proxy and retry.": "关闭正在使用的 VPN 或代理，然后重试。",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "当 YouTube 要求你确认自己不是机器人时，应用现在会告诉你该怎么做，而不是打开一个没有任何可点内容的窗口。",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube 暂时屏蔽了来自你网络的下载。请关闭正在使用的 VPN 或代理，或稍等一会儿再重试。如果仍然出现，请从隐私窗口导入 Cookie。",
+  "YouTube is blocking your network for now.": "YouTube 暂时屏蔽了你的网络。",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube 有时会停止来自某个网络的下载，常见于 VPN、共享网络或连续大量下载之后。窗口中没有需要完成的验证。"
 }

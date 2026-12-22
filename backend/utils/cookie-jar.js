@@ -124,6 +124,44 @@ function hasCookiesForUrl(text, url) {
   return Boolean(site) && parseCookieRows(text).some((row) => row.siteId === site.id);
 }
 
+// YouTube answers a download that carries signed-out YouTube cookies (left by
+// visiting it without signing in) as if a sign-in had been rejected, while
+// the same download without them can work. Those cookies are left out.
+const SIGNED_OUT_UNUSED = new Set(["youtube"]);
+
+function isSignInCookie(site, name, expires, now) {
+  return site.login.includes(name) && (!expires || expires * 1000 > now);
+}
+
+// True when the saved cookies for this link's site hold no sign-in, on a
+// site whose signed-out cookies do more harm than good.
+function hasOnlySignedOutCookies(text, url, now = Date.now()) {
+  const site = siteForUrl(url);
+  if (!site || !SIGNED_OUT_UNUSED.has(site.id)) return false;
+  const rows = parseCookieRows(text).filter((row) => row.siteId === site.id);
+  return rows.length > 0 && !rows.some((row) => isSignInCookie(site, row.name, row.expires, now));
+}
+
+// The cookies of a browser session without the sites above when that session
+// is not signed in to them. Each cookie has a domain, name and expiry date
+// (seconds, or none for a session cookie).
+function withoutSignedOutSessions(cookies, now = Date.now()) {
+  const list = Array.isArray(cookies) ? cookies : [];
+  const siteOf = (cookie) => siteForHost(String(cookie?.domain || "").replace(/^\./, ""));
+  const signedIn = new Set();
+  for (const cookie of list) {
+    const site = siteOf(cookie);
+    if (site && SIGNED_OUT_UNUSED.has(site.id)
+      && isSignInCookie(site, cookie.name, cookie.session ? 0 : Number(cookie.expirationDate) || 0, now)) {
+      signedIn.add(site.id);
+    }
+  }
+  return list.filter((cookie) => {
+    const site = siteOf(cookie);
+    return !site || !SIGNED_OUT_UNUSED.has(site.id) || signedIn.has(site.id);
+  });
+}
+
 // Each site's saved cookie lines, in a stable order, to tell whether a site
 // changed between two versions of the file.
 function siteSnapshots(rows) {
@@ -221,6 +259,7 @@ function summarizeCookieSites(text, now = Date.now()) {
 module.exports = {
   KNOWN_SITES,
   hasCookiesForUrl,
+  hasOnlySignedOutCookies,
   mergeCookieImport,
   mergeRunCookies,
   parseCookieRows,
@@ -229,4 +268,5 @@ module.exports = {
   siteForHost,
   siteForUrl,
   summarizeCookieSites,
+  withoutSignedOutSessions,
 };

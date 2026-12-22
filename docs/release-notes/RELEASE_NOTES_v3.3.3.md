@@ -2,6 +2,8 @@
 
 - **A clearer Following list.** Each channel you follow now shows its picture, the format and quality it downloads in, how often it is checked and how many videos it has downloaded. A long list shows the first three, with a button for the rest.
 - **Following works better on other sites.** Accounts on TikTok, Twitch, SoundCloud and other sites show their own picture and name. "Also download the latest" now takes their newest videos; it used to take the oldest.
+- **Help when YouTube blocks your network.** When YouTube asks you to confirm you are not a bot, the app now says what to do: turn off a VPN, wait a while, or sign in with cookies. It no longer opens a window with nothing to click, and cookies that window saved no longer break later YouTube downloads.
+- **Collect links from your browser.** With Smart download turned off, each link you send from your browser now waits in the link box with the others. Press Start downloading to get them all at once.
 - **LinkedIn links from the feed download.** A LinkedIn link copied while a post was open over the feed used to fail.
 - **Behind the scenes.** To show a picture for a channel on another site, the app reads that channel's public page. Usage statistics now also note when a download is asked for and, when one fails, the kind of failure. They never include titles or links.
 

@@ -1287,5 +1287,18 @@
   "A clearer Following list": "தெளிவான பின்தொடர்பவை பட்டியல்",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "நீங்கள் பின்தொடரும் ஒவ்வொரு சேனலும் அதன் படம், வடிவம், தரம் மற்றும் எத்தனை வீடியோக்கள் பதிவிறக்கப்பட்டன என்பதைக் காட்டுகிறது. நீளமான பட்டியல் முதல் மூன்றைக் காட்டும்; மீதமுள்ளவற்றுக்கு ஒரு பொத்தான் உள்ளது.",
   "Following on other sites": "பிற தளங்களில் பின்தொடர்தல்",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud மற்றும் பிற தளங்களின் கணக்குகள் அவற்றின் படத்தையும் பெயரையும் காட்டுகின்றன; அவற்றின் சமீபத்திய வீடியோக்களைப் பதிவிறக்கும்போது இப்போது மிகப் புதியவை தேர்ந்தெடுக்கப்படுகின்றன."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud மற்றும் பிற தளங்களின் கணக்குகள் அவற்றின் படத்தையும் பெயரையும் காட்டுகின்றன; அவற்றின் சமீபத்திய வீடியோக்களைப் பதிவிறக்கும்போது இப்போது மிகப் புதியவை தேர்ந்தெடுக்கப்படுகின்றன.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "உங்கள் உலாவியிலிருந்து வந்த இணைப்புகள் தயார்: {count}. அனைத்தையும் பதிவிறக்க “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தவும்.",
+    "other": "உங்கள் உலாவியிலிருந்து வந்த இணைப்புகள் தயார்: {count}. அனைத்தையும் பதிவிறக்க “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தவும்."
+  },
+  "Help when YouTube blocks your network": "YouTube உங்கள் நெட்வொர்க்கைத் தடுக்கும்போது உதவி",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "தொடர்ந்து இப்படி நடந்தால், குக்கீ உதவியாளர் மூலம் தனிப்பட்ட சாளரத்திலிருந்து குக்கீகளை இறக்குமதி செய்யவும்.",
+  "Off. Browser links collect in the link box until you press Start.": "அணைவு. “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தும் வரை உலாவி இணைப்புகள் இணைப்புப் பெட்டியில் சேரும்.",
+  "Or wait an hour or so, then retry.": "அல்லது சுமார் ஒரு மணி நேரம் காத்திருந்து மீண்டும் முயலவும்.",
+  "Turn off any VPN or proxy and retry.": "VPN அல்லது ப்ராக்ஸி இருந்தால் அதை அணைத்து மீண்டும் முயலவும்.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "நீங்கள் பாட் அல்ல என்பதை உறுதிசெய்ய YouTube கேட்கும்போது, கிளிக் செய்ய எதுவுமில்லாத சாளரத்தைத் திறப்பதற்குப் பதிலாக, என்ன செய்ய வேண்டும் என்று இப்போது ஆப் சொல்கிறது.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube தற்போது உங்கள் நெட்வொர்க்கிலிருந்து பதிவிறக்கங்களைத் தடுக்கிறது. VPN அல்லது ப்ராக்ஸியை அணைக்கவும், அல்லது சிறிது நேரம் காத்திருக்கவும், பிறகு மீண்டும் முயலவும். தொடர்ந்து இப்படி நடந்தால், தனிப்பட்ட சாளரத்திலிருந்து குக்கீகளை இறக்குமதி செய்யவும்.",
+  "YouTube is blocking your network for now.": "YouTube தற்போது உங்கள் நெட்வொர்க்கைத் தடுக்கிறது.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "VPN, பகிரப்பட்ட நெட்வொர்க் அல்லது தொடர்ச்சியாகப் பல பதிவிறக்கங்களுக்குப் பிறகு, YouTube சில நேரங்களில் ஒரு நெட்வொர்க்கிலிருந்து பதிவிறக்கங்களை நிறுத்துகிறது. சாளரத்தில் முடிக்க வேண்டிய சரிபார்ப்பு எதுவும் இல்லை."
 }

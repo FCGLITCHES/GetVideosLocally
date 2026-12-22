@@ -1322,5 +1322,19 @@
   "A clearer Following list": "רשימת מעקב ברורה יותר",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "כל ערוץ במעקב מציג את התמונה שלו, הפורמט, האיכות וכמה סרטונים הורדו ממנו. רשימה ארוכה מציגה את שלושת הראשונים, עם כפתור להצגת השאר.",
   "Following on other sites": "מעקב באתרים אחרים",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "חשבונות ב-TikTok, ב-Twitch, ב-SoundCloud ובאתרים אחרים מציגים את התמונה והשם שלהם, והורדת הסרטונים האחרונים שלהם בוחרת כעת את החדשים ביותר."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "חשבונות ב-TikTok, ב-Twitch, ב-SoundCloud ובאתרים אחרים מציגים את התמונה והשם שלהם, והורדת הסרטונים האחרונים שלהם בוחרת כעת את החדשים ביותר.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "קישורים מהדפדפן מוכנים: {count}. לחץ על \"התחל להוריד\" כדי להוריד את כולם.",
+    "two": "קישורים מהדפדפן מוכנים: {count}. לחץ על \"התחל להוריד\" כדי להוריד את כולם.",
+    "other": "קישורים מהדפדפן מוכנים: {count}. לחץ על \"התחל להוריד\" כדי להוריד את כולם."
+  },
+  "Help when YouTube blocks your network": "עזרה כש-YouTube חוסם את הרשת שלך",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "אם זה ממשיך לקרות, ייבא קובצי Cookie מחלון פרטי בעזרת עוזר קובצי ה-Cookie.",
+  "Off. Browser links collect in the link box until you press Start.": "כבוי. קישורים מהדפדפן מצטברים בתיבת הקישורים עד שתלחץ על \"התחל להוריד\".",
+  "Or wait an hour or so, then retry.": "או המתן כשעה ונסה שוב.",
+  "Turn off any VPN or proxy and retry.": "כבה כל VPN או פרוקסי ונסה שוב.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "כש-YouTube מבקש ממך לאשר שאינך בוט, האפליקציה אומרת עכשיו מה לעשות, במקום לפתוח חלון שאין בו על מה ללחוץ.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube חוסם כרגע הורדות מהרשת שלך. כבה כל VPN או פרוקסי, או המתן זמן מה, ונסה שוב. אם זה ממשיך לקרות, ייבא קובצי Cookie מחלון פרטי.",
+  "YouTube is blocking your network for now.": "YouTube חוסם כרגע את הרשת שלך.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube עוצר לפעמים הורדות מרשת מסוימת, לרוב VPN, רשת משותפת או אחרי הורדות רבות ברצף. אין בדיקה להשלים בחלון."
 }

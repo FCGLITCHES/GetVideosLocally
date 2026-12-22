@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const {
   hasCookiesForUrl,
+  hasOnlySignedOutCookies,
   mergeCookieImport,
   mergeRunCookies,
   parseCookieRows,
@@ -11,6 +12,7 @@ const {
   removeCookieSite,
   siteForUrl,
   summarizeCookieSites,
+  withoutSignedOutSessions,
 } = require("../backend/utils/cookie-jar");
 
 const NOW = Date.UTC(2026, 11, 12);
@@ -141,4 +143,33 @@ test("a site without a known sign-in cookie is just saved, even when its cookies
   const [vimeo] = summarizeCookieSites(text, NOW);
   assert.equal(vimeo.status, "saved");
   assert.equal(vimeo.expiresAt, undefined);
+});
+
+test("signed-out YouTube cookies are left out of YouTube downloads", () => {
+  const signedOut = [row(".youtube.com", "VISITOR_INFO1_LIVE", "v"), row(".youtube.com", "YSC", "y")].join("\n");
+  const watch = "https://www.youtube.com/watch?v=abc";
+  assert.equal(hasOnlySignedOutCookies(signedOut, watch, NOW), true);
+  // A sign-in kept anywhere in the YouTube family counts, on google.com too.
+  assert.equal(hasOnlySignedOutCookies(`${signedOut}\n${row(".youtube.com", "LOGIN_INFO", "l")}`, watch, NOW), false);
+  assert.equal(hasOnlySignedOutCookies(`${signedOut}\n${row(".google.com", "__Secure-3PSID", "s")}`, watch, NOW), false);
+  // An expired sign-in is a signed-out session.
+  assert.equal(hasOnlySignedOutCookies(`${signedOut}\n${row(".youtube.com", "LOGIN_INFO", "l", future(-1))}`, watch, NOW), true);
+  // No YouTube cookies at all, or another site: nothing to leave out.
+  assert.equal(hasOnlySignedOutCookies(row(".reddit.com", "loid", "x"), watch, NOW), false);
+  assert.equal(hasOnlySignedOutCookies(row(".tiktok.com", "ttwid", "x"), "https://www.tiktok.com/@a/video/1", NOW), false);
+  assert.equal(hasOnlySignedOutCookies(signedOut, "not a link", NOW), false);
+});
+
+test("a browser session's signed-out YouTube cookies are dropped, other sites kept", () => {
+  const later = NOW / 1000 + 300 * DAY;
+  const cookie = (domain, name, extra = {}) => ({ domain, name, value: "v", expirationDate: later, ...extra });
+  const cloudflare = cookie(".example.com", "cf_clearance");
+  const signedOut = [cookie(".youtube.com", "YSC"), cookie(".youtube.com", "VISITOR_INFO1_LIVE"), cloudflare];
+  assert.deepEqual(withoutSignedOutSessions(signedOut, NOW).map((c) => c.name), ["cf_clearance"]);
+  const signedIn = [...signedOut, cookie(".youtube.com", "LOGIN_INFO")];
+  assert.equal(withoutSignedOutSessions(signedIn, NOW).length, 4);
+  // A session cookie has no expiry date and still counts.
+  assert.equal(withoutSignedOutSessions([cookie(".google.com", "SID", { session: true, expirationDate: undefined })], NOW).length, 1);
+  assert.deepEqual(withoutSignedOutSessions([cookie(".youtube.com", "LOGIN_INFO", { expirationDate: NOW / 1000 - 10 })], NOW), []);
+  assert.deepEqual(withoutSignedOutSessions(null, NOW), []);
 });

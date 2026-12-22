@@ -1182,5 +1182,17 @@
   "A clearer Following list": "Daftar Diikuti yang lebih jelas",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Setiap kanal yang Anda ikuti menampilkan gambar, format, kualitas, dan jumlah video yang telah diunduh. Daftar yang panjang menampilkan tiga yang pertama, dengan tombol untuk sisanya.",
   "Following on other sites": "Mengikuti di situs lain",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Akun di TikTok, Twitch, SoundCloud, dan situs lain menampilkan gambar dan namanya, dan saat mengunduh video terbarunya kini yang dipilih adalah yang paling baru."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Akun di TikTok, Twitch, SoundCloud, dan situs lain menampilkan gambar dan namanya, dan saat mengunduh video terbarunya kini yang dipilih adalah yang paling baru.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "other": "Tautan dari browser Anda yang siap: {count}. Tekan \"Mulai mengunduh\" untuk mengunduh semuanya."
+  },
+  "Help when YouTube blocks your network": "Bantuan saat YouTube memblokir jaringan Anda",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Jika terus terjadi, impor cookie dari jendela pribadi dengan pembantu cookie.",
+  "Off. Browser links collect in the link box until you press Start.": "Mati. Tautan dari browser terkumpul di kotak tautan sampai Anda menekan \"Mulai mengunduh\".",
+  "Or wait an hour or so, then retry.": "Atau tunggu sekitar satu jam, lalu coba lagi.",
+  "Turn off any VPN or proxy and retry.": "Matikan VPN atau proxy, lalu coba lagi.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Saat YouTube meminta Anda memastikan bahwa Anda bukan bot, aplikasi kini memberi tahu apa yang harus dilakukan, alih-alih membuka jendela yang tidak berisi apa pun untuk diklik.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube untuk sementara memblokir unduhan dari jaringan Anda. Matikan VPN atau proxy, atau tunggu sebentar, lalu coba lagi. Jika terus terjadi, impor cookie dari jendela pribadi.",
+  "YouTube is blocking your network for now.": "YouTube untuk sementara memblokir jaringan Anda.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube terkadang menghentikan unduhan dari suatu jaringan, sering kali VPN, jaringan bersama, atau setelah banyak unduhan berturut-turut. Tidak ada pemeriksaan yang perlu diselesaikan di jendela."
 }

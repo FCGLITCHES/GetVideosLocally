@@ -1287,5 +1287,18 @@
   "A clearer Following list": "Πιο καθαρή λίστα καναλιών που ακολουθείτε",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Κάθε κανάλι που ακολουθείτε δείχνει την εικόνα του, τη μορφή, την ποιότητα και πόσα βίντεο έχει κατεβάσει. Μια μεγάλη λίστα δείχνει τα τρία πρώτα, με ένα κουμπί για τα υπόλοιπα.",
   "Following on other sites": "Παρακολούθηση σε άλλους ιστότοπους",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Οι λογαριασμοί σε TikTok, Twitch, SoundCloud και άλλους ιστότοπους δείχνουν την εικόνα και το όνομά τους, και η λήψη των τελευταίων βίντεό τους επιλέγει πλέον τα πιο πρόσφατα."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Οι λογαριασμοί σε TikTok, Twitch, SoundCloud και άλλους ιστότοπους δείχνουν την εικόνα και το όνομά τους, και η λήψη των τελευταίων βίντεό τους επιλέγει πλέον τα πιο πρόσφατα.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Σύνδεσμοι από το πρόγραμμα περιήγησης έτοιμοι: {count}. Πατήστε «Έναρξη λήψης» για να τους κατεβάσετε όλους.",
+    "other": "Σύνδεσμοι από το πρόγραμμα περιήγησης έτοιμοι: {count}. Πατήστε «Έναρξη λήψης» για να τους κατεβάσετε όλους."
+  },
+  "Help when YouTube blocks your network": "Βοήθεια όταν το YouTube μπλοκάρει το δίκτυό σας",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Αν συνεχίσει, εισαγάγετε cookies από ιδιωτικό παράθυρο με τον βοηθό cookies.",
+  "Off. Browser links collect in the link box until you press Start.": "Ανενεργό. Οι σύνδεσμοι από το πρόγραμμα περιήγησης συγκεντρώνονται στο πεδίο συνδέσμων μέχρι να πατήσετε «Έναρξη λήψης».",
+  "Or wait an hour or so, then retry.": "Ή περιμένετε περίπου μία ώρα και δοκιμάστε ξανά.",
+  "Turn off any VPN or proxy and retry.": "Απενεργοποιήστε τυχόν VPN ή διακομιστή μεσολάβησης και δοκιμάστε ξανά.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Όταν το YouTube σάς ζητά να επιβεβαιώσετε ότι δεν είστε bot, η εφαρμογή λέει τώρα τι να κάνετε, αντί να ανοίγει ένα παράθυρο χωρίς τίποτα για κλικ.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "Το YouTube μπλοκάρει προς το παρόν τις λήψεις από το δίκτυό σας. Απενεργοποιήστε τυχόν VPN ή διακομιστή μεσολάβησης ή περιμένετε λίγο και δοκιμάστε ξανά. Αν συνεχίσει, εισαγάγετε cookies από ιδιωτικό παράθυρο.",
+  "YouTube is blocking your network for now.": "Το YouTube μπλοκάρει προς το παρόν το δίκτυό σας.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Το YouTube μερικές φορές σταματά τις λήψεις από ένα δίκτυο, συχνά από VPN, κοινόχρηστο δίκτυο ή μετά από πολλές λήψεις στη σειρά. Δεν υπάρχει έλεγχος να ολοκληρώσετε σε κάποιο παράθυρο."
 }

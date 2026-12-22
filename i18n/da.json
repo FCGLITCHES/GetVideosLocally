@@ -1287,5 +1287,18 @@
   "A clearer Following list": "En tydeligere liste over kanaler, du følger",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Hver kanal, du følger, viser sit billede, format, kvalitet og hvor mange videoer den har downloadet. En lang liste viser de første tre med en knap til resten.",
   "Following on other sites": "Følg på andre websteder",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Konti på TikTok, Twitch, SoundCloud og andre websteder viser deres billede og navn, og når deres seneste videoer downloades, vælges nu de nyeste."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Konti på TikTok, Twitch, SoundCloud og andre websteder viser deres billede og navn, og når deres seneste videoer downloades, vælges nu de nyeste.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Links fra din browser klar til download: {count}. Tryk på »Begynd at downloade« for at downloade dem alle.",
+    "other": "Links fra din browser klar til download: {count}. Tryk på »Begynd at downloade« for at downloade dem alle."
+  },
+  "Help when YouTube blocks your network": "Hjælp, når YouTube blokerer dit netværk",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Hvis det bliver ved, så importér cookies fra et privat vindue med cookiehjælperen.",
+  "Off. Browser links collect in the link box until you press Start.": "Fra. Links fra browseren samles i linkfeltet, til du trykker på »Begynd at downloade«.",
+  "Or wait an hour or so, then retry.": "Eller vent en times tid, og prøv igen.",
+  "Turn off any VPN or proxy and retry.": "Slå VPN eller proxy fra, og prøv igen.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Når YouTube beder dig bekræfte, at du ikke er en robot, fortæller appen nu, hvad du skal gøre, i stedet for at åbne et vindue uden noget at klikke på.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube blokerer lige nu downloads fra dit netværk. Slå VPN eller proxy fra, eller vent lidt, og prøv igen. Hvis det bliver ved, så importér cookies fra et privat vindue.",
+  "YouTube is blocking your network for now.": "YouTube blokerer dit netværk lige nu.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube stopper nogle gange downloads fra et netværk, ofte en VPN, et delt netværk eller efter mange downloads i træk. Der er ingen kontrol at gennemføre i et vindue."
 }
