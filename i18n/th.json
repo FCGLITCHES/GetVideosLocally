@@ -1182,5 +1182,17 @@
   "A clearer Following list": "รายการกำลังติดตามที่ชัดเจนขึ้น",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "แต่ละช่องที่คุณติดตามจะแสดงรูปภาพ รูปแบบ คุณภาพ และจำนวนวิดีโอที่ดาวน์โหลดแล้ว รายการที่ยาวจะแสดงสามรายการแรก พร้อมปุ่มสำหรับดูรายการที่เหลือ",
   "Following on other sites": "การติดตามบนเว็บไซต์อื่น",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "บัญชีบน TikTok, Twitch, SoundCloud และเว็บไซต์อื่นจะแสดงรูปภาพและชื่อ และเมื่อดาวน์โหลดวิดีโอล่าสุดของบัญชีเหล่านั้น ตอนนี้จะเลือกวิดีโอที่ใหม่ที่สุด"
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "บัญชีบน TikTok, Twitch, SoundCloud และเว็บไซต์อื่นจะแสดงรูปภาพและชื่อ และเมื่อดาวน์โหลดวิดีโอล่าสุดของบัญชีเหล่านั้น ตอนนี้จะเลือกวิดีโอที่ใหม่ที่สุด",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "other": "ลิงก์จากเบราว์เซอร์ของคุณพร้อมแล้ว: {count} ลิงก์ กด \"เริ่มดาวน์โหลด\" เพื่อดาวน์โหลดทั้งหมด"
+  },
+  "Help when YouTube blocks your network": "ความช่วยเหลือเมื่อ YouTube บล็อกเครือข่ายของคุณ",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "หากยังเกิดขึ้นอีก ให้นำเข้าคุกกี้จากหน้าต่างส่วนตัวด้วยตัวช่วยคุกกี้",
+  "Off. Browser links collect in the link box until you press Start.": "ปิด ลิงก์จากเบราว์เซอร์จะรวมอยู่ในช่องลิงก์จนกว่าคุณจะกด \"เริ่มดาวน์โหลด\"",
+  "Or wait an hour or so, then retry.": "หรือรอประมาณหนึ่งชั่วโมง แล้วลองอีกครั้ง",
+  "Turn off any VPN or proxy and retry.": "ปิด VPN หรือพร็อกซีที่ใช้อยู่ แล้วลองอีกครั้ง",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "เมื่อ YouTube ขอให้ยืนยันว่าคุณไม่ใช่บอต ตอนนี้แอปจะบอกว่าต้องทำอะไร แทนที่จะเปิดหน้าต่างที่ไม่มีอะไรให้คลิก",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "ตอนนี้ YouTube กำลังบล็อกการดาวน์โหลดจากเครือข่ายของคุณ ปิด VPN หรือพร็อกซีที่ใช้อยู่ หรือรอสักพัก แล้วลองอีกครั้ง หากยังเกิดขึ้นอีก ให้นำเข้าคุกกี้จากหน้าต่างส่วนตัว",
+  "YouTube is blocking your network for now.": "ตอนนี้ YouTube กำลังบล็อกเครือข่ายของคุณ",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "บางครั้ง YouTube จะหยุดการดาวน์โหลดจากเครือข่ายหนึ่ง ซึ่งมักเป็น VPN เครือข่ายที่ใช้ร่วมกัน หรือหลังจากดาวน์โหลดติดต่อกันหลายครั้ง ไม่มีการตรวจสอบที่ต้องทำในหน้าต่าง"
 }

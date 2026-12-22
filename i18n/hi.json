@@ -1287,5 +1287,18 @@
   "A clearer Following list": "फ़ॉलो की गई सूची अब ज़्यादा साफ़",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "आपका फ़ॉलो किया हर चैनल अपनी तस्वीर, फ़ॉर्मैट, क्वालिटी और डाउनलोड किए गए वीडियो की संख्या दिखाता है। लंबी सूची में पहले तीन दिखते हैं, बाक़ी के लिए एक बटन होता है।",
   "Following on other sites": "दूसरी साइटों पर फ़ॉलो करना",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud और दूसरी साइटों के अकाउंट अपनी तस्वीर और नाम दिखाते हैं, और उनके नवीनतम वीडियो डाउनलोड करते समय अब सबसे नए वीडियो ही चुने जाते हैं।"
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud और दूसरी साइटों के अकाउंट अपनी तस्वीर और नाम दिखाते हैं, और उनके नवीनतम वीडियो डाउनलोड करते समय अब सबसे नए वीडियो ही चुने जाते हैं।",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "आपके ब्राउज़र से आए लिंक तैयार: {count}। सभी डाउनलोड करने के लिए \"डाउनलोड शुरू करें\" दबाएँ।",
+    "other": "आपके ब्राउज़र से आए लिंक तैयार: {count}। सभी डाउनलोड करने के लिए \"डाउनलोड शुरू करें\" दबाएँ।"
+  },
+  "Help when YouTube blocks your network": "जब YouTube आपका नेटवर्क रोक दे, तब मदद",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "अगर ऐसा होता रहे, तो कुकीज़ हेल्पर से किसी प्राइवेट विंडो की कुकीज़ इंपोर्ट करें।",
+  "Off. Browser links collect in the link box until you press Start.": "बंद। \"डाउनलोड शुरू करें\" दबाने तक ब्राउज़र से आए लिंक लिंक बॉक्स में जमा होते रहते हैं।",
+  "Or wait an hour or so, then retry.": "या लगभग एक घंटा रुकें, फिर दोबारा कोशिश करें।",
+  "Turn off any VPN or proxy and retry.": "कोई भी VPN या प्रॉक्सी बंद करें और दोबारा कोशिश करें।",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "जब YouTube आपसे पुष्टि करने को कहता है कि आप बॉट नहीं हैं, तो ऐप अब बताता है कि क्या करना है, बजाय ऐसी विंडो खोलने के जिसमें क्लिक करने को कुछ नहीं है।",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube फ़िलहाल आपके नेटवर्क से डाउनलोड रोक रहा है। कोई भी VPN या प्रॉक्सी बंद करें, या थोड़ी देर रुकें, फिर दोबारा कोशिश करें। अगर ऐसा होता रहे, तो किसी प्राइवेट विंडो की कुकीज़ इंपोर्ट करें।",
+  "YouTube is blocking your network for now.": "YouTube फ़िलहाल आपका नेटवर्क रोक रहा है।",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube कभी-कभी किसी नेटवर्क से डाउनलोड रोक देता है, अक्सर VPN, साझा नेटवर्क या लगातार कई डाउनलोड के बाद। किसी विंडो में पूरा करने के लिए कोई जाँच नहीं है।"
 }

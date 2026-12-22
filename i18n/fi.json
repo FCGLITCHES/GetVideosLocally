@@ -1287,5 +1287,18 @@
   "A clearer Following list": "Selkeämpi seurattujen kanavien luettelo",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Jokainen seurattu kanava näyttää kuvansa, muodon, laadun ja ladattujen videoiden määrän. Pitkä luettelo näyttää kolme ensimmäistä ja painikkeen loppuja varten.",
   "Following on other sites": "Seuraaminen muilla sivustoilla",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTokin, Twitchin, SoundCloudin ja muiden sivustojen tilit näyttävät kuvansa ja nimensä, ja uusimpia videoita ladattaessa valitaan nyt oikeasti uusimmat."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTokin, Twitchin, SoundCloudin ja muiden sivustojen tilit näyttävät kuvansa ja nimensä, ja uusimpia videoita ladattaessa valitaan nyt oikeasti uusimmat.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Selaimesta tulleita linkkejä valmiina: {count}. Lataa kaikki painamalla ”Aloita lataus”.",
+    "other": "Selaimesta tulleita linkkejä valmiina: {count}. Lataa kaikki painamalla ”Aloita lataus”."
+  },
+  "Help when YouTube blocks your network": "Apua, kun YouTube estää verkkosi",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Jos tämä toistuu, tuo evästeet yksityisestä ikkunasta evästeapurilla.",
+  "Off. Browser links collect in the link box until you press Start.": "Pois. Selaimen linkit kerääntyvät linkkikenttään, kunnes painat ”Aloita lataus”.",
+  "Or wait an hour or so, then retry.": "Tai odota noin tunti ja yritä sitten uudelleen.",
+  "Turn off any VPN or proxy and retry.": "Poista VPN tai välityspalvelin käytöstä ja yritä uudelleen.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Kun YouTube pyytää vahvistamaan, ettet ole botti, sovellus kertoo nyt, mitä tehdä, eikä avaa ikkunaa, jossa ei ole mitään klikattavaa.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube estää toistaiseksi lataukset verkostasi. Poista VPN tai välityspalvelin käytöstä tai odota hetki ja yritä sitten uudelleen. Jos tämä toistuu, tuo evästeet yksityisestä ikkunasta.",
+  "YouTube is blocking your network for now.": "YouTube estää verkkosi toistaiseksi.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube pysäyttää joskus lataukset tietystä verkosta, usein VPN:stä, jaetusta verkosta tai monen peräkkäisen latauksen jälkeen. Ikkunassa ei ole suoritettavaa tarkistusta."
 }

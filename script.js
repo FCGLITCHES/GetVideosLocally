@@ -641,7 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Several links pasted into the field at once are queued one by one.
-    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage } = window.downloadLinks;
+    const { extractDownloadUrls, hasSeveralLinks, normalizeUrlFieldText, mergePastedLinks, batchPlaylistAction, browserPlaylistAction, isYouTubeListingPage, withBrowserLink, withoutStartedLinks } = window.downloadLinks;
     const batchLinksHint = document.getElementById('batchLinksHint');
 
     function getBatchUrls() {
@@ -1301,9 +1301,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 formatSelect.dispatchEvent(new Event('change', { bubbles: true }));
             }
             if (selectHasValue(qualitySelect, quality)) qualitySelect.value = quality;
-            setUrlFieldText(url);
+            // Links sent one after another collect in the field, so Start
+            // downloads them all together.
+            const links = withBrowserLink(youtubeUrlInput?.value || '', url);
+            setUrlFieldText(links.join(' '));
             window.electronAPI?.showMainWindow?.();
-            showStatus(t('Link from your browser is ready. Press Start to download it.'), 'youtube', 'info');
+            showStatus(links.length > 1
+                ? t.plural(links.length, '{count} link from your browser is ready. Press Start to download it.', '{count} links from your browser are ready. Press Start to download them all.')
+                : t('Link from your browser is ready. Press Start to download it.'), 'youtube', 'info');
             return;
         }
 
@@ -1399,7 +1404,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function describeBrowserDownloads(choices) {
         if (choices.browserSmartDownload === false) {
-            return t('Off. Browser links wait until you press Start.');
+            return t('Off. Browser links collect in the link box until you press Start.');
         }
         return t('Right now: {choices}', { choices: browserDownloadTags(choices).map((tag) => tag.text).join(' · ') });
     }
@@ -1614,6 +1619,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const normalizedMessage = String(errorMessage || '').toLowerCase();
 
         const configs = [
+            {
+                // YouTube's "Sign in to confirm you're not a bot" without a
+                // sign-in: its page has no check, so no verification window.
+                id: 'youtube_blocked',
+                pattern: /youtube is blocking downloads from your network/i,
+                title: tr('YouTube is blocking your network for now.'),
+                description: tr('YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.'),
+                steps: [
+                    tr('Turn off any VPN or proxy and retry.'),
+                    tr('Or wait an hour or so, then retry.'),
+                    tr('If it keeps happening, import cookies from a private window with the cookies helper.')
+                ],
+                actionLabel: tr('Import Cookies'),
+                action: () => openCookiesHelperFlow()
+            },
             {
                 id: 'cookies_rejected',
                 pattern: /(saved cookie session was rejected|imported cookies appear to be expired|provided youtube account cookies are no longer valid|authentication failed despite cookies)/i,
@@ -3496,36 +3516,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // Queue every link in the field. Whole playlists and channels download in
     // full; there is no item picker when several links start together.
     async function startBatchDownload(urls, format, quality, playlistConcurrency, singleConcurrency) {
-        // Links typed while this batch is being sent are not part of it.
-        const submittedText = youtubeUrlInput.value;
-        const fieldUnchanged = () => youtubeUrlInput.value === submittedText;
-        let started = 0;
         let lastError = null;
-        const notStarted = [];
+        const startedLinks = [];
         for (const link of urls) {
             const playlistAction = batchPlaylistAction(link);
             try {
                 const accepted = await startDownloadCommon(link, format, quality, 'youtube', playlistAction,
                     playlistAction === 'full' ? playlistConcurrency : 1, singleConcurrency, { batch: true, previewTitle: link });
-                if (accepted) started += 1;
-                else notStarted.push(link);
+                if (accepted) startedLinks.push(link);
             } catch (error) {
                 lastError = error;
-                notStarted.push(link);
             }
         }
+        const started = startedLinks.length;
+        // Take the started links out of the field, so Start does not queue or
+        // schedule them a second time. Links that did not start, and links
+        // added while this batch was sent (from the browser), stay.
+        const clearStarted = () => {
+            const left = withoutStartedLinks(youtubeUrlInput.value, startedLinks);
+            if (left !== null) setUrlFieldText(left);
+        };
         if (started === urls.length) {
             showStatus(t.plural(started, '{count} link added to the queue.', '{count} links added to the queue.'), 'youtube', 'success');
             // The list is still on the clipboard; do not paste it back into the emptied field.
             lastClipboardUrl = (await readClipboardText()).trim();
-            if (fieldUnchanged()) setUrlFieldText('');
+            clearStarted();
         } else if (lastError && started === 0) {
             throw lastError;
         } else {
             showStatus(t('{started} of {total} links were added. The others could not be started.', { started, total: urls.length }), 'youtube', 'error');
-            // Leave only the links that did not start, so Start does not queue
-            // or schedule the others a second time.
-            if (started && fieldUnchanged()) setUrlFieldText(notStarted.join(' '));
+            clearStarted();
         }
     }
 
@@ -7509,7 +7529,8 @@ const FALLBACK_APP_CHANGELOG = {
     summary: '',
     items: [
         { icon: 'fa-rss', title: t("A clearer Following list"), desc: t("Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.") },
-        { icon: 'fa-globe', title: t("Following on other sites"), desc: t("Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.") }
+        { icon: 'fa-globe', title: t("Following on other sites"), desc: t("Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.") },
+        { icon: 'fa-life-ring', title: t("Help when YouTube blocks your network"), desc: t("When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.") }
     ]
 };
 let updatePopupTimer = null;

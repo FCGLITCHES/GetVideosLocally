@@ -46,6 +46,7 @@ const { postAddress } = require("./backend/services/post-address");
 const EXTENSION_PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
 const {
   hasCookiesForUrl,
+  hasOnlySignedOutCookies,
   mergeRunCookies,
   siteForUrl,
   summarizeCookieSites,
@@ -4433,19 +4434,28 @@ const env = loadEnv(process.env);
     const cookieFilePath = await getCookiesPath();
 
     let cookieArgs = [];
+    // Whether this link's own site got saved cookies. A file holding only
+    // other sites' cookies is passed too, but says nothing about this site's
+    // sign-in, so errors are explained as if no cookies were sent.
+    let sentSiteCookies = false;
     if (cookieFilePath) {
       try {
         const stats = fs.statSync(cookieFilePath);
         const isValid = await validateCookiesFile(cookieFilePath, stats);
+        const cookieText = isValid && requestUrl ? fs.readFileSync(cookieFilePath, "utf8") : "";
 
-        if (isValid) {
+        if (isValid && hasOnlySignedOutCookies(cookieText, requestUrl)) {
+          // Signed-out YouTube cookies (from visiting it without signing in)
+          // make YouTube refuse downloads that work without them.
+          logger.info(`[${itemId}] Not using saved cookies: the ${siteForUrl(requestUrl)?.label || "site"} ones are not signed in`);
+        } else if (isValid) {
           cookieArgs = ["--cookies", cookieFilePath];
           // The file holds every site's sign-in; yt-dlp only sends each site
           // its own cookies. Say so only when this site has one saved.
           const site = siteForUrl(requestUrl);
           const hasSiteSignIn =
-            Boolean(requestUrl) &&
-            hasCookiesForUrl(fs.readFileSync(cookieFilePath, "utf8"), requestUrl);
+            Boolean(requestUrl) && hasCookiesForUrl(cookieText, requestUrl);
+          sentSiteCookies = hasSiteSignIn;
           logger.info(
             `[${itemId}] ✅ Using saved cookies${hasSiteSignIn ? ` (includes ${site.label})` : ""}`,
           );
@@ -5280,7 +5290,7 @@ const env = loadEnv(process.env);
           reject(
             createClassifiedError({
               code: undefined,
-              hasCookies: cookieArgs.includes("--cookies"),
+              hasCookies: sentSiteCookies,
               message: errorMsg.substring(0, 400),
               ...(errorText && errorText.message.length <= 400
                 ? { messageKey: errorText.messageKey, messageVars: errorText.messageVars }

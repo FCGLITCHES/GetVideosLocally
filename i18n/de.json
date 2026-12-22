@@ -1287,5 +1287,18 @@
   "A clearer Following list": "Übersichtlichere Liste gefolgter Kanäle",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Jeder gefolgte Kanal zeigt sein Bild, das Format, die Qualität und die Anzahl heruntergeladener Videos. Eine lange Liste zeigt die ersten drei und eine Schaltfläche für den Rest.",
   "Following on other sites": "Folgen auf anderen Websites",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Konten auf TikTok, Twitch, SoundCloud und anderen Websites zeigen ihr Bild und ihren Namen, und beim Herunterladen der letzten Videos werden jetzt die neuesten ausgewählt."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Konten auf TikTok, Twitch, SoundCloud und anderen Websites zeigen ihr Bild und ihren Namen, und beim Herunterladen der letzten Videos werden jetzt die neuesten ausgewählt.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Links aus Ihrem Browser bereit: {count}. Klicken Sie auf „Herunterladen starten“, um alle herunterzuladen.",
+    "other": "Links aus Ihrem Browser bereit: {count}. Klicken Sie auf „Herunterladen starten“, um alle herunterzuladen."
+  },
+  "Help when YouTube blocks your network": "Hilfe, wenn YouTube Ihr Netzwerk sperrt",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Passiert es weiterhin, importieren Sie mit dem Cookie-Helfer Cookies aus einem privaten Fenster.",
+  "Off. Browser links collect in the link box until you press Start.": "Aus. Links aus dem Browser sammeln sich im Linkfeld, bis Sie auf „Herunterladen starten“ klicken.",
+  "Or wait an hour or so, then retry.": "Oder warten Sie etwa eine Stunde und versuchen Sie es dann erneut.",
+  "Turn off any VPN or proxy and retry.": "Schalten Sie VPN oder Proxy aus und versuchen Sie es erneut.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Wenn YouTube Sie bittet zu bestätigen, dass Sie kein Bot sind, sagt die App jetzt, was zu tun ist, statt ein Fenster zu öffnen, in dem es nichts zu klicken gibt.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube sperrt Downloads aus Ihrem Netzwerk vorerst. Schalten Sie VPN oder Proxy aus oder warten Sie eine Weile und versuchen Sie es dann erneut. Passiert es weiterhin, importieren Sie Cookies aus einem privaten Fenster.",
+  "YouTube is blocking your network for now.": "YouTube sperrt Ihr Netzwerk vorerst.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube stoppt manchmal Downloads aus einem Netzwerk, oft bei VPN, einem geteilten Netzwerk oder nach vielen Downloads hintereinander. Es gibt keine Prüfung, die Sie in einem Fenster erledigen könnten."
 }

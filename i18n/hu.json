@@ -1287,5 +1287,18 @@
   "A clearer Following list": "Átláthatóbb követési lista",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Minden követett csatorna megmutatja a képét, a formátumot, a minőséget és a letöltött videók számát. A hosszú lista az első hármat mutatja, a többihez egy gomb tartozik.",
   "Following on other sites": "Követés más oldalakon",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "A TikTok, a Twitch, a SoundCloud és más oldalak fiókjai megmutatják a képüket és a nevüket, és a legutóbbi videóik letöltésekor mostantól a legújabbak kerülnek kiválasztásra."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "A TikTok, a Twitch, a SoundCloud és más oldalak fiókjai megmutatják a képüket és a nevüket, és a legutóbbi videóik letöltésekor mostantól a legújabbak kerülnek kiválasztásra.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "A böngészőből érkezett hivatkozások készen állnak: {count}. Mindet letöltheti a „Letöltés indítása” gombbal.",
+    "other": "A böngészőből érkezett hivatkozások készen állnak: {count}. Mindet letöltheti a „Letöltés indítása” gombbal."
+  },
+  "Help when YouTube blocks your network": "Segítség, ha a YouTube letiltja a hálózatát",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Ha ez továbbra is előfordul, importáljon sütiket egy privát ablakból a sütisegéddel.",
+  "Off. Browser links collect in the link box until you press Start.": "Ki. A böngészőből érkező hivatkozások a hivatkozásmezőben gyűlnek, amíg meg nem nyomja a „Letöltés indítása” gombot.",
+  "Or wait an hour or so, then retry.": "Vagy várjon nagyjából egy órát, és próbálja újra.",
+  "Turn off any VPN or proxy and retry.": "Kapcsolja ki a VPN-t vagy proxyt, és próbálja újra.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Ha a YouTube azt kéri, erősítse meg, hogy nem robot, az alkalmazás most megmondja, mit tegyen, ahelyett hogy egy ablakot nyitna, amelyben nincs mire kattintani.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "A YouTube egyelőre letiltja a letöltéseket az Ön hálózatáról. Kapcsolja ki a VPN-t vagy proxyt, vagy várjon egy kicsit, és próbálja újra. Ha ez továbbra is előfordul, importáljon sütiket egy privát ablakból.",
+  "YouTube is blocking your network for now.": "A YouTube egyelőre letiltja a hálózatát.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "A YouTube néha leállítja a letöltéseket egy hálózatról, gyakran VPN, megosztott hálózat esetén vagy sok egymás utáni letöltés után. Nincs olyan ellenőrzés, amelyet egy ablakban kellene elvégeznie."
 }
