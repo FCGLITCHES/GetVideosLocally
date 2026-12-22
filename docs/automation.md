@@ -43,7 +43,7 @@ Users can generate a one-click diagnostics bundle that includes:
 
 ### Usage
 
-1. In-app: Settings → "Generate Diagnostics Bundle"
+1. In-app: Settings → Advanced → "Diagnostics bundle" → Generate
 2. Command line: `node scripts/generate-diagnostics.js`
 
 The bundle is a text file that can be attached to bug reports.
@@ -71,7 +71,7 @@ Automated issue triage that:
 1. **Labels issues** based on content:
    - `bug` for crashes/errors
    - `enhancement` for feature requests
-   - `needs-diagnostics` if diagnostics bundle is missing
+   - `needs-diagnostics` if diagnostics bundle is missing (not for issues opened by the maintainers)
    - `has-diagnostics` if diagnostics bundle is provided
 
 2. **Auto-close policy**:
