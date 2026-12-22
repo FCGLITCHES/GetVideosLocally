@@ -1427,5 +1427,22 @@
   "A clearer Following list": "قائمة متابعة أوضح",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "كل قناة تتابعها تعرض صورتها وصيغتها وجودتها وعدد الفيديوهات التي نزّلتها. القائمة الطويلة تعرض أول ثلاث، مع زر لعرض الباقي.",
   "Following on other sites": "المتابعة على مواقع أخرى",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "الحسابات على TikTok وTwitch وSoundCloud ومواقع أخرى تعرض صورتها واسمها، وعند تنزيل أحدث فيديوهاتها تُختار الآن الأحدث فعلاً."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "الحسابات على TikTok وTwitch وSoundCloud ومواقع أخرى تعرض صورتها واسمها، وعند تنزيل أحدث فيديوهاتها تُختار الآن الأحدث فعلاً.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "zero": "روابط من متصفحك جاهزة: {count}. اضغط «بدء التنزيل» لتنزيلها كلها.",
+    "one": "روابط من متصفحك جاهزة: {count}. اضغط «بدء التنزيل» لتنزيلها كلها.",
+    "two": "روابط من متصفحك جاهزة: {count}. اضغط «بدء التنزيل» لتنزيلها كلها.",
+    "few": "روابط من متصفحك جاهزة: {count}. اضغط «بدء التنزيل» لتنزيلها كلها.",
+    "many": "روابط من متصفحك جاهزة: {count}. اضغط «بدء التنزيل» لتنزيلها كلها.",
+    "other": "روابط من متصفحك جاهزة: {count}. اضغط «بدء التنزيل» لتنزيلها كلها."
+  },
+  "Help when YouTube blocks your network": "مساعدة عندما يحظر YouTube شبكتك",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "إن تكرر ذلك، استورد ملفات تعريف الارتباط من نافذة خاصة باستخدام مساعد ملفات تعريف الارتباط.",
+  "Off. Browser links collect in the link box until you press Start.": "متوقف. تتجمع روابط المتصفح في خانة الروابط حتى تضغط «بدء التنزيل».",
+  "Or wait an hour or so, then retry.": "أو انتظر ساعة تقريبًا، ثم أعد المحاولة.",
+  "Turn off any VPN or proxy and retry.": "أوقف أي VPN أو وكيل (Proxy) وأعد المحاولة.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "عندما يطلب منك YouTube تأكيد أنك لست روبوتًا، يخبرك التطبيق الآن بما تفعله، بدل فتح نافذة لا شيء فيها للنقر عليه.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "يحظر YouTube التنزيلات من شبكتك حاليًا. أوقف أي VPN أو وكيل، أو انتظر قليلًا، ثم أعد المحاولة. إن تكرر ذلك، استورد ملفات تعريف الارتباط من نافذة خاصة.",
+  "YouTube is blocking your network for now.": "يحظر YouTube شبكتك حاليًا.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "يوقف YouTube أحيانًا التنزيلات من شبكة ما، غالبًا عبر VPN أو شبكة مشتركة أو بعد تنزيلات كثيرة متتالية. لا يوجد تحقق لإكماله في نافذة."
 }

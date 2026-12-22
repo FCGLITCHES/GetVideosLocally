@@ -1182,5 +1182,17 @@
   "A clearer Following list": "フォロー中リストが見やすくなりました",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "フォロー中の各チャンネルに、画像、形式、画質、ダウンロードした動画の数が表示されます。リストが長い場合は最初の3件を表示し、残りはボタンで開けます。",
   "Following on other sites": "ほかのサイトのフォロー",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud などのアカウントにも画像と名前が表示され、最新の動画をダウンロードするときに正しく新しいものが選ばれるようになりました。"
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud などのアカウントにも画像と名前が表示され、最新の動画をダウンロードするときに正しく新しいものが選ばれるようになりました。",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "other": "ブラウザーからのリンクの準備ができました: {count} 件。「ダウンロードを開始」を押すとすべてダウンロードします。"
+  },
+  "Help when YouTube blocks your network": "YouTube にネットワークをブロックされたときのヘルプ",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "それでも続く場合は、Cookieヘルパーを使ってプライベートウィンドウから Cookie をインポートしてください。",
+  "Off. Browser links collect in the link box until you press Start.": "オフ。ブラウザーからのリンクは「ダウンロードを開始」を押すまでリンク欄にたまります。",
+  "Or wait an hour or so, then retry.": "または 1 時間ほど待ってから、もう一度お試しください。",
+  "Turn off any VPN or proxy and retry.": "VPN やプロキシをオフにして、もう一度お試しください。",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube からボットでないことの確認を求められたとき、クリックするものが何もないウィンドウを開く代わりに、何をすればよいかをアプリが案内するようになりました。",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube が現在あなたのネットワークからのダウンロードをブロックしています。VPN やプロキシをオフにするか、しばらく待ってから、もう一度お試しください。それでも続く場合は、プライベートウィンドウから Cookie をインポートしてください。",
+  "YouTube is blocking your network for now.": "YouTube が現在あなたのネットワークをブロックしています。",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube は、VPN や共有ネットワーク、または続けて多くのダウンロードをした後などに、そのネットワークからのダウンロードを止めることがあります。ウィンドウで完了する確認はありません。"
 }

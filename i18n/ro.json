@@ -1322,5 +1322,19 @@
   "A clearer Following list": "O listă de urmăriri mai clară",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Fiecare canal urmărit își arată imaginea, formatul, calitatea și câte videoclipuri a descărcat. O listă lungă arată primele trei, cu un buton pentru rest.",
   "Following on other sites": "Urmărire pe alte site-uri",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Conturile de pe TikTok, Twitch, SoundCloud și alte site-uri își arată imaginea și numele, iar la descărcarea ultimelor lor videoclipuri sunt alese acum cele mai noi."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Conturile de pe TikTok, Twitch, SoundCloud și alte site-uri își arată imaginea și numele, iar la descărcarea ultimelor lor videoclipuri sunt alese acum cele mai noi.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Linkuri din browser gata de descărcare: {count}. Apăsați „Începeți descărcarea” pentru a le descărca pe toate.",
+    "few": "Linkuri din browser gata de descărcare: {count}. Apăsați „Începeți descărcarea” pentru a le descărca pe toate.",
+    "other": "Linkuri din browser gata de descărcare: {count}. Apăsați „Începeți descărcarea” pentru a le descărca pe toate."
+  },
+  "Help when YouTube blocks your network": "Ajutor când YouTube vă blochează rețeaua",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Dacă se repetă, importați cookie-uri dintr-o fereastră privată cu ajutorul pentru cookie-uri.",
+  "Off. Browser links collect in the link box until you press Start.": "Dezactivat. Linkurile din browser se adună în caseta de linkuri până apăsați „Începeți descărcarea”.",
+  "Or wait an hour or so, then retry.": "Sau așteptați aproximativ o oră, apoi încercați din nou.",
+  "Turn off any VPN or proxy and retry.": "Dezactivați orice VPN sau proxy și încercați din nou.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Când YouTube vă cere să confirmați că nu sunteți un robot, aplicația vă spune acum ce să faceți, în loc să deschidă o fereastră în care nu e nimic de apăsat.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube blochează deocamdată descărcările din rețeaua dvs. Dezactivați orice VPN sau proxy ori așteptați puțin, apoi încercați din nou. Dacă se repetă, importați cookie-uri dintr-o fereastră privată.",
+  "YouTube is blocking your network for now.": "YouTube vă blochează deocamdată rețeaua.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube oprește uneori descărcările dintr-o rețea, adesea un VPN, o rețea partajată sau după multe descărcări la rând. Nu există nicio verificare de finalizat într-o fereastră."
 }

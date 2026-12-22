@@ -1287,5 +1287,18 @@
   "A clearer Following list": "Daha anlaşılır bir takip listesi",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Takip edilen her kanal resmini, biçimini, kalitesini ve kaç video indirdiğini gösterir. Uzun bir liste ilk üçünü ve geri kalanı için bir düğme gösterir.",
   "Following on other sites": "Diğer sitelerde takip",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud ve diğer sitelerdeki hesaplar resimlerini ve adlarını gösterir; son videoları indirilirken artık en yenileri seçilir."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud ve diğer sitelerdeki hesaplar resimlerini ve adlarını gösterir; son videoları indirilirken artık en yenileri seçilir.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "Tarayıcınızdan gelen bağlantılar hazır: {count}. Hepsini indirmek için \"İndirmeyi başlat\" düğmesine basın.",
+    "other": "Tarayıcınızdan gelen bağlantılar hazır: {count}. Hepsini indirmek için \"İndirmeyi başlat\" düğmesine basın."
+  },
+  "Help when YouTube blocks your network": "YouTube ağınızı engellediğinde yardım",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Bu devam ederse çerez yardımcısıyla gizli bir pencereden çerezleri içe aktarın.",
+  "Off. Browser links collect in the link box until you press Start.": "Kapalı. Tarayıcıdan gelen bağlantılar, \"İndirmeyi başlat\" düğmesine basana kadar bağlantı kutusunda toplanır.",
+  "Or wait an hour or so, then retry.": "Ya da bir saat kadar bekleyip yeniden deneyin.",
+  "Turn off any VPN or proxy and retry.": "VPN veya proxy kullanıyorsanız kapatıp yeniden deneyin.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube bot olmadığınızı onaylamanızı istediğinde uygulama artık, tıklanacak hiçbir şeyi olmayan bir pencere açmak yerine ne yapmanız gerektiğini söylüyor.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube şimdilik ağınızdan yapılan indirmeleri engelliyor. VPN veya proxy kullanıyorsanız kapatın ya da biraz bekleyin, sonra yeniden deneyin. Bu devam ederse gizli bir pencereden çerezleri içe aktarın.",
+  "YouTube is blocking your network for now.": "YouTube şimdilik ağınızı engelliyor.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube bazen bir ağdan yapılan indirmeleri durdurur; bu çoğunlukla VPN, paylaşılan bir ağ veya art arda çok sayıda indirmeden sonra olur. Bir pencerede tamamlanacak bir doğrulama yoktur."
 }

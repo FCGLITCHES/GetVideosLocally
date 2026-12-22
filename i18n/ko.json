@@ -1182,5 +1182,17 @@
   "A clearer Following list": "더 보기 쉬워진 팔로우 목록",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "팔로우 중인 각 채널에 사진, 형식, 화질, 다운로드한 동영상 수가 표시됩니다. 목록이 길면 처음 세 개만 표시되고 나머지는 버튼으로 볼 수 있습니다.",
   "Following on other sites": "다른 사이트 팔로우",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud 등 다른 사이트의 계정에도 사진과 이름이 표시되며, 최신 동영상을 다운로드할 때 이제 가장 새로운 동영상이 선택됩니다."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud 등 다른 사이트의 계정에도 사진과 이름이 표시되며, 최신 동영상을 다운로드할 때 이제 가장 새로운 동영상이 선택됩니다.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "other": "브라우저에서 보낸 링크 준비됨: {count}개. 모두 다운로드하려면 \"다운로드 시작\"을 누르세요."
+  },
+  "Help when YouTube blocks your network": "YouTube가 네트워크를 차단할 때 도움말",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "계속 그러면 쿠키 도우미로 비공개 창에서 쿠키를 가져오세요.",
+  "Off. Browser links collect in the link box until you press Start.": "끔. 브라우저에서 보낸 링크는 \"다운로드 시작\"을 누를 때까지 링크 상자에 모입니다.",
+  "Or wait an hour or so, then retry.": "또는 한 시간쯤 기다린 뒤 다시 시도하세요.",
+  "Turn off any VPN or proxy and retry.": "VPN이나 프록시를 끄고 다시 시도하세요.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube가 로봇이 아님을 확인하라고 할 때, 이제 앱이 클릭할 것이 없는 창을 여는 대신 무엇을 해야 하는지 알려 줍니다.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube가 지금 사용자 네트워크의 다운로드를 차단하고 있습니다. VPN이나 프록시를 끄거나 잠시 기다린 뒤 다시 시도하세요. 계속 그러면 비공개 창에서 쿠키를 가져오세요.",
+  "YouTube is blocking your network for now.": "YouTube가 지금 네트워크를 차단하고 있습니다.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube는 VPN이나 공유 네트워크를 쓰거나 연속으로 많이 다운로드한 뒤에 그 네트워크의 다운로드를 멈추기도 합니다. 창에서 완료할 확인 절차는 없습니다."
 }

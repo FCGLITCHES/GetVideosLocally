@@ -1182,5 +1182,17 @@
   "A clearer Following list": "Danh sách Đang theo dõi rõ ràng hơn",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Mỗi kênh bạn theo dõi hiển thị ảnh, định dạng, chất lượng và số video đã tải xuống. Danh sách dài hiển thị ba mục đầu tiên, kèm một nút để xem phần còn lại.",
   "Following on other sites": "Theo dõi trên các trang khác",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Tài khoản trên TikTok, Twitch, SoundCloud và các trang khác hiển thị ảnh và tên của mình, và khi tải xuống các video mới nhất của họ, giờ đây những video mới nhất sẽ được chọn."
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Tài khoản trên TikTok, Twitch, SoundCloud và các trang khác hiển thị ảnh và tên của mình, và khi tải xuống các video mới nhất của họ, giờ đây những video mới nhất sẽ được chọn.",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "other": "Liên kết từ trình duyệt đã sẵn sàng: {count}. Nhấn \"Bắt đầu tải xuống\" để tải xuống tất cả."
+  },
+  "Help when YouTube blocks your network": "Trợ giúp khi YouTube chặn mạng của bạn",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "Nếu vẫn tiếp tục xảy ra, hãy nhập cookie từ cửa sổ riêng tư bằng trình hỗ trợ cookie.",
+  "Off. Browser links collect in the link box until you press Start.": "Tắt. Liên kết từ trình duyệt được gom vào ô liên kết cho đến khi bạn nhấn \"Bắt đầu tải xuống\".",
+  "Or wait an hour or so, then retry.": "Hoặc đợi khoảng một giờ rồi thử lại.",
+  "Turn off any VPN or proxy and retry.": "Tắt VPN hoặc proxy nếu có rồi thử lại.",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Khi YouTube yêu cầu bạn xác nhận mình không phải bot, giờ đây ứng dụng cho bạn biết cần làm gì, thay vì mở một cửa sổ không có gì để nhấn.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube hiện đang chặn tải xuống từ mạng của bạn. Tắt VPN hoặc proxy nếu có, hoặc đợi một lúc, rồi thử lại. Nếu vẫn tiếp tục xảy ra, hãy nhập cookie từ cửa sổ riêng tư.",
+  "YouTube is blocking your network for now.": "YouTube hiện đang chặn mạng của bạn.",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Đôi khi YouTube dừng tải xuống từ một mạng, thường là VPN, mạng dùng chung hoặc sau nhiều lần tải liên tiếp. Không có bước kiểm tra nào để hoàn tất trong cửa sổ."
 }

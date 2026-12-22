@@ -199,7 +199,6 @@ test("the window identifies as the browser engine it is", () => {
 
 test("a bot check without cookies asks the user to verify, not to import cookies", () => {
   for (const message of [
-    "ERROR: [youtube] abc: Sign in to confirm you're not a bot.",
     "ERROR: Unable to download webpage: got a captcha page",
     "ERROR: [generic] The site is using an anti-bot challenge",
   ]) {
@@ -208,6 +207,28 @@ test("a bot check without cookies asks the user to verify, not to import cookies
     assert.match(result.userMessage, /verification window/i);
     assert.equal(result.retryable, false);
   }
+});
+
+test("YouTube's not-a-bot sign-in without cookies says the network is blocked, not to verify", () => {
+  for (const message of [
+    "ERROR: [youtube] abc: Sign in to confirm you're not a bot.",
+    "ERROR: [youtube] abc: Sign in to confirm you\u2019re not a bot. Use --cookies-from-browser or --cookies for the authentication.",
+  ]) {
+    // Links from the main box carry the "youtube" site key whatever the site,
+    // so the wording decides, not the key.
+    for (const siteKey of ["youtube", "generic"]) {
+      const result = classifyRuntimeError({ message, hasCookies: false, siteKey });
+      assert.equal(result.code, ERROR_CODES.networkBlocked, message);
+      assert.match(result.userMessage, /youtube is blocking downloads from your network/i);
+      assert.doesNotMatch(result.userMessage, /verification window/i);
+    }
+  }
+  // With a sign-in sent, YouTube rejected that sign-in.
+  const signedIn = classifyRuntimeError({ message: "Sign in to confirm you're not a bot", hasCookies: true, siteKey: "youtube" });
+  assert.equal(signedIn.code, ERROR_CODES.cookieExpired);
+  // Its age check is a different sign-in request.
+  const age = classifyRuntimeError({ message: "Sign in to confirm your age", hasCookies: false, siteKey: "youtube" });
+  assert.equal(age.code, ERROR_CODES.authRequired);
 });
 
 test("a captcha page is a verification step even when cookies were imported", () => {

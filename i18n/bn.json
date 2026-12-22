@@ -1287,5 +1287,18 @@
   "A clearer Following list": "আরও পরিষ্কার অনুসরণ তালিকা",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "আপনার অনুসরণ করা প্রতিটি চ্যানেল তার ছবি, ফরম্যাট, মান এবং কতগুলো ভিডিও ডাউনলোড হয়েছে তা দেখায়। লম্বা তালিকায় প্রথম তিনটি দেখা যায়, বাকিগুলোর জন্য একটি বোতাম থাকে।",
   "Following on other sites": "অন্যান্য সাইটে অনুসরণ",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud ও অন্যান্য সাইটের অ্যাকাউন্ট তাদের ছবি ও নাম দেখায়, আর তাদের সর্বশেষ ভিডিও ডাউনলোড করার সময় এখন সবচেয়ে নতুনগুলোই বেছে নেওয়া হয়।"
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud ও অন্যান্য সাইটের অ্যাকাউন্ট তাদের ছবি ও নাম দেখায়, আর তাদের সর্বশেষ ভিডিও ডাউনলোড করার সময় এখন সবচেয়ে নতুনগুলোই বেছে নেওয়া হয়।",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "one": "আপনার ব্রাউজার থেকে আসা লিংক প্রস্তুত: {count}টি। সবগুলো ডাউনলোড করতে “ডাউনলোড শুরু করুন” চাপুন।",
+    "other": "আপনার ব্রাউজার থেকে আসা লিংক প্রস্তুত: {count}টি। সবগুলো ডাউনলোড করতে “ডাউনলোড শুরু করুন” চাপুন।"
+  },
+  "Help when YouTube blocks your network": "YouTube আপনার নেটওয়ার্ক আটকালে সাহায্য",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "বারবার এমন হলে কুকি সহায়ক দিয়ে একটি প্রাইভেট উইন্ডো থেকে কুকি ইমপোর্ট করুন।",
+  "Off. Browser links collect in the link box until you press Start.": "বন্ধ। “ডাউনলোড শুরু করুন” না চাপা পর্যন্ত ব্রাউজারের লিংকগুলো লিংকের ঘরে জমা হয়।",
+  "Or wait an hour or so, then retry.": "অথবা ঘণ্টাখানেক অপেক্ষা করে আবার চেষ্টা করুন।",
+  "Turn off any VPN or proxy and retry.": "কোনো VPN বা প্রক্সি বন্ধ করে আবার চেষ্টা করুন।",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube যখন আপনি বট নন তা নিশ্চিত করতে বলে, অ্যাপ এখন জানিয়ে দেয় কী করতে হবে, ক্লিক করার কিছু নেই এমন উইন্ডো খোলার বদলে।",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube আপাতত আপনার নেটওয়ার্ক থেকে ডাউনলোড আটকাচ্ছে। কোনো VPN বা প্রক্সি বন্ধ করুন, অথবা কিছুক্ষণ অপেক্ষা করুন, তারপর আবার চেষ্টা করুন। বারবার এমন হলে একটি প্রাইভেট উইন্ডো থেকে কুকি ইমপোর্ট করুন।",
+  "YouTube is blocking your network for now.": "YouTube আপাতত আপনার নেটওয়ার্ক আটকাচ্ছে।",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube মাঝে মাঝে কোনো নেটওয়ার্ক থেকে ডাউনলোড থামিয়ে দেয়, প্রায়ই VPN, শেয়ার করা নেটওয়ার্ক বা পরপর অনেক ডাউনলোডের পরে। উইন্ডোতে সম্পূর্ণ করার মতো কোনো যাচাই নেই।"
 }

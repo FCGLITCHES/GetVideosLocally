@@ -21,6 +21,7 @@ const ERROR_CODES = Object.freeze({
   downloadEmpty: "DOWNLOAD_EMPTY",
   downloadMissing: "DOWNLOAD_MISSING",
   network: "NETWORK",
+  networkBlocked: "NETWORK_BLOCKED",
   rateLimited: "RATE_LIMITED",
   sponsorBlockUnavailable: "SPONSORBLOCK_UNAVAILABLE",
   stateCorrupt: "STATE_CORRUPT",
@@ -179,6 +180,22 @@ function classifyRuntimeError({
       retryable: true,
       userMessage:
         tr("YouTube refused the media stream (HTTP 403). This is YouTube's stream protection, not your cookies. Retry later or update yt-dlp in Settings."),
+    };
+  }
+
+  // YouTube's "Sign in to confirm you're not a bot", with no sign-in sent,
+  // means YouTube is refusing this network for a while (a VPN, a shared
+  // network, many downloads in a row). Its page has no check to complete, so
+  // the verification window cannot help. Matched by YouTube's own wording:
+  // the site key is "youtube" for every link from the main box.
+  if (!hasCookies && combined.includes("sign in to confirm") && combined.includes("not a bot")) {
+    return {
+      ...baseResult,
+      category: ERROR_CATEGORIES.auth,
+      code: ERROR_CODES.networkBlocked,
+      retryable: false,
+      userMessage:
+        tr("YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window."),
     };
   }
 

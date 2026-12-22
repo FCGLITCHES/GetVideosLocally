@@ -1182,5 +1182,17 @@
   "A clearer Following list": "更清楚的追蹤清單",
   "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "你追蹤的每個頻道都會顯示圖片、格式、畫質和已下載的影片數量。清單較長時只顯示前三個，其餘可用按鈕展開。",
   "Following on other sites": "追蹤其他網站",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud 等網站的帳號現在會顯示圖片和名稱，下載其最新影片時也會正確選取最新的影片。"
+  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud 等網站的帳號現在會顯示圖片和名稱，下載其最新影片時也會正確選取最新的影片。",
+  "{count} links from your browser are ready. Press Start to download them all.": {
+    "other": "來自瀏覽器的連結已就緒：{count} 個。按「開始下載」即可全部下載。"
+  },
+  "Help when YouTube blocks your network": "YouTube 封鎖你的網路時的說明",
+  "If it keeps happening, import cookies from a private window with the cookies helper.": "如果仍然發生，請用 Cookie 小幫手從無痕視窗匯入 Cookie。",
+  "Off. Browser links collect in the link box until you press Start.": "已關閉。瀏覽器傳來的連結會集中在連結欄中，直到你按「開始下載」。",
+  "Or wait an hour or so, then retry.": "或者等一小時左右再重試。",
+  "Turn off any VPN or proxy and retry.": "關閉正在使用的 VPN 或 Proxy，然後重試。",
+  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "當 YouTube 要求你確認自己不是機器人時，應用程式現在會告訴你該怎麼做，而不是開啟一個沒有任何可點內容的視窗。",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube 暫時封鎖了來自你網路的下載。請關閉正在使用的 VPN 或 Proxy，或稍等一會兒再重試。如果仍然發生，請從無痕視窗匯入 Cookie。",
+  "YouTube is blocking your network for now.": "YouTube 暫時封鎖了你的網路。",
+  "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube 有時會停止來自某個網路的下載，常見於 VPN、共用網路或連續大量下載之後。視窗中沒有需要完成的驗證。"
 }

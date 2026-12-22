@@ -109,7 +109,7 @@ const { createDesktopFileActions } = require('./backend/services/desktop-file-ac
 const desktopFileActions = createDesktopFileActions({ shell });
 const { getCookiesFilePath, isValidCookiesText } = require('./backend/utils/cookie-storage');
 const { browserUserAgent, cookieMatchesHosts, createCookieReset, mergeCookiesText, normalizeVerificationUrl } =require('./backend/utils/verification-cookies');
-const { mergeCookieImport, removeCookieSite, summarizeCookieSites } = require('./backend/utils/cookie-jar');
+const { mergeCookieImport, removeCookieSite, summarizeCookieSites, withoutSignedOutSessions } = require('./backend/utils/cookie-jar');
 const { addPairing, isValidKey: isValidExtensionKey, listPairings, removePairing } = require('./backend/routes/extension-routes');
 const { STORE_URL: EXTENSION_STORE_URL, detectBrowsers, openExtensionsPage, prepareExtensionFolder } = require('./backend/utils/extension-install');
 const { contentFilter_isBlockedUrl } = require('./backend/shared/content-filter');
@@ -1568,8 +1568,10 @@ async function saveVerificationCookies(verificationSession, visitedHosts, change
   if (!exportRun.isCurrent()) {
     throw new Error('Cookies were imported while the verification session was being read');
   }
-  const cookies = storedCookies
-    .filter((cookie) => cookieMatchesHosts(cookie, visitedHosts) || changedCookies.has(verificationCookieKey(cookie)));
+  // A YouTube visit without signing in leaves cookies that make its later
+  // downloads fail, so they are not saved.
+  const cookies = withoutSignedOutSessions(storedCookies
+    .filter((cookie) => cookieMatchesHosts(cookie, visitedHosts) || changedCookies.has(verificationCookieKey(cookie))));
   const cookiesPath = path.join(resourcesCookiesPath, 'cookies.txt');
   let existing = '';
   try { existing = fs.readFileSync(cookiesPath, 'utf8'); } catch (_) { /* No cookies imported yet. */ }
