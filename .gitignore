@@ -13,8 +13,6 @@ data/download-state.json
 .icon-inspect/
 .playwright-cli/
 output/
-demo-videos/*
-!demo-videos/README.md
 ZIPs/
 GetVideosLocally Setup *.exe
 GetVideosLocally-Portable*.zip
@@ -23,12 +21,26 @@ GetVideosLocally-Portable*.zip
 .env.*.local
 !.env.example
 backend/data/.server-token
-SimplyYTD-Portable.zip
 Youtube-feed-customizer_v2.2.zip
 
-# Local runtime logs and reproducible demo renders
-data/app.log
-remotion*/out/
+# What the app writes when it runs from this folder: logs and download history
+/data/
+
+# Local working folders that are not part of the app
+/GetVideosLocally-Portable/
+/remotion*/
+/demo-videos/
+/marketing/
+/reports/
+/tmp/
+/.impeccable/
+
+# Leftover output from local runs
+/electron-dev-*.log
+/build_log.txt
+/build_final.txt
+/stdout.txt
+/stderr.txt
 
 # Pseudo right-to-left check screenshots (npm run check:rtl)
 pseudo-rtl-shots/

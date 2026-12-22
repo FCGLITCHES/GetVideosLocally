@@ -123,7 +123,7 @@ async function generateDiagnostics() {
   }
 
   // Format output
-  const output = `# SimplyYTD Diagnostics Bundle
+  const output = `# GetVideosLocally Diagnostics Bundle
 Generated: ${diagnostics.timestamp}
 
 ## Application Information

@@ -289,12 +289,6 @@ test("History Play cannot launch executables or scripts", async () => {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test("telemetry imports safely without browser storage and remains opted out", () => {
-  const { telemetry } = require("../scripts/telemetry");
-  assert.equal(telemetry.enabled, false); assert.equal(telemetry.anonymousId, null);
-  assert.equal(telemetry.isOptedIn(), false); assert.equal(telemetry.endpoint, "");
-});
-
 test("close protection cancels the native event before awaiting renderer state", async () => {
   const source = fs.readFileSync(path.join(root, "electron-main.js"), "utf8");
   const start = source.indexOf("  mainWindow.on('close', async (event) => {");

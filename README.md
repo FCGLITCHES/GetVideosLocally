@@ -178,9 +178,14 @@ Build output is written to `dist/`.
 ```text
 GetVideosLocally/
 ├── assets/              # Images, sounds and UI assets
-├── bin/                 # Bundled executables and tools
-├── public/              # Static HTML and assets
 ├── backend/             # Backend modules and services
+├── bin/                 # Download tools, fetched before a build (not in the repo)
+├── browser-extension/   # The browser extension
+├── docs/                # Architecture notes and release notes
+├── i18n/                # Translations
+├── public/              # Static HTML and assets
+├── scripts/             # Build, check and translation scripts
+├── store-listing/       # The extension's store page text and pictures
 ├── tests/               # Automated tests
 ├── electron-main.js     # Electron main process
 ├── server.js            # Express/WebSocket backend
@@ -198,6 +203,8 @@ GetVideosLocally/
 - **Backend:** Express, WebSocket, media-processing orchestration and local services
 - **Frontend:** download workflow, queue, history and settings UI
 - **Media tooling:** yt-dlp and FFmpeg
+
+More detail is in [docs/architecture.md](docs/architecture.md). The notes for each release are in [docs/release-notes](docs/release-notes).
 
 ## Contributing
 

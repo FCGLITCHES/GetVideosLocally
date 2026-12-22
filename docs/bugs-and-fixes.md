@@ -1,6 +1,6 @@
 # B&F - Bugs and Fixes Encyclopedia
 
-> **Purpose:** A living reference for all issues encountered in Simply YTD. Each entry includes root causes, solutions, code fixes, and lessons learned for rapid debugging.
+> **Purpose:** A living reference for all issues encountered in GetVideosLocally. Each entry includes root causes, solutions, code fixes, and lessons learned for rapid debugging.
 
 ---
 

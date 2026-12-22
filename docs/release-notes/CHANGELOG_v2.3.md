@@ -1,4 +1,4 @@
-# SimplyYTD v2.3 - Changelog
+# GetVideosLocally v2.3 - Changelog
 
 ## Release Date: January 23, 2026
 
