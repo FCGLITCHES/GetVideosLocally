@@ -746,8 +746,10 @@ document.addEventListener('DOMContentLoaded', () => {
         showNotification(t('Potential rate limiting detected. Downloads may start more slowly for a short time.'), 'warning');
     }
 
-    function openSettingsWithSection(sectionElement) {
-        populateSettingsModal();
+    // `keepPending` leaves the form as it is: Settings is already open and may
+    // hold changes that are not saved yet.
+    function openSettingsWithSection(sectionElement, { keepPending = false } = {}) {
+        if (!keepPending) populateSettingsModal();
         if (sectionElement) {
             activateSettingsTab(sectionElement.closest('[data-settings-panel]')?.dataset.settingsPanel);
         }
@@ -1067,8 +1069,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     extensionGuideModal?.querySelectorAll('.ext-smart-btn').forEach((button) => {
         button.addEventListener('click', () => {
+            const settingsOpen = document.getElementById('settingsModal')?.style.display === 'flex';
             closeExtensionGuide();
-            openSettingsWithSection(browserDownloadsSection);
+            openSettingsWithSection(browserDownloadsSection, { keepPending: settingsOpen });
             window.setTimeout(() => browserFormatSelect?.focus(), 120);
         });
     });
@@ -1095,7 +1098,10 @@ document.addEventListener('DOMContentLoaded', () => {
         extensionGuideBrowser = extensionGuideBrowser || extensionInstallInfo?.browsers?.[0] || null;
         document.getElementById('extensionPageHint').hidden = true;
         document.getElementById('extensionFolderHint').hidden = true;
-        setExtensionWaiting(true);
+        // Opened while a browser is already connected (from About): say so.
+        // The steps stay, for adding another browser.
+        const connected = [...new Set(extensionPairings.map((pairing) => pairing.browser))];
+        setExtensionWaiting(!connected.length, connected.length ? formatSiteList(connected) : undefined);
         refreshExtensionSmartStep();
         setExtensionGuideMode(extensionInstallInfo?.storeUrl ? 'store' : 'manual');
         showExtensionGuideView(intro ? 'intro' : 'steps');
@@ -1105,7 +1111,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.electronAPI?.onOpenExtensionGuide?.(() => openExtensionGuide());
 
     function closeExtensionGuide() {
-        if (extensionGuideModal?.style.display === 'flex') closeModalWithFocusRestore(extensionGuideModal);
+        if (extensionGuideModal?.style.display !== 'flex') return;
+        closeModalWithFocusRestore(extensionGuideModal);
+        // Opened over Settings: the page behind stays locked while Settings is open.
+        if (document.getElementById('settingsModal')?.style.display === 'flex') document.body.classList.add('modal-open');
     }
 
     function firstExtensionStepButton() {
@@ -1128,6 +1137,8 @@ document.addEventListener('DOMContentLoaded', () => {
         await window.electronAPI.openExtensionStore(extensionGuideBrowser?.id || '');
         setExtensionGuideStep(3);
     });
+    // Settings > About: the same guide, next to the other links.
+    document.getElementById('aboutExtensionBtn')?.addEventListener('click', () => void openExtensionGuide());
     document.getElementById('extensionIntroLaterBtn')?.addEventListener('click', closeExtensionGuide);
     document.getElementById('closeExtensionGuideBtn')?.addEventListener('click', closeExtensionGuide);
     document.getElementById('extensionGuideDoneBtn')?.addEventListener('click', closeExtensionGuide);
@@ -2045,6 +2056,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let lastFocusedElement = null;
+    const modalOpeners = new WeakMap();
 
     function getFocusableElements(container) {
         if (!container) return [];
@@ -2055,6 +2067,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function openModalWithFocus(modal, preferredFocusElement) {
         if (!modal) return;
         lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        // Each dialog remembers what opened it, so one opened over another
+        // (the extension guide over Settings) does not take its place.
+        if (modal.style.display !== 'flex') modalOpeners.set(modal, lastFocusedElement);
         modal.style.display = 'flex';
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
@@ -2069,8 +2084,10 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.style.display = 'none';
         modal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
-        if (lastFocusedElement && lastFocusedElement.isConnected) {
-            lastFocusedElement.focus();
+        const opener = modalOpeners.has(modal) ? modalOpeners.get(modal) : lastFocusedElement;
+        modalOpeners.delete(modal);
+        if (opener && opener.isConnected) {
+            opener.focus();
         }
     }
 

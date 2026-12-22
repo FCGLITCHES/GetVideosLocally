@@ -162,7 +162,9 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
   const saved = () => JSON.parse(JSON.stringify(store));
   // The person takes a permission back in the browser's own settings.
   const takeBack = (permissions) => chrome.permissions.remove(permissions);
-  return { send, rightClick, shortcut, alarm, alarms, openPopup, takeBack, dataQuestions, opened, framed, posts, cookiePosts, questions, badges, titles, store, saved };
+  // The browser has just updated the extension.
+  const update = () => chrome.runtime.onInstalled.listeners[0]({ reason: "update" });
+  return { send, rightClick, shortcut, alarm, alarms, openPopup, takeBack, update, dataQuestions, opened, framed, posts, cookiePosts, questions, badges, titles, store, saved };
 }
 
 const SIGN_IN = [{ domain: ".videos.example", path: "/", name: "session", value: "abc", secure: true }];
@@ -721,4 +723,76 @@ test("the popup shows the extension's own version", () => {
   const page = fs.readFileSync(path.join(EXTENSION, "popup.html"), "utf8");
   assert.match(page, /id="version"/);
   assert.match(popup, /\$\("version"\)\.textContent = `v\$\{chrome\.runtime\.getManifest\(\)\.version\}`/);
+});
+
+// An app that keeps sites on a shared hosting address apart (3.3.3 and later).
+const newApp = (request) => (request.path === "/extension/hello"
+  ? hello(request, { features: ["quality", "progress", "shared-hosts"] })
+  : { data: { ok: true, status: "saved", site: "mine.github.io" } });
+const SHARED = [
+  { domain: "mine.github.io", path: "/", name: "session", value: "mine", secure: true },
+  { domain: "other.github.io", path: "/", name: "session", value: "theirs", secure: true },
+];
+
+test("on a shared hosting address, only the site being downloaded from sends its sign-in", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true },
+    app: newApp,
+    allowed: ALL_SITES,
+    cookies: SHARED,
+  });
+  assert.deepEqual(await worker.send({ type: "send", url: "https://mine.github.io/video", kind: "video" }), { ok: true, sent: true });
+  assert.equal(worker.cookiePosts.length, 1);
+  assert.equal(worker.cookiePosts[0].url, "https://mine.github.io/");
+  assert.deepEqual(worker.cookiePosts[0].cookies.map((cookie) => cookie.value), ["mine"]);
+  assert.deepEqual(worker.saved().syncSites, ["mine.github.io"]);
+});
+
+test("an app too old to keep such sites apart gets the link, but no sign-in for them", async () => {
+  // It would file mine.github.io under github.io and drop what it saved for other.github.io.
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true },
+    app: knownApp,
+    allowed: ALL_SITES,
+    cookies: [...SHARED, ...SIGN_IN],
+  });
+  assert.deepEqual(await worker.send({ type: "send", url: "https://mine.github.io/video", kind: "video" }), { ok: true, sent: true });
+  assert.deepEqual(worker.cookiePosts, []);
+  // Any other site is sent as before.
+  assert.deepEqual(await worker.send({ type: "send", url: PAGE, kind: "video" }), { ok: true, sent: true });
+  assert.deepEqual(worker.cookiePosts.map((post) => post.url), ["https://videos.example/"]);
+});
+
+test("a whole shared address saved by an older version is never sent, and leaves the list on update", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true, syncSites: ["github.io", "videos.example"] },
+    app: newApp,
+    allowed: ALL_SITES,
+    cookies: SHARED,
+  });
+  assert.equal((await worker.send({ type: "set-sync", domain: "github.io", enabled: true })).ok, false);
+  assert.deepEqual(worker.cookiePosts, []);
+  worker.update();
+  await until(() => !worker.saved().syncSites.includes("github.io"));
+  assert.deepEqual(worker.saved().syncSites, ["videos.example"]);
+});
+
+test("a shared address turned off before the update stays off for its sites, until one is turned on", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true, syncOff: ["github.io"] },
+    app: newApp,
+    allowed: ALL_SITES,
+    cookies: SHARED,
+  });
+  worker.update();
+  assert.deepEqual(await worker.send({ type: "send", url: "https://mine.github.io/video", kind: "video" }), { ok: true, sent: true });
+  assert.deepEqual(worker.cookiePosts, []);
+  assert.deepEqual(worker.saved().syncOff, ["github.io"]);
+  assert.deepEqual(worker.saved().syncSites || [], []);
+
+  // Turned on by the person, in the popup: that one site is sent, the other still is not.
+  assert.equal((await worker.send({ type: "set-sync", domain: "mine.github.io", enabled: true })).ok, true);
+  assert.deepEqual(worker.cookiePosts.map((post) => post.cookies.map((cookie) => cookie.value)), [["mine"]]);
+  assert.deepEqual(await worker.send({ type: "send", url: "https://other.github.io/video", kind: "video" }), { ok: true, sent: true });
+  assert.equal(worker.cookiePosts.length, 1);
 });
