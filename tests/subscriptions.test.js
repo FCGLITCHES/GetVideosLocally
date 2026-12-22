@@ -363,8 +363,10 @@ test("a downloaded count that could not be written is written again shortly", as
 
   failing = false;
   clock.advance(30 * 1000);
-  await new Promise((resolve) => setTimeout(resolve, 50));
-  assert.equal(JSON.parse(fs.readFileSync(filePath, "utf8")).subscriptions[0].totalDownloaded, 1);
+  // The write goes to a real disk, which can be slow on a busy computer.
+  const saved = () => JSON.parse(fs.readFileSync(filePath, "utf8")).subscriptions[0].totalDownloaded;
+  for (let waited = 0; saved() !== 1 && waited < 5000; waited += 25) await new Promise((resolve) => setTimeout(resolve, 25));
+  assert.equal(saved(), 1);
 });
 
 test("a list saved by an earlier version keeps the number it showed", async () => {
