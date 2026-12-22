@@ -41,10 +41,29 @@
 
   const labelsOf = (host) => String(host || "").toLowerCase().replace(/^\.+|\.+$/g, "").split(".").filter(Boolean);
 
-  // True for a shared address itself (github.io), which is nobody's one site.
+  // True for a shared address itself, which is nobody's one site: github.io,
+  // or a.run.app, where "*.run.app" makes every name in that place a region
+  // that many people's sites sit under (service.a.run.app).
   function isSharedHost(host) {
     const labels = labelsOf(host);
     return labels.length > 0 && sharedHostLength(labels) === labels.length;
+  }
+
+  // The shared address a host sits on ("github.io" for foo.github.io), or "".
+  function sharedHostOf(host) {
+    const labels = labelsOf(host);
+    const shared = sharedHostLength(labels);
+    return shared ? labels.slice(-shared).join(".") : "";
+  }
+
+  // The site a host was counted under before 1.2.1, when a shared address was
+  // one site: github.io for foo.github.io. The same as today for other hosts.
+  function formerSite(host) {
+    const labels = labelsOf(host);
+    if (labels.length <= 2) return labels.join(".");
+    const tld = labels[labels.length - 1];
+    const take = tld.length === 2 && SECOND_LEVEL.has(labels[labels.length - 2]) ? 3 : 2;
+    return labels.slice(-take).join(".");
   }
 
   // The site a host belongs to, the way the app groups saved sign-ins.
@@ -54,10 +73,24 @@
     if (labels.length > 2 && labels.every((label) => /^\d+$/.test(label))) return labels.join(".");
     const shared = sharedHostLength(labels);
     if (shared) return labels.slice(-(shared + 1)).join(".");
-    if (labels.length <= 2) return labels.join(".");
-    const tld = labels[labels.length - 1];
-    const take = tld.length === 2 && SECOND_LEVEL.has(labels[labels.length - 2]) ? 3 : 2;
-    return labels.slice(-take).join(".");
+    return formerSite(host);
+  }
+
+  // True when a site's sign-in is turned off: the site itself, or the shared
+  // address it sits on, turned off as one site before 1.2.1. That older choice
+  // holds for every site on the address until one is turned on by itself.
+  function isTurnedOff(domain, { syncSites = [], syncOff = [] } = {}) {
+    if (syncOff.includes(domain)) return true;
+    const former = formerSite(domain);
+    return former !== domain && syncOff.includes(former) && !syncSites.includes(domain);
+  }
+
+  // A site on a shared address is only sent to an app that keeps such sites
+  // apart. An older app would file it under the whole address and replace the
+  // sign-ins saved for the other sites there. `features` is what the app said
+  // it understands.
+  function appKeepsApart(domain, features) {
+    return !sharedHostOf(domain) || (Array.isArray(features) && features.includes("shared-hosts"));
   }
 
   function isWebPage(url) {
@@ -95,5 +128,5 @@
     return DATA_KINDS.length ? { origins, data_collection: DATA_KINDS } : { origins };
   }
 
-  root.GVL = { ALL_SITES, PORTS, SHARED_HOSTS, isSharedHost, isWebPage, originsFor, registrableDomain, signInAccess };
+  root.GVL = { ALL_SITES, PORTS, SHARED_HOSTS, appKeepsApart, isSharedHost, isTurnedOff, isWebPage, originsFor, registrableDomain, sharedHostOf, signInAccess };
 })(typeof self !== "undefined" ? self : globalThis);

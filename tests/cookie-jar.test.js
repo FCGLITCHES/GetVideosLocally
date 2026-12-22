@@ -179,6 +179,19 @@ test("the app and the extension group addresses into sites the same way", () => 
   assert.equal(extension.isSharedHost("foo.replit.dev"), true);
   assert.equal(extension.isSharedHost("foo.github.io"), false);
   assert.equal(extension.isSharedHost("youtube.com"), false);
+  // "*.run.app": a.run.app is a region many sites sit under, so it is shared too.
+  assert.equal(extension.isSharedHost("a.run.app"), true);
+  assert.equal(extension.isSharedHost("service.a.run.app"), false);
+  assert.equal(extension.sharedHostOf("www.foo.github.io"), "github.io");
+  assert.equal(extension.sharedHostOf("www.youtube.com"), "");
+  // An address turned off as one site before 1.2.1 keeps its sites off until one is turned on.
+  assert.equal(extension.isTurnedOff("foo.github.io", { syncSites: [], syncOff: ["github.io"] }), true);
+  assert.equal(extension.isTurnedOff("foo.github.io", { syncSites: ["foo.github.io"], syncOff: ["github.io"] }), false);
+  assert.equal(extension.isTurnedOff("foo.github.io", { syncSites: ["foo.github.io"], syncOff: ["github.io", "foo.github.io"] }), true);
+  assert.equal(extension.isTurnedOff("youtube.com", { syncSites: [], syncOff: ["github.io"] }), false);
+  assert.equal(extension.appKeepsApart("foo.github.io", ["quality"]), false);
+  assert.equal(extension.appKeepsApart("foo.github.io", ["shared-hosts"]), true);
+  assert.equal(extension.appKeepsApart("youtube.com", []), true);
   // No site the app knows by name sits on a shared address.
   for (const host of ["youtube.com", "google.com", "youtu.be", "reddit.com", "redd.it", "instagram.com", "facebook.com", "fb.watch", "x.com", "twitter.com", "tiktok.com", "twitch.tv", "patreon.com", "bilibili.com", "nicovideo.jp", "vimeo.com", "dailymotion.com", "soundcloud.com"]) {
     assert.equal(registrableDomain(`www.${host}`), host, host);

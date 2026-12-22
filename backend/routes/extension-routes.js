@@ -29,8 +29,9 @@ const EXTENSION_ORIGIN = /^(?:chrome-extension|moz-extension|safari-web-extensio
 const KEY_PATTERN = /^[0-9a-f]{64}$/;
 const MAX_COOKIES = 3000;
 // What this app understands beyond links and sign-ins, so the extension
-// only offers what works: a video quality with a link, and download progress.
-const FEATURES = ["quality", "progress"];
+// only offers what works: a video quality with a link, download progress, and
+// sites on a shared hosting address kept apart (foo.github.io is its own site).
+const FEATURES = ["quality", "progress", "shared-hosts"];
 // Video heights the extension's quality buttons may ask for.
 const VIDEO_QUALITIES = new Set(["4320", "2160", "1440", "1080", "720", "480", "360"]);
 

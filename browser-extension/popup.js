@@ -1,6 +1,6 @@
 "use strict";
 
-const { ALL_SITES, isSharedHost, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
+const { ALL_SITES, appKeepsApart, isSharedHost, isTurnedOff, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
 const msg = (name, substitutions) => chrome.i18n.getMessage(name, substitutions) || name;
 const $ = (id) => document.getElementById(id);
 
@@ -157,7 +157,7 @@ async function init() {
           .then((granted) => ask({ type: "sync-all", granted }))
           .then((answer) => {
             status.syncAll = Boolean(answer?.syncAll);
-            if (status.syncAll && !status.syncOff?.includes(domain)) $("syncToggle").checked = true;
+            if (status.syncAll && !isTurnedOff(domain, status)) $("syncToggle").checked = true;
             showSyncHint();
             setStatus(msg("sending"));
           });
@@ -202,12 +202,13 @@ async function init() {
 
   // Sign-ins go to the app, so the switch waits until the browser is connected.
   // A shared address (github.io) is many people's sites: no switch for it.
-  if (web && status.hasKey && !isSharedHost(domain)) {
+  // Nor for a site on one while the app is too old to keep such sites apart.
+  if (web && status.hasKey && !isSharedHost(domain) && appKeepsApart(domain, status.features)) {
     $("syncLabel").textContent = msg("syncLabel", [domain]);
     $("syncHint").textContent = msg("syncHint", [domain]);
     const granted = await chrome.permissions.contains(signInAccess(originsFor(domain)));
     const chosen = status.syncAll || status.syncSites?.includes(domain);
-    $("syncToggle").checked = Boolean(chosen && !status.syncOff?.includes(domain) && granted);
+    $("syncToggle").checked = Boolean(chosen && !isTurnedOff(domain, status) && granted);
     showSyncHint();
     $("signIn").hidden = false;
 

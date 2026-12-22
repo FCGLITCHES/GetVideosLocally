@@ -137,7 +137,7 @@ test("a video link can carry a quality from the popup; anything else is left to 
 
 test("the app says what it understands and reports progress as numbers, to a paired extension only", async (t) => {
   const { request, userDataPath } = await startApp(t, { getProgress: () => ({ active: 2, queued: 1, percent: 37, title: "private.mp4" }) });
-  assert.deepEqual((await request("GET", "/hello")).body.features, ["quality", "progress"]);
+  assert.deepEqual((await request("GET", "/hello")).body.features, ["quality", "progress", "shared-hosts"]);
   assert.equal((await request("POST", "/progress", { key: KEY })).status, 401);
   addPairing(userDataPath, KEY, "Chrome");
   // Without an extension's origin nobody is answered, key or not. A browser

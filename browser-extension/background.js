@@ -3,7 +3,7 @@
 // Chrome loads this as a service worker; Firefox loads common.js first.
 if (typeof importScripts === "function" && typeof self.GVL === "undefined") importScripts("common.js");
 
-const { ALL_SITES, PORTS, isSharedHost, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
+const { ALL_SITES, PORTS, appKeepsApart, isSharedHost, isTurnedOff, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
 const msg = (name, substitutions) => chrome.i18n.getMessage(name, substitutions) || name;
 const APP_LINK = "getvideoslocally://";
 // Firefox, where the extension's own pages live at moz-extension://.
@@ -189,7 +189,7 @@ async function isSyncOn(domain) {
   // A shared address (github.io) is many people's sites, so it is never sent as one.
   if (isSharedHost(domain)) return false;
   const { syncSites, syncAll, syncOff } = await getState();
-  if (syncOff.includes(domain) || !(syncAll || syncSites.includes(domain))) return false;
+  if (isTurnedOff(domain, { syncSites, syncOff }) || !(syncAll || syncSites.includes(domain))) return false;
   return chrome.permissions.contains(signInAccess(originsFor(domain)));
 }
 
@@ -209,12 +209,13 @@ const rememberSite = (domain) =>
   changeLists(({ syncSites }) => (syncSites.includes(domain) ? null : { syncSites: [...syncSites, domain] }));
 
 // Versions before 1.2.1 kept a whole shared address (github.io) as one site.
-// Those entries go; each site under it joins again at its next download.
+// Those entries leave the list of sites kept up to date; each site under the
+// address joins again at its next download. An address that was turned off
+// stays in syncOff, so its sites stay off (see isTurnedOff in common.js).
 const forgetSharedHosts = () =>
-  changeLists(({ syncSites, syncOff }) => {
+  changeLists(({ syncSites }) => {
     const sites = syncSites.filter((domain) => !isSharedHost(domain));
-    const off = syncOff.filter((domain) => !isSharedHost(domain));
-    return sites.length === syncSites.length && off.length === syncOff.length ? null : { syncSites: sites, syncOff: off };
+    return sites.length === syncSites.length ? null : { syncSites: sites };
   });
 
 // Keeps syncAll in step with what the browser really allows, also when the
@@ -258,6 +259,7 @@ async function pushSignIn(domain, app) {
   await rememberSite(domain);
   const target = app || (await findApp());
   if (!target.connected) return { ok: false, reason: "not-connected" };
+  if (!appKeepsApart(domain, target.features)) return { ok: false, reason: "off" };
   const cookies = (await chrome.cookies.getAll({ domain })).map((cookie) => ({
     domain: cookie.domain,
     hostOnly: cookie.hostOnly,
