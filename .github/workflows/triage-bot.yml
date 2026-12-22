@@ -27,17 +27,18 @@ jobs:
           script: |
             const issue = context.payload.issue;
             const body = [issue.body || '', context.payload.comment?.body || ''].join('\n');
-            // The people who maintain the app write up their own findings: no bundle needed.
+            // The people who maintain the app write up their own findings: no bundle
+            // is asked for, and neither diagnostics label is set.
             const fromMaintainer = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(issue.author_association);
-            const hasDiagnostics = fromMaintainer ||
-                                  body.includes('diagnostics') || 
+            core.setOutput('fromMaintainer', String(fromMaintainer));
+            const hasDiagnostics = body.includes('diagnostics') || 
                                   body.includes('Diagnostics Bundle') ||
                                   context.payload.issue.labels?.some(l => l.name === 'has-diagnostics');
             
             core.setOutput('hasDiagnostics', String(hasDiagnostics || false));
 
       - name: Add needs-diagnostics label if missing
-        if: github.event.issue.state == 'open' && steps.check-diagnostics.outputs.hasDiagnostics == 'false'
+        if: github.event.issue.state == 'open' && steps.check-diagnostics.outputs.fromMaintainer != 'true' && steps.check-diagnostics.outputs.hasDiagnostics == 'false'
         uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -73,7 +74,7 @@ jobs:
             }
 
       - name: Add has-diagnostics label
-        if: github.event.issue.state == 'open' && steps.check-diagnostics.outputs.hasDiagnostics == 'true'
+        if: github.event.issue.state == 'open' && steps.check-diagnostics.outputs.fromMaintainer != 'true' && steps.check-diagnostics.outputs.hasDiagnostics == 'true'
         uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
