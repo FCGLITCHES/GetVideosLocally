@@ -1128,6 +1128,8 @@ document.addEventListener('DOMContentLoaded', () => {
         await window.electronAPI.openExtensionStore(extensionGuideBrowser?.id || '');
         setExtensionGuideStep(3);
     });
+    // Settings > About: the same guide, next to the other links.
+    document.getElementById('aboutExtensionBtn')?.addEventListener('click', () => void openExtensionGuide());
     document.getElementById('extensionIntroLaterBtn')?.addEventListener('click', closeExtensionGuide);
     document.getElementById('closeExtensionGuideBtn')?.addEventListener('click', closeExtensionGuide);
     document.getElementById('extensionGuideDoneBtn')?.addEventListener('click', closeExtensionGuide);

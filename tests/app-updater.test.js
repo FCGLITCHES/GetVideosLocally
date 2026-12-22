@@ -218,6 +218,7 @@ test("the app wires updates, settings backup and the About page", () => {
     "checkAppUpdateBtn",
     "autoCheckUpdates",
     "aboutReportProblemBtn",
+    "aboutExtensionBtn",
     "appUpdateBtn",
     "appUpdateCard",
     "appUpdateCardAction",
