@@ -1,6 +1,6 @@
 "use strict";
 
-const { ALL_SITES, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
+const { ALL_SITES, isSharedHost, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
 const msg = (name, substitutions) => chrome.i18n.getMessage(name, substitutions) || name;
 const $ = (id) => document.getElementById(id);
 
@@ -201,7 +201,8 @@ async function init() {
   void ask({ type: "refresh" }).then((answer) => showQueue(answer?.queued || 0)).catch(() => {});
 
   // Sign-ins go to the app, so the switch waits until the browser is connected.
-  if (web && status.hasKey) {
+  // A shared address (github.io) is many people's sites: no switch for it.
+  if (web && status.hasKey && !isSharedHost(domain)) {
     $("syncLabel").textContent = msg("syncLabel", [domain]);
     $("syncHint").textContent = msg("syncHint", [domain]);
     const granted = await chrome.permissions.contains(signInAccess(originsFor(domain)));

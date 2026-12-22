@@ -142,3 +142,45 @@ test("a site without a known sign-in cookie is just saved, even when its cookies
   assert.equal(vimeo.status, "saved");
   assert.equal(vimeo.expiresAt, undefined);
 });
+
+test("sites on a shared hosting address are each their own site", () => {
+  assert.equal(registrableDomain("foo.appspot.com"), "foo.appspot.com");
+  assert.equal(registrableDomain("www.foo.github.io"), "foo.github.io");
+  // "*." entries: the name before the address is part of it.
+  assert.equal(registrableDomain("service-abc.a.run.app"), "service-abc.a.run.app");
+  assert.equal(registrableDomain("github.io"), "github.io");
+  assert.equal(siteForUrl("https://one.netlify.app/v").id, "one.netlify.app");
+
+  const one = file(row("one.netlify.app", "session", "a"));
+  const two = file(row("two.netlify.app", "session", "b"));
+  const { text } = mergeCookieImport(mergeCookieImport("", one).text, two);
+  assert.deepEqual(summarizeCookieSites(text, NOW).map((site) => site.id).sort(), ["one.netlify.app", "two.netlify.app"]);
+  // Removing one leaves the other.
+  assert.deepEqual(summarizeCookieSites(removeCookieSite(text, "one.netlify.app").text, NOW).map((site) => site.id), ["two.netlify.app"]);
+  assert.equal(hasCookiesForUrl(text, "https://three.netlify.app/v"), false);
+});
+
+test("the app and the extension group addresses into sites the same way", () => {
+  const { SHARED_HOSTS } = require("../backend/utils/cookie-jar");
+  global.self = {};
+  const common = require.resolve("../browser-extension/common.js");
+  delete require.cache[common];
+  require(common);
+  const extension = global.self.GVL;
+  delete global.self;
+  assert.deepEqual([...extension.SHARED_HOSTS], [...SHARED_HOSTS]);
+  for (const host of [
+    "www.youtube.com", "player.bbc.co.uk", "foo.appspot.com", "a.b.github.io", "github.io", "x.y.r.appspot.com",
+    "bucket.nyc3.digitaloceanspaces.com", "192.168.1.5", "localhost", "foo.pp.ua", "accounts.google.com",
+  ]) {
+    assert.equal(extension.registrableDomain(host), registrableDomain(host), host);
+  }
+  assert.equal(extension.isSharedHost("github.io"), true);
+  assert.equal(extension.isSharedHost("foo.replit.dev"), true);
+  assert.equal(extension.isSharedHost("foo.github.io"), false);
+  assert.equal(extension.isSharedHost("youtube.com"), false);
+  // No site the app knows by name sits on a shared address.
+  for (const host of ["youtube.com", "google.com", "youtu.be", "reddit.com", "redd.it", "instagram.com", "facebook.com", "fb.watch", "x.com", "twitter.com", "tiktok.com", "twitch.tv", "patreon.com", "bilibili.com", "nicovideo.jp", "vimeo.com", "dailymotion.com", "soundcloud.com"]) {
+    assert.equal(registrableDomain(`www.${host}`), host, host);
+  }
+});

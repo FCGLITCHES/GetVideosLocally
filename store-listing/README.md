@@ -31,10 +31,11 @@ with extension 1.2.0. Change a file here only together with its store page.
 A review of this folder against the extension's code found places where the
 text promises a little more than the extension does:
 
-- **Shared hosting addresses.** Sites under an address like `appspot.com` or
-  `github.io` count as one site, so allowing one of them also reads the
-  sign-in cookies of the others. "Only for sites you download from" is not
-  exact there. This needs a fix in the extension first: issue #42.
+- **Shared hosting addresses.** Fixed in extension 1.2.1 (issue #42): each
+  site under an address like `appspot.com` or `github.io` is now its own site.
+  A store that still has 1.2.0 treats them as one until 1.2.1 is published
+  there, so "only for sites you download from" is not exact on those
+  addresses until then.
 - **Links that wait for the app.** They wait only once the extension has been
   connected. Only the newest 50 are kept. If the app no longer recognises the
   browser, only the newest one is handed over, filled in rather than started.

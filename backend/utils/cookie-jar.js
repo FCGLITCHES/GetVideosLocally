@@ -34,11 +34,43 @@ const EXPIRY_WARNING_MS = 3 * 24 * 60 * 60 * 1000;
 // Second-level labels that are part of a country suffix (example.co.uk).
 const SECOND_LEVEL = new Set(["co", "com", "net", "org", "gov", "edu", "ac", "ne", "or", "go", "gob", "nic"]);
 
+// Addresses where every name under them is somebody else's site: shared
+// hosting, page builders, home addresses. foo.github.io and bar.github.io have
+// nothing to do with each other, so each is a site of its own. From the
+// private section of the Public Suffix List; "*." stands for any one name.
+// Keep in step with SHARED_HOSTS in browser-extension/common.js.
+const SHARED_HOSTS = new Set([
+  "appspot.com", "*.r.appspot.com", "blogspot.com", "web.app", "firebaseapp.com", "cloudfunctions.net", "*.run.app", "translate.goog",
+  "github.io", "githubusercontent.com", "gitlab.io", "codeberg.page", "srht.site",
+  "netlify.app", "vercel.app", "vercel.dev", "now.sh", "pages.dev", "workers.dev", "r2.dev", "trycloudflare.com",
+  "herokuapp.com", "fly.dev", "onrender.com", "up.railway.app", "deno.dev", "surge.sh", "csb.app",
+  "repl.co", "replit.app", "*.replit.dev", "hf.space", "streamlit.app", "lovable.app", "bolt.host",
+  "azurewebsites.net", "azurestaticapps.net", "web.core.windows.net", "blob.core.windows.net",
+  "cloudfront.net", "s3.amazonaws.com", "ondigitalocean.app", "*.digitaloceanspaces.com",
+  "wixsite.com", "wixstudio.com", "myshopify.com", "webflow.io", "framer.app", "framer.website", "framer.media",
+  "carrd.co", "square.site", "bubbleapps.io", "notion.site", "gitbook.io", "readthedocs.io",
+  "pythonanywhere.com", "yolasite.com", "altervista.org",
+  "ngrok.io", "ngrok.app", "ngrok-free.app",
+  "duckdns.org", "ddns.net", "hopto.org", "zapto.org", "no-ip.org", "dyndns.org", "synology.me", "myqnapcloud.com",
+  "is-a.dev", "eu.org", "pp.ua",
+]);
+
+// How many labels at the end of a host make up a shared address; 0 for none.
+function sharedHostLength(labels) {
+  for (let count = Math.min(labels.length, 4); count >= 2; count -= 1) {
+    const tail = labels.slice(-count);
+    if (SHARED_HOSTS.has(tail.join(".")) || SHARED_HOSTS.has(`*.${tail.slice(1).join(".")}`)) return count;
+  }
+  return 0;
+}
+
 function registrableDomain(host) {
   const labels = String(host || "").toLowerCase().replace(/^\.+|\.+$/g, "").split(".").filter(Boolean);
-  if (labels.length <= 2) return labels.join(".");
   // An IP address is its own site: 192.168.1.5 and 10.0.1.5 are different.
-  if (labels.every((label) => /^\d+$/.test(label))) return labels.join(".");
+  if (labels.length > 2 && labels.every((label) => /^\d+$/.test(label))) return labels.join(".");
+  const shared = sharedHostLength(labels);
+  if (shared) return labels.slice(-(shared + 1)).join(".");
+  if (labels.length <= 2) return labels.join(".");
   const tld = labels[labels.length - 1];
   const second = labels[labels.length - 2];
   const take = tld.length === 2 && SECOND_LEVEL.has(second) ? 3 : 2;
@@ -225,6 +257,7 @@ module.exports = {
   mergeRunCookies,
   parseCookieRows,
   registrableDomain,
+  SHARED_HOSTS,
   removeCookieSite,
   siteForHost,
   siteForUrl,

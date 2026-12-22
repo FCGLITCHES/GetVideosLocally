@@ -162,7 +162,9 @@ function startWorker({ storage = {}, app, access = "deny", allowed = [], cookies
   const saved = () => JSON.parse(JSON.stringify(store));
   // The person takes a permission back in the browser's own settings.
   const takeBack = (permissions) => chrome.permissions.remove(permissions);
-  return { send, rightClick, shortcut, alarm, alarms, openPopup, takeBack, dataQuestions, opened, framed, posts, cookiePosts, questions, badges, titles, store, saved };
+  // The browser has just updated the extension.
+  const update = () => chrome.runtime.onInstalled.listeners[0]({ reason: "update" });
+  return { send, rightClick, shortcut, alarm, alarms, openPopup, takeBack, update, dataQuestions, opened, framed, posts, cookiePosts, questions, badges, titles, store, saved };
 }
 
 const SIGN_IN = [{ domain: ".videos.example", path: "/", name: "session", value: "abc", secure: true }];
@@ -721,4 +723,37 @@ test("the popup shows the extension's own version", () => {
   const page = fs.readFileSync(path.join(EXTENSION, "popup.html"), "utf8");
   assert.match(page, /id="version"/);
   assert.match(popup, /\$\("version"\)\.textContent = `v\$\{chrome\.runtime\.getManifest\(\)\.version\}`/);
+});
+
+test("on a shared hosting address, only the site being downloaded from sends its sign-in", async () => {
+  const cookies = [
+    { domain: "mine.github.io", path: "/", name: "session", value: "mine", secure: true },
+    { domain: "other.github.io", path: "/", name: "session", value: "theirs", secure: true },
+  ];
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true },
+    app: knownApp,
+    allowed: ALL_SITES,
+    cookies,
+  });
+  assert.deepEqual(await worker.send({ type: "send", url: "https://mine.github.io/video", kind: "video" }), { ok: true, sent: true });
+  assert.equal(worker.cookiePosts.length, 1);
+  assert.equal(worker.cookiePosts[0].url, "https://mine.github.io/");
+  assert.deepEqual(worker.cookiePosts[0].cookies.map((cookie) => cookie.value), ["mine"]);
+  assert.deepEqual(worker.saved().syncSites, ["mine.github.io"]);
+});
+
+test("a whole shared address saved by an older version is forgotten and never sent", async () => {
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, syncAll: true, syncAsked: true, syncSites: ["github.io", "videos.example"], syncOff: ["appspot.com"] },
+    app: knownApp,
+    allowed: ALL_SITES,
+    cookies: [{ domain: "other.github.io", path: "/", name: "session", value: "theirs", secure: true }],
+  });
+  assert.deepEqual(await worker.send({ type: "set-sync", domain: "github.io", enabled: true }).then((answer) => answer.ok), false);
+  assert.deepEqual(worker.cookiePosts, []);
+  worker.update();
+  await until(() => !worker.saved().syncOff.includes("appspot.com"));
+  assert.deepEqual(worker.saved().syncSites.includes("github.io"), false);
+  assert.deepEqual(worker.saved().syncSites.includes("videos.example"), true);
 });
