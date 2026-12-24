@@ -8,6 +8,10 @@
     "one": "Er is momenteel {count} download bezig. Wat wil je doen?",
     "other": "Er zijn momenteel {count} downloads bezig. Wat wil je doen?"
   },
+  "{count} downloads failed": {
+    "one": "{count} download mislukt",
+    "other": "{count} downloads mislukt"
+  },
   "{count} downloads wait for it": {
     "one": "{count} download wacht erop",
     "other": "{count} downloads wachten erop"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Een netwerkfout heeft het verzoek onderbroken. Controleer je verbinding en probeer het opnieuw.",
   "A new version is available": "Er is een nieuwe versie beschikbaar",
   "A new version is ready": "Er is een nieuwe versie klaar",
+  "A newer version may fix this. Update, then retry.": "Een nieuwere versie lost dit misschien op. Werk bij en probeer het opnieuw.",
   "About": "Info",
   "About LAN discovery": "Over LAN-detectie",
   "Action": "Actie",
@@ -422,6 +427,7 @@
   "General": "Algemeen",
   "General Support": "Algemene support",
   "Generate": "Genereren",
+  "Generate diagnostics bundle": "Diagnosepakket genereren",
   "Generating...": "Genereren...",
   "Get started": "Aan de slag",
   "Get update": "Update ophalen",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Melding verzonden. Antwoorden gaan naar {email}.",
   "Report sent. Thanks for telling us.": "Melding verzonden. Bedankt dat je het ons laat weten.",
   "Report this problem": "Dit probleem melden",
+  "Report with diagnostics": "Melden met diagnose",
   "Requesting download...": "Download aanvragen...",
   "Required": "Vereist",
   "Reset to default": "Standaardwaarde herstellen",

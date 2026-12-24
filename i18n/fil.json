@@ -8,6 +8,10 @@
     "one": "May {count} download na kasalukuyang isinasagawa. Ano ang gusto mong gawin?",
     "other": "May {count} download na kasalukuyang isinasagawa. Ano ang gusto mong gawin?"
   },
+  "{count} downloads failed": {
+    "one": "{count} download ang nabigo",
+    "other": "{count} na download ang nabigo"
+  },
   "{count} downloads wait for it": {
     "one": "{count} download ang naghihintay rito",
     "other": "{count} download ang naghihintay rito"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Naantala ng error sa network ang request. Tingnan ang koneksyon at subukan ulit.",
   "A new version is available": "May bagong bersyon na available",
   "A new version is ready": "Handa na ang bagong bersyon",
+  "A newer version may fix this. Update, then retry.": "Maaaring maayos ito ng mas bagong bersyon. Mag-update, saka subukan ulit.",
   "About": "Tungkol",
   "About LAN discovery": "Tungkol sa LAN discovery",
   "Action": "Aksyon",
@@ -422,6 +427,7 @@
   "General": "Pangkalahatan",
   "General Support": "Pangkalahatang Suporta",
   "Generate": "Gumawa",
+  "Generate diagnostics bundle": "Gumawa ng diagnostics bundle",
   "Generating...": "Ginagawa...",
   "Get started": "Magsimula",
   "Get update": "Kunin ang update",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Naipadala ang ulat. Ipapadala ang mga sagot sa {email}.",
   "Report sent. Thanks for telling us.": "Naipadala ang ulat. Salamat sa pagsasabi sa amin.",
   "Report this problem": "Iulat ang problemang ito",
+  "Report with diagnostics": "Iulat nang may diagnostics",
   "Requesting download...": "Humihiling ng download...",
   "Required": "Kinakailangan",
   "Reset to default": "I-reset sa default",

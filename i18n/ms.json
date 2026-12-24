@@ -6,6 +6,9 @@
   "{count} downloads are currently in progress. What would you like to do?": {
     "other": "{count} muat turun sedang berjalan. Apakah yang anda mahu lakukan?"
   },
+  "{count} downloads failed": {
+    "other": "{count} muat turun gagal"
+  },
   "{count} downloads wait for it": {
     "other": "{count} muat turun menunggunya"
   },
@@ -88,6 +91,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Ralat rangkaian mengganggu permintaan. Semak sambungan dan cuba lagi.",
   "A new version is available": "Versi baharu tersedia",
   "A new version is ready": "Versi baharu sudah sedia",
+  "A newer version may fix this. Update, then retry.": "Versi yang lebih baharu mungkin membetulkannya. Kemas kini, kemudian cuba lagi.",
   "About": "Perihal",
   "About LAN discovery": "Perihal penemuan LAN",
   "Action": "Tindakan",
@@ -408,6 +412,7 @@
   "General": "Umum",
   "General Support": "Sokongan Umum",
   "Generate": "Jana",
+  "Generate diagnostics bundle": "Jana bundel diagnostik",
   "Generating...": "Menjana...",
   "Get started": "Mulakan",
   "Get update": "Dapatkan kemas kini",
@@ -661,6 +666,7 @@
   "Report sent. Replies go to {email}.": "Laporan dihantar. Balasan akan dihantar ke {email}.",
   "Report sent. Thanks for telling us.": "Laporan dihantar. Terima kasih kerana memberitahu kami.",
   "Report this problem": "Laporkan masalah ini",
+  "Report with diagnostics": "Laporkan dengan diagnostik",
   "Requesting download...": "Meminta muat turun...",
   "Required": "Diperlukan",
   "Reset to default": "Tetapkan semula kepada lalai",

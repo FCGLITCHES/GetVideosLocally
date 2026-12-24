@@ -12,6 +12,12 @@
     "many": "Práve prebieha {count} sťahovania. Čo chcete urobiť?",
     "other": "Práve prebieha {count} sťahovaní. Čo chcete urobiť?"
   },
+  "{count} downloads failed": {
+    "one": "{count} sťahovanie zlyhalo",
+    "few": "{count} sťahovania zlyhali",
+    "many": "{count} sťahovania zlyhalo",
+    "other": "{count} sťahovaní zlyhalo"
+  },
   "{count} downloads wait for it": {
     "one": "{count} sťahovanie naň čaká",
     "few": "{count} sťahovania naň čakajú",
@@ -121,6 +127,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Sieťová chyba prerušila požiadavku. Skontrolujte pripojenie a skúste to znova.",
   "A new version is available": "Je dostupná nová verzia",
   "A new version is ready": "Nová verzia je pripravená",
+  "A newer version may fix this. Update, then retry.": "Novšia verzia to môže opraviť. Aktualizujte a skúste to znova.",
   "About": "O aplikácii",
   "About LAN discovery": "O objavovaní v sieti LAN",
   "Action": "Akcia",
@@ -450,6 +457,7 @@
   "General": "Všeobecné",
   "General Support": "Všeobecná podpora",
   "Generate": "Vytvoriť",
+  "Generate diagnostics bundle": "Vytvoriť diagnostický balík",
   "Generating...": "Vytvára sa...",
   "Get started": "Začíname",
   "Get update": "Získať aktualizáciu",
@@ -709,6 +717,7 @@
   "Report sent. Replies go to {email}.": "Hlásenie bolo odoslané. Odpovede prídu na {email}.",
   "Report sent. Thanks for telling us.": "Hlásenie bolo odoslané. Ďakujeme, že ste nám to dali vedieť.",
   "Report this problem": "Nahlásiť tento problém",
+  "Report with diagnostics": "Nahlásiť s diagnostikou",
   "Requesting download...": "Žiada sa o sťahovanie...",
   "Required": "Povinné",
   "Reset to default": "Obnoviť predvolené",

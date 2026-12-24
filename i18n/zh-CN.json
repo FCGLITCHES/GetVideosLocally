@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}：{title}",
   "{count} blocking issues": "{count} 个阻碍问题",
   "{count} downloads are currently in progress. What would you like to do?": "目前有 {count} 个下载正在进行。你想怎么做？",
+  "{count} downloads failed": {
+    "other": "{count} 个下载失败"
+  },
   "{count} downloads wait for it": "{count} 个下载正在等待",
   "{count} items": "{count} 个项目",
   "{count} playlists": "{count} 个播放列表",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "网络错误中断了请求。请检查网络连接后重试。",
   "A new version is available": "有新版本可用",
   "A new version is ready": "新版本已就绪",
+  "A newer version may fix this. Update, then retry.": "较新的版本可能已修复此问题。请更新后重试。",
   "About": "关于",
   "About LAN discovery": "关于局域网发现",
   "Action": "操作",
@@ -380,6 +384,7 @@
   "General": "常规",
   "General Support": "一般支持",
   "Generate": "生成",
+  "Generate diagnostics bundle": "生成诊断包",
   "Generating...": "正在生成……",
   "Get started": "开始使用",
   "Get update": "获取更新",
@@ -629,6 +634,7 @@
   "Report sent. Replies go to {email}.": "报告已发送。回复将发送至 {email}。",
   "Report sent. Thanks for telling us.": "报告已发送。感谢你告诉我们。",
   "Report this problem": "报告此问题",
+  "Report with diagnostics": "附带诊断报告",
   "Requesting download...": "正在请求下载……",
   "Required": "必填",
   "Reset to default": "恢复默认设置",

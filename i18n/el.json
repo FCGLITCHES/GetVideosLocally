@@ -8,6 +8,10 @@
     "one": "{count} λήψη βρίσκεται σε εξέλιξη. Τι θέλετε να κάνετε;",
     "other": "{count} λήψεις βρίσκονται σε εξέλιξη. Τι θέλετε να κάνετε;"
   },
+  "{count} downloads failed": {
+    "one": "{count} λήψη απέτυχε",
+    "other": "{count} λήψεις απέτυχαν"
+  },
   "{count} downloads wait for it": {
     "one": "{count} λήψη το περιμένει",
     "other": "{count} λήψεις το περιμένουν"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Ένα σφάλμα δικτύου διέκοψε το αίτημα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "A new version is available": "Υπάρχει διαθέσιμη νέα έκδοση",
   "A new version is ready": "Μια νέα έκδοση είναι έτοιμη",
+  "A newer version may fix this. Update, then retry.": "Μια νεότερη έκδοση ίσως το διορθώσει. Κάντε ενημέρωση και δοκιμάστε ξανά.",
   "About": "Πληροφορίες",
   "About LAN discovery": "Σχετικά με την ανακάλυψη στο τοπικό δίκτυο",
   "Action": "Ενέργεια",
@@ -422,6 +427,7 @@
   "General": "Γενικά",
   "General Support": "Γενική υποστήριξη",
   "Generate": "Δημιουργία",
+  "Generate diagnostics bundle": "Δημιουργία πακέτου διαγνωστικών",
   "Generating...": "Δημιουργία...",
   "Get started": "Ας ξεκινήσουμε",
   "Get update": "Λήψη ενημέρωσης",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Η αναφορά στάλθηκε. Οι απαντήσεις θα έρθουν στο {email}.",
   "Report sent. Thanks for telling us.": "Η αναφορά στάλθηκε. Ευχαριστούμε που μας ενημερώσατε.",
   "Report this problem": "Αναφορά αυτού του προβλήματος",
+  "Report with diagnostics": "Αναφορά με διαγνωστικά",
   "Requesting download...": "Αίτημα λήψης...",
   "Required": "Υποχρεωτικό",
   "Reset to default": "Επαναφορά στην προεπιλογή",

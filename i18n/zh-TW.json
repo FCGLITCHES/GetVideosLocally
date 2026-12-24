@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}：{title}",
   "{count} blocking issues": "{count} 個阻礙問題",
   "{count} downloads are currently in progress. What would you like to do?": "目前有 {count} 個下載正在進行。你想怎麼做？",
+  "{count} downloads failed": {
+    "other": "{count} 個下載失敗"
+  },
   "{count} downloads wait for it": "{count} 個下載正在等待",
   "{count} items": "{count} 個項目",
   "{count} playlists": "{count} 個播放清單",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "網路錯誤中斷了要求。請檢查網路連線後重試。",
   "A new version is available": "有新版本可用",
   "A new version is ready": "新版本已就緒",
+  "A newer version may fix this. Update, then retry.": "較新的版本可能已修正此問題。請更新後再試一次。",
   "About": "關於",
   "About LAN discovery": "關於區域網路探索",
   "Action": "動作",
@@ -380,6 +384,7 @@
   "General": "一般",
   "General Support": "一般支援",
   "Generate": "產生",
+  "Generate diagnostics bundle": "產生診斷套件",
   "Generating...": "正在產生...",
   "Get started": "開始使用",
   "Get update": "取得更新",
@@ -629,6 +634,7 @@
   "Report sent. Replies go to {email}.": "報告已傳送。回覆將寄到 {email}。",
   "Report sent. Thanks for telling us.": "報告已傳送。感謝你告訴我們。",
   "Report this problem": "回報此問題",
+  "Report with diagnostics": "附上診斷回報",
   "Requesting download...": "正在要求下載...",
   "Required": "必填",
   "Reset to default": "還原為預設值",

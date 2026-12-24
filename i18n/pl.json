@@ -12,6 +12,12 @@
     "many": "Trwa {count} pobrań. Co chcesz zrobić?",
     "other": "Trwa {count} pobrania. Co chcesz zrobić?"
   },
+  "{count} downloads failed": {
+    "one": "{count} pobieranie nie powiodło się",
+    "few": "{count} pobierania nie powiodły się",
+    "many": "{count} pobierań nie powiodło się",
+    "other": "{count} pobierania nie powiodło się"
+  },
   "{count} downloads wait for it": {
     "one": "{count} pobieranie czeka na to",
     "few": "{count} pobierania czekają na to",
@@ -121,6 +127,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Błąd sieci przerwał żądanie. Sprawdź połączenie i spróbuj ponownie.",
   "A new version is available": "Dostępna jest nowa wersja",
   "A new version is ready": "Nowa wersja jest gotowa",
+  "A newer version may fix this. Update, then retry.": "Nowsza wersja może to naprawić. Zaktualizuj i spróbuj ponownie.",
   "About": "Informacje",
   "About LAN discovery": "Informacje o wykrywaniu w sieci LAN",
   "Action": "Akcja",
@@ -450,6 +457,7 @@
   "General": "Ogólne",
   "General Support": "Pomoc ogólna",
   "Generate": "Generuj",
+  "Generate diagnostics bundle": "Generuj pakiet diagnostyczny",
   "Generating...": "Generowanie...",
   "Get started": "Zaczynamy",
   "Get update": "Pobierz aktualizację",
@@ -709,6 +717,7 @@
   "Report sent. Replies go to {email}.": "Zgłoszenie wysłane. Odpowiedzi trafią na adres {email}.",
   "Report sent. Thanks for telling us.": "Zgłoszenie wysłane. Dziękujemy za informację.",
   "Report this problem": "Zgłoś ten problem",
+  "Report with diagnostics": "Zgłoś z diagnostyką",
   "Requesting download...": "Żądanie pobrania...",
   "Required": "Wymagane",
   "Reset to default": "Przywróć domyślne",

@@ -8,6 +8,10 @@
     "one": "Jelenleg {count} letöltés van folyamatban. Mit szeretne tenni?",
     "other": "Jelenleg {count} letöltés van folyamatban. Mit szeretne tenni?"
   },
+  "{count} downloads failed": {
+    "one": "{count} letöltés sikertelen",
+    "other": "{count} letöltés sikertelen"
+  },
   "{count} downloads wait for it": {
     "one": "{count} letöltés vár rá",
     "other": "{count} letöltés vár rá"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Hálózati hiba szakította meg a kérést. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "A new version is available": "Új verzió érhető el",
   "A new version is ready": "Az új verzió készen áll",
+  "A newer version may fix this. Update, then retry.": "Egy újabb verzió megoldhatja ezt. Frissítsen, majd próbálja újra.",
   "About": "Névjegy",
   "About LAN discovery": "A LAN-felderítésről",
   "Action": "Művelet",
@@ -422,6 +427,7 @@
   "General": "Általános",
   "General Support": "Általános támogatás",
   "Generate": "Létrehozás",
+  "Generate diagnostics bundle": "Diagnosztikai csomag létrehozása",
   "Generating...": "Létrehozás...",
   "Get started": "Első lépések",
   "Get update": "Frissítés letöltése",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "A jelentés elküldve. A válaszokat ide küldjük: {email}.",
   "Report sent. Thanks for telling us.": "A jelentés elküldve. Köszönjük, hogy szólt.",
   "Report this problem": "A probléma jelentése",
+  "Report with diagnostics": "Jelentés diagnosztikával",
   "Requesting download...": "Letöltés kérése...",
   "Required": "Kötelező",
   "Reset to default": "Visszaállítás alapértelmezettre",

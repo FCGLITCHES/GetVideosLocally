@@ -8,6 +8,10 @@
     "one": "{count} Download läuft gerade. Was möchten Sie tun?",
     "other": "{count} Downloads laufen gerade. Was möchten Sie tun?"
   },
+  "{count} downloads failed": {
+    "one": "{count} Download fehlgeschlagen",
+    "other": "{count} Downloads fehlgeschlagen"
+  },
   "{count} downloads wait for it": {
     "one": "{count} Download wartet darauf",
     "other": "{count} Downloads warten darauf"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Ein Netzwerkfehler hat die Anfrage unterbrochen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "A new version is available": "Eine neue Version ist verfügbar",
   "A new version is ready": "Eine neue Version ist bereit",
+  "A newer version may fix this. Update, then retry.": "Eine neuere Version behebt das vielleicht. Aktualisieren und erneut versuchen.",
   "About": "Info",
   "About LAN discovery": "Über die LAN-Erkennung",
   "Action": "Aktion",
@@ -422,6 +427,7 @@
   "General": "Allgemein",
   "General Support": "Allgemeiner Support",
   "Generate": "Erstellen",
+  "Generate diagnostics bundle": "Diagnosepaket erstellen",
   "Generating...": "Wird erstellt ...",
   "Get started": "Los geht’s",
   "Get update": "Update holen",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Bericht gesendet. Antworten gehen an {email}.",
   "Report sent. Thanks for telling us.": "Bericht gesendet. Danke für Ihre Meldung.",
   "Report this problem": "Dieses Problem melden",
+  "Report with diagnostics": "Mit Diagnose melden",
   "Requesting download...": "Download wird angefordert ...",
   "Required": "Erforderlich",
   "Reset to default": "Auf Standard zurücksetzen",

@@ -12,6 +12,12 @@
     "many": "Сейчас выполняются {count} загрузок. Что вы хотите сделать?",
     "other": "Сейчас выполняются {count} загрузки. Что вы хотите сделать?"
   },
+  "{count} downloads failed": {
+    "one": "{count} загрузка не удалась",
+    "few": "{count} загрузки не удались",
+    "many": "{count} загрузок не удалось",
+    "other": "{count} загрузки не удалось"
+  },
   "{count} downloads wait for it": {
     "one": "{count} загрузка ждёт её завершения",
     "few": "{count} загрузки ждут её завершения",
@@ -121,6 +127,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Сетевая ошибка прервала запрос. Проверьте подключение и повторите попытку.",
   "A new version is available": "Доступна новая версия",
   "A new version is ready": "Новая версия готова",
+  "A newer version may fix this. Update, then retry.": "Более новая версия может это исправить. Обновите приложение и повторите попытку.",
   "About": "О программе",
   "About LAN discovery": "Об обнаружении в локальной сети",
   "Action": "Действие",
@@ -450,6 +457,7 @@
   "General": "Общие",
   "General Support": "Общие вопросы",
   "Generate": "Создать",
+  "Generate diagnostics bundle": "Создать пакет диагностики",
   "Generating...": "Создание...",
   "Get started": "Начать",
   "Get update": "Получить обновление",
@@ -709,6 +717,7 @@
   "Report sent. Replies go to {email}.": "Отчёт отправлен. Ответ придёт на {email}.",
   "Report sent. Thanks for telling us.": "Отчёт отправлен. Спасибо, что сообщили.",
   "Report this problem": "Сообщить об этой проблеме",
+  "Report with diagnostics": "Сообщить с диагностикой",
   "Requesting download...": "Запрос загрузки...",
   "Required": "Обязательно",
   "Reset to default": "Сбросить по умолчанию",

@@ -12,6 +12,7 @@ const path = require("path");
 const https = require("https");
 const { execFile } = require("child_process");
 const { classifyRuntimeError } = require("./error-classifier");
+const { describeFailure } = require("./failure-detail");
 
 const REPORT_SCHEMA = 2;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -588,6 +589,9 @@ function analyzeFailedJob({ jobId, job, entries, cookiesPresent }) {
     message: job.message || "(no error message stored)",
     settings: job.settings || null,
     classification,
+    // The same label the usage statistics send, so a report can be matched to
+    // a line on the dashboard.
+    failure: describeFailure({ message: job.message, toolOutput: ytdlpOutput }),
     signatures,
     primary,
     overlappingUpdates,
@@ -1150,6 +1154,7 @@ function renderReport(data) {
     out.push(`- Error: ${truncate(job.message, 600)}`);
     out.push(`- Classifier: category=${job.classification.category} code=${job.classification.code} retryable=${job.classification.retryable}`);
     out.push(`- Diagnosis: ${job.primary ? `${job.primary.title} [${job.primary.id}]` : "no known signature matched"}`);
+    out.push(`- Cause label: ${job.failure.detail}${job.failure.hint ? ` (warned about: ${job.failure.hint})` : ""}`);
     if (job.signatures.length > 1) out.push(`- Also matched: ${job.signatures.filter((s) => s !== job.primary).map((s) => s.id).join(", ")}`);
     if (job.overlappingUpdates.length) {
       out.push(`- Tool update during job: ${job.overlappingUpdates.map((u) => `${u.timestamp} ${u.message.split("\n")[0]}`).join("; ")}`);

@@ -10,6 +10,11 @@
     "few": "Trenutno su u tijeku {count} preuzimanja. Što želite učiniti?",
     "other": "Trenutno je u tijeku {count} preuzimanja. Što želite učiniti?"
   },
+  "{count} downloads failed": {
+    "one": "{count} preuzimanje nije uspjelo",
+    "few": "{count} preuzimanja nisu uspjela",
+    "other": "{count} preuzimanja nije uspjelo"
+  },
   "{count} downloads wait for it": {
     "one": "{count} preuzimanje čeka na to",
     "few": "{count} preuzimanja čekaju na to",
@@ -110,6 +115,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Mrežna pogreška prekinula je zahtjev. Provjerite vezu i pokušajte ponovno.",
   "A new version is available": "Dostupna je nova verzija",
   "A new version is ready": "Nova je verzija spremna",
+  "A newer version may fix this. Update, then retry.": "Novija verzija možda će to popraviti. Ažurirajte pa pokušajte ponovno.",
   "About": "O aplikaciji",
   "About LAN discovery": "O otkrivanju na LAN-u",
   "Action": "Radnja",
@@ -436,6 +442,7 @@
   "General": "Općenito",
   "General Support": "Opća podrška",
   "Generate": "Izradi",
+  "Generate diagnostics bundle": "Izradi dijagnostički paket",
   "Generating...": "Izrada...",
   "Get started": "Započnite",
   "Get update": "Preuzmi ažuriranje",
@@ -693,6 +700,7 @@
   "Report sent. Replies go to {email}.": "Izvješće je poslano. Odgovori stižu na {email}.",
   "Report sent. Thanks for telling us.": "Izvješće je poslano. Hvala što ste nam javili.",
   "Report this problem": "Prijavi ovaj problem",
+  "Report with diagnostics": "Prijavi s dijagnostikom",
   "Requesting download...": "Zahtijeva se preuzimanje...",
   "Required": "Obavezno",
   "Reset to default": "Vrati na zadano",

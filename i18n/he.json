@@ -10,6 +10,11 @@
     "two": "{count} הורדות מתבצעות כעת. מה ברצונך לעשות?",
     "other": "{count} הורדות מתבצעות כעת. מה ברצונך לעשות?"
   },
+  "{count} downloads failed": {
+    "one": "הורדה אחת נכשלה ({count})",
+    "two": "{count} הורדות נכשלו",
+    "other": "{count} הורדות נכשלו"
+  },
   "{count} downloads wait for it": {
     "one": "{count} הורדה ממתינה לו",
     "two": "{count} הורדות ממתינות לו",
@@ -110,6 +115,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "שגיאת רשת קטעה את הבקשה. בדוק את החיבור ונסה שוב.",
   "A new version is available": "גרסה חדשה זמינה",
   "A new version is ready": "גרסה חדשה מוכנה",
+  "A newer version may fix this. Update, then retry.": "ייתכן שגרסה חדשה יותר תפתור את זה. עדכן ונסה שוב.",
   "About": "אודות",
   "About LAN discovery": "אודות גילוי ברשת המקומית",
   "Action": "פעולה",
@@ -436,6 +442,7 @@
   "General": "כללי",
   "General Support": "תמיכה כללית",
   "Generate": "צור",
+  "Generate diagnostics bundle": "צור חבילת אבחון",
   "Generating...": "יוצר...",
   "Get started": "בואו נתחיל",
   "Get update": "קבל את העדכון",
@@ -693,6 +700,7 @@
   "Report sent. Replies go to {email}.": "הדיווח נשלח. תשובות יישלחו אל {email}.",
   "Report sent. Thanks for telling us.": "הדיווח נשלח. תודה שעדכנת אותנו.",
   "Report this problem": "דווח על בעיה זו",
+  "Report with diagnostics": "דווח עם אבחון",
   "Requesting download...": "מבקש הורדה...",
   "Required": "חובה",
   "Reset to default": "איפוס לברירת המחדל",

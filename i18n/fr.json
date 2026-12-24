@@ -10,6 +10,11 @@
     "many": "{count} téléchargements sont en cours. Que souhaitez-vous faire ?",
     "other": "{count} téléchargements sont en cours. Que souhaitez-vous faire ?"
   },
+  "{count} downloads failed": {
+    "one": "{count} téléchargement a échoué",
+    "many": "{count} de téléchargements ont échoué",
+    "other": "{count} téléchargements ont échoué"
+  },
   "{count} downloads wait for it": {
     "one": "{count} téléchargement attend cette mise à jour",
     "many": "{count} téléchargements attendent cette mise à jour",
@@ -110,6 +115,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Une erreur réseau a interrompu la requête. Vérifiez votre connexion et réessayez.",
   "A new version is available": "Une nouvelle version est disponible",
   "A new version is ready": "Une nouvelle version est prête",
+  "A newer version may fix this. Update, then retry.": "Une version plus récente corrigera peut-être ce problème. Mettez à jour, puis réessayez.",
   "About": "À propos",
   "About LAN discovery": "À propos de la détection sur le réseau local",
   "Action": "Action",
@@ -436,6 +442,7 @@
   "General": "Général",
   "General Support": "Assistance générale",
   "Generate": "Générer",
+  "Generate diagnostics bundle": "Générer le lot de diagnostic",
   "Generating...": "Génération...",
   "Get started": "Commencer",
   "Get update": "Obtenir la mise à jour",
@@ -693,6 +700,7 @@
   "Report sent. Replies go to {email}.": "Rapport envoyé. Les réponses seront envoyées à {email}.",
   "Report sent. Thanks for telling us.": "Rapport envoyé. Merci de nous l’avoir signalé.",
   "Report this problem": "Signaler ce problème",
+  "Report with diagnostics": "Signaler avec le diagnostic",
   "Requesting download...": "Demande de téléchargement...",
   "Required": "Obligatoire",
   "Reset to default": "Rétablir la valeur par défaut",

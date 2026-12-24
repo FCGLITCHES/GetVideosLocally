@@ -8,6 +8,10 @@
     "one": "{count}টি ডাউনলোড চলছে। আপনি কী করতে চান?",
     "other": "{count}টি ডাউনলোড চলছে। আপনি কী করতে চান?"
   },
+  "{count} downloads failed": {
+    "one": "{count}টি ডাউনলোড ব্যর্থ হয়েছে",
+    "other": "{count}টি ডাউনলোড ব্যর্থ হয়েছে"
+  },
   "{count} downloads wait for it": {
     "one": "{count}টি ডাউনলোড এর জন্য অপেক্ষা করছে",
     "other": "{count}টি ডাউনলোড এর জন্য অপেক্ষা করছে"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "নেটওয়ার্ক ত্রুটির কারণে অনুরোধ বাধাপ্রাপ্ত হয়েছে। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
   "A new version is available": "একটি নতুন সংস্করণ পাওয়া যাচ্ছে",
   "A new version is ready": "একটি নতুন সংস্করণ প্রস্তুত",
+  "A newer version may fix this. Update, then retry.": "নতুন সংস্করণে এটি ঠিক হতে পারে। আপডেট করে আবার চেষ্টা করুন।",
   "About": "সম্পর্কে",
   "About LAN discovery": "LAN আবিষ্কার সম্পর্কে",
   "Action": "ক্রিয়া",
@@ -422,6 +427,7 @@
   "General": "সাধারণ",
   "General Support": "সাধারণ সহায়তা",
   "Generate": "তৈরি করুন",
+  "Generate diagnostics bundle": "ডায়াগনস্টিক বান্ডেল তৈরি করুন",
   "Generating...": "তৈরি হচ্ছে...",
   "Get started": "শুরু করুন",
   "Get update": "আপডেট নিন",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "রিপোর্ট পাঠানো হয়েছে। উত্তর {email} ঠিকানায় যাবে।",
   "Report sent. Thanks for telling us.": "রিপোর্ট পাঠানো হয়েছে। জানানোর জন্য ধন্যবাদ।",
   "Report this problem": "এই সমস্যা রিপোর্ট করুন",
+  "Report with diagnostics": "ডায়াগনস্টিকসহ রিপোর্ট করুন",
   "Requesting download...": "ডাউনলোডের অনুরোধ করা হচ্ছে...",
   "Required": "আবশ্যক",
   "Reset to default": "ডিফল্টে ফিরিয়ে আনুন",

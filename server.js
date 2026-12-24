@@ -30,6 +30,7 @@ const {
   classificationFields,
 } = require("./backend/utils/ui-message");
 const { createManagedTool } = require("./backend/services/tool-store");
+const { describeFailure, withToolOutput } = require("./backend/services/failure-detail");
 const {
   collectDiagnostics,
   inspectCookies,
@@ -216,11 +217,51 @@ const env = loadEnv(process.env);
   // an address cannot match, and only the label leaves this function.
   const failureReasonForStats = (error) =>
     matchSignatures(
-      [error?.message, error?.stderr]
+      [error?.message, error?.toolOutput]
         .filter((part) => typeof part === "string")
         .join("\n")
         .replace(/https?:\/\/\S+/gi, ""),
     )[0]?.id || null;
+
+  // What the saved cookies hold for a link's site, as one label.
+  async function cookieStateForStats(url) {
+    try {
+      const cookiesPath = await getCookiesPath();
+      if (!cookiesPath) return "none";
+      const text = await fs.promises.readFile(cookiesPath, "utf8");
+      const sites = summarizeCookieSites(text);
+      if (!sites.length) return "invalid";
+      const status = sites.find((site) => site.id === siteForUrl(url)?.id)?.status;
+      return status ? status.replace("-", "_") : "other_sites";
+    } catch (_) {
+      return "invalid";
+    }
+  }
+
+  // One place for every failed download, so each is counted with the same
+  // detail: only labels leave here, never the error text (failure-detail.js).
+  async function recordFailedDownload(error, { url, classification, attempts, stage, fallbackStage, ...details }) {
+    try {
+      const failure = describeFailure(error, { stage, fallbackStage });
+      const category = classification?.category;
+      usageTelemetry.recordDownloadFinished({
+        ...details,
+        result: "failed",
+        url,
+        errorCategory: category && category !== "unknown" ? category : failure.category,
+        errorReason: failureReasonForStats(error),
+        failure: {
+          ...failure,
+          code: classification?.code,
+          cookies: await cookieStateForStats(url),
+          ytdlpVersion: ytdlpTool.get().version,
+          attempts,
+        },
+      });
+    } catch (recordError) {
+      logger.warn("[usage-telemetry] Could not record a failure:", recordError.message);
+    }
+  }
 
   const PAUSED_JOBS_FILE = path.join(writableDataRoot, "paused_jobs.json");
   const SCHEDULED_JOBS_FILE = path.join(writableDataRoot, "scheduled_jobs.json");
@@ -1734,15 +1775,19 @@ const env = loadEnv(process.env);
       if (classification.category === "cookies" || classification.category === "auth") {
         const result = {
           ok: false,
-          error: createClassifiedError({
-            code: classification.code,
-            hasCookies: true,
-            message:
-              classification.code === "COOKIE_EXPIRED"
-                ? "Cookie preflight failed: imported cookies appear to be expired."
-                : "Cookie preflight failed before starting the YouTube playlist burst.",
-            siteKey: "youtube",
-          }),
+          error: withToolOutput(
+            createClassifiedError({
+              code: classification.code,
+              hasCookies: true,
+              message:
+                classification.code === "COOKIE_EXPIRED"
+                  ? "Cookie preflight failed: imported cookies appear to be expired."
+                  : "Cookie preflight failed before starting the YouTube playlist burst.",
+              siteKey: "youtube",
+            }),
+            error.toolOutput,
+            "playlist",
+          ),
         };
         cookieBurstValidationCache.set(cacheKey, {
           checkedAt: Date.now(),
@@ -1798,7 +1843,14 @@ const env = loadEnv(process.env);
         throw new TypeError(tr("Download folder must be a path."));
       }
     } catch (error) {
-      sendMessageToClient(clientId, { type: "error", message: error.message });
+      // The link or format needs changing, so the window offers no error report.
+      sendMessageToClient(clientId, { type: "error", message: error.message, expected: true });
+      void recordFailedDownload(error, {
+        url: videoUrl,
+        format,
+        isPlaylistItem: playlistAction === "full",
+        stage: "link",
+      });
       return;
     }
 
@@ -1809,7 +1861,7 @@ const env = loadEnv(process.env);
         blocked.reason === "pornography"
           ? tr("Pornography sites are not allowed.")
           : tr("Gambling sites are not allowed.");
-      return sendMessageToClient(clientId, { type: "error", message: reason });
+      return sendMessageToClient(clientId, { type: "error", message: reason, expected: true });
     }
 
     if (
@@ -2097,6 +2149,13 @@ const env = loadEnv(process.env);
             // Lets the help panel open this playlist for a site check.
             videoUrl,
             source,
+          });
+          void recordFailedDownload(error, {
+            url: videoUrl,
+            format,
+            isPlaylistItem: true,
+            classification: error.classification,
+            stage: "playlist",
           });
         }
       } finally {
@@ -3579,13 +3638,13 @@ const env = loadEnv(process.env);
           source,
           videoUrl,
         });
-        usageTelemetry.recordDownloadFinished({
-          result: "failed",
+        void recordFailedDownload(error, {
           url: videoUrl,
           format,
           isPlaylistItem: itemData.isPlaylistItem === true,
-          errorCategory: classification.category,
-          errorReason: failureReasonForStats(error),
+          classification,
+          attempts: retryAttempt + 1,
+          fallbackStage: itemProcInfo.videoInfo ? "finish" : "info",
           durationSeconds: itemProcInfo.videoInfo?.duration,
         });
       } else {
@@ -4227,13 +4286,13 @@ const env = loadEnv(process.env);
         ...messageFields, failedAt: new Date().toISOString(), playlistAction: "single",
       });
       sendMessageToClient(clientId, { type: "error", ...messageFields, itemId, source, videoUrl });
-      usageTelemetry.recordDownloadFinished({
-        result: "failed",
+      void recordFailedDownload(error, {
         url: videoUrl,
         format,
         isPlaylistItem: itemData.isPlaylistItem === true,
-        errorCategory: classification.category,
-        errorReason: failureReasonForStats(error),
+        classification,
+        attempts: Number(itemData.retryCount || 0) + 1,
+        fallbackStage: "finish",
       });
     } finally {
       activeProcesses.delete(itemId);
@@ -5288,16 +5347,21 @@ const env = loadEnv(process.env);
             `[${itemId}] yt-dlp failed (code ${code}). Error: ${errorMsg}`,
           );
           reject(
-            createClassifiedError({
-              code: undefined,
-              hasCookies: sentSiteCookies,
-              message: errorMsg.substring(0, 400),
-              ...(errorText && errorText.message.length <= 400
-                ? { messageKey: errorText.messageKey, messageVars: errorText.messageVars }
-                : {}),
-              stderr: stderrData,
-              siteKey,
-            }),
+            withToolOutput(
+              createClassifiedError({
+                code: undefined,
+                hasCookies: sentSiteCookies,
+                message: errorMsg.substring(0, 400),
+                ...(errorText && errorText.message.length <= 400
+                  ? { messageKey: errorText.messageKey, messageVars: errorText.messageVars }
+                  : {}),
+                stderr: stderrData,
+                siteKey,
+              }),
+              stderrData,
+              // Nothing was being fetched yet when it stopped before this line.
+              /\[download\] (?:Destination:|Resuming)/.test(stdoutData) ? "download" : "info",
+            ),
           );
         }
       });
@@ -5377,8 +5441,12 @@ const env = loadEnv(process.env);
             `[${itemId}] ffmpeg exited with code ${code}. Full stderr:\n${ffmpegStderr}`,
           );
           reject(
-            new Error(
-              `ffmpeg conversion failed (code ${code}). Details: ${ffmpegStderr.substring(0, 200)}`,
+            withToolOutput(
+              new Error(
+                `ffmpeg conversion failed (code ${code}). Details: ${ffmpegStderr.trim().slice(-200)}`,
+              ),
+              ffmpegStderr,
+              "convert",
             ),
           );
         }

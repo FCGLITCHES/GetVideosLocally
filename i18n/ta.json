@@ -8,6 +8,10 @@
     "one": "{count} பதிவிறக்கம் தற்போது நடந்துகொண்டிருக்கிறது. என்ன செய்ய விரும்புகிறீர்கள்?",
     "other": "{count} பதிவிறக்கங்கள் தற்போது நடந்துகொண்டிருக்கின்றன. என்ன செய்ய விரும்புகிறீர்கள்?"
   },
+  "{count} downloads failed": {
+    "one": "{count} பதிவிறக்கம் தோல்வியடைந்தது",
+    "other": "{count} பதிவிறக்கங்கள் தோல்வியடைந்தன"
+  },
   "{count} downloads wait for it": {
     "one": "{count} பதிவிறக்கம் இதற்காகக் காத்திருக்கிறது",
     "other": "{count} பதிவிறக்கங்கள் இதற்காகக் காத்திருக்கின்றன"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "நெட்வொர்க் பிழையால் கோரிக்கை தடைபட்டது. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
   "A new version is available": "புதிய பதிப்பு கிடைக்கிறது",
   "A new version is ready": "புதிய பதிப்பு தயார்",
+  "A newer version may fix this. Update, then retry.": "புதிய பதிப்பு இதைச் சரிசெய்யலாம். புதுப்பித்து, மீண்டும் முயலவும்.",
   "About": "பற்றி",
   "About LAN discovery": "LAN கண்டறிதல் பற்றி",
   "Action": "செயல்",
@@ -422,6 +427,7 @@
   "General": "பொது",
   "General Support": "பொது ஆதரவு",
   "Generate": "உருவாக்கு",
+  "Generate diagnostics bundle": "கண்டறிதல் தொகுப்பை உருவாக்கு",
   "Generating...": "உருவாக்குகிறது...",
   "Get started": "தொடங்குங்கள்",
   "Get update": "புதுப்பிப்பைப் பெறு",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "அறிக்கை அனுப்பப்பட்டது. பதில்கள் {email}-க்கு வரும்.",
   "Report sent. Thanks for telling us.": "அறிக்கை அனுப்பப்பட்டது. தெரிவித்ததற்கு நன்றி.",
   "Report this problem": "இந்தச் சிக்கலைப் புகாரளி",
+  "Report with diagnostics": "கண்டறிதலுடன் புகாரளி",
   "Requesting download...": "பதிவிறக்கத்தைக் கோருகிறது...",
   "Required": "தேவை",
   "Reset to default": "இயல்புநிலைக்கு மீட்டமை",

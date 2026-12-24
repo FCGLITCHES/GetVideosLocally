@@ -8,6 +8,10 @@
     "one": "Şu anda {count} indirme sürüyor. Ne yapmak istersiniz?",
     "other": "Şu anda {count} indirme sürüyor. Ne yapmak istersiniz?"
   },
+  "{count} downloads failed": {
+    "one": "{count} indirme başarısız oldu",
+    "other": "{count} indirme başarısız oldu"
+  },
   "{count} downloads wait for it": {
     "one": "{count} indirme bunu bekliyor",
     "other": "{count} indirme bunu bekliyor"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Bir ağ hatası isteği yarıda kesti. Bağlantınızı kontrol edip yeniden deneyin.",
   "A new version is available": "Yeni bir sürüm var",
   "A new version is ready": "Yeni sürüm hazır",
+  "A newer version may fix this. Update, then retry.": "Daha yeni bir sürüm bunu düzeltebilir. Güncelleyin, sonra yeniden deneyin.",
   "About": "Hakkında",
   "About LAN discovery": "LAN keşfi hakkında",
   "Action": "İşlem",
@@ -422,6 +427,7 @@
   "General": "Genel",
   "General Support": "Genel destek",
   "Generate": "Oluştur",
+  "Generate diagnostics bundle": "Tanılama paketi oluştur",
   "Generating...": "Oluşturuluyor...",
   "Get started": "Başlayın",
   "Get update": "Güncellemeyi al",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Rapor gönderildi. Yanıtlar {email} adresine gelecek.",
   "Report sent. Thanks for telling us.": "Rapor gönderildi. Bize bildirdiğiniz için teşekkürler.",
   "Report this problem": "Bu sorunu bildir",
+  "Report with diagnostics": "Tanılamayla bildir",
   "Requesting download...": "İndirme isteniyor...",
   "Required": "Gerekli",
   "Reset to default": "Varsayılana sıfırla",

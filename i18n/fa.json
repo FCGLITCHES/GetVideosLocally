@@ -8,6 +8,10 @@
     "one": "{count} دانلود در حال انجام است. چه کاری انجام شود؟",
     "other": "{count} دانلود در حال انجام است. چه کاری انجام شود؟"
   },
+  "{count} downloads failed": {
+    "one": "{count} دانلود ناموفق بود",
+    "other": "{count} دانلود ناموفق بود"
+  },
   "{count} downloads wait for it": {
     "one": "{count} دانلود منتظر آن است",
     "other": "{count} دانلود منتظر آن هستند"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "خطای شبکه درخواست را قطع کرد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
   "A new version is available": "نسخهٔ جدیدی در دسترس است",
   "A new version is ready": "نسخهٔ جدید آماده است",
+  "A newer version may fix this. Update, then retry.": "شاید نسخهٔ جدیدتر این مشکل را حل کند. به‌روزرسانی کنید و دوباره امتحان کنید.",
   "About": "درباره",
   "About LAN discovery": "دربارهٔ کشف شبکهٔ محلی",
   "Action": "عملیات",
@@ -422,6 +427,7 @@
   "General": "عمومی",
   "General Support": "پشتیبانی عمومی",
   "Generate": "ایجاد",
+  "Generate diagnostics bundle": "ایجاد بستهٔ عیب‌یابی",
   "Generating...": "در حال ایجاد...",
   "Get started": "شروع کنید",
   "Get update": "دریافت به‌روزرسانی",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "گزارش ارسال شد. پاسخ‌ها به {email} می‌روند.",
   "Report sent. Thanks for telling us.": "گزارش ارسال شد. از اینکه به ما گفتید سپاسگزاریم.",
   "Report this problem": "گزارش این مشکل",
+  "Report with diagnostics": "گزارش همراه با عیب‌یابی",
   "Requesting download...": "در حال درخواست دانلود...",
   "Required": "الزامی",
   "Reset to default": "بازنشانی به پیش‌فرض",

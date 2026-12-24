@@ -11,7 +11,7 @@
 // values leave the machine: app version, install channel, OS family/major
 // version, CPU architecture, UI language, whether the browser extension is
 // connected and in which browser family, that a download was asked for,
-// per-download outcome buckets with a coarse failure reason, and whether the
+// per-download outcome buckets with a labelled cause for failures, and whether the
 // support prompt was shown, dismissed or its donate button used. Source URLs, titles, file names, paths, usernames, hostnames and cookies are
 // never included. The install ID is a random UUID created on opt-in and
 // deleted on opt-out.
@@ -21,12 +21,15 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { writeJsonAtomic } = require("../utils/json-file");
-const { ERROR_CATEGORIES } = require("./error-classifier");
+const { ERROR_CATEGORIES, ERROR_CODES } = require("./error-classifier");
+const { DETAILS, HINTS, STAGES, VOCABULARY } = require("./failure-detail");
 
 const DEFAULT_ENDPOINT = "https://getvideoslocally.com/api/app/telemetry";
 const STATE_FILE_NAME = "usage-telemetry.json";
 const MAX_QUEUE = 200;
 const MAX_BATCH = 50;
+// The website refuses a request over 16 KB, and a refused batch is dropped.
+const MAX_BATCH_BYTES = 15 * 1024;
 const FLUSH_INTERVAL_MS = 10 * 60 * 1000;
 const STARTUP_FLUSH_DELAY_MS = 60 * 1000;
 const DOWNLOAD_FLUSH_DEBOUNCE_MS = 60 * 1000;
@@ -90,6 +93,22 @@ const FAILURE_REASONS = Object.freeze([
   "tool_launch",
   "unrecognised",
 ]);
+// What is known about a failed download, sent as one "failure" object. Every
+// value is a label from a fixed list, a yt-dlp release date, or (for a failure
+// no label fits) known technical words with everything else masked.
+const COOKIE_STATES = Object.freeze([
+  "none", // no cookies saved
+  "invalid", // the saved file cannot be read as cookies
+  "other_sites", // saved, but none for this link's site
+  "no_login", // for this site, from a signed-out session
+  "session", // a sign-in without an expiry date
+  "valid",
+  "expiring",
+  "expired",
+  "saved", // for a site whose sign-in cookies the app does not know
+]);
+const ERROR_CODE_VALUES = new Set(Object.values(ERROR_CODES));
+const YTDLP_VERSION_PATTERN = /^\d{4}\.\d{2}\.\d{2}(?:\.\d{1,6})?$/;
 const SUPPORT_PROMPT_ACTIONS = Object.freeze(["shown", "donate", "dismissed"]);
 
 function platformFromUrl(value) {
@@ -154,6 +173,35 @@ function sizeBucket(bytes) {
 function failureReasonBucket(value) {
   const reason = String(value || "").trim().toLowerCase().replace(/-/g, "_");
   return FAILURE_REASONS.includes(reason) ? reason : "unrecognised";
+}
+
+function attemptBucket(attempts) {
+  const value = Math.floor(Number(attempts));
+  if (!Number.isFinite(value) || value <= 1) return "1";
+  return value >= 3 ? "3_plus" : "2";
+}
+
+// Words are checked again here, so a caller cannot send free text by mistake.
+function safeWords(value) {
+  if (typeof value !== "string" || !value) return null;
+  const words = value.split(" ").slice(0, 24);
+  return words.every((word) => word === "*" || VOCABULARY.has(word) || /^\d{1,5}$/.test(word))
+    ? words.join(" ")
+    : null;
+}
+
+function buildFailureProps({ detail, hint, stage, words, code, cookies, ytdlpVersion, attempts } = {}) {
+  if (!DETAILS.includes(detail)) return null;
+  const failure = { detail };
+  if (HINTS.includes(hint)) failure.hint = hint;
+  if (STAGES.includes(stage)) failure.stage = stage;
+  if (ERROR_CODE_VALUES.has(code)) failure.code = code.toLowerCase();
+  if (COOKIE_STATES.includes(cookies)) failure.cookies = cookies;
+  if (YTDLP_VERSION_PATTERN.test(String(ytdlpVersion || ""))) failure.ytdlp = String(ytdlpVersion);
+  if (attempts !== undefined) failure.attempts = attemptBucket(attempts);
+  const masked = safeWords(words);
+  if (masked) failure.words = masked;
+  return failure;
 }
 
 // How many downloads this install has finished, as a range.
@@ -271,6 +319,7 @@ function buildDownloadProps({
   isPlaylistItem = false,
   errorCategory,
   errorReason,
+  failure,
   durationSeconds,
   sizeBytes,
 } = {}) {
@@ -286,6 +335,8 @@ function buildDownloadProps({
       ? errorCategory
       : "unknown";
     props.error_reason = failureReasonBucket(errorReason);
+    const details = failure ? buildFailureProps(failure) : null;
+    if (details) props.failure = details;
   }
   const duration = durationBucket(durationSeconds);
   if (duration) props.duration_bucket = duration;
@@ -554,8 +605,11 @@ function createUsageTelemetry({
           const installId = state.installId;
           const batchVersion = state.queue[0].v;
           const batch = [];
+          let bytes = 512; // the install ID and the other fields around the events
           for (const event of state.queue) {
             if (event.v !== batchVersion || batch.length >= MAX_BATCH) break;
+            bytes += Buffer.byteLength(JSON.stringify(event)) + 1;
+            if (batch.length && bytes > MAX_BATCH_BYTES) break;
             batch.push(event);
           }
           const outcome = await send(batch, batchVersion, timeoutMs);
@@ -621,6 +675,7 @@ function createUsageTelemetry({
 }
 
 module.exports = {
+  COOKIE_STATES,
   DEFAULT_ENDPOINT,
   DOWNLOAD_RESULTS,
   EVENT_NAMES,
@@ -633,6 +688,7 @@ module.exports = {
   askBucket,
   buildDownloadProps,
   buildDownloadStartedProps,
+  buildFailureProps,
   buildPayload,
   buildSupportPromptProps,
   createUsageTelemetry,

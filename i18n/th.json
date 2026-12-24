@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}: {title}",
   "{count} blocking issues": "ปัญหาที่ขัดขวาง {count} รายการ",
   "{count} downloads are currently in progress. What would you like to do?": "กำลังดาวน์โหลดอยู่ {count} รายการ คุณต้องการทำอย่างไร",
+  "{count} downloads failed": {
+    "other": "ดาวน์โหลดล้มเหลว {count} รายการ"
+  },
   "{count} downloads wait for it": "มี {count} รายการดาวน์โหลดที่รออยู่",
   "{count} items": "{count} รายการ",
   "{count} playlists": "เพลย์ลิสต์ {count} รายการ",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "ข้อผิดพลาดของเครือข่ายทำให้คำขอหยุดชะงัก ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "A new version is available": "มีเวอร์ชันใหม่พร้อมใช้งาน",
   "A new version is ready": "เวอร์ชันใหม่พร้อมแล้ว",
+  "A newer version may fix this. Update, then retry.": "เวอร์ชันที่ใหม่กว่าอาจแก้ปัญหานี้ได้ อัปเดตแล้วลองอีกครั้ง",
   "About": "เกี่ยวกับ",
   "About LAN discovery": "เกี่ยวกับการค้นหาใน LAN",
   "Action": "การดำเนินการ",
@@ -380,6 +384,7 @@
   "General": "ทั่วไป",
   "General Support": "การสนับสนุนทั่วไป",
   "Generate": "สร้าง",
+  "Generate diagnostics bundle": "สร้างชุดข้อมูลการวินิจฉัย",
   "Generating...": "กำลังสร้าง...",
   "Get started": "เริ่มต้นใช้งาน",
   "Get update": "รับการอัปเดต",
@@ -629,6 +634,7 @@
   "Report sent. Replies go to {email}.": "ส่งรายงานแล้ว คำตอบจะส่งไปที่ {email}",
   "Report sent. Thanks for telling us.": "ส่งรายงานแล้ว ขอบคุณที่แจ้งให้เราทราบ",
   "Report this problem": "รายงานปัญหานี้",
+  "Report with diagnostics": "รายงานพร้อมข้อมูลการวินิจฉัย",
   "Requesting download...": "กำลังขอดาวน์โหลด...",
   "Required": "จำเป็น",
   "Reset to default": "รีเซ็ตเป็นค่าเริ่มต้น",

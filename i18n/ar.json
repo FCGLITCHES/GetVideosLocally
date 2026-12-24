@@ -16,6 +16,14 @@
     "many": "هناك {count} عملية تنزيل قيد التقدم حاليًا. ماذا تريد أن تفعل؟",
     "other": "هناك {count} عملية تنزيل قيد التقدم حاليًا. ماذا تريد أن تفعل؟"
   },
+  "{count} downloads failed": {
+    "zero": "لم تفشل أي تنزيلات",
+    "one": "فشل تنزيل واحد ({count})",
+    "two": "فشل تنزيلان ({count})",
+    "few": "فشلت {count} تنزيلات",
+    "many": "فشل {count} تنزيلًا",
+    "other": "فشل {count} تنزيل"
+  },
   "{count} downloads wait for it": {
     "zero": "لا توجد عمليات تنزيل تنتظره ({count})",
     "one": "{count} عملية تنزيل تنتظره",
@@ -143,6 +151,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "قطع خطأ في الشبكة الطلب. تحقق من الاتصال وأعد المحاولة.",
   "A new version is available": "يتوفر إصدار جديد",
   "A new version is ready": "الإصدار الجديد جاهز",
+  "A newer version may fix this. Update, then retry.": "قد يحل إصدار أحدث هذه المشكلة. حدّث التطبيق ثم أعد المحاولة.",
   "About": "حول",
   "About LAN discovery": "حول اكتشاف الشبكة المحلية",
   "Action": "الإجراء",
@@ -478,6 +487,7 @@
   "General": "عام",
   "General Support": "الدعم العام",
   "Generate": "إنشاء",
+  "Generate diagnostics bundle": "إنشاء حزمة التشخيص",
   "Generating...": "جارٍ الإنشاء...",
   "Get started": "ابدأ الآن",
   "Get update": "الحصول على التحديث",
@@ -741,6 +751,7 @@
   "Report sent. Replies go to {email}.": "تم إرسال البلاغ. ستصل الردود إلى {email}.",
   "Report sent. Thanks for telling us.": "تم إرسال البلاغ. شكرًا لإبلاغنا.",
   "Report this problem": "الإبلاغ عن هذه المشكلة",
+  "Report with diagnostics": "الإبلاغ مع التشخيص",
   "Requesting download...": "جارٍ طلب التنزيل...",
   "Required": "مطلوب",
   "Reset to default": "إعادة التعيين إلى الافتراضي",

@@ -464,3 +464,49 @@ test("events queued before a restart are kept, including the new ones", async ()
   assert.ok(names.includes("support_prompt"));
   await second.client.shutdown();
 });
+
+test("a failed download carries fixed labels, and anything else is dropped", () => {
+  const failed = (failure, result = "failed") => buildDownloadProps({
+    result, format: "mp4", url: "https://youtu.be/x", errorCategory: "auth", failure,
+  }).failure;
+  assert.deepEqual(failed({
+    detail: "bot_check", hint: "cookies_rotated", stage: "info", code: "AUTH_REQUIRED",
+    cookies: "expired", ytdlpVersion: "2026.12.01", attempts: 2,
+  }), {
+    detail: "bot_check", hint: "cookies_rotated", stage: "info", code: "auth_required",
+    cookies: "expired", ytdlp: "2026.12.01", attempts: "2",
+  });
+  assert.deepEqual(failed({
+    detail: "unrecognised", hint: "https://a.example", stage: "C:\\Users\\me", code: "Anna",
+    cookies: "SID=abc", ytdlpVersion: "2026.12.01 (me)", words: "server said Anna",
+  }), { detail: "unrecognised" });
+  assert.equal(failed({ detail: "unrecognised", words: "server * code 77" }).words, "server * code 77");
+  assert.equal(failed({ detail: "https://a.example" }), undefined);
+  assert.equal(failed({ detail: "bot_check" }, "success"), undefined);
+  assert.deepEqual([1, 2, 3, 9].map((attempts) => failed({ detail: "bot_check", attempts }).attempts), ["1", "2", "3_plus", "3_plus"]);
+});
+
+test("a run of detailed failures is split so the website does not refuse it", async () => {
+  const fetchImpl = fakeFetch(() => ({ ok: true, status: 204 }));
+  const { client } = createClient({ fetchImpl });
+  await client.init();
+  await client.setEnabled(true);
+  await client.flush();
+  const before = fetchImpl.calls.length;
+  for (let index = 0; index < MAX_BATCH; index += 1) {
+    client.recordDownloadFinished({
+      result: "failed", format: "mp4", url: "https://vimeo.com/1", errorCategory: "unknown",
+      failure: {
+        detail: "unrecognised", hint: "js_runtime_missing", stage: "download", code: "UNKNOWN_ERROR",
+        cookies: "other_sites", ytdlpVersion: "2026.12.01", attempts: 3,
+        words: Array(24).fill("postprocessingerror").join(" "),
+      },
+    });
+  }
+  await client.flush();
+  const calls = fetchImpl.calls.slice(before);
+  assert.ok(calls.length > 1);
+  assert.equal(calls.reduce((sum, call) => sum + call.body.events.length, 0), MAX_BATCH);
+  for (const call of calls) assert.ok(Buffer.byteLength(JSON.stringify(call.body)) <= 16 * 1024);
+  await client.shutdown();
+});

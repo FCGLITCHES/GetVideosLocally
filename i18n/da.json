@@ -8,6 +8,10 @@
     "one": "{count} download er i gang. Hvad vil du gøre?",
     "other": "{count} downloads er i gang. Hvad vil du gøre?"
   },
+  "{count} downloads failed": {
+    "one": "{count} download mislykkedes",
+    "other": "{count} downloads mislykkedes"
+  },
   "{count} downloads wait for it": {
     "one": "{count} download venter på det",
     "other": "{count} downloads venter på det"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "En netværksfejl afbrød forespørgslen. Tjek forbindelsen, og prøv igen.",
   "A new version is available": "Der er en ny version",
   "A new version is ready": "En ny version er klar",
+  "A newer version may fix this. Update, then retry.": "En nyere version løser måske problemet. Opdater, og prøv igen.",
   "About": "Om",
   "About LAN discovery": "Om LAN-registrering",
   "Action": "Handling",
@@ -422,6 +427,7 @@
   "General": "Generelt",
   "General Support": "Generel support",
   "Generate": "Opret",
+  "Generate diagnostics bundle": "Opret diagnosepakke",
   "Generating...": "Opretter...",
   "Get started": "Kom i gang",
   "Get update": "Hent opdatering",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Rapporten er sendt. Svar sendes til {email}.",
   "Report sent. Thanks for telling us.": "Rapporten er sendt. Tak, fordi du fortalte os det.",
   "Report this problem": "Rapportér dette problem",
+  "Report with diagnostics": "Rapportér med diagnose",
   "Requesting download...": "Anmoder om download...",
   "Required": "Påkrævet",
   "Reset to default": "Nulstil til standard",

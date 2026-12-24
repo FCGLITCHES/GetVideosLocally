@@ -16,6 +16,10 @@
     "one": "{count} download is currently in progress. What would you like to do?",
     "other": "{count} downloads are currently in progress. What would you like to do?"
   },
+  "{count} downloads failed": {
+    "one": "{count} download failed",
+    "other": "{count} downloads failed"
+  },
   "{count} items": {
     "one": "{count} item",
     "other": "{count} items"
@@ -128,6 +132,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "A network error interrupted the request. Check connectivity and retry.",
   "A new version is available": "A new version is available",
   "A new version is ready": "A new version is ready",
+  "A newer version may fix this. Update, then retry.": "A newer version may fix this. Update, then retry.",
   "A setup page opens in your browser. Click <b>Connect to GetVideosLocally</b> there, then confirm here.": "A setup page opens in your browser. Click <b>Connect to GetVideosLocally</b> there, then confirm here.",
   "About": "About",
   "About LAN discovery": "About LAN discovery",
@@ -521,6 +526,7 @@
   "General": "General",
   "General Support": "General Support",
   "Generate": "Generate",
+  "Generate diagnostics bundle": "Generate diagnostics bundle",
   "Generating...": "Generating...",
   "Get an exporter": "Get an exporter",
   "Get beta versions": "Get beta versions",
@@ -824,6 +830,7 @@
   "Report sent. Replies go to {email}.": "Report sent. Replies go to {email}.",
   "Report sent. Thanks for telling us.": "Report sent. Thanks for telling us.",
   "Report this problem": "Report this problem",
+  "Report with diagnostics": "Report with diagnostics",
   "Requesting download...": "Requesting download...",
   "Required": "Required",
   "Reset to default": "Reset to default",

@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}: {title}",
   "{count} blocking issues": "{count} masalah yang menghalangi",
   "{count} downloads are currently in progress. What would you like to do?": "Saat ini {count} unduhan sedang berjalan. Apa yang ingin Anda lakukan?",
+  "{count} downloads failed": {
+    "other": "{count} unduhan gagal"
+  },
   "{count} downloads wait for it": "{count} unduhan menunggu ini",
   "{count} items": "{count} item",
   "{count} playlists": "{count} playlist",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Kesalahan jaringan menghentikan permintaan. Periksa koneksi lalu coba lagi.",
   "A new version is available": "Versi baru tersedia",
   "A new version is ready": "Versi baru siap",
+  "A newer version may fix this. Update, then retry.": "Versi yang lebih baru mungkin memperbaikinya. Perbarui, lalu coba lagi.",
   "About": "Tentang",
   "About LAN discovery": "Tentang penemuan LAN",
   "Action": "Tindakan",
@@ -380,6 +384,7 @@
   "General": "Umum",
   "General Support": "Dukungan umum",
   "Generate": "Buat",
+  "Generate diagnostics bundle": "Buat paket diagnostik",
   "Generating...": "Membuat...",
   "Get started": "Mulai",
   "Get update": "Dapatkan pembaruan",
@@ -629,6 +634,7 @@
   "Report sent. Replies go to {email}.": "Laporan terkirim. Balasan dikirim ke {email}.",
   "Report sent. Thanks for telling us.": "Laporan terkirim. Terima kasih sudah memberi tahu kami.",
   "Report this problem": "Laporkan masalah ini",
+  "Report with diagnostics": "Laporkan dengan diagnostik",
   "Requesting download...": "Meminta unduhan...",
   "Required": "Wajib",
   "Reset to default": "Setel ulang ke default",

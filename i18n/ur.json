@@ -8,6 +8,10 @@
     "one": "{count} ڈاؤن لوڈ جاری ہے۔ آپ کیا کرنا چاہیں گے؟",
     "other": "{count} ڈاؤن لوڈز جاری ہیں۔ آپ کیا کرنا چاہیں گے؟"
   },
+  "{count} downloads failed": {
+    "one": "{count} ڈاؤن لوڈ ناکام",
+    "other": "{count} ڈاؤن لوڈز ناکام"
+  },
   "{count} downloads wait for it": {
     "one": "{count} ڈاؤن لوڈ اس کا انتظار کر رہا ہے",
     "other": "{count} ڈاؤن لوڈز اس کا انتظار کر رہے ہیں"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "نیٹ ورک کی خرابی نے درخواست روک دی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
   "A new version is available": "نیا ورژن دستیاب ہے",
   "A new version is ready": "نیا ورژن تیار ہے",
+  "A newer version may fix this. Update, then retry.": "نیا ورژن اسے ٹھیک کر سکتا ہے۔ اپ ڈیٹ کریں، پھر دوبارہ کوشش کریں۔",
   "About": "تعارف",
   "About LAN discovery": "LAN ڈسکوری کے بارے میں",
   "Action": "عمل",
@@ -422,6 +427,7 @@
   "General": "عمومی",
   "General Support": "عمومی سپورٹ",
   "Generate": "تیار کریں",
+  "Generate diagnostics bundle": "تشخیصی بنڈل تیار کریں",
   "Generating...": "تیار ہو رہا ہے...",
   "Get started": "شروع کریں",
   "Get update": "اپ ڈیٹ حاصل کریں",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "رپورٹ بھیج دی گئی۔ جوابات {email} پر جائیں گے۔",
   "Report sent. Thanks for telling us.": "رپورٹ بھیج دی گئی۔ ہمیں بتانے کا شکریہ۔",
   "Report this problem": "اس مسئلے کی رپورٹ کریں",
+  "Report with diagnostics": "تشخیص کے ساتھ رپورٹ کریں",
   "Requesting download...": "ڈاؤن لوڈ کی درخواست کی جا رہی ہے...",
   "Required": "ضروری",
   "Reset to default": "ڈیفالٹ پر بحال کریں",

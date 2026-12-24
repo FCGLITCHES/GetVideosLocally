@@ -8,6 +8,10 @@
     "one": "{count} డౌన్‌లోడ్ ప్రస్తుతం జరుగుతోంది. మీరు ఏమి చేయాలనుకుంటున్నారు?",
     "other": "{count} డౌన్‌లోడ్‌లు ప్రస్తుతం జరుగుతున్నాయి. మీరు ఏమి చేయాలనుకుంటున్నారు?"
   },
+  "{count} downloads failed": {
+    "one": "{count} డౌన్‌లోడ్ విఫలమైంది",
+    "other": "{count} డౌన్‌లోడ్‌లు విఫలమయ్యాయి"
+  },
   "{count} downloads wait for it": {
     "one": "{count} డౌన్‌లోడ్ దీని కోసం వేచి ఉంది",
     "other": "{count} డౌన్‌లోడ్‌లు దీని కోసం వేచి ఉన్నాయి"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "నెట్‌వర్క్ లోపం అభ్యర్థనకు అంతరాయం కలిగించింది. కనెక్టివిటీని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
   "A new version is available": "కొత్త వెర్షన్ అందుబాటులో ఉంది",
   "A new version is ready": "కొత్త వెర్షన్ సిద్ధంగా ఉంది",
+  "A newer version may fix this. Update, then retry.": "కొత్త వెర్షన్ దీన్ని సరిచేయవచ్చు. అప్‌డేట్ చేసి, మళ్లీ ప్రయత్నించండి.",
   "About": "గురించి",
   "About LAN discovery": "LAN డిస్కవరీ గురించి",
   "Action": "చర్య",
@@ -422,6 +427,7 @@
   "General": "సాధారణం",
   "General Support": "సాధారణ సహాయం",
   "Generate": "సృష్టించు",
+  "Generate diagnostics bundle": "డయాగ్నస్టిక్స్ బండిల్ సృష్టించు",
   "Generating...": "సృష్టిస్తున్నాం...",
   "Get started": "ప్రారంభించండి",
   "Get update": "అప్‌డేట్ పొందండి",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "నివేదిక పంపబడింది. సమాధానాలు {email}కు వస్తాయి.",
   "Report sent. Thanks for telling us.": "నివేదిక పంపబడింది. మాకు తెలిపినందుకు ధన్యవాదాలు.",
   "Report this problem": "ఈ సమస్యను నివేదించండి",
+  "Report with diagnostics": "డయాగ్నస్టిక్స్‌తో నివేదించండి",
   "Requesting download...": "డౌన్‌లోడ్‌ను అభ్యర్థిస్తున్నాం...",
   "Required": "అవసరం",
   "Reset to default": "డిఫాల్ట్‌కు రీసెట్ చేయి",

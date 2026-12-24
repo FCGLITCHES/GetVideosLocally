@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}: {title}",
   "{count} blocking issues": "{count} sự cố chặn",
   "{count} downloads are currently in progress. What would you like to do?": "{count} lượt tải xuống đang diễn ra. Bạn muốn làm gì?",
+  "{count} downloads failed": {
+    "other": "{count} lượt tải xuống thất bại"
+  },
   "{count} downloads wait for it": "{count} lượt tải xuống đang chờ",
   "{count} items": "{count} mục",
   "{count} playlists": "{count} danh sách phát",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Lỗi mạng đã làm gián đoạn yêu cầu. Hãy kiểm tra kết nối rồi thử lại.",
   "A new version is available": "Đã có phiên bản mới",
   "A new version is ready": "Phiên bản mới đã sẵn sàng",
+  "A newer version may fix this. Update, then retry.": "Phiên bản mới hơn có thể khắc phục lỗi này. Hãy cập nhật rồi thử lại.",
   "About": "Giới thiệu",
   "About LAN discovery": "Giới thiệu về tính năng khám phá LAN",
   "Action": "Hành động",
@@ -380,6 +384,7 @@
   "General": "Chung",
   "General Support": "Hỗ trợ chung",
   "Generate": "Tạo",
+  "Generate diagnostics bundle": "Tạo gói chẩn đoán",
   "Generating...": "Đang tạo...",
   "Get started": "Bắt đầu",
   "Get update": "Lấy bản cập nhật",
@@ -629,6 +634,7 @@
   "Report sent. Replies go to {email}.": "Đã gửi báo cáo. Phản hồi sẽ được gửi tới {email}.",
   "Report sent. Thanks for telling us.": "Đã gửi báo cáo. Cảm ơn bạn đã cho chúng tôi biết.",
   "Report this problem": "Báo cáo sự cố này",
+  "Report with diagnostics": "Báo cáo kèm chẩn đoán",
   "Requesting download...": "Đang yêu cầu tải xuống...",
   "Required": "Bắt buộc",
   "Reset to default": "Đặt lại về mặc định",

@@ -8,6 +8,10 @@
     "one": "Upakuaji {count} unaendelea sasa. Ungependa kufanya nini?",
     "other": "Upakuaji {count} unaendelea sasa. Ungependa kufanya nini?"
   },
+  "{count} downloads failed": {
+    "one": "Upakuaji {count} umeshindwa",
+    "other": "Vipakuliwa {count} vimeshindwa"
+  },
   "{count} downloads wait for it": {
     "one": "Upakuaji {count} unausubiri",
     "other": "Upakuaji {count} unausubiri"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Hitilafu ya mtandao imekatiza ombi. Kagua muunganisho kisha ujaribu tena.",
   "A new version is available": "Toleo jipya linapatikana",
   "A new version is ready": "Toleo jipya liko tayari",
+  "A newer version may fix this. Update, then retry.": "Toleo jipya zaidi linaweza kurekebisha hili. Sasisha, kisha ujaribu tena.",
   "About": "Kuhusu",
   "About LAN discovery": "Kuhusu ugunduzi wa LAN",
   "Action": "Kitendo",
@@ -422,6 +427,7 @@
   "General": "Jumla",
   "General Support": "Msaada wa Jumla",
   "Generate": "Unda",
+  "Generate diagnostics bundle": "Unda kifurushi cha uchunguzi",
   "Generating...": "Inaunda...",
   "Get started": "Anza",
   "Get update": "Pata sasisho",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Ripoti imetumwa. Majibu yatatumwa kwa {email}.",
   "Report sent. Thanks for telling us.": "Ripoti imetumwa. Asante kwa kutujulisha.",
   "Report this problem": "Ripoti tatizo hili",
+  "Report with diagnostics": "Ripoti pamoja na uchunguzi",
   "Requesting download...": "Inaomba upakuaji...",
   "Required": "Inahitajika",
   "Reset to default": "Rudisha chaguomsingi",

@@ -10,6 +10,11 @@
     "many": "{count} download sono in corso. Cosa vuoi fare?",
     "other": "{count} download sono in corso. Cosa vuoi fare?"
   },
+  "{count} downloads failed": {
+    "one": "{count} download non riuscito",
+    "many": "{count} di download non riusciti",
+    "other": "{count} download non riusciti"
+  },
   "{count} downloads wait for it": {
     "one": "{count} download è in attesa",
     "many": "{count} download sono in attesa",
@@ -110,6 +115,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Un errore di rete ha interrotto la richiesta. Controlla la connessione e riprova.",
   "A new version is available": "È disponibile una nuova versione",
   "A new version is ready": "Una nuova versione è pronta",
+  "A newer version may fix this. Update, then retry.": "Una versione più recente potrebbe risolvere il problema. Aggiorna, poi riprova.",
   "About": "Informazioni",
   "About LAN discovery": "Informazioni sul rilevamento in rete locale",
   "Action": "Azione",
@@ -436,6 +442,7 @@
   "General": "Generali",
   "General Support": "Assistenza generale",
   "Generate": "Genera",
+  "Generate diagnostics bundle": "Genera pacchetto di diagnostica",
   "Generating...": "Generazione...",
   "Get started": "Inizia",
   "Get update": "Ottieni l’aggiornamento",
@@ -693,6 +700,7 @@
   "Report sent. Replies go to {email}.": "Report inviato. Le risposte arriveranno a {email}.",
   "Report sent. Thanks for telling us.": "Report inviato. Grazie per la segnalazione.",
   "Report this problem": "Segnala questo problema",
+  "Report with diagnostics": "Segnala con la diagnostica",
   "Requesting download...": "Richiesta di download...",
   "Required": "Obbligatorio",
   "Reset to default": "Ripristina il valore predefinito",

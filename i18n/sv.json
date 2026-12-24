@@ -8,6 +8,10 @@
     "one": "{count} nedladdning pågår just nu. Vad vill du göra?",
     "other": "{count} nedladdningar pågår just nu. Vad vill du göra?"
   },
+  "{count} downloads failed": {
+    "one": "{count} nedladdning misslyckades",
+    "other": "{count} nedladdningar misslyckades"
+  },
   "{count} downloads wait for it": {
     "one": "{count} nedladdning väntar på det",
     "other": "{count} nedladdningar väntar på det"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Ett nätverksfel avbröt begäran. Kontrollera anslutningen och försök igen.",
   "A new version is available": "En ny version finns",
   "A new version is ready": "En ny version är klar",
+  "A newer version may fix this. Update, then retry.": "En nyare version kan lösa det här. Uppdatera och försök igen.",
   "About": "Om",
   "About LAN discovery": "Om LAN-identifiering",
   "Action": "Åtgärd",
@@ -422,6 +427,7 @@
   "General": "Allmänt",
   "General Support": "Allmän support",
   "Generate": "Skapa",
+  "Generate diagnostics bundle": "Skapa diagnostikpaket",
   "Generating...": "Skapar...",
   "Get started": "Kom igång",
   "Get update": "Hämta uppdatering",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Rapporten har skickats. Svar går till {email}.",
   "Report sent. Thanks for telling us.": "Rapporten har skickats. Tack för att du berättade.",
   "Report this problem": "Rapportera det här problemet",
+  "Report with diagnostics": "Rapportera med diagnostik",
   "Requesting download...": "Begär nedladdning...",
   "Required": "Obligatoriskt",
   "Reset to default": "Återställ till standard",

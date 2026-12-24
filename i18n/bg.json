@@ -8,6 +8,10 @@
     "one": "В момента се изтегля {count} файл. Какво искате да направите?",
     "other": "В момента се изтеглят {count} файла. Какво искате да направите?"
   },
+  "{count} downloads failed": {
+    "one": "{count} изтегляне не успя",
+    "other": "{count} изтегляния не успяха"
+  },
   "{count} downloads wait for it": {
     "one": "{count} изтегляне го изчаква",
     "other": "{count} изтегляния го изчакват"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Мрежова грешка прекъсна заявката. Проверете връзката си и опитайте отново.",
   "A new version is available": "Налична е нова версия",
   "A new version is ready": "Новата версия е готова",
+  "A newer version may fix this. Update, then retry.": "По-нова версия може да реши проблема. Актуализирайте и опитайте отново.",
   "About": "Относно",
   "About LAN discovery": "Относно откриването в локалната мрежа",
   "Action": "Действие",
@@ -422,6 +427,7 @@
   "General": "Общи",
   "General Support": "Обща поддръжка",
   "Generate": "Генериране",
+  "Generate diagnostics bundle": "Генериране на диагностичен пакет",
   "Generating...": "Генерира се...",
   "Get started": "Да започнем",
   "Get update": "Получаване на обновление",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Сигналът е изпратен. Отговорите ще пристигнат на {email}.",
   "Report sent. Thanks for telling us.": "Сигналът е изпратен. Благодарим, че ни уведомихте.",
   "Report this problem": "Съобщаване за този проблем",
+  "Report with diagnostics": "Съобщаване с диагностика",
   "Requesting download...": "Заявява се изтегляне...",
   "Required": "Задължително",
   "Reset to default": "Връщане към стандартното",

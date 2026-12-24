@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}: {title}",
   "{count} blocking issues": "차단 문제 {count}개",
   "{count} downloads are currently in progress. What would you like to do?": "다운로드 {count}개가 진행 중입니다. 어떻게 하시겠습니까?",
+  "{count} downloads failed": {
+    "other": "다운로드 {count}개 실패"
+  },
   "{count} downloads wait for it": "다운로드 {count}개가 대기 중입니다",
   "{count} items": "항목 {count}개",
   "{count} playlists": "재생목록 {count}개",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "네트워크 오류로 요청이 중단되었습니다. 연결을 확인하고 다시 시도하세요.",
   "A new version is available": "새 버전이 있습니다",
   "A new version is ready": "새 버전이 준비되었습니다",
+  "A newer version may fix this. Update, then retry.": "새 버전에서 해결될 수 있습니다. 업데이트한 후 다시 시도하세요.",
   "About": "정보",
   "About LAN discovery": "LAN 검색 정보",
   "Action": "작업",
@@ -380,6 +384,7 @@
   "General": "일반",
   "General Support": "일반 지원",
   "Generate": "생성",
+  "Generate diagnostics bundle": "진단 번들 생성",
   "Generating...": "생성하는 중...",
   "Get started": "시작하기",
   "Get update": "업데이트 받기",
@@ -629,6 +634,7 @@
   "Report sent. Replies go to {email}.": "신고를 보냈습니다. 답변은 {email}(으)로 전송됩니다.",
   "Report sent. Thanks for telling us.": "신고를 보냈습니다. 알려 주셔서 감사합니다.",
   "Report this problem": "이 문제 신고",
+  "Report with diagnostics": "진단과 함께 신고",
   "Requesting download...": "다운로드를 요청하는 중...",
   "Required": "필수",
   "Reset to default": "기본값으로 재설정",

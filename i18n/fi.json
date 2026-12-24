@@ -8,6 +8,10 @@
     "one": "{count} lataus on parhaillaan käynnissä. Mitä haluat tehdä?",
     "other": "{count} latausta on parhaillaan käynnissä. Mitä haluat tehdä?"
   },
+  "{count} downloads failed": {
+    "one": "{count} lataus epäonnistui",
+    "other": "{count} latausta epäonnistui"
+  },
   "{count} downloads wait for it": {
     "one": "{count} lataus odottaa sitä",
     "other": "{count} latausta odottaa sitä"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Verkkovirhe keskeytti pyynnön. Tarkista yhteys ja yritä uudelleen.",
   "A new version is available": "Uusi versio on saatavilla",
   "A new version is ready": "Uusi versio on valmis",
+  "A newer version may fix this. Update, then retry.": "Uudempi versio voi korjata tämän. Päivitä ja yritä uudelleen.",
   "About": "Tietoja",
   "About LAN discovery": "Tietoja LAN-etsinnästä",
   "Action": "Toiminto",
@@ -422,6 +427,7 @@
   "General": "Yleiset",
   "General Support": "Yleinen tuki",
   "Generate": "Luo",
+  "Generate diagnostics bundle": "Luo diagnostiikkapaketti",
   "Generating...": "Luodaan...",
   "Get started": "Aloita",
   "Get update": "Hae päivitys",
@@ -677,6 +683,7 @@
   "Report sent. Replies go to {email}.": "Raportti lähetetty. Vastaukset menevät osoitteeseen {email}.",
   "Report sent. Thanks for telling us.": "Raportti lähetetty. Kiitos ilmoituksesta.",
   "Report this problem": "Ilmoita tästä ongelmasta",
+  "Report with diagnostics": "Ilmoita diagnostiikan kanssa",
   "Requesting download...": "Pyydetään latausta...",
   "Required": "Pakollinen",
   "Reset to default": "Palauta oletus",

@@ -2346,6 +2346,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!itemId) {
                     showStatus(shownMessage || t('Download request failed.'), 'youtube', 'error');
                     showFailureHelp(message);
+                    if (data.expected !== true) openFailurePopup(message);
                     break;
                 }
                 createDownloadItemStructure(itemId, title || t('Download failed'), source, isPlaylistItem);
@@ -2937,6 +2938,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateDownloadStats();
         // A failure restored from a past session must not hide the login warning.
         if (!(restored && failureHelpKind === 'cookies')) showFailureHelp(errorMessage, videoUrl);
+        if (!restored) openFailurePopup(errorMessage, { itemId, displayMessage });
     }
 
     function disableCancelButton(itemId, source) {
@@ -2961,7 +2963,10 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             downloadDismissals.dismiss(itemId);
             removeDownloadItemFromUI(itemId);
-            if (![...downloadItemsState.values()].some(item => item.retryable)) hideFailureHelp();
+            if (![...downloadItemsState.values()].some(item => item.retryable)) {
+                hideFailureHelp();
+                closeFailurePopup();
+            }
             showStatus(t('Download removed.'), source, 'success');
             void flushDismissedDownloads();
             return true;
@@ -3150,6 +3155,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         showStatus(t('Error fetching info: {error}', { error: error.displayMessage || error.message }), source, 'error');
                     }
                     showFailureHelp(error.message);
+                    openFailurePopup(error.message, { displayMessage: error.displayMessage });
                 }
                 return null;
             } finally {
@@ -3454,6 +3460,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (statusDiv) showStatus(t('Requesting download...'), source, 'info');
         hideFailureHelp();
+        closeFailurePopup();
 
         const hdrOverride = options.preferHdr ?? hdrModeOverrideSelect?.value;
         const preferHdr = hdrOverride === 'enabled'
@@ -4822,6 +4829,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (progressFill) progressFill.style.width = `${Math.max(0, Math.min(100, state.progress || 0))}%`;
 
         renderAppUpdateCard(state, view);
+        renderFailurePopupUpdate();
     }
 
     // The card in the corner announces a new version once per launch and goes
@@ -4835,6 +4843,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const key = String(state.latestVersion || state.status);
         if (appUpdateCardShownFor === key) return;
+        // The failure popup sits in the same corner and offers the update itself.
+        if (failurePopup.open) return;
         appUpdateCardShownFor = key;
         const title = document.getElementById('appUpdateCardTitle');
         const desc = document.getElementById('appUpdateCardDesc');
@@ -5195,13 +5205,15 @@ document.addEventListener('DOMContentLoaded', () => {
         else delete reportProblemStatus.dataset.tone;
     }
 
-    // Consent is asked per report: the attachment box always starts unticked.
-    function openReportProblem({ message = '' } = {}) {
+    // Consent is asked per report: the attachment box starts unticked, except
+    // from the failure popup's "Report with diagnostics", where that is the
+    // choice being made. It can still be unticked before sending.
+    function openReportProblem({ message = '', includeDiagnostics = false } = {}) {
         if (!reportProblemModal || !reportProblemForm) return;
         reportProblemForm.classList.remove('is-sent');
         reportProblemMessage.value = message;
         reportProblemEmail.value = localStorage.getItem(REPORT_EMAIL_KEY) || '';
-        reportProblemIncludeDiagnostics.checked = false;
+        reportProblemIncludeDiagnostics.checked = includeDiagnostics;
         if (cancelReportProblemBtn) cancelReportProblemBtn.textContent = t('Cancel');
         setReportStatus('');
         openModalWithFocus(reportProblemModal, reportProblemMessage);
@@ -5305,6 +5317,106 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // --- Failure popup ---
+    // When it opens is decided in public/failure-popup.js.
+    const failurePopup = window.createFailurePopup();
+    const failurePopupElement = document.getElementById('failurePopup');
+    const failurePopupTitle = document.getElementById('failurePopupTitle');
+    const failurePopupDesc = document.getElementById('failurePopupDesc');
+    const failurePopupUpdate = document.getElementById('failurePopupUpdate');
+    const failurePopupUpdateBtn = document.getElementById('failurePopupUpdateBtn');
+    const failurePopupFixBtn = document.getElementById('failurePopupFixBtn');
+    const failurePopupDiagnosticsBtn = document.getElementById('failurePopupDiagnosticsBtn');
+    const failurePopupStatus = document.getElementById('failurePopupStatus');
+    // A failure looks for a new version when the last look was this long ago.
+    const FAILURE_UPDATE_CHECK_MS = 10 * 60 * 1000;
+    let failurePopupFix = null;
+    let failurePopupError = '';
+
+    function setFailurePopupStatus(text) {
+        if (!failurePopupStatus) return;
+        failurePopupStatus.textContent = text;
+        failurePopupStatus.hidden = !text;
+    }
+
+    // errorMessage is the server's English text; displayMessage its translation.
+    function openFailurePopup(errorMessage, { itemId = null, displayMessage = '' } = {}) {
+        if (!failurePopupElement || !errorMessage) return;
+        const help = buildFailureHelpConfig(errorMessage);
+        if (!failurePopup.note(help.id, itemId)) return;
+        const generic = help.id === 'generic';
+        const several = failurePopup.count > 1;
+        const headline = generic ? t('Download failed') : help.title;
+        failurePopupError = String(errorMessage);
+        failurePopupTitle.textContent = several
+            ? t.plural(failurePopup.count, '{count} download failed', '{count} downloads failed')
+            : headline;
+        failurePopupDesc.textContent = generic
+            ? String(displayMessage || serverError({ error: errorMessage }, t('Download failed'))).slice(0, 240)
+            : (several ? help.title : help.description);
+        // The generic action is "Report this problem", which has its own button here.
+        failurePopupFix = generic ? null : help.action || null;
+        failurePopupFixBtn.hidden = !failurePopupFix;
+        failurePopupFixBtn.textContent = failurePopupFix ? help.actionLabel : '';
+        setFailurePopupStatus('');
+        hideAppUpdateCard();
+        renderFailurePopupUpdate();
+        failurePopupElement.hidden = false;
+        if (userSettings.autoCheckUpdates !== false && Date.now() - appUpdateLastAttempt >= FAILURE_UPDATE_CHECK_MS) void checkForAppUpdate();
+    }
+
+    function closeFailurePopup({ dismissed = false } = {}) {
+        if (!failurePopup.open) return;
+        failurePopup.close({ dismissed });
+        failurePopupElement.hidden = true;
+    }
+
+    // Someone on an older version may be hitting an error that is already fixed.
+    function renderFailurePopupUpdate() {
+        if (!failurePopupUpdate || !failurePopup.open) return;
+        const view = appUpdateState ? describeAppUpdate(appUpdateState) : {};
+        failurePopupUpdate.hidden = view.action !== true;
+        if (view.action === true) {
+            document.getElementById('failurePopupUpdateTitle').textContent = view.title;
+            failurePopupUpdateBtn.textContent = view.button;
+        }
+        failurePopupFixBtn.classList.toggle('primary', view.action !== true);
+        failurePopupFixBtn.classList.toggle('secondary', view.action === true);
+    }
+
+    failurePopupUpdateBtn?.addEventListener('click', () => void installAppUpdate());
+    failurePopupFixBtn?.addEventListener('click', () => {
+        const fix = failurePopupFix;
+        closeFailurePopup({ dismissed: true });
+        fix?.();
+    });
+    failurePopupDiagnosticsBtn?.addEventListener('click', async () => {
+        const label = failurePopupDiagnosticsBtn.innerHTML;
+        failurePopupDiagnosticsBtn.disabled = true;
+        failurePopupDiagnosticsBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${escapeHtml(t('Generating...'))}`;
+        try {
+            await downloadDiagnosticsFile();
+            setFailurePopupStatus(t('Diagnostics bundle downloaded successfully!'));
+        } catch (error) {
+            setFailurePopupStatus(error.message);
+        } finally {
+            failurePopupDiagnosticsBtn.disabled = false;
+            failurePopupDiagnosticsBtn.innerHTML = label;
+        }
+    });
+    document.getElementById('failurePopupReportBtn')?.addEventListener('click', () => {
+        const message = `${t('A download failed with: {error}', { error: failurePopupError.slice(0, 500) })}\n\n`;
+        closeFailurePopup({ dismissed: true });
+        openReportProblem({ message, includeDiagnostics: true });
+    });
+    document.getElementById('failurePopupClose')?.addEventListener('click', () => closeFailurePopup({ dismissed: true }));
+    document.addEventListener('keydown', (event) => {
+        // An open dialog gets Escape first.
+        if (event.key === 'Escape' && failurePopup.open && !document.body.classList.contains('modal-open')) {
+            closeFailurePopup({ dismissed: true });
+        }
+    });
 
     if (dismissFailureHelpBtn) {
         dismissFailureHelpBtn.onclick = () => hideFailureHelp({ dismissed: true });

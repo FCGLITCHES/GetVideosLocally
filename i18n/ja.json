@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}：{title}",
   "{count} blocking issues": "ブロックしている問題が{count}件あります",
   "{count} downloads are currently in progress. What would you like to do?": "{count}件のダウンロードが進行中です。どうしますか？",
+  "{count} downloads failed": {
+    "other": "{count} 件のダウンロードに失敗しました"
+  },
   "{count} downloads wait for it": "{count}件のダウンロードが待機中です",
   "{count} items": "{count}件",
   "{count} playlists": "{count}件のプレイリスト",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "ネットワークエラーでリクエストが中断されました。接続を確認して、もう一度お試しください。",
   "A new version is available": "新しいバージョンがあります",
   "A new version is ready": "新しいバージョンの準備ができました",
+  "A newer version may fix this. Update, then retry.": "新しいバージョンで直る可能性があります。更新してから再試行してください。",
   "About": "概要",
   "About LAN discovery": "LAN探索について",
   "Action": "操作",
@@ -380,6 +384,7 @@
   "General": "一般",
   "General Support": "一般的なサポート",
   "Generate": "生成",
+  "Generate diagnostics bundle": "診断バンドルを生成",
   "Generating...": "生成しています...",
   "Get started": "はじめる",
   "Get update": "更新を取得",
@@ -629,6 +634,7 @@
   "Report sent. Replies go to {email}.": "報告を送信しました。返信は{email}宛てに届きます。",
   "Report sent. Thanks for telling us.": "報告を送信しました。お知らせいただきありがとうございます。",
   "Report this problem": "この問題を報告",
+  "Report with diagnostics": "診断を付けて報告",
   "Requesting download...": "ダウンロードをリクエストしています...",
   "Required": "必須",
   "Reset to default": "既定に戻す",

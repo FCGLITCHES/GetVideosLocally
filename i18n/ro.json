@@ -10,6 +10,11 @@
     "few": "{count} descărcări sunt în curs. Ce doriți să faceți?",
     "other": "{count} de descărcări sunt în curs. Ce doriți să faceți?"
   },
+  "{count} downloads failed": {
+    "one": "{count} descărcare a eșuat",
+    "few": "{count} descărcări au eșuat",
+    "other": "{count} de descărcări au eșuat"
+  },
   "{count} downloads wait for it": {
     "one": "{count} descărcare așteaptă",
     "few": "{count} descărcări așteaptă",
@@ -110,6 +115,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "O eroare de rețea a întrerupt solicitarea. Verificați conexiunea și încercați din nou.",
   "A new version is available": "Este disponibilă o versiune nouă",
   "A new version is ready": "O versiune nouă este pregătită",
+  "A newer version may fix this. Update, then retry.": "O versiune mai nouă ar putea rezolva problema. Actualizați, apoi reîncercați.",
   "About": "Despre",
   "About LAN discovery": "Despre descoperirea în rețeaua locală",
   "Action": "Acțiune",
@@ -436,6 +442,7 @@
   "General": "General",
   "General Support": "Asistență generală",
   "Generate": "Generează",
+  "Generate diagnostics bundle": "Generează pachetul de diagnosticare",
   "Generating...": "Se generează...",
   "Get started": "Începeți",
   "Get update": "Obține actualizarea",
@@ -693,6 +700,7 @@
   "Report sent. Replies go to {email}.": "Raportul a fost trimis. Răspunsurile vor veni la {email}.",
   "Report sent. Thanks for telling us.": "Raportul a fost trimis. Vă mulțumim că ne-ați spus.",
   "Report this problem": "Raportați această problemă",
+  "Report with diagnostics": "Raportați cu diagnosticare",
   "Requesting download...": "Se solicită descărcarea...",
   "Required": "Obligatoriu",
   "Reset to default": "Resetează la valorile implicite",
