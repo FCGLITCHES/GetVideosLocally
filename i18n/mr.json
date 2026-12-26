@@ -580,6 +580,8 @@
   "Only supported on Windows": "फक्त Windows वर समर्थित",
   "Open": "उघडा",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "एक प्रायव्हेट/इन्कॉग्निटो विंडो उघडा आणि YouTube मध्ये साइन इन करा. गरज असल्यास तुमच्या कुकी-एक्सपोर्ट एक्सटेन्शनला त्या विंडोमध्ये परवानगी द्या.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "सोपा मार्ग: ब्राउझर एक्सटेन्शन जोडा. ते त्याच ब्राउझरचा वापर करते ज्यात तुम्ही आधीच YouTube मध्ये साइन इन आहात, त्यामुळे नवीन साइन-इन किंवा फाइल एक्सपोर्ट करण्याची गरज नाही.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Google वारंवार तुम्हीच आहात याची खात्री करायला सांगत असेल, तर कोड तुमच्या फोनवर किंवा तुमच्या नेहमीच्या ब्राउझर विंडोमध्ये वाचा, जिथे तुमचा ईमेल आधीच उघडा आहे. प्रायव्हेट विंडोमध्ये ईमेलमध्ये साइन इन केल्यास तीच तपासणी पुन्हा सुरू होते.",
   "Open containing folder": "फाइल असलेले फोल्डर उघडा",
   "Open downloads": "डाउनलोड उघडा",
   "Open folder": "फोल्डर उघडा",
@@ -1300,12 +1302,12 @@
     "other": "तुमच्या ब्राउझरमधून आलेल्या लिंक तयार: {count}. सर्व डाउनलोड करण्यासाठी \"डाउनलोड सुरू करा\" दाबा."
   },
   "Help when YouTube blocks your network": "YouTube तुमचे नेटवर्क अडवते तेव्हा मदत",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "असे होत राहिल्यास, कुकीज हेल्परने प्रायव्हेट विंडोमधील कुकीज इंपोर्ट करा.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "असे होत राहिल्यास, ब्राउझर एक्सटेन्शन जोडा किंवा कुकीज हेल्परने कुकीज इंपोर्ट करा.",
   "Off. Browser links collect in the link box until you press Start.": "बंद. \"डाउनलोड सुरू करा\" दाबेपर्यंत ब्राउझरमधील लिंक लिंक बॉक्समध्ये जमा होतात.",
   "Or wait an hour or so, then retry.": "किंवा साधारण तासभर थांबा, मग पुन्हा प्रयत्न करा.",
   "Turn off any VPN or proxy and retry.": "कोणताही VPN किंवा प्रॉक्सी बंद करा आणि पुन्हा प्रयत्न करा.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "तुम्ही बॉट नाही याची खात्री करायला YouTube सांगते तेव्हा, क्लिक करण्यासारखे काहीच नसलेली विंडो उघडण्याऐवजी आता ॲप काय करायचे ते सांगते.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube सध्या तुमच्या नेटवर्कवरून डाउनलोड अडवत आहे. कोणताही VPN किंवा प्रॉक्सी बंद करा, किंवा थोडा वेळ थांबा, मग पुन्हा प्रयत्न करा. असे होत राहिल्यास, प्रायव्हेट विंडोमधील कुकीज इंपोर्ट करा.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube सध्या तुमच्या नेटवर्कवरून डाउनलोड अडवत आहे. कोणताही VPN किंवा प्रॉक्सी बंद करा, किंवा थोडा वेळ थांबा, मग पुन्हा प्रयत्न करा. असे होत राहिल्यास, ब्राउझर एक्सटेन्शन जोडा किंवा कुकीज इंपोर्ट करा.",
   "YouTube is blocking your network for now.": "YouTube सध्या तुमचे नेटवर्क अडवत आहे.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube कधी कधी एखाद्या नेटवर्कवरून डाउनलोड थांबवते, बहुतेकदा VPN, शेअर केलेले नेटवर्क किंवा सलग अनेक डाउनलोडनंतर. विंडोमध्ये पूर्ण करण्यासाठी कोणतीही तपासणी नाही."
 }

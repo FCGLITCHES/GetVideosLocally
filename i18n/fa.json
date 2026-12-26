@@ -580,6 +580,8 @@
   "Only supported on Windows": "فقط در Windows پشتیبانی می‌شود",
   "Open": "باز کردن",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "یک پنجرهٔ ناشناس باز کنید و وارد YouTube شوید. در صورت نیاز، افزونهٔ صادر کردن کوکی را در آن پنجره مجاز کنید.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "آسان‌تر: افزونهٔ مرورگر را متصل کنید. این افزونه از مرورگری استفاده می‌کند که از قبل در آن وارد YouTube شده‌اید، پس نه ورود تازه‌ای لازم است و نه صادر کردن فایل.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "اگر Google پیوسته از شما می‌خواهد هویتتان را تأیید کنید، کد را در تلفن خود یا در پنجرهٔ معمولی مرورگر بخوانید که ایمیلتان از قبل در آن باز است. وارد شدن به ایمیل در پنجرهٔ ناشناس همان بررسی را دوباره شروع می‌کند.",
   "Open containing folder": "باز کردن پوشهٔ حاوی فایل",
   "Open downloads": "باز کردن دانلودها",
   "Open folder": "باز کردن پوشه",
@@ -1300,12 +1302,12 @@
     "other": "پیوندهای آماده از مرورگر شما: {count}. برای دانلود همه، «شروع دانلود» را بزنید."
   },
   "Help when YouTube blocks your network": "کمک وقتی YouTube شبکهٔ شما را مسدود می‌کند",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "اگر تکرار شد، با کمک‌کنندهٔ کوکی، کوکی‌ها را از یک پنجرهٔ ناشناس وارد کنید.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "اگر تکرار شد، افزونهٔ مرورگر را متصل کنید یا با کمک‌کنندهٔ کوکی، کوکی‌ها را وارد کنید.",
   "Off. Browser links collect in the link box until you press Start.": "خاموش. پیوندهای مرورگر تا زدن «شروع دانلود» در کادر پیوندها جمع می‌شوند.",
   "Or wait an hour or so, then retry.": "یا حدود یک ساعت صبر کنید و دوباره امتحان کنید.",
   "Turn off any VPN or proxy and retry.": "هر VPN یا پروکسی را خاموش کنید و دوباره امتحان کنید.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "وقتی YouTube از شما می‌خواهد تأیید کنید ربات نیستید، برنامه اکنون می‌گوید چه کنید، به‌جای باز کردن پنجره‌ای که چیزی برای کلیک ندارد.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube فعلاً دانلودها از شبکهٔ شما را مسدود کرده است. هر VPN یا پروکسی را خاموش کنید، یا کمی صبر کنید، سپس دوباره امتحان کنید. اگر تکرار شد، کوکی‌ها را از یک پنجرهٔ ناشناس وارد کنید.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube فعلاً دانلودها از شبکهٔ شما را مسدود کرده است. هر VPN یا پروکسی را خاموش کنید، یا کمی صبر کنید، سپس دوباره امتحان کنید. اگر تکرار شد، افزونهٔ مرورگر را متصل کنید یا کوکی‌ها را وارد کنید.",
   "YouTube is blocking your network for now.": "YouTube فعلاً شبکهٔ شما را مسدود کرده است.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube گاهی دانلودها از یک شبکه را متوقف می‌کند، اغلب VPN، شبکهٔ مشترک یا پس از دانلودهای پشت‌سرهم. هیچ بررسی‌ای برای انجام در پنجره وجود ندارد."
 }

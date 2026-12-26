@@ -580,6 +580,8 @@
   "Only supported on Windows": "Windows-இல் மட்டுமே ஆதரிக்கப்படுகிறது",
   "Open": "திற",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "தனிப்பட்ட/மறைநிலைச் சாளரத்தைத் திறந்து YouTube-இல் உள்நுழையவும். தேவைப்பட்டால் அந்தச் சாளரத்தில் உங்கள் குக்கீ-ஏற்றுமதி நீட்டிப்பை அனுமதிக்கவும்.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "எளிய வழி: உலாவி நீட்டிப்பை இணைக்கவும். நீங்கள் ஏற்கனவே YouTube-இல் உள்நுழைந்துள்ள உலாவியையே அது பயன்படுத்துகிறது, எனவே புதிதாக உள்நுழையவோ கோப்பை ஏற்றுமதி செய்யவோ தேவையில்லை.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "இது நீங்கள்தான் என்பதை உறுதிப்படுத்துமாறு Google திரும்பத் திரும்பக் கேட்டால், குறியீட்டை உங்கள் தொலைபேசியில் அல்லது உங்கள் மின்னஞ்சல் ஏற்கனவே திறந்திருக்கும் வழக்கமான உலாவிச் சாளரத்தில் படிக்கவும். தனிப்பட்ட சாளரத்திற்குள் மின்னஞ்சலில் உள்நுழைந்தால் அதே சரிபார்ப்பு மீண்டும் தொடங்கும்.",
   "Open containing folder": "உள்ளடக்கிய கோப்புறையைத் திற",
   "Open downloads": "பதிவிறக்கங்களைத் திற",
   "Open folder": "கோப்புறையைத் திற",
@@ -1300,12 +1302,12 @@
     "other": "உங்கள் உலாவியிலிருந்து வந்த இணைப்புகள் தயார்: {count}. அனைத்தையும் பதிவிறக்க “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தவும்."
   },
   "Help when YouTube blocks your network": "YouTube உங்கள் நெட்வொர்க்கைத் தடுக்கும்போது உதவி",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "தொடர்ந்து இப்படி நடந்தால், குக்கீ உதவியாளர் மூலம் தனிப்பட்ட சாளரத்திலிருந்து குக்கீகளை இறக்குமதி செய்யவும்.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "தொடர்ந்து இப்படி நடந்தால், உலாவி நீட்டிப்பை இணைக்கவும் அல்லது குக்கீ உதவியாளர் மூலம் குக்கீகளை இறக்குமதி செய்யவும்.",
   "Off. Browser links collect in the link box until you press Start.": "அணைவு. “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தும் வரை உலாவி இணைப்புகள் இணைப்புப் பெட்டியில் சேரும்.",
   "Or wait an hour or so, then retry.": "அல்லது சுமார் ஒரு மணி நேரம் காத்திருந்து மீண்டும் முயலவும்.",
   "Turn off any VPN or proxy and retry.": "VPN அல்லது ப்ராக்ஸி இருந்தால் அதை அணைத்து மீண்டும் முயலவும்.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "நீங்கள் பாட் அல்ல என்பதை உறுதிசெய்ய YouTube கேட்கும்போது, கிளிக் செய்ய எதுவுமில்லாத சாளரத்தைத் திறப்பதற்குப் பதிலாக, என்ன செய்ய வேண்டும் என்று இப்போது ஆப் சொல்கிறது.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube தற்போது உங்கள் நெட்வொர்க்கிலிருந்து பதிவிறக்கங்களைத் தடுக்கிறது. VPN அல்லது ப்ராக்ஸியை அணைக்கவும், அல்லது சிறிது நேரம் காத்திருக்கவும், பிறகு மீண்டும் முயலவும். தொடர்ந்து இப்படி நடந்தால், தனிப்பட்ட சாளரத்திலிருந்து குக்கீகளை இறக்குமதி செய்யவும்.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube தற்போது உங்கள் நெட்வொர்க்கிலிருந்து பதிவிறக்கங்களைத் தடுக்கிறது. VPN அல்லது ப்ராக்ஸியை அணைக்கவும், அல்லது சிறிது நேரம் காத்திருக்கவும், பிறகு மீண்டும் முயலவும். தொடர்ந்து இப்படி நடந்தால், உலாவி நீட்டிப்பை இணைக்கவும் அல்லது குக்கீகளை இறக்குமதி செய்யவும்.",
   "YouTube is blocking your network for now.": "YouTube தற்போது உங்கள் நெட்வொர்க்கைத் தடுக்கிறது.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "VPN, பகிரப்பட்ட நெட்வொர்க் அல்லது தொடர்ச்சியாகப் பல பதிவிறக்கங்களுக்குப் பிறகு, YouTube சில நேரங்களில் ஒரு நெட்வொர்க்கிலிருந்து பதிவிறக்கங்களை நிறுத்துகிறது. சாளரத்தில் முடிக்க வேண்டிய சரிபார்ப்பு எதுவும் இல்லை."
 }

@@ -580,6 +580,8 @@
   "Only supported on Windows": "Nur unter Windows unterstützt",
   "Open": "Öffnen",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Öffnen Sie ein privates Fenster bzw. Inkognito-Fenster und melden Sie sich bei YouTube an. Erlauben Sie Ihre Erweiterung zum Cookie-Export in diesem Fenster, falls nötig.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Einfacher: Verbinden Sie die Browser-Erweiterung. Sie nutzt den Browser, in dem Sie bereits bei YouTube angemeldet sind. Es ist also keine neue Anmeldung und kein Datei-Export nötig.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Wenn Google Sie immer wieder bittet, Ihre Identität zu bestätigen, lesen Sie den Code auf Ihrem Handy oder in Ihrem normalen Browserfenster, in dem Ihr E-Mail-Postfach bereits geöffnet ist. Wenn Sie sich im privaten Fenster bei Ihrem E-Mail-Konto anmelden, beginnt dieselbe Prüfung von vorn.",
   "Open containing folder": "Übergeordneten Ordner öffnen",
   "Open downloads": "Downloads öffnen",
   "Open folder": "Ordner öffnen",
@@ -1300,12 +1302,12 @@
     "other": "Links aus Ihrem Browser bereit: {count}. Klicken Sie auf „Herunterladen starten“, um alle herunterzuladen."
   },
   "Help when YouTube blocks your network": "Hilfe, wenn YouTube Ihr Netzwerk sperrt",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Passiert es weiterhin, importieren Sie mit dem Cookie-Helfer Cookies aus einem privaten Fenster.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Passiert es weiterhin, verbinden Sie die Browser-Erweiterung oder importieren Sie Cookies mit dem Cookie-Helfer.",
   "Off. Browser links collect in the link box until you press Start.": "Aus. Links aus dem Browser sammeln sich im Linkfeld, bis Sie auf „Herunterladen starten“ klicken.",
   "Or wait an hour or so, then retry.": "Oder warten Sie etwa eine Stunde und versuchen Sie es dann erneut.",
   "Turn off any VPN or proxy and retry.": "Schalten Sie VPN oder Proxy aus und versuchen Sie es erneut.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Wenn YouTube Sie bittet zu bestätigen, dass Sie kein Bot sind, sagt die App jetzt, was zu tun ist, statt ein Fenster zu öffnen, in dem es nichts zu klicken gibt.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube sperrt Downloads aus Ihrem Netzwerk vorerst. Schalten Sie VPN oder Proxy aus oder warten Sie eine Weile und versuchen Sie es dann erneut. Passiert es weiterhin, importieren Sie Cookies aus einem privaten Fenster.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube sperrt Downloads aus Ihrem Netzwerk vorerst. Schalten Sie VPN oder Proxy aus oder warten Sie eine Weile und versuchen Sie es dann erneut. Passiert es weiterhin, verbinden Sie die Browser-Erweiterung oder importieren Sie Cookies.",
   "YouTube is blocking your network for now.": "YouTube sperrt Ihr Netzwerk vorerst.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube stoppt manchmal Downloads aus einem Netzwerk, oft bei VPN, einem geteilten Netzwerk oder nach vielen Downloads hintereinander. Es gibt keine Prüfung, die Sie in einem Fenster erledigen könnten."
 }

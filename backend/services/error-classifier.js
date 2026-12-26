@@ -195,7 +195,7 @@ function classifyRuntimeError({
       code: ERROR_CODES.networkBlocked,
       retryable: false,
       userMessage:
-        tr("YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window."),
+        tr("YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies."),
     };
   }
 

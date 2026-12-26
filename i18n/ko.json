@@ -534,6 +534,8 @@
   "Only supported on Windows": "Windows에서만 지원됩니다",
   "Open": "열기",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "비공개/시크릿 창을 열고 YouTube에 로그인하세요. 필요하면 그 창에서 쿠키 내보내기 확장 프로그램을 허용하세요.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "더 쉬운 방법: 브라우저 확장 프로그램을 연결하세요. 이미 YouTube에 로그인된 브라우저를 사용하므로 새로 로그인하거나 파일을 내보낼 필요가 없습니다.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Google이 본인 확인을 계속 요구하면 휴대폰이나 이메일이 이미 열려 있는 평소 브라우저 창에서 코드를 확인하세요. 비공개 창 안에서 이메일에 로그인하면 같은 확인이 다시 시작됩니다.",
   "Open containing folder": "포함된 폴더 열기",
   "Open downloads": "다운로드 열기",
   "Open folder": "폴더 열기",
@@ -1193,12 +1195,12 @@
     "other": "브라우저에서 보낸 링크 준비됨: {count}개. 모두 다운로드하려면 \"다운로드 시작\"을 누르세요."
   },
   "Help when YouTube blocks your network": "YouTube가 네트워크를 차단할 때 도움말",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "계속 그러면 쿠키 도우미로 비공개 창에서 쿠키를 가져오세요.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "계속 그러면 브라우저 확장 프로그램을 연결하거나 쿠키 도우미로 쿠키를 가져오세요.",
   "Off. Browser links collect in the link box until you press Start.": "끔. 브라우저에서 보낸 링크는 \"다운로드 시작\"을 누를 때까지 링크 상자에 모입니다.",
   "Or wait an hour or so, then retry.": "또는 한 시간쯤 기다린 뒤 다시 시도하세요.",
   "Turn off any VPN or proxy and retry.": "VPN이나 프록시를 끄고 다시 시도하세요.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube가 로봇이 아님을 확인하라고 할 때, 이제 앱이 클릭할 것이 없는 창을 여는 대신 무엇을 해야 하는지 알려 줍니다.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube가 지금 사용자 네트워크의 다운로드를 차단하고 있습니다. VPN이나 프록시를 끄거나 잠시 기다린 뒤 다시 시도하세요. 계속 그러면 비공개 창에서 쿠키를 가져오세요.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube가 지금 사용자 네트워크의 다운로드를 차단하고 있습니다. VPN이나 프록시를 끄거나 잠시 기다린 뒤 다시 시도하세요. 계속 그러면 브라우저 확장 프로그램을 연결하거나 쿠키를 가져오세요.",
   "YouTube is blocking your network for now.": "YouTube가 지금 네트워크를 차단하고 있습니다.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube는 VPN이나 공유 네트워크를 쓰거나 연속으로 많이 다운로드한 뒤에 그 네트워크의 다운로드를 멈추기도 합니다. 창에서 완료할 확인 절차는 없습니다."
 }

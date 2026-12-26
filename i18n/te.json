@@ -580,6 +580,8 @@
   "Only supported on Windows": "Windowsలో మాత్రమే మద్దతు ఉంది",
   "Open": "తెరువు",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "ప్రైవేట్/అజ్ఞాత విండోను తెరిచి YouTubeలో సైన్ ఇన్ చేయండి. అవసరమైతే ఆ విండోలో మీ కుకీ-ఎగుమతి ఎక్స్‌టెన్షన్‌ను అనుమతించండి.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "సులభమైన మార్గం: బ్రౌజర్ ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయండి. మీరు ఇప్పటికే YouTubeలో సైన్ ఇన్ అయి ఉన్న బ్రౌజర్‌నే అది ఉపయోగిస్తుంది, కాబట్టి కొత్తగా సైన్ ఇన్ చేయడం లేదా ఫైల్‌ను ఎగుమతి చేయడం అవసరం లేదు.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "ఇది మీరేనని నిర్ధారించమని Google మళ్లీ మళ్లీ అడుగుతుంటే, కోడ్‌ను మీ ఫోన్‌లో లేదా మీ ఈమెయిల్ ఇప్పటికే తెరిచి ఉన్న సాధారణ బ్రౌజర్ విండోలో చదవండి. ప్రైవేట్ విండోలో మీ ఈమెయిల్‌లో సైన్ ఇన్ చేస్తే అదే తనిఖీ మళ్లీ మొదలవుతుంది.",
   "Open containing folder": "ఉన్న ఫోల్డర్‌ను తెరువు",
   "Open downloads": "డౌన్‌లోడ్‌లను తెరువు",
   "Open folder": "ఫోల్డర్‌ను తెరువు",
@@ -1300,12 +1302,12 @@
     "other": "మీ బ్రౌజర్ నుండి వచ్చిన లింక్‌లు సిద్ధం: {count}. అన్నింటినీ డౌన్‌లోడ్ చేయడానికి \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కండి."
   },
   "Help when YouTube blocks your network": "YouTube మీ నెట్‌వర్క్‌ను అడ్డుకున్నప్పుడు సహాయం",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "ఇలాగే జరుగుతుంటే, కుకీల సహాయకంతో ప్రైవేట్ విండో నుండి కుకీలను దిగుమతి చేయండి.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "ఇలాగే జరుగుతుంటే, బ్రౌజర్ ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయండి లేదా కుకీల సహాయకంతో కుకీలను దిగుమతి చేయండి.",
   "Off. Browser links collect in the link box until you press Start.": "ఆఫ్. \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కే వరకు బ్రౌజర్ లింక్‌లు లింక్ బాక్స్‌లో చేరుతూ ఉంటాయి.",
   "Or wait an hour or so, then retry.": "లేదా సుమారు ఒక గంట ఆగి, మళ్లీ ప్రయత్నించండి.",
   "Turn off any VPN or proxy and retry.": "ఏదైనా VPN లేదా ప్రాక్సీని ఆఫ్ చేసి మళ్లీ ప్రయత్నించండి.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "మీరు బాట్ కాదని నిర్ధారించమని YouTube అడిగినప్పుడు, క్లిక్ చేయడానికి ఏమీ లేని విండోను తెరవడానికి బదులు, ఏం చేయాలో యాప్ ఇప్పుడు చెబుతుంది.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube ప్రస్తుతం మీ నెట్‌వర్క్ నుండి డౌన్‌లోడ్‌లను అడ్డుకుంటోంది. ఏదైనా VPN లేదా ప్రాక్సీని ఆఫ్ చేయండి, లేదా కాసేపు ఆగండి, తర్వాత మళ్లీ ప్రయత్నించండి. ఇలాగే జరుగుతుంటే, ప్రైవేట్ విండో నుండి కుకీలను దిగుమతి చేయండి.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube ప్రస్తుతం మీ నెట్‌వర్క్ నుండి డౌన్‌లోడ్‌లను అడ్డుకుంటోంది. ఏదైనా VPN లేదా ప్రాక్సీని ఆఫ్ చేయండి, లేదా కాసేపు ఆగండి, తర్వాత మళ్లీ ప్రయత్నించండి. ఇలాగే జరుగుతుంటే, బ్రౌజర్ ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయండి లేదా కుకీలను దిగుమతి చేయండి.",
   "YouTube is blocking your network for now.": "YouTube ప్రస్తుతం మీ నెట్‌వర్క్‌ను అడ్డుకుంటోంది.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "VPN, షేర్ చేసిన నెట్‌వర్క్ లేదా వరుసగా ఎన్నో డౌన్‌లోడ్‌ల తర్వాత, YouTube కొన్నిసార్లు ఒక నెట్‌వర్క్ నుండి డౌన్‌లోడ్‌లను ఆపేస్తుంది. విండోలో పూర్తి చేయాల్సిన తనిఖీ ఏదీ లేదు."
 }

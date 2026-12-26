@@ -564,6 +564,8 @@
   "Only supported on Windows": "Hanya disokong pada Windows",
   "Open": "Buka",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Buka tetingkap peribadi/incognito dan log masuk ke YouTube. Benarkan sambungan eksport kuki anda dalam tetingkap itu jika perlu.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Lebih mudah: sambungkan sambungan pelayar. Ia menggunakan pelayar yang anda sudah log masuk ke YouTube, jadi tiada log masuk baharu dan tiada fail untuk dieksport.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Jika Google terus meminta anda mengesahkan bahawa ini memang anda, baca kod itu pada telefon anda atau dalam tetingkap pelayar biasa anda, tempat e-mel anda sudah terbuka. Log masuk ke e-mel di dalam tetingkap peribadi memulakan semakan yang sama sekali lagi.",
   "Open containing folder": "Buka folder yang mengandunginya",
   "Open downloads": "Buka muat turun",
   "Open folder": "Buka folder",
@@ -1261,12 +1263,12 @@
     "other": "Pautan daripada pelayar anda yang sedia: {count}. Tekan \"Mula Memuat Turun\" untuk memuat turun semuanya."
   },
   "Help when YouTube blocks your network": "Bantuan apabila YouTube menyekat rangkaian anda",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Jika terus berlaku, import kuki daripada tetingkap peribadi dengan pembantu kuki.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Jika terus berlaku, sambungkan sambungan pelayar atau import kuki dengan pembantu kuki.",
   "Off. Browser links collect in the link box until you press Start.": "Mati. Pautan daripada pelayar terkumpul dalam kotak pautan sehingga anda menekan \"Mula Memuat Turun\".",
   "Or wait an hour or so, then retry.": "Atau tunggu kira-kira sejam, kemudian cuba lagi.",
   "Turn off any VPN or proxy and retry.": "Matikan sebarang VPN atau proksi dan cuba lagi.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Apabila YouTube meminta anda mengesahkan bahawa anda bukan bot, apl kini memberitahu apa yang perlu dibuat, dan bukan membuka tetingkap yang tiada apa-apa untuk diklik.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube menyekat muat turun daripada rangkaian anda buat masa ini. Matikan sebarang VPN atau proksi, atau tunggu sebentar, kemudian cuba lagi. Jika terus berlaku, import kuki daripada tetingkap peribadi.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube menyekat muat turun daripada rangkaian anda buat masa ini. Matikan sebarang VPN atau proksi, atau tunggu sebentar, kemudian cuba lagi. Jika terus berlaku, sambungkan sambungan pelayar atau import kuki.",
   "YouTube is blocking your network for now.": "YouTube menyekat rangkaian anda buat masa ini.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube kadangkala menghentikan muat turun daripada sesuatu rangkaian, selalunya VPN, rangkaian kongsi atau selepas banyak muat turun berturut-turut. Tiada semakan untuk diselesaikan dalam tetingkap."
 }

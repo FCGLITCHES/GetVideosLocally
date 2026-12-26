@@ -11,16 +11,23 @@
         let items = new Set();
         let kind = null;
 
+        function quiet(someKind) {
+            const closed = closedAt.get(someKind);
+            return closed !== undefined && now() - closed < quietMs;
+        }
+
         // A failure happened. Returns true when the popup should be on screen.
         // itemId: the failed download, so one that fails again on a retry still
         // counts once. None for an error before anything was downloading, such
         // as a link that could not be read.
         function note(nextKind, itemId = null) {
             if (!open) {
-                const closed = closedAt.get(nextKind);
-                if (closed !== undefined && now() - closed < quietMs) return false;
+                if (quiet(nextKind)) return false;
                 open = true;
                 items = new Set();
+            } else if (nextKind !== kind && quiet(nextKind)) {
+                // A cause the user just closed must not take over the open popup.
+                return false;
             }
             kind = nextKind;
             if (itemId) items.add(itemId);
@@ -34,8 +41,13 @@
             open = false;
         }
 
+        // A failed download was retried or removed, so it no longer counts.
+        function forget(itemId) {
+            items.delete(itemId);
+        }
+
         return {
-            note, close,
+            note, close, forget,
             get open() { return open; },
             get count() { return items.size; }
         };

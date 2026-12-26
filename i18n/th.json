@@ -534,6 +534,8 @@
   "Only supported on Windows": "รองรับเฉพาะ Windows",
   "Open": "เปิด",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "เปิดหน้าต่างส่วนตัว/ไม่ระบุตัวตนแล้วลงชื่อเข้าใช้ YouTube หากจำเป็น ให้อนุญาตส่วนขยายส่งออกคุกกี้ของคุณในหน้าต่างนั้น",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "วิธีที่ง่ายกว่า: เชื่อมต่อส่วนขยายเบราว์เซอร์ ส่วนขยายจะใช้เบราว์เซอร์ที่คุณลงชื่อเข้าใช้ YouTube อยู่แล้ว จึงไม่ต้องลงชื่อเข้าใช้ใหม่และไม่ต้องส่งออกไฟล์",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "หาก Google ขอให้ยืนยันว่าเป็นคุณซ้ำแล้วซ้ำอีก ให้อ่านรหัสบนโทรศัพท์ของคุณ หรือในหน้าต่างเบราว์เซอร์ปกติที่เปิดอีเมลของคุณอยู่แล้ว การลงชื่อเข้าใช้อีเมลในหน้าต่างส่วนตัวจะเริ่มการตรวจสอบแบบเดิมอีกครั้ง",
   "Open containing folder": "เปิดโฟลเดอร์ที่เก็บไฟล์",
   "Open downloads": "เปิดการดาวน์โหลด",
   "Open folder": "เปิดโฟลเดอร์",
@@ -1193,12 +1195,12 @@
     "other": "ลิงก์จากเบราว์เซอร์ของคุณพร้อมแล้ว: {count} ลิงก์ กด \"เริ่มดาวน์โหลด\" เพื่อดาวน์โหลดทั้งหมด"
   },
   "Help when YouTube blocks your network": "ความช่วยเหลือเมื่อ YouTube บล็อกเครือข่ายของคุณ",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "หากยังเกิดขึ้นอีก ให้นำเข้าคุกกี้จากหน้าต่างส่วนตัวด้วยตัวช่วยคุกกี้",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "หากยังเกิดขึ้นอีก ให้เชื่อมต่อส่วนขยายเบราว์เซอร์ หรือนำเข้าคุกกี้ด้วยตัวช่วยคุกกี้",
   "Off. Browser links collect in the link box until you press Start.": "ปิด ลิงก์จากเบราว์เซอร์จะรวมอยู่ในช่องลิงก์จนกว่าคุณจะกด \"เริ่มดาวน์โหลด\"",
   "Or wait an hour or so, then retry.": "หรือรอประมาณหนึ่งชั่วโมง แล้วลองอีกครั้ง",
   "Turn off any VPN or proxy and retry.": "ปิด VPN หรือพร็อกซีที่ใช้อยู่ แล้วลองอีกครั้ง",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "เมื่อ YouTube ขอให้ยืนยันว่าคุณไม่ใช่บอต ตอนนี้แอปจะบอกว่าต้องทำอะไร แทนที่จะเปิดหน้าต่างที่ไม่มีอะไรให้คลิก",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "ตอนนี้ YouTube กำลังบล็อกการดาวน์โหลดจากเครือข่ายของคุณ ปิด VPN หรือพร็อกซีที่ใช้อยู่ หรือรอสักพัก แล้วลองอีกครั้ง หากยังเกิดขึ้นอีก ให้นำเข้าคุกกี้จากหน้าต่างส่วนตัว",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "ตอนนี้ YouTube กำลังบล็อกการดาวน์โหลดจากเครือข่ายของคุณ ปิด VPN หรือพร็อกซีที่ใช้อยู่ หรือรอสักพัก แล้วลองอีกครั้ง หากยังเกิดขึ้นอีก ให้เชื่อมต่อส่วนขยายเบราว์เซอร์หรือนำเข้าคุกกี้",
   "YouTube is blocking your network for now.": "ตอนนี้ YouTube กำลังบล็อกเครือข่ายของคุณ",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "บางครั้ง YouTube จะหยุดการดาวน์โหลดจากเครือข่ายหนึ่ง ซึ่งมักเป็น VPN เครือข่ายที่ใช้ร่วมกัน หรือหลังจากดาวน์โหลดติดต่อกันหลายครั้ง ไม่มีการตรวจสอบที่ต้องทำในหน้าต่าง"
 }

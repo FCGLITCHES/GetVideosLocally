@@ -580,6 +580,8 @@
   "Only supported on Windows": "Inatumika kwenye Windows pekee",
   "Open": "Fungua",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Fungua dirisha la faragha/fiche kisha uingie kwenye YouTube. Ruhusu kiendelezi chako cha kuhamisha vidakuzi kwenye dirisha hilo ikibidi.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Rahisi zaidi: unganisha kiendelezi cha kivinjari. Kinatumia kivinjari ambacho tayari umeingia kwenye YouTube, kwa hiyo hakuna kuingia upya wala faili ya kuhamisha.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Google ikiendelea kukuomba uthibitishe kuwa ni wewe, soma msimbo kwenye simu yako au kwenye dirisha lako la kawaida la kivinjari, ambako barua pepe yako tayari imefunguliwa. Kuingia kwenye barua pepe yako ndani ya dirisha la faragha huanzisha ukaguzi uleule tena.",
   "Open containing folder": "Fungua folda iliyo nayo",
   "Open downloads": "Fungua vipakuliwa",
   "Open folder": "Fungua folda",
@@ -1300,12 +1302,12 @@
     "other": "Viungo kutoka kwenye kivinjari chako viko tayari: {count}. Bonyeza \"Anza Kupakua\" ili kuvipakua vyote."
   },
   "Help when YouTube blocks your network": "Msaada YouTube inapozuia mtandao wako",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Ikiendelea kutokea, leta vidakuzi kutoka kwenye dirisha la faragha ukitumia kisaidizi cha vidakuzi.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Ikiendelea kutokea, unganisha kiendelezi cha kivinjari au leta vidakuzi ukitumia kisaidizi cha vidakuzi.",
   "Off. Browser links collect in the link box until you press Start.": "Imezimwa. Viungo kutoka kwenye kivinjari vinakusanyika kwenye kisanduku cha viungo hadi ubonyeze \"Anza Kupakua\".",
   "Or wait an hour or so, then retry.": "Au subiri kama saa moja, kisha ujaribu tena.",
   "Turn off any VPN or proxy and retry.": "Zima VPN au proksi yoyote kisha ujaribu tena.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube inapokuomba uthibitishe kuwa wewe si roboti, sasa programu inakuambia la kufanya, badala ya kufungua dirisha lisilo na chochote cha kubofya.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube inazuia upakuaji kutoka kwenye mtandao wako kwa sasa. Zima VPN au proksi yoyote, au subiri kidogo, kisha ujaribu tena. Ikiendelea kutokea, leta vidakuzi kutoka kwenye dirisha la faragha.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube inazuia upakuaji kutoka kwenye mtandao wako kwa sasa. Zima VPN au proksi yoyote, au subiri kidogo, kisha ujaribu tena. Ikiendelea kutokea, unganisha kiendelezi cha kivinjari au leta vidakuzi.",
   "YouTube is blocking your network for now.": "YouTube inazuia mtandao wako kwa sasa.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Wakati mwingine YouTube husimamisha upakuaji kutoka kwenye mtandao fulani, mara nyingi VPN, mtandao wa pamoja, au baada ya kupakua mara nyingi mfululizo. Hakuna ukaguzi wa kukamilisha kwenye dirisha."
 }

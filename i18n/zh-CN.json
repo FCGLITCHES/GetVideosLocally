@@ -534,6 +534,8 @@
   "Only supported on Windows": "仅支持 Windows",
   "Open": "打开",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "打开隐私/无痕窗口并登录 YouTube。如有需要，请在该窗口中允许你的 Cookie 导出扩展程序。",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "更简单的方法：连接浏览器扩展程序。它使用你已登录 YouTube 的浏览器，因此无需重新登录，也无需导出文件。",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "如果 Google 反复要求你确认是你本人，请在手机上或已打开邮箱的普通浏览器窗口中查看验证码。在隐私窗口中登录邮箱会重新触发同样的验证。",
   "Open containing folder": "打开所在文件夹",
   "Open downloads": "打开下载",
   "Open folder": "打开文件夹",
@@ -1193,12 +1195,12 @@
     "other": "来自浏览器的链接已就绪：{count} 个。按“开始下载”即可全部下载。"
   },
   "Help when YouTube blocks your network": "YouTube 屏蔽你的网络时的帮助",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "如果仍然出现，请用 Cookie 助手从隐私窗口导入 Cookie。",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "如果仍然出现，请连接浏览器扩展程序，或用 Cookie 助手导入 Cookie。",
   "Off. Browser links collect in the link box until you press Start.": "已关闭。浏览器发来的链接会汇集到链接框中，直到你按“开始下载”。",
   "Or wait an hour or so, then retry.": "或者等一小时左右再重试。",
   "Turn off any VPN or proxy and retry.": "关闭正在使用的 VPN 或代理，然后重试。",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "当 YouTube 要求你确认自己不是机器人时，应用现在会告诉你该怎么做，而不是打开一个没有任何可点内容的窗口。",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube 暂时屏蔽了来自你网络的下载。请关闭正在使用的 VPN 或代理，或稍等一会儿再重试。如果仍然出现，请从隐私窗口导入 Cookie。",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube 暂时屏蔽了来自你网络的下载。请关闭正在使用的 VPN 或代理，或稍等一会儿再重试。如果仍然出现，请连接浏览器扩展程序或导入 Cookie。",
   "YouTube is blocking your network for now.": "YouTube 暂时屏蔽了你的网络。",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube 有时会停止来自某个网络的下载，常见于 VPN、共享网络或连续大量下载之后。窗口中没有需要完成的验证。"
 }

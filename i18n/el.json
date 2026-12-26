@@ -580,6 +580,8 @@
   "Only supported on Windows": "Υποστηρίζεται μόνο στα Windows",
   "Open": "Άνοιγμα",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Ανοίξτε ένα ιδιωτικό παράθυρο/παράθυρο ανώνυμης περιήγησης και συνδεθείτε στο YouTube. Αν χρειαστεί, επιτρέψτε την επέκταση εξαγωγής cookies σε αυτό το παράθυρο.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Πιο εύκολα: συνδέστε την επέκταση προγράμματος περιήγησης. Χρησιμοποιεί το πρόγραμμα περιήγησης όπου είστε ήδη συνδεδεμένοι στο YouTube, οπότε δεν χρειάζεται νέα σύνδεση ούτε εξαγωγή αρχείου.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Αν η Google ζητά ξανά και ξανά να επιβεβαιώσετε ότι είστε εσείς, διαβάστε τον κωδικό στο τηλέφωνό σας ή στο κανονικό παράθυρο του προγράμματος περιήγησης, όπου το email σας είναι ήδη ανοιχτό. Αν συνδεθείτε στο email σας μέσα στο ιδιωτικό παράθυρο, ο ίδιος έλεγχος ξεκινά από την αρχή.",
   "Open containing folder": "Άνοιγμα του φακέλου που το περιέχει",
   "Open downloads": "Άνοιγμα λήψεων",
   "Open folder": "Άνοιγμα φακέλου",
@@ -1300,12 +1302,12 @@
     "other": "Σύνδεσμοι από το πρόγραμμα περιήγησης έτοιμοι: {count}. Πατήστε «Έναρξη λήψης» για να τους κατεβάσετε όλους."
   },
   "Help when YouTube blocks your network": "Βοήθεια όταν το YouTube μπλοκάρει το δίκτυό σας",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Αν συνεχίσει, εισαγάγετε cookies από ιδιωτικό παράθυρο με τον βοηθό cookies.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Αν συνεχίσει, συνδέστε την επέκταση προγράμματος περιήγησης ή εισαγάγετε cookies με τον βοηθό cookies.",
   "Off. Browser links collect in the link box until you press Start.": "Ανενεργό. Οι σύνδεσμοι από το πρόγραμμα περιήγησης συγκεντρώνονται στο πεδίο συνδέσμων μέχρι να πατήσετε «Έναρξη λήψης».",
   "Or wait an hour or so, then retry.": "Ή περιμένετε περίπου μία ώρα και δοκιμάστε ξανά.",
   "Turn off any VPN or proxy and retry.": "Απενεργοποιήστε τυχόν VPN ή διακομιστή μεσολάβησης και δοκιμάστε ξανά.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Όταν το YouTube σάς ζητά να επιβεβαιώσετε ότι δεν είστε bot, η εφαρμογή λέει τώρα τι να κάνετε, αντί να ανοίγει ένα παράθυρο χωρίς τίποτα για κλικ.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "Το YouTube μπλοκάρει προς το παρόν τις λήψεις από το δίκτυό σας. Απενεργοποιήστε τυχόν VPN ή διακομιστή μεσολάβησης ή περιμένετε λίγο και δοκιμάστε ξανά. Αν συνεχίσει, εισαγάγετε cookies από ιδιωτικό παράθυρο.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "Το YouTube μπλοκάρει προς το παρόν τις λήψεις από το δίκτυό σας. Απενεργοποιήστε τυχόν VPN ή διακομιστή μεσολάβησης ή περιμένετε λίγο και δοκιμάστε ξανά. Αν συνεχίσει, συνδέστε την επέκταση προγράμματος περιήγησης ή εισαγάγετε cookies.",
   "YouTube is blocking your network for now.": "Το YouTube μπλοκάρει προς το παρόν το δίκτυό σας.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Το YouTube μερικές φορές σταματά τις λήψεις από ένα δίκτυο, συχνά από VPN, κοινόχρηστο δίκτυο ή μετά από πολλές λήψεις στη σειρά. Δεν υπάρχει έλεγχος να ολοκληρώσετε σε κάποιο παράθυρο."
 }

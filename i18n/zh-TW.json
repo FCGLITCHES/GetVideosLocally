@@ -534,6 +534,8 @@
   "Only supported on Windows": "僅支援 Windows",
   "Open": "開啟",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "開啟無痕視窗並登入 YouTube。如有需要，請在該視窗中允許你的 Cookie 匯出擴充功能。",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "更簡單的方法：連接瀏覽器擴充功能。它使用你已登入 YouTube 的瀏覽器，因此不必重新登入，也不必匯出檔案。",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "如果 Google 一再要求你確認是你本人，請在手機上或已開啟信箱的一般瀏覽器視窗中查看驗證碼。在無痕視窗中登入信箱會重新觸發同樣的驗證。",
   "Open containing folder": "開啟檔案所在資料夾",
   "Open downloads": "開啟下載項目",
   "Open folder": "開啟資料夾",
@@ -1193,12 +1195,12 @@
     "other": "來自瀏覽器的連結已就緒：{count} 個。按「開始下載」即可全部下載。"
   },
   "Help when YouTube blocks your network": "YouTube 封鎖你的網路時的說明",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "如果仍然發生，請用 Cookie 小幫手從無痕視窗匯入 Cookie。",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "如果仍然發生，請連接瀏覽器擴充功能，或用 Cookie 小幫手匯入 Cookie。",
   "Off. Browser links collect in the link box until you press Start.": "已關閉。瀏覽器傳來的連結會集中在連結欄中，直到你按「開始下載」。",
   "Or wait an hour or so, then retry.": "或者等一小時左右再重試。",
   "Turn off any VPN or proxy and retry.": "關閉正在使用的 VPN 或 Proxy，然後重試。",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "當 YouTube 要求你確認自己不是機器人時，應用程式現在會告訴你該怎麼做，而不是開啟一個沒有任何可點內容的視窗。",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube 暫時封鎖了來自你網路的下載。請關閉正在使用的 VPN 或 Proxy，或稍等一會兒再重試。如果仍然發生，請從無痕視窗匯入 Cookie。",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube 暫時封鎖了來自你網路的下載。請關閉正在使用的 VPN 或 Proxy，或稍等一會兒再重試。如果仍然發生，請連接瀏覽器擴充功能或匯入 Cookie。",
   "YouTube is blocking your network for now.": "YouTube 暫時封鎖了你的網路。",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube 有時會停止來自某個網路的下載，常見於 VPN、共用網路或連續大量下載之後。視窗中沒有需要完成的驗證。"
 }

@@ -580,6 +580,8 @@
   "Only supported on Windows": "Alleen ondersteund op Windows",
   "Open": "Openen",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Open een privévenster of incognitovenster en meld je aan bij YouTube. Sta je cookie-exportextensie indien nodig toe in dat venster.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Makkelijker: verbind de browserextensie. Die gebruikt de browser waarin je al bij YouTube bent aangemeld, dus je hoeft je niet opnieuw aan te melden en geen bestand te exporteren.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Blijft Google vragen om te bevestigen dat jij het bent, lees de code dan op je telefoon of in je gewone browservenster, waar je e-mail al open staat. Als je je in het privévenster bij je e-mail aanmeldt, begint dezelfde controle opnieuw.",
   "Open containing folder": "Bijbehorende map openen",
   "Open downloads": "Downloads openen",
   "Open folder": "Map openen",
@@ -1300,12 +1302,12 @@
     "other": "Links uit je browser klaar: {count}. Klik op \"Beginnen met downloaden\" om ze allemaal te downloaden."
   },
   "Help when YouTube blocks your network": "Hulp als YouTube je netwerk blokkeert",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Blijft het gebeuren, importeer dan cookies uit een privévenster met de cookiehelper.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Blijft het gebeuren, verbind dan de browserextensie of importeer cookies met de cookiehelper.",
   "Off. Browser links collect in the link box until you press Start.": "Uit. Links uit je browser verzamelen zich in het linkvak tot je op \"Beginnen met downloaden\" klikt.",
   "Or wait an hour or so, then retry.": "Of wacht ongeveer een uur en probeer het dan opnieuw.",
   "Turn off any VPN or proxy and retry.": "Zet een eventuele VPN of proxy uit en probeer het opnieuw.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Als YouTube je vraagt te bevestigen dat je geen bot bent, zegt de app nu wat je moet doen, in plaats van een venster te openen waarin niets te klikken valt.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube blokkeert voorlopig downloads vanaf je netwerk. Zet een eventuele VPN of proxy uit, of wacht even, en probeer het opnieuw. Blijft het gebeuren, importeer dan cookies uit een privévenster.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube blokkeert voorlopig downloads vanaf je netwerk. Zet een eventuele VPN of proxy uit, of wacht even, en probeer het opnieuw. Blijft het gebeuren, verbind dan de browserextensie of importeer cookies.",
   "YouTube is blocking your network for now.": "YouTube blokkeert je netwerk voorlopig.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube stopt soms downloads vanaf een netwerk, vaak bij een VPN, een gedeeld netwerk of na veel downloads achter elkaar. Er is geen controle die je in een venster kunt afronden."
 }

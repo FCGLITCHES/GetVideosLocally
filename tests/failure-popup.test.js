@@ -35,6 +35,26 @@ test("a dismissed cause stays quiet for a while and a new cause does not", () =>
   assert.equal(popup.note("network", "d"), true);
 });
 
+test("a cause the user just closed does not take over an open popup", () => {
+  const { popup } = popupAt();
+  popup.note("network", "a");
+  popup.close({ dismissed: true });
+  assert.equal(popup.note("auth", "b"), true);
+  assert.equal(popup.note("network", "c"), false);
+  assert.equal(popup.open, true);
+  assert.equal(popup.count, 1);
+  assert.equal(popup.note("auth", "d"), true);
+  assert.equal(popup.count, 2);
+});
+
+test("a download that was retried no longer counts", () => {
+  const { popup } = popupAt();
+  popup.note("network", "a");
+  popup.forget("a");
+  popup.note("network", "b");
+  assert.equal(popup.count, 1);
+});
+
 test("closing it because the user moved on does not quiet the cause", () => {
   const { popup } = popupAt();
   popup.note("network", "a");

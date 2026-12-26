@@ -580,6 +580,8 @@
   "Only supported on Windows": "صرف Windows پر معاون",
   "Open": "کھولیں",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "ایک پرائیویٹ/انکاگنیٹو ونڈو کھولیں اور YouTube میں سائن اِن کریں۔ ضرورت ہو تو اس ونڈو میں اپنی کوکی ایکسپورٹ ایکسٹینشن کی اجازت دیں۔",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "آسان طریقہ: براؤزر ایکسٹینشن کنیکٹ کریں۔ یہ وہی براؤزر استعمال کرتی ہے جس میں آپ پہلے سے YouTube میں سائن اِن ہیں، اس لیے نہ نیا سائن اِن درکار ہے اور نہ کوئی فائل ایکسپورٹ کرنی پڑتی ہے۔",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "اگر Google بار بار تصدیق مانگے کہ یہ آپ ہی ہیں تو کوڈ اپنے فون پر یا اپنی عام براؤزر ونڈو میں پڑھیں، جہاں آپ کی ای میل پہلے سے کھلی ہے۔ پرائیویٹ ونڈو کے اندر اپنی ای میل میں سائن اِن کرنے سے وہی جانچ دوبارہ شروع ہو جاتی ہے۔",
   "Open containing folder": "متعلقہ فولڈر کھولیں",
   "Open downloads": "ڈاؤن لوڈز کھولیں",
   "Open folder": "فولڈر کھولیں",
@@ -1300,12 +1302,12 @@
     "other": "آپ کے براؤزر سے آئے لنکس تیار: {count}۔ سب ڈاؤن لوڈ کرنے کے لیے \"ڈاؤن لوڈ شروع کریں\" دبائیں۔"
   },
   "Help when YouTube blocks your network": "جب YouTube آپ کا نیٹ ورک روک دے تو مدد",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "اگر ایسا ہوتا رہے تو کوکیز ہیلپر سے کسی پرائیویٹ ونڈو کی کوکیز امپورٹ کریں۔",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "اگر ایسا ہوتا رہے تو براؤزر ایکسٹینشن کنیکٹ کریں یا کوکیز ہیلپر سے کوکیز امپورٹ کریں۔",
   "Off. Browser links collect in the link box until you press Start.": "بند۔ \"ڈاؤن لوڈ شروع کریں\" دبانے تک براؤزر کے لنکس لنک باکس میں جمع ہوتے رہتے ہیں۔",
   "Or wait an hour or so, then retry.": "یا تقریباً ایک گھنٹہ انتظار کریں، پھر دوبارہ کوشش کریں۔",
   "Turn off any VPN or proxy and retry.": "کوئی بھی VPN یا پراکسی بند کریں اور دوبارہ کوشش کریں۔",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "جب YouTube آپ سے تصدیق مانگتا ہے کہ آپ بوٹ نہیں ہیں، تو ایپ اب بتاتی ہے کہ کیا کرنا ہے، ایسی ونڈو کھولنے کے بجائے جس میں کلک کرنے کو کچھ نہیں۔",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube فی الحال آپ کے نیٹ ورک سے ڈاؤن لوڈز روک رہا ہے۔ کوئی بھی VPN یا پراکسی بند کریں، یا تھوڑی دیر انتظار کریں، پھر دوبارہ کوشش کریں۔ اگر ایسا ہوتا رہے تو کسی پرائیویٹ ونڈو کی کوکیز امپورٹ کریں۔",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube فی الحال آپ کے نیٹ ورک سے ڈاؤن لوڈز روک رہا ہے۔ کوئی بھی VPN یا پراکسی بند کریں، یا تھوڑی دیر انتظار کریں، پھر دوبارہ کوشش کریں۔ اگر ایسا ہوتا رہے تو براؤزر ایکسٹینشن کنیکٹ کریں یا کوکیز امپورٹ کریں۔",
   "YouTube is blocking your network for now.": "YouTube فی الحال آپ کا نیٹ ورک روک رہا ہے۔",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube کبھی کبھی کسی نیٹ ورک سے ڈاؤن لوڈز روک دیتا ہے، اکثر VPN، مشترکہ نیٹ ورک یا لگاتار کئی ڈاؤن لوڈز کے بعد۔ کسی ونڈو میں مکمل کرنے کے لیے کوئی جانچ نہیں ہے۔"
 }

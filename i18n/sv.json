@@ -580,6 +580,8 @@
   "Only supported on Windows": "Stöds bara i Windows",
   "Open": "Öppna",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Öppna ett privat fönster/inkognitofönster och logga in på YouTube. Tillåt ditt tillägg för cookie-export i det fönstret om det behövs.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Enklare: anslut webbläsartillägget. Det använder webbläsaren där du redan är inloggad på YouTube, så du behöver inte logga in igen eller exportera någon fil.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Om Google gång på gång ber dig bekräfta att det är du, läs koden på din telefon eller i ditt vanliga webbläsarfönster, där din e-post redan är öppen. Om du loggar in på din e-post i det privata fönstret börjar samma kontroll om.",
   "Open containing folder": "Öppna mappen som innehåller filen",
   "Open downloads": "Öppna nedladdningar",
   "Open folder": "Öppna mappen",
@@ -1300,12 +1302,12 @@
     "other": "Länkar från webbläsaren klara: {count}. Tryck på ”Börja ladda ner” för att ladda ner alla."
   },
   "Help when YouTube blocks your network": "Hjälp när YouTube blockerar ditt nätverk",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Om det fortsätter, importera cookies från ett privat fönster med cookie-hjälpen.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Om det fortsätter, anslut webbläsartillägget eller importera cookies med cookie-hjälpen.",
   "Off. Browser links collect in the link box until you press Start.": "Av. Länkar från webbläsaren samlas i länkfältet tills du trycker på ”Börja ladda ner”.",
   "Or wait an hour or so, then retry.": "Eller vänta ungefär en timme och försök igen.",
   "Turn off any VPN or proxy and retry.": "Stäng av VPN eller proxy och försök igen.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "När YouTube ber dig bekräfta att du inte är en robot säger appen nu vad du ska göra, i stället för att öppna ett fönster utan något att klicka på.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube blockerar för tillfället nedladdningar från ditt nätverk. Stäng av VPN eller proxy, eller vänta en stund, och försök igen. Om det fortsätter, importera cookies från ett privat fönster.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube blockerar för tillfället nedladdningar från ditt nätverk. Stäng av VPN eller proxy, eller vänta en stund, och försök igen. Om det fortsätter, anslut webbläsartillägget eller importera cookies.",
   "YouTube is blocking your network for now.": "YouTube blockerar ditt nätverk för tillfället.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube stoppar ibland nedladdningar från ett nätverk, ofta ett VPN, ett delat nätverk eller efter många nedladdningar i rad. Det finns ingen kontroll att slutföra i ett fönster."
 }

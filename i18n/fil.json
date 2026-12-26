@@ -580,6 +580,8 @@
   "Only supported on Windows": "Sa Windows lang suportado",
   "Open": "Buksan",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Magbukas ng private/incognito window at mag-sign in sa YouTube. Payagan ang iyong cookie-export extension sa window na iyon kung kinakailangan.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Mas madali: ikonekta ang browser extension. Ginagamit nito ang browser kung saan naka-sign in ka na sa YouTube, kaya walang bagong pag-sign in at walang file na ie-export.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Kung paulit-ulit na hinihiling ng Google na kumpirmahin mong ikaw ito, basahin ang code sa iyong telepono o sa karaniwan mong browser window, kung saan bukas na ang email mo. Kapag nag-sign in ka sa email mo sa loob ng private window, magsisimula ulit ang parehong pagsusuri.",
   "Open containing folder": "Buksan ang kinalalagyang folder",
   "Open downloads": "Buksan ang mga download",
   "Open folder": "Buksan ang folder",
@@ -1300,12 +1302,12 @@
     "other": "Mga link mula sa browser mo na handa na: {count}. Pindutin ang \"Simulang Mag-download\" para i-download lahat."
   },
   "Help when YouTube blocks your network": "Tulong kapag hinaharang ng YouTube ang network mo",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Kung paulit-ulit itong nangyayari, mag-import ng cookies mula sa private window gamit ang cookies helper.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Kung paulit-ulit itong nangyayari, ikonekta ang browser extension o mag-import ng cookies gamit ang cookies helper.",
   "Off. Browser links collect in the link box until you press Start.": "Naka-off. Naiipon ang mga link mula sa browser sa kahon ng link hanggang pindutin mo ang \"Simulang Mag-download\".",
   "Or wait an hour or so, then retry.": "O maghintay nang mga isang oras, saka subukang muli.",
   "Turn off any VPN or proxy and retry.": "I-off ang anumang VPN o proxy at subukang muli.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Kapag hiniling ng YouTube na kumpirmahin mong hindi ka bot, sinasabi na ngayon ng app kung ano ang gagawin, sa halip na magbukas ng window na walang mapipindot.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "Hinaharang muna ng YouTube ang mga download mula sa network mo. I-off ang anumang VPN o proxy, o maghintay nang kaunti, saka subukang muli. Kung paulit-ulit itong nangyayari, mag-import ng cookies mula sa private window.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "Hinaharang muna ng YouTube ang mga download mula sa network mo. I-off ang anumang VPN o proxy, o maghintay nang kaunti, saka subukang muli. Kung paulit-ulit itong nangyayari, ikonekta ang browser extension o mag-import ng cookies.",
   "YouTube is blocking your network for now.": "Hinaharang muna ng YouTube ang network mo.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Minsan pinahihinto ng YouTube ang mga download mula sa isang network, kadalasan VPN, shared network, o pagkatapos ng maraming sunod-sunod na download. Walang check na kailangang tapusin sa isang window."
 }

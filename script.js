@@ -1629,7 +1629,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 steps: [
                     tr('Turn off any VPN or proxy and retry.'),
                     tr('Or wait an hour or so, then retry.'),
-                    tr('If it keeps happening, import cookies from a private window with the cookies helper.')
+                    tr('If it keeps happening, connect the browser extension or import cookies with the cookies helper.')
                 ],
                 actionLabel: tr('Import Cookies'),
                 action: () => openCookiesHelperFlow()
@@ -2963,6 +2963,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             downloadDismissals.dismiss(itemId);
             removeDownloadItemFromUI(itemId);
+            failurePopup.forget(itemId);
             if (![...downloadItemsState.values()].some(item => item.retryable)) {
                 hideFailureHelp();
                 closeFailurePopup();
@@ -3041,6 +3042,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             dismissedDownloadItems.add(itemId);
             removeDownloadItemFromUI(itemId);
+            // The retry was accepted, so the old failure no longer counts in the popup.
+            failurePopup.forget(itemId);
+            if (![...downloadItemsState.values()].some(item => item.retryable)) closeFailurePopup();
             showStatus(t('Retry requested...'), 'youtube', 'success');
             return true;
         } catch (error) {

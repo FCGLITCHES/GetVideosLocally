@@ -612,6 +612,8 @@
   "Only supported on Windows": "Підтримується лише у Windows",
   "Open": "Відкрити",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Відкрийте приватне вікно або вікно інкогніто й увійдіть до YouTube. За потреби дозвольте в цьому вікні розширення для експорту cookies.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Простіше: підключіть розширення для браузера. Воно використовує браузер, у якому ви вже ввійшли до YouTube, тож не потрібно входити знову чи експортувати файл.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Якщо Google знову і знову просить підтвердити, що це ви, прочитайте код на телефоні або у звичайному вікні браузера, де ваша пошта вже відкрита. Вхід до пошти в приватному вікні запускає ту саму перевірку заново.",
   "Open containing folder": "Відкрити папку з файлом",
   "Open downloads": "Відкрити завантаження",
   "Open folder": "Відкрити папку",
@@ -1374,12 +1376,12 @@
     "other": "Посилання з браузера готові: {count}. Натисніть «Почати завантаження», щоб завантажити їх усі."
   },
   "Help when YouTube blocks your network": "Допомога, коли YouTube блокує вашу мережу",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Якщо це повторюється, імпортуйте cookies з приватного вікна за допомогою помічника cookies.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Якщо це повторюється, підключіть розширення для браузера або імпортуйте cookies за допомогою помічника cookies.",
   "Off. Browser links collect in the link box until you press Start.": "Вимкнено. Посилання з браузера збираються в полі посилань, доки ви не натиснете «Почати завантаження».",
   "Or wait an hour or so, then retry.": "Або зачекайте близько години й спробуйте знову.",
   "Turn off any VPN or proxy and retry.": "Вимкніть VPN або проксі та спробуйте знову.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Коли YouTube просить підтвердити, що ви не робот, застосунок тепер підказує, що робити, замість того щоб відкривати вікно, де нема чого натиснути.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube поки що блокує завантаження з вашої мережі. Вимкніть VPN або проксі чи трохи зачекайте й спробуйте знову. Якщо це повторюється, імпортуйте cookies з приватного вікна.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube поки що блокує завантаження з вашої мережі. Вимкніть VPN або проксі чи трохи зачекайте й спробуйте знову. Якщо це повторюється, підключіть розширення для браузера або імпортуйте cookies.",
   "YouTube is blocking your network for now.": "YouTube поки що блокує вашу мережу.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube іноді зупиняє завантаження з певної мережі, часто через VPN, спільну мережу або після багатьох завантажень поспіль. Перевірки, яку можна пройти у вікні, немає."
 }

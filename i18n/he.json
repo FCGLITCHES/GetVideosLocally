@@ -596,6 +596,8 @@
   "Only supported on Windows": "נתמך ב-Windows בלבד",
   "Open": "פתח",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "פתח חלון פרטי/גלישה בסתר והתחבר ל-YouTube. אפשר את תוסף ייצוא ה-Cookie שלך בחלון זה במידת הצורך.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "קל יותר: חבר את תוסף הדפדפן. הוא משתמש בדפדפן שבו אתה כבר מחובר ל-YouTube, כך שאין צורך בהתחברות חדשה או בייצוא קובץ.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "אם Google ממשיך לבקש ממך לאשר שזה אתה, קרא את הקוד בטלפון או בחלון הדפדפן הרגיל שלך, שבו תיבת הדואר שלך כבר פתוחה. התחברות לדואר בתוך החלון הפרטי מתחילה את אותה בדיקה מחדש.",
   "Open containing folder": "פתח את התיקייה המכילה",
   "Open downloads": "פתח הורדות",
   "Open folder": "פתח תיקייה",
@@ -1337,12 +1339,12 @@
     "other": "קישורים מהדפדפן מוכנים: {count}. לחץ על \"התחל להוריד\" כדי להוריד את כולם."
   },
   "Help when YouTube blocks your network": "עזרה כש-YouTube חוסם את הרשת שלך",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "אם זה ממשיך לקרות, ייבא קובצי Cookie מחלון פרטי בעזרת עוזר קובצי ה-Cookie.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "אם זה ממשיך לקרות, חבר את תוסף הדפדפן או ייבא קובצי Cookie בעזרת עוזר קובצי ה-Cookie.",
   "Off. Browser links collect in the link box until you press Start.": "כבוי. קישורים מהדפדפן מצטברים בתיבת הקישורים עד שתלחץ על \"התחל להוריד\".",
   "Or wait an hour or so, then retry.": "או המתן כשעה ונסה שוב.",
   "Turn off any VPN or proxy and retry.": "כבה כל VPN או פרוקסי ונסה שוב.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "כש-YouTube מבקש ממך לאשר שאינך בוט, האפליקציה אומרת עכשיו מה לעשות, במקום לפתוח חלון שאין בו על מה ללחוץ.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube חוסם כרגע הורדות מהרשת שלך. כבה כל VPN או פרוקסי, או המתן זמן מה, ונסה שוב. אם זה ממשיך לקרות, ייבא קובצי Cookie מחלון פרטי.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube חוסם כרגע הורדות מהרשת שלך. כבה כל VPN או פרוקסי, או המתן זמן מה, ונסה שוב. אם זה ממשיך לקרות, חבר את תוסף הדפדפן או ייבא קובצי Cookie.",
   "YouTube is blocking your network for now.": "YouTube חוסם כרגע את הרשת שלך.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube עוצר לפעמים הורדות מרשת מסוימת, לרוב VPN, רשת משותפת או אחרי הורדות רבות ברצף. אין בדיקה להשלים בחלון."
 }
