@@ -2963,7 +2963,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             downloadDismissals.dismiss(itemId);
             removeDownloadItemFromUI(itemId);
-            failurePopup.forget(itemId);
+            forgetFailedDownload(itemId);
             if (![...downloadItemsState.values()].some(item => item.retryable)) {
                 hideFailureHelp();
                 closeFailurePopup();
@@ -3043,7 +3043,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dismissedDownloadItems.add(itemId);
             removeDownloadItemFromUI(itemId);
             // The retry was accepted, so the old failure no longer counts in the popup.
-            failurePopup.forget(itemId);
+            forgetFailedDownload(itemId);
             if (![...downloadItemsState.values()].some(item => item.retryable)) closeFailurePopup();
             showStatus(t('Retry requested...'), 'youtube', 'success');
             return true;
@@ -5337,6 +5337,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const FAILURE_UPDATE_CHECK_MS = 10 * 60 * 1000;
     let failurePopupFix = null;
     let failurePopupError = '';
+    let failurePopupHelp = null;
+    let failurePopupGenericText = '';
+
+    // The title and the line under it, for the cause and the count shown now.
+    function renderFailurePopupText() {
+        const help = failurePopupHelp;
+        if (!help) return;
+        const generic = help.id === 'generic';
+        const several = failurePopup.count > 1;
+        failurePopupTitle.textContent = several
+            ? t.plural(failurePopup.count, '{count} download failed', '{count} downloads failed')
+            : (generic ? t('Download failed') : help.title);
+        failurePopupDesc.textContent = generic
+            ? failurePopupGenericText
+            : (several ? help.title : help.description);
+    }
+
+    // A failed download was retried or removed, so it no longer counts.
+    function forgetFailedDownload(itemId) {
+        failurePopup.forget(itemId);
+        if (failurePopup.open) renderFailurePopupText();
+    }
 
     function setFailurePopupStatus(text) {
         if (!failurePopupStatus) return;
@@ -5350,15 +5372,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const help = buildFailureHelpConfig(errorMessage);
         if (!failurePopup.note(help.id, itemId)) return;
         const generic = help.id === 'generic';
-        const several = failurePopup.count > 1;
-        const headline = generic ? t('Download failed') : help.title;
         failurePopupError = String(errorMessage);
-        failurePopupTitle.textContent = several
-            ? t.plural(failurePopup.count, '{count} download failed', '{count} downloads failed')
-            : headline;
-        failurePopupDesc.textContent = generic
+        failurePopupHelp = help;
+        failurePopupGenericText = generic
             ? String(displayMessage || serverError({ error: errorMessage }, t('Download failed'))).slice(0, 240)
-            : (several ? help.title : help.description);
+            : '';
+        renderFailurePopupText();
         // The generic action is "Report this problem", which has its own button here.
         failurePopupFix = generic ? null : help.action || null;
         failurePopupFixBtn.hidden = !failurePopupFix;
