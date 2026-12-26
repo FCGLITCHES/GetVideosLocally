@@ -12,6 +12,12 @@
     "many": "Právě probíhá {count} stahování. Co chcete udělat?",
     "other": "Právě probíhá {count} stahování. Co chcete udělat?"
   },
+  "{count} downloads failed": {
+    "one": "{count} stahování selhalo",
+    "few": "{count} stahování selhala",
+    "many": "{count} stahování selhalo",
+    "other": "{count} stahování selhalo"
+  },
   "{count} downloads wait for it": {
     "one": "{count} stahování na to čeká",
     "few": "{count} stahování na to čekají",
@@ -121,6 +127,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Požadavek přerušila chyba sítě. Zkontrolujte připojení a zkuste to znovu.",
   "A new version is available": "Je k dispozici nová verze",
   "A new version is ready": "Nová verze je připravena",
+  "A newer version may fix this. Update, then retry.": "Novější verze to může opravit. Aktualizujte a zkuste to znovu.",
   "About": "O aplikaci",
   "About LAN discovery": "O zjišťování v síti LAN",
   "Action": "Akce",
@@ -450,6 +457,7 @@
   "General": "Obecné",
   "General Support": "Obecná podpora",
   "Generate": "Vytvořit",
+  "Generate diagnostics bundle": "Vytvořit balíček diagnostiky",
   "Generating...": "Vytváří se...",
   "Get started": "Začít",
   "Get update": "Získat aktualizaci",
@@ -604,6 +612,8 @@
   "Only supported on Windows": "Podporováno pouze ve Windows",
   "Open": "Otevřít",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Otevřete anonymní okno a přihlaste se k YouTube. V případě potřeby v tomto okně povolte rozšíření pro export souborů cookie.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Jednodušší: připojte rozšíření prohlížeče. Používá prohlížeč, ve kterém už jste k YouTube přihlášeni, takže se nemusíte znovu přihlašovat ani exportovat soubor.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Pokud vás Google stále žádá o potvrzení, že jste to vy, přečtěte si kód v telefonu nebo v běžném okně prohlížeče, kde už máte e-mail otevřený. Přihlášení k e-mailu v anonymním okně spustí stejnou kontrolu znovu.",
   "Open containing folder": "Otevřít umístění souboru",
   "Open downloads": "Otevřít stažené",
   "Open folder": "Otevřít složku",
@@ -709,6 +719,7 @@
   "Report sent. Replies go to {email}.": "Hlášení odesláno. Odpovědi půjdou na {email}.",
   "Report sent. Thanks for telling us.": "Hlášení odesláno. Děkujeme, že jste nám to oznámili.",
   "Report this problem": "Nahlásit tento problém",
+  "Report with diagnostics": "Nahlásit s diagnostikou",
   "Requesting download...": "Žádá se o stažení...",
   "Required": "Povinné",
   "Reset to default": "Obnovit výchozí",
@@ -1365,12 +1376,12 @@
     "other": "Odkazy z prohlížeče připravené ke stažení: {count}. Všechny stáhnete tlačítkem „Začít stahovat“."
   },
   "Help when YouTube blocks your network": "Pomoc, když YouTube blokuje vaši síť",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Pokud se to opakuje, importujte soubory cookie z anonymního okna pomocí pomocníka pro soubory cookie.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Pokud se to opakuje, připojte rozšíření prohlížeče nebo importujte soubory cookie pomocí pomocníka pro soubory cookie.",
   "Off. Browser links collect in the link box until you press Start.": "Vypnuto. Odkazy z prohlížeče se sbírají v poli pro odkazy, dokud nestisknete „Začít stahovat“.",
   "Or wait an hour or so, then retry.": "Nebo asi hodinu počkejte a zkuste to znovu.",
   "Turn off any VPN or proxy and retry.": "Vypněte VPN nebo proxy a zkuste to znovu.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Když vás YouTube požádá o potvrzení, že nejste robot, aplikace teď řekne, co dělat, místo aby otevřela okno, kde není na co kliknout.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube teď blokuje stahování z vaší sítě. Vypněte VPN nebo proxy, nebo chvíli počkejte, a zkuste to znovu. Pokud se to opakuje, importujte soubory cookie z anonymního okna.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube teď blokuje stahování z vaší sítě. Vypněte VPN nebo proxy, nebo chvíli počkejte, a zkuste to znovu. Pokud se to opakuje, připojte rozšíření prohlížeče nebo importujte soubory cookie.",
   "YouTube is blocking your network for now.": "YouTube teď blokuje vaši síť.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube někdy zastaví stahování z určité sítě, často z VPN, ze sdílené sítě nebo po mnoha staženích za sebou. V okně není žádná kontrola k dokončení."
 }

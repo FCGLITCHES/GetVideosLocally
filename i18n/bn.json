@@ -8,6 +8,10 @@
     "one": "{count}টি ডাউনলোড চলছে। আপনি কী করতে চান?",
     "other": "{count}টি ডাউনলোড চলছে। আপনি কী করতে চান?"
   },
+  "{count} downloads failed": {
+    "one": "{count}টি ডাউনলোড ব্যর্থ হয়েছে",
+    "other": "{count}টি ডাউনলোড ব্যর্থ হয়েছে"
+  },
   "{count} downloads wait for it": {
     "one": "{count}টি ডাউনলোড এর জন্য অপেক্ষা করছে",
     "other": "{count}টি ডাউনলোড এর জন্য অপেক্ষা করছে"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "নেটওয়ার্ক ত্রুটির কারণে অনুরোধ বাধাপ্রাপ্ত হয়েছে। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
   "A new version is available": "একটি নতুন সংস্করণ পাওয়া যাচ্ছে",
   "A new version is ready": "একটি নতুন সংস্করণ প্রস্তুত",
+  "A newer version may fix this. Update, then retry.": "নতুন সংস্করণে এটি ঠিক হতে পারে। আপডেট করে আবার চেষ্টা করুন।",
   "About": "সম্পর্কে",
   "About LAN discovery": "LAN আবিষ্কার সম্পর্কে",
   "Action": "ক্রিয়া",
@@ -422,6 +427,7 @@
   "General": "সাধারণ",
   "General Support": "সাধারণ সহায়তা",
   "Generate": "তৈরি করুন",
+  "Generate diagnostics bundle": "ডায়াগনস্টিক বান্ডেল তৈরি করুন",
   "Generating...": "তৈরি হচ্ছে...",
   "Get started": "শুরু করুন",
   "Get update": "আপডেট নিন",
@@ -574,6 +580,8 @@
   "Only supported on Windows": "শুধু Windows-এ সমর্থিত",
   "Open": "খুলুন",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "একটি প্রাইভেট/ইনকগনিটো উইন্ডো খুলে YouTube-এ সাইন ইন করুন। প্রয়োজনে সেই উইন্ডোতে আপনার কুকি-এক্সপোর্ট এক্সটেনশনের অনুমতি দিন।",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "সহজ উপায়: ব্রাউজার এক্সটেনশনটি সংযুক্ত করুন। এটি সেই ব্রাউজার ব্যবহার করে যেখানে আপনি আগে থেকেই YouTube-এ সাইন ইন করে আছেন, তাই নতুন করে সাইন ইন করতে বা ফাইল এক্সপোর্ট করতে হয় না।",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Google যদি বারবার আপনার পরিচয় নিশ্চিত করতে বলে, তবে কোডটি আপনার ফোনে বা আপনার সাধারণ ব্রাউজার উইন্ডোতে পড়ুন, যেখানে আপনার ইমেইল আগে থেকেই খোলা আছে। প্রাইভেট উইন্ডোর ভেতরে ইমেইলে সাইন ইন করলে একই যাচাই আবার শুরু হয়।",
   "Open containing folder": "ফাইলটি যে ফোল্ডারে আছে সেটি খুলুন",
   "Open downloads": "ডাউনলোড খুলুন",
   "Open folder": "ফোল্ডার খুলুন",
@@ -677,6 +685,7 @@
   "Report sent. Replies go to {email}.": "রিপোর্ট পাঠানো হয়েছে। উত্তর {email} ঠিকানায় যাবে।",
   "Report sent. Thanks for telling us.": "রিপোর্ট পাঠানো হয়েছে। জানানোর জন্য ধন্যবাদ।",
   "Report this problem": "এই সমস্যা রিপোর্ট করুন",
+  "Report with diagnostics": "ডায়াগনস্টিকসহ রিপোর্ট করুন",
   "Requesting download...": "ডাউনলোডের অনুরোধ করা হচ্ছে...",
   "Required": "আবশ্যক",
   "Reset to default": "ডিফল্টে ফিরিয়ে আনুন",
@@ -1293,12 +1302,12 @@
     "other": "আপনার ব্রাউজার থেকে আসা লিংক প্রস্তুত: {count}টি। সবগুলো ডাউনলোড করতে “ডাউনলোড শুরু করুন” চাপুন।"
   },
   "Help when YouTube blocks your network": "YouTube আপনার নেটওয়ার্ক আটকালে সাহায্য",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "বারবার এমন হলে কুকি সহায়ক দিয়ে একটি প্রাইভেট উইন্ডো থেকে কুকি ইমপোর্ট করুন।",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "বারবার এমন হলে ব্রাউজার এক্সটেনশনটি সংযুক্ত করুন, অথবা কুকি সহায়ক দিয়ে কুকি ইমপোর্ট করুন।",
   "Off. Browser links collect in the link box until you press Start.": "বন্ধ। “ডাউনলোড শুরু করুন” না চাপা পর্যন্ত ব্রাউজারের লিংকগুলো লিংকের ঘরে জমা হয়।",
   "Or wait an hour or so, then retry.": "অথবা ঘণ্টাখানেক অপেক্ষা করে আবার চেষ্টা করুন।",
   "Turn off any VPN or proxy and retry.": "কোনো VPN বা প্রক্সি বন্ধ করে আবার চেষ্টা করুন।",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube যখন আপনি বট নন তা নিশ্চিত করতে বলে, অ্যাপ এখন জানিয়ে দেয় কী করতে হবে, ক্লিক করার কিছু নেই এমন উইন্ডো খোলার বদলে।",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube আপাতত আপনার নেটওয়ার্ক থেকে ডাউনলোড আটকাচ্ছে। কোনো VPN বা প্রক্সি বন্ধ করুন, অথবা কিছুক্ষণ অপেক্ষা করুন, তারপর আবার চেষ্টা করুন। বারবার এমন হলে একটি প্রাইভেট উইন্ডো থেকে কুকি ইমপোর্ট করুন।",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube আপাতত আপনার নেটওয়ার্ক থেকে ডাউনলোড আটকাচ্ছে। কোনো VPN বা প্রক্সি বন্ধ করুন, অথবা কিছুক্ষণ অপেক্ষা করুন, তারপর আবার চেষ্টা করুন। বারবার এমন হলে ব্রাউজার এক্সটেনশনটি সংযুক্ত করুন অথবা কুকি ইমপোর্ট করুন।",
   "YouTube is blocking your network for now.": "YouTube আপাতত আপনার নেটওয়ার্ক আটকাচ্ছে।",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube মাঝে মাঝে কোনো নেটওয়ার্ক থেকে ডাউনলোড থামিয়ে দেয়, প্রায়ই VPN, শেয়ার করা নেটওয়ার্ক বা পরপর অনেক ডাউনলোডের পরে। উইন্ডোতে সম্পূর্ণ করার মতো কোনো যাচাই নেই।"
 }

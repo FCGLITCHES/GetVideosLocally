@@ -10,6 +10,11 @@
     "few": "Trenutno su u tijeku {count} preuzimanja. Što želite učiniti?",
     "other": "Trenutno je u tijeku {count} preuzimanja. Što želite učiniti?"
   },
+  "{count} downloads failed": {
+    "one": "{count} preuzimanje nije uspjelo",
+    "few": "{count} preuzimanja nisu uspjela",
+    "other": "{count} preuzimanja nije uspjelo"
+  },
   "{count} downloads wait for it": {
     "one": "{count} preuzimanje čeka na to",
     "few": "{count} preuzimanja čekaju na to",
@@ -110,6 +115,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Mrežna pogreška prekinula je zahtjev. Provjerite vezu i pokušajte ponovno.",
   "A new version is available": "Dostupna je nova verzija",
   "A new version is ready": "Nova je verzija spremna",
+  "A newer version may fix this. Update, then retry.": "Novija verzija možda će to popraviti. Ažurirajte pa pokušajte ponovno.",
   "About": "O aplikaciji",
   "About LAN discovery": "O otkrivanju na LAN-u",
   "Action": "Radnja",
@@ -436,6 +442,7 @@
   "General": "Općenito",
   "General Support": "Opća podrška",
   "Generate": "Izradi",
+  "Generate diagnostics bundle": "Izradi dijagnostički paket",
   "Generating...": "Izrada...",
   "Get started": "Započnite",
   "Get update": "Preuzmi ažuriranje",
@@ -589,6 +596,8 @@
   "Only supported on Windows": "Podržano samo u sustavu Windows",
   "Open": "Otvori",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Otvorite privatni prozor ili prozor za anonimno pregledavanje i prijavite se na YouTube. Po potrebi u tom prozoru dopustite proširenje za izvoz kolačića.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Lakše: povežite proširenje preglednika. Ono koristi preglednik u kojem ste već prijavljeni na YouTube, pa nema nove prijave ni izvoza datoteke.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Ako Google stalno traži da potvrdite da ste to vi, pročitajte kôd na telefonu ili u uobičajenom prozoru preglednika, gdje vam je e-pošta već otvorena. Prijava u e-poštu unutar privatnog prozora pokreće istu provjeru ispočetka.",
   "Open containing folder": "Otvori mapu s datotekom",
   "Open downloads": "Otvori preuzimanja",
   "Open folder": "Otvori mapu",
@@ -693,6 +702,7 @@
   "Report sent. Replies go to {email}.": "Izvješće je poslano. Odgovori stižu na {email}.",
   "Report sent. Thanks for telling us.": "Izvješće je poslano. Hvala što ste nam javili.",
   "Report this problem": "Prijavi ovaj problem",
+  "Report with diagnostics": "Prijavi s dijagnostikom",
   "Requesting download...": "Zahtijeva se preuzimanje...",
   "Required": "Obavezno",
   "Reset to default": "Vrati na zadano",
@@ -1329,12 +1339,12 @@
     "other": "Poveznice iz preglednika spremne za preuzimanje: {count}. Pritisnite „Započni preuzimanje” da biste ih preuzeli sve."
   },
   "Help when YouTube blocks your network": "Pomoć kada YouTube blokira vašu mrežu",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Ako se to ponavlja, uvezite kolačiće iz privatnog prozora pomoću pomoćnika za kolačiće.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Ako se to ponavlja, povežite proširenje preglednika ili uvezite kolačiće pomoću pomoćnika za kolačiće.",
   "Off. Browser links collect in the link box until you press Start.": "Isključeno. Poveznice iz preglednika skupljaju se u polju za poveznice dok ne pritisnete „Započni preuzimanje”.",
   "Or wait an hour or so, then retry.": "Ili pričekajte otprilike sat vremena pa pokušajte ponovno.",
   "Turn off any VPN or proxy and retry.": "Isključite VPN ili proxy i pokušajte ponovno.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Kada vas YouTube zatraži da potvrdite da niste bot, aplikacija sada kaže što učiniti, umjesto da otvori prozor u kojem nema ničega za kliknuti.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube zasad blokira preuzimanja s vaše mreže. Isključite VPN ili proxy ili malo pričekajte pa pokušajte ponovno. Ako se to ponavlja, uvezite kolačiće iz privatnog prozora.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube zasad blokira preuzimanja s vaše mreže. Isključite VPN ili proxy ili malo pričekajte pa pokušajte ponovno. Ako se to ponavlja, povežite proširenje preglednika ili uvezite kolačiće.",
   "YouTube is blocking your network for now.": "YouTube zasad blokira vašu mrežu.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube ponekad zaustavi preuzimanja s neke mreže, često s VPN-a, dijeljene mreže ili nakon mnogo preuzimanja zaredom. U prozoru nema provjere koju biste trebali dovršiti."
 }

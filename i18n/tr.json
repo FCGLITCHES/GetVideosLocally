@@ -8,6 +8,10 @@
     "one": "Şu anda {count} indirme sürüyor. Ne yapmak istersiniz?",
     "other": "Şu anda {count} indirme sürüyor. Ne yapmak istersiniz?"
   },
+  "{count} downloads failed": {
+    "one": "{count} indirme başarısız oldu",
+    "other": "{count} indirme başarısız oldu"
+  },
   "{count} downloads wait for it": {
     "one": "{count} indirme bunu bekliyor",
     "other": "{count} indirme bunu bekliyor"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Bir ağ hatası isteği yarıda kesti. Bağlantınızı kontrol edip yeniden deneyin.",
   "A new version is available": "Yeni bir sürüm var",
   "A new version is ready": "Yeni sürüm hazır",
+  "A newer version may fix this. Update, then retry.": "Daha yeni bir sürüm bunu düzeltebilir. Güncelleyin, sonra yeniden deneyin.",
   "About": "Hakkında",
   "About LAN discovery": "LAN keşfi hakkında",
   "Action": "İşlem",
@@ -422,6 +427,7 @@
   "General": "Genel",
   "General Support": "Genel destek",
   "Generate": "Oluştur",
+  "Generate diagnostics bundle": "Tanılama paketi oluştur",
   "Generating...": "Oluşturuluyor...",
   "Get started": "Başlayın",
   "Get update": "Güncellemeyi al",
@@ -574,6 +580,8 @@
   "Only supported on Windows": "Yalnızca Windows'ta desteklenir",
   "Open": "Aç",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Gizli/incognito bir pencere açıp YouTube'da oturum açın. Gerekirse çerez dışa aktarma eklentinize o pencerede izin verin.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Daha kolayı: tarayıcı eklentisini bağlayın. YouTube'da zaten oturum açtığınız tarayıcıyı kullanır; yeniden oturum açmanız veya dosya dışa aktarmanız gerekmez.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Google sürekli siz olduğunuzu doğrulamanızı isterse kodu telefonunuzda veya e-postanızın zaten açık olduğu normal tarayıcı pencerenizde okuyun. Gizli pencerede e-postanıza oturum açmak aynı denetimi yeniden başlatır.",
   "Open containing folder": "Bulunduğu klasörü aç",
   "Open downloads": "İndirilenleri aç",
   "Open folder": "Klasörü aç",
@@ -677,6 +685,7 @@
   "Report sent. Replies go to {email}.": "Rapor gönderildi. Yanıtlar {email} adresine gelecek.",
   "Report sent. Thanks for telling us.": "Rapor gönderildi. Bize bildirdiğiniz için teşekkürler.",
   "Report this problem": "Bu sorunu bildir",
+  "Report with diagnostics": "Tanılamayla bildir",
   "Requesting download...": "İndirme isteniyor...",
   "Required": "Gerekli",
   "Reset to default": "Varsayılana sıfırla",
@@ -1293,12 +1302,12 @@
     "other": "Tarayıcınızdan gelen bağlantılar hazır: {count}. Hepsini indirmek için \"İndirmeyi başlat\" düğmesine basın."
   },
   "Help when YouTube blocks your network": "YouTube ağınızı engellediğinde yardım",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Bu devam ederse çerez yardımcısıyla gizli bir pencereden çerezleri içe aktarın.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Bu devam ederse tarayıcı eklentisini bağlayın veya çerez yardımcısıyla çerezleri içe aktarın.",
   "Off. Browser links collect in the link box until you press Start.": "Kapalı. Tarayıcıdan gelen bağlantılar, \"İndirmeyi başlat\" düğmesine basana kadar bağlantı kutusunda toplanır.",
   "Or wait an hour or so, then retry.": "Ya da bir saat kadar bekleyip yeniden deneyin.",
   "Turn off any VPN or proxy and retry.": "VPN veya proxy kullanıyorsanız kapatıp yeniden deneyin.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube bot olmadığınızı onaylamanızı istediğinde uygulama artık, tıklanacak hiçbir şeyi olmayan bir pencere açmak yerine ne yapmanız gerektiğini söylüyor.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube şimdilik ağınızdan yapılan indirmeleri engelliyor. VPN veya proxy kullanıyorsanız kapatın ya da biraz bekleyin, sonra yeniden deneyin. Bu devam ederse gizli bir pencereden çerezleri içe aktarın.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube şimdilik ağınızdan yapılan indirmeleri engelliyor. VPN veya proxy kullanıyorsanız kapatın ya da biraz bekleyin, sonra yeniden deneyin. Bu devam ederse tarayıcı eklentisini bağlayın veya çerezleri içe aktarın.",
   "YouTube is blocking your network for now.": "YouTube şimdilik ağınızı engelliyor.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube bazen bir ağdan yapılan indirmeleri durdurur; bu çoğunlukla VPN, paylaşılan bir ağ veya art arda çok sayıda indirmeden sonra olur. Bir pencerede tamamlanacak bir doğrulama yoktur."
 }

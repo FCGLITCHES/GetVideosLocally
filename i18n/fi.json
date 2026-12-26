@@ -8,6 +8,10 @@
     "one": "{count} lataus on parhaillaan käynnissä. Mitä haluat tehdä?",
     "other": "{count} latausta on parhaillaan käynnissä. Mitä haluat tehdä?"
   },
+  "{count} downloads failed": {
+    "one": "{count} lataus epäonnistui",
+    "other": "{count} latausta epäonnistui"
+  },
   "{count} downloads wait for it": {
     "one": "{count} lataus odottaa sitä",
     "other": "{count} latausta odottaa sitä"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Verkkovirhe keskeytti pyynnön. Tarkista yhteys ja yritä uudelleen.",
   "A new version is available": "Uusi versio on saatavilla",
   "A new version is ready": "Uusi versio on valmis",
+  "A newer version may fix this. Update, then retry.": "Uudempi versio voi korjata tämän. Päivitä ja yritä uudelleen.",
   "About": "Tietoja",
   "About LAN discovery": "Tietoja LAN-etsinnästä",
   "Action": "Toiminto",
@@ -422,6 +427,7 @@
   "General": "Yleiset",
   "General Support": "Yleinen tuki",
   "Generate": "Luo",
+  "Generate diagnostics bundle": "Luo diagnostiikkapaketti",
   "Generating...": "Luodaan...",
   "Get started": "Aloita",
   "Get update": "Hae päivitys",
@@ -574,6 +580,8 @@
   "Only supported on Windows": "Tuettu vain Windowsissa",
   "Open": "Avaa",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Avaa yksityinen/incognito-ikkuna ja kirjaudu YouTubeen. Salli evästeiden vientilaajennus kyseisessä ikkunassa tarvittaessa.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Helpompi tapa: yhdistä selainlaajennus. Se käyttää selainta, jossa olet jo kirjautunut YouTubeen, joten uutta kirjautumista tai tiedoston vientiä ei tarvita.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Jos Google pyytää yhä uudelleen vahvistamaan, että se olet sinä, lue koodi puhelimestasi tai tavallisesta selainikkunastasi, jossa sähköpostisi on jo auki. Jos kirjaudut sähköpostiisi yksityisessä ikkunassa, sama tarkistus alkaa alusta.",
   "Open containing folder": "Avaa sisältävä kansio",
   "Open downloads": "Avaa lataukset",
   "Open folder": "Avaa kansio",
@@ -677,6 +685,7 @@
   "Report sent. Replies go to {email}.": "Raportti lähetetty. Vastaukset menevät osoitteeseen {email}.",
   "Report sent. Thanks for telling us.": "Raportti lähetetty. Kiitos ilmoituksesta.",
   "Report this problem": "Ilmoita tästä ongelmasta",
+  "Report with diagnostics": "Ilmoita diagnostiikan kanssa",
   "Requesting download...": "Pyydetään latausta...",
   "Required": "Pakollinen",
   "Reset to default": "Palauta oletus",
@@ -1293,12 +1302,12 @@
     "other": "Selaimesta tulleita linkkejä valmiina: {count}. Lataa kaikki painamalla ”Aloita lataus”."
   },
   "Help when YouTube blocks your network": "Apua, kun YouTube estää verkkosi",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Jos tämä toistuu, tuo evästeet yksityisestä ikkunasta evästeapurilla.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Jos tämä toistuu, yhdistä selainlaajennus tai tuo evästeet evästeapurilla.",
   "Off. Browser links collect in the link box until you press Start.": "Pois. Selaimen linkit kerääntyvät linkkikenttään, kunnes painat ”Aloita lataus”.",
   "Or wait an hour or so, then retry.": "Tai odota noin tunti ja yritä sitten uudelleen.",
   "Turn off any VPN or proxy and retry.": "Poista VPN tai välityspalvelin käytöstä ja yritä uudelleen.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Kun YouTube pyytää vahvistamaan, ettet ole botti, sovellus kertoo nyt, mitä tehdä, eikä avaa ikkunaa, jossa ei ole mitään klikattavaa.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube estää toistaiseksi lataukset verkostasi. Poista VPN tai välityspalvelin käytöstä tai odota hetki ja yritä sitten uudelleen. Jos tämä toistuu, tuo evästeet yksityisestä ikkunasta.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube estää toistaiseksi lataukset verkostasi. Poista VPN tai välityspalvelin käytöstä tai odota hetki ja yritä sitten uudelleen. Jos tämä toistuu, yhdistä selainlaajennus tai tuo evästeet.",
   "YouTube is blocking your network for now.": "YouTube estää verkkosi toistaiseksi.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube pysäyttää joskus lataukset tietystä verkosta, usein VPN:stä, jaetusta verkosta tai monen peräkkäisen latauksen jälkeen. Ikkunassa ei ole suoritettavaa tarkistusta."
 }

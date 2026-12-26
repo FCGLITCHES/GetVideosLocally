@@ -1260,12 +1260,38 @@
         </button>
     </aside>
 
+    <!-- A download failed: stays until closed. Several failures share one popup. -->
+    <aside id="failurePopup" class="failure-popup" role="alert" aria-labelledby="failurePopupTitle" hidden>
+        <span class="failure-popup-icon" aria-hidden="true"><i class="fas fa-triangle-exclamation"></i></span>
+        <div class="failure-popup-body">
+            <p id="failurePopupTitle" class="failure-popup-title"></p>
+            <p id="failurePopupDesc" class="failure-popup-desc"></p>
+            <div id="failurePopupUpdate" class="failure-popup-update" hidden>
+                <p id="failurePopupUpdateTitle" class="failure-popup-update-title"></p>
+                <p class="failure-popup-update-desc">A newer version may fix this. Update, then retry.</p>
+                <button id="failurePopupUpdateBtn" class="action-btn primary" type="button">Restart to update</button>
+            </div>
+            <div class="failure-popup-actions">
+                <button id="failurePopupFixBtn" class="action-btn primary" type="button" hidden></button>
+                <button id="failurePopupDiagnosticsBtn" class="action-btn secondary" type="button"><i
+                        class="fas fa-bug" aria-hidden="true"></i> <span>Generate diagnostics bundle</span></button>
+                <button id="failurePopupReportBtn" class="action-btn secondary" type="button"><i
+                        class="fas fa-paper-plane" aria-hidden="true"></i> <span>Report with diagnostics</span></button>
+            </div>
+            <p id="failurePopupStatus" class="failure-popup-status" role="status" aria-live="polite" hidden></p>
+        </div>
+        <button id="failurePopupClose" class="app-update-card-close" type="button" aria-label="Close" title="Close">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+    </aside>
+
     <script src="/public/local-api-auth.js"></script>
     <script src="/public/download-dismissals.js"></script>
     <script src="/public/usage-stats-consent.js"></script>
     <script src="/public/download-links.js"></script>
     <script src="/public/subscription-links.js"></script>
     <script src="/public/support-prompt.js"></script>
+    <script src="/public/failure-popup.js"></script>
     <script src="/public/content-filter-client.js"></script>
     <script src="/public/custom-select.js"></script>
     <script src="/public/history-view.js"></script>

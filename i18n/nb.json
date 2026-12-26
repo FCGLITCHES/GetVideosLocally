@@ -8,6 +8,10 @@
     "one": "{count} nedlasting pågår. Hva vil du gjøre?",
     "other": "{count} nedlastinger pågår. Hva vil du gjøre?"
   },
+  "{count} downloads failed": {
+    "one": "{count} nedlasting mislyktes",
+    "other": "{count} nedlastinger mislyktes"
+  },
   "{count} downloads wait for it": {
     "one": "{count} nedlasting venter på den",
     "other": "{count} nedlastinger venter på den"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "En nettverksfeil avbrøt forespørselen. Sjekk tilkoblingen og prøv på nytt.",
   "A new version is available": "En ny versjon er tilgjengelig",
   "A new version is ready": "En ny versjon er klar",
+  "A newer version may fix this. Update, then retry.": "En nyere versjon kan løse dette. Oppdater, og prøv igjen.",
   "About": "Om",
   "About LAN discovery": "Om LAN-oppdagelse",
   "Action": "Handling",
@@ -422,6 +427,7 @@
   "General": "Generelt",
   "General Support": "Generell hjelp",
   "Generate": "Opprett",
+  "Generate diagnostics bundle": "Opprett diagnosepakke",
   "Generating...": "Oppretter ...",
   "Get started": "Kom i gang",
   "Get update": "Hent oppdatering",
@@ -574,6 +580,8 @@
   "Only supported on Windows": "Støttes bare på Windows",
   "Open": "Åpne",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Åpne et privat vindu/inkognitovindu og logg inn på YouTube. Tillat utvidelsen for eksport av informasjonskapsler i det vinduet om nødvendig.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Enklere: koble til nettleserutvidelsen. Den bruker nettleseren der du allerede er logget inn på YouTube, så du slipper både ny innlogging og å eksportere en fil.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Hvis Google stadig ber deg bekrefte at det er deg, les koden på telefonen eller i det vanlige nettleservinduet ditt, der e-posten allerede er åpen. Hvis du logger inn på e-posten i det private vinduet, starter den samme kontrollen på nytt.",
   "Open containing folder": "Åpne mappen som inneholder filen",
   "Open downloads": "Åpne nedlastinger",
   "Open folder": "Åpne mappen",
@@ -677,6 +685,7 @@
   "Report sent. Replies go to {email}.": "Rapporten er sendt. Svar sendes til {email}.",
   "Report sent. Thanks for telling us.": "Rapporten er sendt. Takk for at du ga oss beskjed.",
   "Report this problem": "Rapporter dette problemet",
+  "Report with diagnostics": "Rapporter med diagnose",
   "Requesting download...": "Ber om nedlasting ...",
   "Required": "Påkrevd",
   "Reset to default": "Tilbakestill til standard",
@@ -1293,12 +1302,12 @@
     "other": "Lenker fra nettleseren klare: {count}. Trykk på «Start nedlasting» for å laste ned alle."
   },
   "Help when YouTube blocks your network": "Hjelp når YouTube blokkerer nettverket ditt",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Hvis det fortsetter, importer informasjonskapsler fra et privat vindu med hjelpeverktøyet for informasjonskapsler.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Hvis det fortsetter, koble til nettleserutvidelsen eller importer informasjonskapsler med hjelpeverktøyet for informasjonskapsler.",
   "Off. Browser links collect in the link box until you press Start.": "Av. Lenker fra nettleseren samles i lenkefeltet til du trykker på «Start nedlasting».",
   "Or wait an hour or so, then retry.": "Eller vent en times tid, og prøv igjen.",
   "Turn off any VPN or proxy and retry.": "Slå av VPN eller proxy, og prøv igjen.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Når YouTube ber deg bekrefte at du ikke er en robot, forteller appen nå hva du skal gjøre, i stedet for å åpne et vindu uten noe å klikke på.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube blokkerer nedlastinger fra nettverket ditt for øyeblikket. Slå av VPN eller proxy, eller vent litt, og prøv igjen. Hvis det fortsetter, importer informasjonskapsler fra et privat vindu.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube blokkerer nedlastinger fra nettverket ditt for øyeblikket. Slå av VPN eller proxy, eller vent litt, og prøv igjen. Hvis det fortsetter, koble til nettleserutvidelsen eller importer informasjonskapsler.",
   "YouTube is blocking your network for now.": "YouTube blokkerer nettverket ditt for øyeblikket.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube stopper noen ganger nedlastinger fra et nettverk, ofte et VPN, et delt nettverk eller etter mange nedlastinger på rad. Det finnes ingen kontroll å fullføre i et vindu."
 }

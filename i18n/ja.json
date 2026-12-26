@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}：{title}",
   "{count} blocking issues": "ブロックしている問題が{count}件あります",
   "{count} downloads are currently in progress. What would you like to do?": "{count}件のダウンロードが進行中です。どうしますか？",
+  "{count} downloads failed": {
+    "other": "{count} 件のダウンロードに失敗しました"
+  },
   "{count} downloads wait for it": "{count}件のダウンロードが待機中です",
   "{count} items": "{count}件",
   "{count} playlists": "{count}件のプレイリスト",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "ネットワークエラーでリクエストが中断されました。接続を確認して、もう一度お試しください。",
   "A new version is available": "新しいバージョンがあります",
   "A new version is ready": "新しいバージョンの準備ができました",
+  "A newer version may fix this. Update, then retry.": "新しいバージョンで直る可能性があります。更新してから再試行してください。",
   "About": "概要",
   "About LAN discovery": "LAN探索について",
   "Action": "操作",
@@ -380,6 +384,7 @@
   "General": "一般",
   "General Support": "一般的なサポート",
   "Generate": "生成",
+  "Generate diagnostics bundle": "診断バンドルを生成",
   "Generating...": "生成しています...",
   "Get started": "はじめる",
   "Get update": "更新を取得",
@@ -529,6 +534,8 @@
   "Only supported on Windows": "Windowsでのみ対応しています",
   "Open": "開く",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "プライベート（シークレット）ウィンドウを開いて、YouTubeにサインインします。必要に応じて、そのウィンドウでCookieエクスポート用の拡張機能を許可してください。",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "もっと簡単な方法：ブラウザー拡張機能を接続します。すでに YouTube にサインインしているブラウザーを使うため、新しくサインインする必要も、ファイルをエクスポートする必要もありません。",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Google から本人確認を何度も求められる場合は、スマートフォン、またはメールをすでに開いている通常のブラウザーウィンドウでコードを確認してください。プライベートウィンドウ内でメールにサインインすると、同じ確認がまた始まります。",
   "Open containing folder": "保存先のフォルダーを開く",
   "Open downloads": "ダウンロードを開く",
   "Open folder": "フォルダーを開く",
@@ -629,6 +636,7 @@
   "Report sent. Replies go to {email}.": "報告を送信しました。返信は{email}宛てに届きます。",
   "Report sent. Thanks for telling us.": "報告を送信しました。お知らせいただきありがとうございます。",
   "Report this problem": "この問題を報告",
+  "Report with diagnostics": "診断を付けて報告",
   "Requesting download...": "ダウンロードをリクエストしています...",
   "Required": "必須",
   "Reset to default": "既定に戻す",
@@ -1187,12 +1195,12 @@
     "other": "ブラウザーからのリンクの準備ができました: {count} 件。「ダウンロードを開始」を押すとすべてダウンロードします。"
   },
   "Help when YouTube blocks your network": "YouTube にネットワークをブロックされたときのヘルプ",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "それでも続く場合は、Cookieヘルパーを使ってプライベートウィンドウから Cookie をインポートしてください。",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "それでも続く場合は、ブラウザー拡張機能を接続するか、Cookieヘルパーで Cookie をインポートしてください。",
   "Off. Browser links collect in the link box until you press Start.": "オフ。ブラウザーからのリンクは「ダウンロードを開始」を押すまでリンク欄にたまります。",
   "Or wait an hour or so, then retry.": "または 1 時間ほど待ってから、もう一度お試しください。",
   "Turn off any VPN or proxy and retry.": "VPN やプロキシをオフにして、もう一度お試しください。",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube からボットでないことの確認を求められたとき、クリックするものが何もないウィンドウを開く代わりに、何をすればよいかをアプリが案内するようになりました。",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube が現在あなたのネットワークからのダウンロードをブロックしています。VPN やプロキシをオフにするか、しばらく待ってから、もう一度お試しください。それでも続く場合は、プライベートウィンドウから Cookie をインポートしてください。",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube が現在あなたのネットワークからのダウンロードをブロックしています。VPN やプロキシをオフにするか、しばらく待ってから、もう一度お試しください。それでも続く場合は、ブラウザー拡張機能を接続するか、Cookie をインポートしてください。",
   "YouTube is blocking your network for now.": "YouTube が現在あなたのネットワークをブロックしています。",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube は、VPN や共有ネットワーク、または続けて多くのダウンロードをした後などに、そのネットワークからのダウンロードを止めることがあります。ウィンドウで完了する確認はありません。"
 }

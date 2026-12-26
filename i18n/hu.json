@@ -8,6 +8,10 @@
     "one": "Jelenleg {count} letöltés van folyamatban. Mit szeretne tenni?",
     "other": "Jelenleg {count} letöltés van folyamatban. Mit szeretne tenni?"
   },
+  "{count} downloads failed": {
+    "one": "{count} letöltés sikertelen",
+    "other": "{count} letöltés sikertelen"
+  },
   "{count} downloads wait for it": {
     "one": "{count} letöltés vár rá",
     "other": "{count} letöltés vár rá"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Hálózati hiba szakította meg a kérést. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "A new version is available": "Új verzió érhető el",
   "A new version is ready": "Az új verzió készen áll",
+  "A newer version may fix this. Update, then retry.": "Egy újabb verzió megoldhatja ezt. Frissítsen, majd próbálja újra.",
   "About": "Névjegy",
   "About LAN discovery": "A LAN-felderítésről",
   "Action": "Művelet",
@@ -422,6 +427,7 @@
   "General": "Általános",
   "General Support": "Általános támogatás",
   "Generate": "Létrehozás",
+  "Generate diagnostics bundle": "Diagnosztikai csomag létrehozása",
   "Generating...": "Létrehozás...",
   "Get started": "Első lépések",
   "Get update": "Frissítés letöltése",
@@ -574,6 +580,8 @@
   "Only supported on Windows": "Csak Windowson támogatott",
   "Open": "Megnyitás",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Nyisson meg egy privát/inkognitó ablakot, és jelentkezzen be a YouTube-ra. Szükség esetén engedélyezze a sütiexportáló bővítményt abban az ablakban.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Egyszerűbb: csatlakoztassa a böngészőbővítményt. Azt a böngészőt használja, amelyben már be van jelentkezve a YouTube-ra, így nem kell újra bejelentkezni, és fájlt sem kell exportálni.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Ha a Google újra meg újra azt kéri, hogy igazolja, hogy Ön az, olvassa el a kódot a telefonján vagy a szokásos böngészőablakban, ahol az e-mail-fiókja már nyitva van. Ha a privát ablakban jelentkezik be az e-mail-fiókjába, ugyanaz az ellenőrzés elölről kezdődik.",
   "Open containing folder": "Tartalmazó mappa megnyitása",
   "Open downloads": "Letöltések megnyitása",
   "Open folder": "Mappa megnyitása",
@@ -677,6 +685,7 @@
   "Report sent. Replies go to {email}.": "A jelentés elküldve. A válaszokat ide küldjük: {email}.",
   "Report sent. Thanks for telling us.": "A jelentés elküldve. Köszönjük, hogy szólt.",
   "Report this problem": "A probléma jelentése",
+  "Report with diagnostics": "Jelentés diagnosztikával",
   "Requesting download...": "Letöltés kérése...",
   "Required": "Kötelező",
   "Reset to default": "Visszaállítás alapértelmezettre",
@@ -1293,12 +1302,12 @@
     "other": "A böngészőből érkezett hivatkozások készen állnak: {count}. Mindet letöltheti a „Letöltés indítása” gombbal."
   },
   "Help when YouTube blocks your network": "Segítség, ha a YouTube letiltja a hálózatát",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Ha ez továbbra is előfordul, importáljon sütiket egy privát ablakból a sütisegéddel.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Ha ez továbbra is előfordul, csatlakoztassa a böngészőbővítményt, vagy importáljon sütiket a sütisegéddel.",
   "Off. Browser links collect in the link box until you press Start.": "Ki. A böngészőből érkező hivatkozások a hivatkozásmezőben gyűlnek, amíg meg nem nyomja a „Letöltés indítása” gombot.",
   "Or wait an hour or so, then retry.": "Vagy várjon nagyjából egy órát, és próbálja újra.",
   "Turn off any VPN or proxy and retry.": "Kapcsolja ki a VPN-t vagy proxyt, és próbálja újra.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Ha a YouTube azt kéri, erősítse meg, hogy nem robot, az alkalmazás most megmondja, mit tegyen, ahelyett hogy egy ablakot nyitna, amelyben nincs mire kattintani.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "A YouTube egyelőre letiltja a letöltéseket az Ön hálózatáról. Kapcsolja ki a VPN-t vagy proxyt, vagy várjon egy kicsit, és próbálja újra. Ha ez továbbra is előfordul, importáljon sütiket egy privát ablakból.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "A YouTube egyelőre letiltja a letöltéseket az Ön hálózatáról. Kapcsolja ki a VPN-t vagy proxyt, vagy várjon egy kicsit, és próbálja újra. Ha ez továbbra is előfordul, csatlakoztassa a böngészőbővítményt, vagy importáljon sütiket.",
   "YouTube is blocking your network for now.": "A YouTube egyelőre letiltja a hálózatát.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "A YouTube néha leállítja a letöltéseket egy hálózatról, gyakran VPN, megosztott hálózat esetén vagy sok egymás utáni letöltés után. Nincs olyan ellenőrzés, amelyet egy ablakban kellene elvégeznie."
 }

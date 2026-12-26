@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}: {title}",
   "{count} blocking issues": "{count} sự cố chặn",
   "{count} downloads are currently in progress. What would you like to do?": "{count} lượt tải xuống đang diễn ra. Bạn muốn làm gì?",
+  "{count} downloads failed": {
+    "other": "{count} lượt tải xuống thất bại"
+  },
   "{count} downloads wait for it": "{count} lượt tải xuống đang chờ",
   "{count} items": "{count} mục",
   "{count} playlists": "{count} danh sách phát",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Lỗi mạng đã làm gián đoạn yêu cầu. Hãy kiểm tra kết nối rồi thử lại.",
   "A new version is available": "Đã có phiên bản mới",
   "A new version is ready": "Phiên bản mới đã sẵn sàng",
+  "A newer version may fix this. Update, then retry.": "Phiên bản mới hơn có thể khắc phục lỗi này. Hãy cập nhật rồi thử lại.",
   "About": "Giới thiệu",
   "About LAN discovery": "Giới thiệu về tính năng khám phá LAN",
   "Action": "Hành động",
@@ -380,6 +384,7 @@
   "General": "Chung",
   "General Support": "Hỗ trợ chung",
   "Generate": "Tạo",
+  "Generate diagnostics bundle": "Tạo gói chẩn đoán",
   "Generating...": "Đang tạo...",
   "Get started": "Bắt đầu",
   "Get update": "Lấy bản cập nhật",
@@ -529,6 +534,8 @@
   "Only supported on Windows": "Chỉ hỗ trợ trên Windows",
   "Open": "Mở",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Mở cửa sổ riêng tư/ẩn danh và đăng nhập vào YouTube. Cho phép tiện ích xuất cookie của bạn trong cửa sổ đó nếu cần.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Cách dễ hơn: kết nối tiện ích mở rộng trình duyệt. Tiện ích dùng trình duyệt mà bạn đã đăng nhập YouTube sẵn, nên không cần đăng nhập lại và không cần xuất tệp.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Nếu Google liên tục yêu cầu bạn xác nhận đó là bạn, hãy đọc mã trên điện thoại hoặc trong cửa sổ trình duyệt thông thường, nơi email của bạn đã mở sẵn. Đăng nhập vào email trong cửa sổ riêng tư sẽ bắt đầu lại đúng bước kiểm tra đó.",
   "Open containing folder": "Mở thư mục chứa tệp",
   "Open downloads": "Mở thư mục tải xuống",
   "Open folder": "Mở thư mục",
@@ -629,6 +636,7 @@
   "Report sent. Replies go to {email}.": "Đã gửi báo cáo. Phản hồi sẽ được gửi tới {email}.",
   "Report sent. Thanks for telling us.": "Đã gửi báo cáo. Cảm ơn bạn đã cho chúng tôi biết.",
   "Report this problem": "Báo cáo sự cố này",
+  "Report with diagnostics": "Báo cáo kèm chẩn đoán",
   "Requesting download...": "Đang yêu cầu tải xuống...",
   "Required": "Bắt buộc",
   "Reset to default": "Đặt lại về mặc định",
@@ -1187,12 +1195,12 @@
     "other": "Liên kết từ trình duyệt đã sẵn sàng: {count}. Nhấn \"Bắt đầu tải xuống\" để tải xuống tất cả."
   },
   "Help when YouTube blocks your network": "Trợ giúp khi YouTube chặn mạng của bạn",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Nếu vẫn tiếp tục xảy ra, hãy nhập cookie từ cửa sổ riêng tư bằng trình hỗ trợ cookie.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Nếu vẫn tiếp tục xảy ra, hãy kết nối tiện ích mở rộng trình duyệt hoặc nhập cookie bằng trình hỗ trợ cookie.",
   "Off. Browser links collect in the link box until you press Start.": "Tắt. Liên kết từ trình duyệt được gom vào ô liên kết cho đến khi bạn nhấn \"Bắt đầu tải xuống\".",
   "Or wait an hour or so, then retry.": "Hoặc đợi khoảng một giờ rồi thử lại.",
   "Turn off any VPN or proxy and retry.": "Tắt VPN hoặc proxy nếu có rồi thử lại.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Khi YouTube yêu cầu bạn xác nhận mình không phải bot, giờ đây ứng dụng cho bạn biết cần làm gì, thay vì mở một cửa sổ không có gì để nhấn.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube hiện đang chặn tải xuống từ mạng của bạn. Tắt VPN hoặc proxy nếu có, hoặc đợi một lúc, rồi thử lại. Nếu vẫn tiếp tục xảy ra, hãy nhập cookie từ cửa sổ riêng tư.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube hiện đang chặn tải xuống từ mạng của bạn. Tắt VPN hoặc proxy nếu có, hoặc đợi một lúc, rồi thử lại. Nếu vẫn tiếp tục xảy ra, hãy kết nối tiện ích mở rộng trình duyệt hoặc nhập cookie.",
   "YouTube is blocking your network for now.": "YouTube hiện đang chặn mạng của bạn.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Đôi khi YouTube dừng tải xuống từ một mạng, thường là VPN, mạng dùng chung hoặc sau nhiều lần tải liên tiếp. Không có bước kiểm tra nào để hoàn tất trong cửa sổ."
 }

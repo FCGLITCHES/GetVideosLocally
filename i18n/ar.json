@@ -16,6 +16,14 @@
     "many": "هناك {count} عملية تنزيل قيد التقدم حاليًا. ماذا تريد أن تفعل؟",
     "other": "هناك {count} عملية تنزيل قيد التقدم حاليًا. ماذا تريد أن تفعل؟"
   },
+  "{count} downloads failed": {
+    "zero": "لم تفشل أي تنزيلات",
+    "one": "فشل تنزيل واحد ({count})",
+    "two": "فشل تنزيلان ({count})",
+    "few": "فشلت {count} تنزيلات",
+    "many": "فشل {count} تنزيلًا",
+    "other": "فشل {count} تنزيل"
+  },
   "{count} downloads wait for it": {
     "zero": "لا توجد عمليات تنزيل تنتظره ({count})",
     "one": "{count} عملية تنزيل تنتظره",
@@ -143,6 +151,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "قطع خطأ في الشبكة الطلب. تحقق من الاتصال وأعد المحاولة.",
   "A new version is available": "يتوفر إصدار جديد",
   "A new version is ready": "الإصدار الجديد جاهز",
+  "A newer version may fix this. Update, then retry.": "قد يحل إصدار أحدث هذه المشكلة. حدّث التطبيق ثم أعد المحاولة.",
   "About": "حول",
   "About LAN discovery": "حول اكتشاف الشبكة المحلية",
   "Action": "الإجراء",
@@ -478,6 +487,7 @@
   "General": "عام",
   "General Support": "الدعم العام",
   "Generate": "إنشاء",
+  "Generate diagnostics bundle": "إنشاء حزمة التشخيص",
   "Generating...": "جارٍ الإنشاء...",
   "Get started": "ابدأ الآن",
   "Get update": "الحصول على التحديث",
@@ -634,6 +644,8 @@
   "Only supported on Windows": "مدعوم على Windows فقط",
   "Open": "فتح",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "افتح نافذة خاصة/للتصفح المتخفي وسجّل الدخول إلى YouTube. اسمح لإضافة تصدير ملفات تعريف الارتباط في تلك النافذة إذا لزم الأمر.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "الأسهل: اربط إضافة المتصفح. فهي تستخدم المتصفح الذي سجّلت فيه الدخول إلى YouTube من قبل، فلا حاجة إلى تسجيل دخول جديد ولا إلى تصدير ملف.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "إذا ظل Google يطلب منك تأكيد هويتك، فاقرأ الرمز على هاتفك أو في نافذة متصفحك العادية حيث بريدك الإلكتروني مفتوح من قبل. تسجيل الدخول إلى بريدك داخل النافذة الخاصة يبدأ التحقق نفسه من جديد.",
   "Open containing folder": "فتح المجلد الحاوي",
   "Open downloads": "فتح التنزيلات",
   "Open folder": "فتح المجلد",
@@ -741,6 +753,7 @@
   "Report sent. Replies go to {email}.": "تم إرسال البلاغ. ستصل الردود إلى {email}.",
   "Report sent. Thanks for telling us.": "تم إرسال البلاغ. شكرًا لإبلاغنا.",
   "Report this problem": "الإبلاغ عن هذه المشكلة",
+  "Report with diagnostics": "الإبلاغ مع التشخيص",
   "Requesting download...": "جارٍ طلب التنزيل...",
   "Required": "مطلوب",
   "Reset to default": "إعادة التعيين إلى الافتراضي",
@@ -1437,12 +1450,12 @@
     "other": "روابط من متصفحك جاهزة: {count}. اضغط «بدء التنزيل» لتنزيلها كلها."
   },
   "Help when YouTube blocks your network": "مساعدة عندما يحظر YouTube شبكتك",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "إن تكرر ذلك، استورد ملفات تعريف الارتباط من نافذة خاصة باستخدام مساعد ملفات تعريف الارتباط.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "إن تكرر ذلك، اربط إضافة المتصفح أو استورد ملفات تعريف الارتباط باستخدام مساعد ملفات تعريف الارتباط.",
   "Off. Browser links collect in the link box until you press Start.": "متوقف. تتجمع روابط المتصفح في خانة الروابط حتى تضغط «بدء التنزيل».",
   "Or wait an hour or so, then retry.": "أو انتظر ساعة تقريبًا، ثم أعد المحاولة.",
   "Turn off any VPN or proxy and retry.": "أوقف أي VPN أو وكيل (Proxy) وأعد المحاولة.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "عندما يطلب منك YouTube تأكيد أنك لست روبوتًا، يخبرك التطبيق الآن بما تفعله، بدل فتح نافذة لا شيء فيها للنقر عليه.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "يحظر YouTube التنزيلات من شبكتك حاليًا. أوقف أي VPN أو وكيل، أو انتظر قليلًا، ثم أعد المحاولة. إن تكرر ذلك، استورد ملفات تعريف الارتباط من نافذة خاصة.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "يحظر YouTube التنزيلات من شبكتك حاليًا. أوقف أي VPN أو وكيل، أو انتظر قليلًا، ثم أعد المحاولة. إن تكرر ذلك، اربط إضافة المتصفح أو استورد ملفات تعريف الارتباط.",
   "YouTube is blocking your network for now.": "يحظر YouTube شبكتك حاليًا.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "يوقف YouTube أحيانًا التنزيلات من شبكة ما، غالبًا عبر VPN أو شبكة مشتركة أو بعد تنزيلات كثيرة متتالية. لا يوجد تحقق لإكماله في نافذة."
 }

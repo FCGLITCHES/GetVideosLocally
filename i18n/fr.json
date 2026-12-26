@@ -10,6 +10,11 @@
     "many": "{count} téléchargements sont en cours. Que souhaitez-vous faire ?",
     "other": "{count} téléchargements sont en cours. Que souhaitez-vous faire ?"
   },
+  "{count} downloads failed": {
+    "one": "{count} téléchargement a échoué",
+    "many": "{count} de téléchargements ont échoué",
+    "other": "{count} téléchargements ont échoué"
+  },
   "{count} downloads wait for it": {
     "one": "{count} téléchargement attend cette mise à jour",
     "many": "{count} téléchargements attendent cette mise à jour",
@@ -110,6 +115,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Une erreur réseau a interrompu la requête. Vérifiez votre connexion et réessayez.",
   "A new version is available": "Une nouvelle version est disponible",
   "A new version is ready": "Une nouvelle version est prête",
+  "A newer version may fix this. Update, then retry.": "Une version plus récente corrigera peut-être ce problème. Mettez à jour, puis réessayez.",
   "About": "À propos",
   "About LAN discovery": "À propos de la détection sur le réseau local",
   "Action": "Action",
@@ -436,6 +442,7 @@
   "General": "Général",
   "General Support": "Assistance générale",
   "Generate": "Générer",
+  "Generate diagnostics bundle": "Générer le lot de diagnostic",
   "Generating...": "Génération...",
   "Get started": "Commencer",
   "Get update": "Obtenir la mise à jour",
@@ -589,6 +596,8 @@
   "Only supported on Windows": "Pris en charge uniquement sous Windows",
   "Open": "Ouvrir",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Ouvrez une fenêtre privée (navigation privée) et connectez-vous à YouTube. Autorisez votre extension d’export de cookies dans cette fenêtre si nécessaire.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Plus simple : connectez l’extension de navigateur. Elle utilise le navigateur où vous êtes déjà connecté à YouTube : pas de nouvelle connexion, pas de fichier à exporter.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Si Google vous demande sans cesse de confirmer que c’est bien vous, lisez le code sur votre téléphone ou dans votre fenêtre de navigateur habituelle, où votre messagerie est déjà ouverte. Vous connecter à votre messagerie dans la fenêtre privée relance la même vérification.",
   "Open containing folder": "Ouvrir le dossier contenant le fichier",
   "Open downloads": "Ouvrir les téléchargements",
   "Open folder": "Ouvrir le dossier",
@@ -693,6 +702,7 @@
   "Report sent. Replies go to {email}.": "Rapport envoyé. Les réponses seront envoyées à {email}.",
   "Report sent. Thanks for telling us.": "Rapport envoyé. Merci de nous l’avoir signalé.",
   "Report this problem": "Signaler ce problème",
+  "Report with diagnostics": "Signaler avec le diagnostic",
   "Requesting download...": "Demande de téléchargement...",
   "Required": "Obligatoire",
   "Reset to default": "Rétablir la valeur par défaut",
@@ -1329,12 +1339,12 @@
     "other": "Liens de votre navigateur prêts : {count}. Appuyez sur « Démarrer le téléchargement » pour tous les télécharger."
   },
   "Help when YouTube blocks your network": "De l’aide quand YouTube bloque votre réseau",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Si cela continue, importez des cookies depuis une fenêtre privée avec l’assistant de cookies.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Si cela continue, connectez l’extension de navigateur ou importez des cookies avec l’assistant de cookies.",
   "Off. Browser links collect in the link box until you press Start.": "Désactivé. Les liens du navigateur s’ajoutent dans la zone des liens jusqu’à ce que vous appuyiez sur « Démarrer le téléchargement ».",
   "Or wait an hour or so, then retry.": "Ou attendez environ une heure, puis réessayez.",
   "Turn off any VPN or proxy and retry.": "Désactivez tout VPN ou proxy et réessayez.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Quand YouTube vous demande de confirmer que vous n’êtes pas un robot, l’app vous dit maintenant quoi faire, au lieu d’ouvrir une fenêtre où il n’y a rien à cliquer.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube bloque pour l’instant les téléchargements depuis votre réseau. Désactivez tout VPN ou proxy, ou attendez un moment, puis réessayez. Si cela continue, importez des cookies depuis une fenêtre privée.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube bloque pour l’instant les téléchargements depuis votre réseau. Désactivez tout VPN ou proxy, ou attendez un moment, puis réessayez. Si cela continue, connectez l’extension de navigateur ou importez des cookies.",
   "YouTube is blocking your network for now.": "YouTube bloque votre réseau pour l’instant.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube arrête parfois les téléchargements depuis un réseau, souvent un VPN, un réseau partagé ou après de nombreux téléchargements d’affilée. Il n’y a aucune vérification à faire dans une fenêtre."
 }

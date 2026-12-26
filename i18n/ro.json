@@ -10,6 +10,11 @@
     "few": "{count} descărcări sunt în curs. Ce doriți să faceți?",
     "other": "{count} de descărcări sunt în curs. Ce doriți să faceți?"
   },
+  "{count} downloads failed": {
+    "one": "{count} descărcare a eșuat",
+    "few": "{count} descărcări au eșuat",
+    "other": "{count} de descărcări au eșuat"
+  },
   "{count} downloads wait for it": {
     "one": "{count} descărcare așteaptă",
     "few": "{count} descărcări așteaptă",
@@ -110,6 +115,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "O eroare de rețea a întrerupt solicitarea. Verificați conexiunea și încercați din nou.",
   "A new version is available": "Este disponibilă o versiune nouă",
   "A new version is ready": "O versiune nouă este pregătită",
+  "A newer version may fix this. Update, then retry.": "O versiune mai nouă ar putea rezolva problema. Actualizați, apoi reîncercați.",
   "About": "Despre",
   "About LAN discovery": "Despre descoperirea în rețeaua locală",
   "Action": "Acțiune",
@@ -436,6 +442,7 @@
   "General": "General",
   "General Support": "Asistență generală",
   "Generate": "Generează",
+  "Generate diagnostics bundle": "Generează pachetul de diagnosticare",
   "Generating...": "Se generează...",
   "Get started": "Începeți",
   "Get update": "Obține actualizarea",
@@ -589,6 +596,8 @@
   "Only supported on Windows": "Acceptat doar pe Windows",
   "Open": "Deschide",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Deschideți o fereastră privată/incognito și autentificați-vă pe YouTube. Permiteți extensia de export cookie-uri în acea fereastră, dacă este nevoie.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Mai simplu: conectați extensia de browser. Aceasta folosește browserul în care sunteți deja autentificat pe YouTube, deci nu este nevoie de o nouă autentificare și nici de exportul unui fișier.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Dacă Google vă tot cere să confirmați că sunteți dvs., citiți codul pe telefon sau în fereastra obișnuită a browserului, unde e-mailul este deja deschis. Autentificarea în e-mail în fereastra privată pornește din nou aceeași verificare.",
   "Open containing folder": "Deschide folderul care conține fișierul",
   "Open downloads": "Deschide descărcările",
   "Open folder": "Deschide folderul",
@@ -693,6 +702,7 @@
   "Report sent. Replies go to {email}.": "Raportul a fost trimis. Răspunsurile vor veni la {email}.",
   "Report sent. Thanks for telling us.": "Raportul a fost trimis. Vă mulțumim că ne-ați spus.",
   "Report this problem": "Raportați această problemă",
+  "Report with diagnostics": "Raportați cu diagnosticare",
   "Requesting download...": "Se solicită descărcarea...",
   "Required": "Obligatoriu",
   "Reset to default": "Resetează la valorile implicite",
@@ -1329,12 +1339,12 @@
     "other": "Linkuri din browser gata de descărcare: {count}. Apăsați „Începeți descărcarea” pentru a le descărca pe toate."
   },
   "Help when YouTube blocks your network": "Ajutor când YouTube vă blochează rețeaua",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Dacă se repetă, importați cookie-uri dintr-o fereastră privată cu ajutorul pentru cookie-uri.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Dacă se repetă, conectați extensia de browser sau importați cookie-uri cu ajutorul pentru cookie-uri.",
   "Off. Browser links collect in the link box until you press Start.": "Dezactivat. Linkurile din browser se adună în caseta de linkuri până apăsați „Începeți descărcarea”.",
   "Or wait an hour or so, then retry.": "Sau așteptați aproximativ o oră, apoi încercați din nou.",
   "Turn off any VPN or proxy and retry.": "Dezactivați orice VPN sau proxy și încercați din nou.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Când YouTube vă cere să confirmați că nu sunteți un robot, aplicația vă spune acum ce să faceți, în loc să deschidă o fereastră în care nu e nimic de apăsat.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube blochează deocamdată descărcările din rețeaua dvs. Dezactivați orice VPN sau proxy ori așteptați puțin, apoi încercați din nou. Dacă se repetă, importați cookie-uri dintr-o fereastră privată.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube blochează deocamdată descărcările din rețeaua dvs. Dezactivați orice VPN sau proxy ori așteptați puțin, apoi încercați din nou. Dacă se repetă, conectați extensia de browser sau importați cookie-uri.",
   "YouTube is blocking your network for now.": "YouTube vă blochează deocamdată rețeaua.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube oprește uneori descărcările dintr-o rețea, adesea un VPN, o rețea partajată sau după multe descărcări la rând. Nu există nicio verificare de finalizat într-o fereastră."
 }

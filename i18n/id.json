@@ -2,6 +2,9 @@
   "{action}: {title}": "{action}: {title}",
   "{count} blocking issues": "{count} masalah yang menghalangi",
   "{count} downloads are currently in progress. What would you like to do?": "Saat ini {count} unduhan sedang berjalan. Apa yang ingin Anda lakukan?",
+  "{count} downloads failed": {
+    "other": "{count} unduhan gagal"
+  },
   "{count} downloads wait for it": "{count} unduhan menunggu ini",
   "{count} items": "{count} item",
   "{count} playlists": "{count} playlist",
@@ -66,6 +69,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Kesalahan jaringan menghentikan permintaan. Periksa koneksi lalu coba lagi.",
   "A new version is available": "Versi baru tersedia",
   "A new version is ready": "Versi baru siap",
+  "A newer version may fix this. Update, then retry.": "Versi yang lebih baru mungkin memperbaikinya. Perbarui, lalu coba lagi.",
   "About": "Tentang",
   "About LAN discovery": "Tentang penemuan LAN",
   "Action": "Tindakan",
@@ -380,6 +384,7 @@
   "General": "Umum",
   "General Support": "Dukungan umum",
   "Generate": "Buat",
+  "Generate diagnostics bundle": "Buat paket diagnostik",
   "Generating...": "Membuat...",
   "Get started": "Mulai",
   "Get update": "Dapatkan pembaruan",
@@ -529,6 +534,8 @@
   "Only supported on Windows": "Hanya didukung di Windows",
   "Open": "Buka",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Buka jendela pribadi/penyamaran lalu masuk ke YouTube. Izinkan ekstensi ekspor cookie Anda di jendela itu jika perlu.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Lebih mudah: hubungkan ekstensi browser. Ekstensi memakai browser tempat Anda sudah masuk ke YouTube, jadi tidak perlu masuk lagi dan tidak ada file yang diekspor.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Jika Google terus meminta Anda mengonfirmasi bahwa ini memang Anda, baca kodenya di ponsel atau di jendela browser biasa, tempat email Anda sudah terbuka. Masuk ke email di dalam jendela pribadi memulai pemeriksaan yang sama lagi.",
   "Open containing folder": "Buka folder penyimpanan",
   "Open downloads": "Buka unduhan",
   "Open folder": "Buka folder",
@@ -629,6 +636,7 @@
   "Report sent. Replies go to {email}.": "Laporan terkirim. Balasan dikirim ke {email}.",
   "Report sent. Thanks for telling us.": "Laporan terkirim. Terima kasih sudah memberi tahu kami.",
   "Report this problem": "Laporkan masalah ini",
+  "Report with diagnostics": "Laporkan dengan diagnostik",
   "Requesting download...": "Meminta unduhan...",
   "Required": "Wajib",
   "Reset to default": "Setel ulang ke default",
@@ -1187,12 +1195,12 @@
     "other": "Tautan dari browser Anda yang siap: {count}. Tekan \"Mulai mengunduh\" untuk mengunduh semuanya."
   },
   "Help when YouTube blocks your network": "Bantuan saat YouTube memblokir jaringan Anda",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Jika terus terjadi, impor cookie dari jendela pribadi dengan pembantu cookie.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Jika terus terjadi, hubungkan ekstensi browser atau impor cookie dengan pembantu cookie.",
   "Off. Browser links collect in the link box until you press Start.": "Mati. Tautan dari browser terkumpul di kotak tautan sampai Anda menekan \"Mulai mengunduh\".",
   "Or wait an hour or so, then retry.": "Atau tunggu sekitar satu jam, lalu coba lagi.",
   "Turn off any VPN or proxy and retry.": "Matikan VPN atau proxy, lalu coba lagi.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Saat YouTube meminta Anda memastikan bahwa Anda bukan bot, aplikasi kini memberi tahu apa yang harus dilakukan, alih-alih membuka jendela yang tidak berisi apa pun untuk diklik.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube untuk sementara memblokir unduhan dari jaringan Anda. Matikan VPN atau proxy, atau tunggu sebentar, lalu coba lagi. Jika terus terjadi, impor cookie dari jendela pribadi.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube untuk sementara memblokir unduhan dari jaringan Anda. Matikan VPN atau proxy, atau tunggu sebentar, lalu coba lagi. Jika terus terjadi, hubungkan ekstensi browser atau impor cookie.",
   "YouTube is blocking your network for now.": "YouTube untuk sementara memblokir jaringan Anda.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube terkadang menghentikan unduhan dari suatu jaringan, sering kali VPN, jaringan bersama, atau setelah banyak unduhan berturut-turut. Tidak ada pemeriksaan yang perlu diselesaikan di jendela."
 }

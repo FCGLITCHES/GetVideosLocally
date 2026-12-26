@@ -12,6 +12,12 @@
     "many": "Сейчас выполняются {count} загрузок. Что вы хотите сделать?",
     "other": "Сейчас выполняются {count} загрузки. Что вы хотите сделать?"
   },
+  "{count} downloads failed": {
+    "one": "{count} загрузка не удалась",
+    "few": "{count} загрузки не удались",
+    "many": "{count} загрузок не удалось",
+    "other": "{count} загрузки не удалось"
+  },
   "{count} downloads wait for it": {
     "one": "{count} загрузка ждёт её завершения",
     "few": "{count} загрузки ждут её завершения",
@@ -121,6 +127,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Сетевая ошибка прервала запрос. Проверьте подключение и повторите попытку.",
   "A new version is available": "Доступна новая версия",
   "A new version is ready": "Новая версия готова",
+  "A newer version may fix this. Update, then retry.": "Более новая версия может это исправить. Обновите приложение и повторите попытку.",
   "About": "О программе",
   "About LAN discovery": "Об обнаружении в локальной сети",
   "Action": "Действие",
@@ -450,6 +457,7 @@
   "General": "Общие",
   "General Support": "Общие вопросы",
   "Generate": "Создать",
+  "Generate diagnostics bundle": "Создать пакет диагностики",
   "Generating...": "Создание...",
   "Get started": "Начать",
   "Get update": "Получить обновление",
@@ -604,6 +612,8 @@
   "Only supported on Windows": "Поддерживается только в Windows",
   "Open": "Открыть",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Откройте приватное окно или окно инкогнито и войдите в YouTube. При необходимости разрешите в этом окне расширение для экспорта cookies.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "Проще: подключите расширение для браузера. Оно использует браузер, в котором вы уже вошли в YouTube, поэтому не нужно входить заново и экспортировать файл.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Если Google снова и снова просит подтвердить, что это вы, прочитайте код на телефоне или в обычном окне браузера, где ваша почта уже открыта. Вход в почту в приватном окне запускает ту же проверку заново.",
   "Open containing folder": "Открыть папку с файлом",
   "Open downloads": "Открыть загрузки",
   "Open folder": "Открыть папку",
@@ -709,6 +719,7 @@
   "Report sent. Replies go to {email}.": "Отчёт отправлен. Ответ придёт на {email}.",
   "Report sent. Thanks for telling us.": "Отчёт отправлен. Спасибо, что сообщили.",
   "Report this problem": "Сообщить об этой проблеме",
+  "Report with diagnostics": "Сообщить с диагностикой",
   "Requesting download...": "Запрос загрузки...",
   "Required": "Обязательно",
   "Reset to default": "Сбросить по умолчанию",
@@ -1365,12 +1376,12 @@
     "other": "Ссылки из браузера готовы: {count}. Нажмите «Начать загрузку», чтобы загрузить их все."
   },
   "Help when YouTube blocks your network": "Помощь, когда YouTube блокирует вашу сеть",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Если это повторяется, импортируйте cookies из приватного окна с помощью помощника cookies.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Если это повторяется, подключите расширение для браузера или импортируйте cookies с помощью помощника cookies.",
   "Off. Browser links collect in the link box until you press Start.": "Выключено. Ссылки из браузера собираются в поле ссылок, пока вы не нажмёте «Начать загрузку».",
   "Or wait an hour or so, then retry.": "Или подождите около часа и попробуйте снова.",
   "Turn off any VPN or proxy and retry.": "Отключите VPN или прокси и попробуйте снова.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Когда YouTube просит подтвердить, что вы не робот, приложение теперь подсказывает, что делать, вместо того чтобы открывать окно, в котором нечего нажать.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube пока блокирует загрузки из вашей сети. Отключите VPN или прокси либо немного подождите и попробуйте снова. Если это повторяется, импортируйте cookies из приватного окна.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube пока блокирует загрузки из вашей сети. Отключите VPN или прокси либо немного подождите и попробуйте снова. Если это повторяется, подключите расширение для браузера или импортируйте cookies.",
   "YouTube is blocking your network for now.": "YouTube пока блокирует вашу сеть.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube иногда останавливает загрузки из какой-то сети, часто через VPN, общую сеть или после множества загрузок подряд. Проверки, которую можно пройти в окне, нет."
 }

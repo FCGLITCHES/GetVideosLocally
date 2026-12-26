@@ -8,6 +8,10 @@
     "one": "В момента се изтегля {count} файл. Какво искате да направите?",
     "other": "В момента се изтеглят {count} файла. Какво искате да направите?"
   },
+  "{count} downloads failed": {
+    "one": "{count} изтегляне не успя",
+    "other": "{count} изтегляния не успяха"
+  },
   "{count} downloads wait for it": {
     "one": "{count} изтегляне го изчаква",
     "other": "{count} изтегляния го изчакват"
@@ -99,6 +103,7 @@
   "A network error interrupted the request. Check connectivity and retry.": "Мрежова грешка прекъсна заявката. Проверете връзката си и опитайте отново.",
   "A new version is available": "Налична е нова версия",
   "A new version is ready": "Новата версия е готова",
+  "A newer version may fix this. Update, then retry.": "По-нова версия може да реши проблема. Актуализирайте и опитайте отново.",
   "About": "Относно",
   "About LAN discovery": "Относно откриването в локалната мрежа",
   "Action": "Действие",
@@ -422,6 +427,7 @@
   "General": "Общи",
   "General Support": "Обща поддръжка",
   "Generate": "Генериране",
+  "Generate diagnostics bundle": "Генериране на диагностичен пакет",
   "Generating...": "Генерира се...",
   "Get started": "Да започнем",
   "Get update": "Получаване на обновление",
@@ -574,6 +580,8 @@
   "Only supported on Windows": "Поддържа се само в Windows",
   "Open": "Отваряне",
   "Open a private/incognito window and sign into YouTube. Allow your cookie-export extension in that window if needed.": "Отворете частен прозорец (инкогнито) и влезте в YouTube. Ако е необходимо, разрешете разширението си за експорт на бисквитки в този прозорец.",
+  "Easier: connect the browser extension. It uses the browser where you are already signed in to YouTube, so there is no new sign-in and no file to export.": "По-лесно: свържете разширението за браузъра. То използва браузъра, в който вече сте влезли в YouTube, така че няма ново влизане и няма файл за експортиране.",
+  "If Google keeps asking you to confirm it's you, read the code on your phone or in your normal browser window, where your email is already open. Signing in to your email inside the private window starts the same check again.": "Ако Google продължава да иска да потвърдите, че сте вие, прочетете кода на телефона си или в обичайния прозорец на браузъра, където имейлът ви вече е отворен. Влизането в имейла в частния прозорец започва същата проверка отново.",
   "Open containing folder": "Отваряне на съдържащата папка",
   "Open downloads": "Отваряне на изтеглянията",
   "Open folder": "Отваряне на папката",
@@ -677,6 +685,7 @@
   "Report sent. Replies go to {email}.": "Сигналът е изпратен. Отговорите ще пристигнат на {email}.",
   "Report sent. Thanks for telling us.": "Сигналът е изпратен. Благодарим, че ни уведомихте.",
   "Report this problem": "Съобщаване за този проблем",
+  "Report with diagnostics": "Съобщаване с диагностика",
   "Requesting download...": "Заявява се изтегляне...",
   "Required": "Задължително",
   "Reset to default": "Връщане към стандартното",
@@ -1293,12 +1302,12 @@
     "other": "Връзки от браузъра, готови за изтегляне: {count}. Натиснете „Започване на изтеглянето“, за да ги изтеглите всички."
   },
   "Help when YouTube blocks your network": "Помощ, когато YouTube блокира мрежата ви",
-  "If it keeps happening, import cookies from a private window with the cookies helper.": "Ако продължава, импортирайте бисквитки от частен прозорец с помощника за бисквитки.",
+  "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Ако продължава, свържете разширението за браузъра или импортирайте бисквитки с помощника за бисквитки.",
   "Off. Browser links collect in the link box until you press Start.": "Изключено. Връзките от браузъра се събират в полето за връзки, докато натиснете „Започване на изтеглянето“.",
   "Or wait an hour or so, then retry.": "Или изчакайте около час и опитайте отново.",
   "Turn off any VPN or proxy and retry.": "Изключете VPN или прокси и опитайте отново.",
   "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Когато YouTube ви помоли да потвърдите, че не сте бот, приложението вече казва какво да направите, вместо да отваря прозорец без нищо за натискане.",
-  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, import cookies from a private window.": "YouTube засега блокира изтеглянията от вашата мрежа. Изключете VPN или прокси или изчакайте малко и опитайте отново. Ако продължава, импортирайте бисквитки от частен прозорец.",
+  "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube засега блокира изтеглянията от вашата мрежа. Изключете VPN или прокси или изчакайте малко и опитайте отново. Ако продължава, свържете разширението за браузъра или импортирайте бисквитки.",
   "YouTube is blocking your network for now.": "YouTube засега блокира мрежата ви.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube понякога спира изтеглянията от дадена мрежа, често VPN, споделена мрежа или след много изтегляния подред. Няма проверка, която да завършите в прозорец."
 }
