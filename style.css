@@ -10110,6 +10110,25 @@ button.history-action-btn[class]:active:not(:disabled),
     font-variant-numeric: tabular-nums;
 }
 
+#settingsModal .about-maker {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--st-muted-text);
+}
+
+#settingsModal .about-maker a {
+    color: var(--text-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--border-color);
+    text-underline-offset: 3px;
+}
+
+#settingsModal .about-maker a:hover,
+#settingsModal .about-maker a:focus-visible {
+    text-decoration-color: currentColor;
+}
+
 #settingsModal .about-edition-badge {
     padding: 0.1rem 0.5rem;
     border-radius: 999px;
