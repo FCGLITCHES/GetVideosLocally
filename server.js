@@ -1183,25 +1183,44 @@ const env = loadEnv(process.env);
     return { success: true, count: retriedItemIds.length, retriedItemIds };
   }
 
-  async function scheduleDownloadExecution(scheduleId) {
+  // Work the backend has accepted and not finished: a request being prepared (a
+  // playlist that is being read has no download card yet), a scheduled job on
+  // its way into the queue, a download that is queued or running. The desktop
+  // app asks for this number before it restarts itself, because the window's
+  // own count learns about each of these a moment later, or not at all.
+  let downloadWorkInFlight = 0;
+  async function whileInFlight(work) {
+    downloadWorkInFlight += 1;
+    try {
+      return await work();
+    } finally {
+      downloadWorkInFlight -= 1;
+    }
+  }
+
+  function scheduleDownloadExecution(scheduleId) {
     const scheduledJob = scheduledDownloads.get(scheduleId);
     if (!scheduledJob) {
-      return;
+      return Promise.resolve();
     }
 
-    scheduledDownloads.delete(scheduleId);
-    await saveScheduledJobs();
-    scheduledDownloadTimers.delete(scheduleId);
-    await handleDownloadRequest(scheduledJob.clientId, {
-      url: scheduledJob.url,
-      format: scheduledJob.format,
-      quality: scheduledJob.quality,
-      source: scheduledJob.source,
-      playlistAction: scheduledJob.playlistAction,
-      concurrency: scheduledJob.concurrency,
-      singleConcurrency: scheduledJob.singleConcurrency,
-      selectedPlaylistItems: scheduledJob.selectedPlaylistItems,
-      ...scheduledJob.settings,
+    // Counted before the schedule is removed: from here until the job is in
+    // the queue it exists nowhere else.
+    return whileInFlight(async () => {
+      scheduledDownloads.delete(scheduleId);
+      await saveScheduledJobs();
+      scheduledDownloadTimers.delete(scheduleId);
+      await handleDownloadRequest(scheduledJob.clientId, {
+        url: scheduledJob.url,
+        format: scheduledJob.format,
+        quality: scheduledJob.quality,
+        source: scheduledJob.source,
+        playlistAction: scheduledJob.playlistAction,
+        concurrency: scheduledJob.concurrency,
+        singleConcurrency: scheduledJob.singleConcurrency,
+        selectedPlaylistItems: scheduledJob.selectedPlaylistItems,
+        ...scheduledJob.settings,
+      });
     });
   }
 
@@ -1801,16 +1820,8 @@ const env = loadEnv(process.env);
   }
 
   // ==================== DOWNLOAD REQUEST HANDLING ====================
-  // Requests the backend has accepted and is still working on. A playlist that
-  // is being read has no download card yet, so the window cannot count it.
-  let downloadRequestsInFlight = 0;
-  async function handleDownloadRequest(clientId, requestData) {
-    downloadRequestsInFlight += 1;
-    try {
-      return await runDownloadRequest(clientId, requestData);
-    } finally {
-      downloadRequestsInFlight -= 1;
-    }
+  function handleDownloadRequest(clientId, requestData) {
+    return whileInFlight(() => runDownloadRequest(clientId, requestData));
   }
 
   async function runDownloadRequest(clientId, requestData) {
@@ -2283,7 +2294,9 @@ const env = loadEnv(process.env);
       }
       metadataService.configureConcurrency(singleRequestContext.concurrency);
 
-      singleVideoProcessingLimit(async () => {
+      // Not awaited: the request is answered as soon as the download is queued.
+      // It stays counted until the download itself is over.
+      whileInFlight(() => singleVideoProcessingLimit(async () => {
         if (downloadQueue.get(itemId) !== itemData) return;
         if (!downloadQueue.has(itemId) || downloadQueue.get(itemId)?.cancelled) {
           sendMessageToClient(clientId, {
@@ -2297,6 +2310,8 @@ const env = loadEnv(process.env);
         }
         // Use unified video processor for all supported sites
         await processVideo(clientId, itemId, itemData);
+      })).catch((error) => {
+        logger.error(`[${itemId}] Download task failed:`, error);
       });
       return itemId;
     }
@@ -5533,7 +5548,7 @@ const env = loadEnv(process.env);
     retryAllFailedDownloads,
     dismissDownloadItem,
     previewPlaylist,
-    getDownloadRequestsInFlight: () => downloadRequestsInFlight,
+    getDownloadRequestsInFlight: () => downloadWorkInFlight,
     collectDiagnostics: (options) => collectDiagnostics(diagnosticsContext, options),
     getCookieHealth: async () => {
       const now = Date.now();

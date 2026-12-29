@@ -4505,7 +4505,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await window.electronAPI?.restartApp?.();
             if (result && result.restarting !== true) {
                 const text = document.getElementById('restartForTitleBarText');
-                if (text) text.textContent = t('Downloads are still running. Restart the app once they finish.');
+                // 'unknown': the app could not tell whether anything is running, so it stays open.
+                if (text) text.textContent = result.reason === 'unknown'
+                    ? t('That did not work. Please try again.')
+                    : t('Downloads are still running. Restart the app once they finish.');
             }
         } catch (error) {
             console.warn('Could not restart the app:', error);

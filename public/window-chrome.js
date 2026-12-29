@@ -36,7 +36,16 @@
     // are passed on to the box.
     function scrollKeys(event) {
         if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
-        if (event.target !== document.body && event.target !== root) return;
+        const target = event.target;
+        const onPage = target === document.body || target === root;
+        // Focus on a button or link in the top bar or the footer (closing Settings
+        // puts it back on the gear) is outside the box as well.
+        const onBar = !onPage && target instanceof Element && target.closest('.header, .footer') !== null;
+        if (!onPage && !onBar) return;
+        // These use the same keys themselves.
+        if (onBar && target.closest('input, select, textarea, [contenteditable], [role="combobox"], [role="listbox"]')) return;
+        // Space presses a focused button or follows a focused link.
+        if (onBar && event.key === ' ') return;
         // A dialog is open: the page behind it stays where it is.
         if (document.body.classList.contains('modal-open') || document.body.style.overflow === 'hidden') return;
         const box = document.getElementById('appScroll');

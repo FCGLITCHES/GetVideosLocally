@@ -154,14 +154,31 @@ test("a restart is refused while downloads run or a request is still being prepa
   const main = read("electron-main.js");
   const start = main.indexOf("ipcMain.handle('window-chrome:restart'");
   const handler = main.slice(start, main.indexOf("ipcMain.handle('settings-backup:write'", start));
-  const guard = handler.indexOf("activeDownloadCount > 0 || await downloadRequestsInFlight() > 0");
-  assert.ok(guard > 0, "both counts are checked");
+  // The backend is asked first, and the window's count is read after that wait.
+  const asked = handler.indexOf("const backendWork = await backendWorkInFlight();");
+  const guard = handler.indexOf("if (backendWork > 0 || activeDownloadCount > 0) return { restarting: false, reason: 'downloads' };");
+  assert.ok(asked > 0 && guard > asked, "both counts are checked, the window's last");
   assert.ok(guard < handler.indexOf("app.relaunch()"), "the check comes before the relaunch");
+  // A backend that does not answer is not an idle backend.
+  const unknown = handler.indexOf("if (backendWork === null) return { restarting: false, reason: 'unknown' };");
+  assert.ok(unknown > asked && unknown < guard);
+  const probe = main.slice(main.indexOf("function backendWorkInFlight()"), start);
+  assert.match(probe, /request\.on\('error', \(\) => resolve\(null\)\);/);
+  assert.match(probe, /if \(response\.statusCode !== 200\) return resolve\(null\);/);
+  assert.doesNotMatch(probe.slice(probe.indexOf("new Promise")), /resolve\(0\)/);
+  assert.match(read("script.js"), /result\.reason === 'unknown'\s*\? t\('That did not work\. Please try again\.'\)/);
   assert.match(main, /path: '\/download-requests\/in-flight',\s*headers: \{ 'X-Server-Token': serverToken/);
 
-  // The backend counts a request from the moment it is accepted until it is done.
+  // The backend counts work from the moment it is accepted until it is done:
+  // every request, a scheduled job before its schedule is removed, and a single
+  // download for as long as it is queued or running.
   const server = read("server.js");
-  assert.match(server, /downloadRequestsInFlight \+= 1;\s*try \{\s*return await runDownloadRequest\(clientId, requestData\);\s*\} finally \{\s*downloadRequestsInFlight -= 1;/);
+  assert.match(server, /downloadWorkInFlight \+= 1;\s*try \{\s*return await work\(\);\s*\} finally \{\s*downloadWorkInFlight -= 1;/);
+  assert.match(server, /return whileInFlight\(\(\) => runDownloadRequest\(clientId, requestData\)\);/);
+  const scheduled = server.slice(server.indexOf("function scheduleDownloadExecution"), server.indexOf("function queueScheduledTimer"));
+  assert.ok(scheduled.indexOf("whileInFlight(") < scheduled.indexOf("scheduledDownloads.delete(scheduleId)"));
+  assert.match(server, /whileInFlight\(\(\) => singleVideoProcessingLimit\(async \(\) => \{/);
+  assert.match(server, /getDownloadRequestsInFlight: \(\) => downloadWorkInFlight,/);
   const routes = new Map();
   const app = new Proxy({}, { get: (_, method) => (route, handler) => routes.set(`${method} ${route}`, handler) });
   let inFlight = 2;
@@ -215,5 +232,8 @@ test("with the compact top bar the content scrolls in its own box, under the top
   assert.match(script, /scrollTarget\.addEventListener\('scroll', toggleScrollButton\)/);
   const chrome = read("public/window-chrome.js");
   assert.match(chrome, /document\.addEventListener\('keydown', scrollKeys\)/);
-  assert.match(chrome, /if \(event\.target !== document\.body && event\.target !== root\) return;/);
+  // From the page itself, or from a button in the top bar or footer; never from a field.
+  assert.match(chrome, /target\.closest\('\.header, \.footer'\) !== null;/);
+  assert.match(chrome, /if \(!onPage && !onBar\) return;/);
+  assert.match(chrome, /if \(onBar && event\.key === ' '\) return;/);
 });
