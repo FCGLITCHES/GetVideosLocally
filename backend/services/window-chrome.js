@@ -2,12 +2,15 @@
 
 // The main window's frame.
 //
-// "Compact" (the default on Windows): no native title bar and no File / Edit /
-// View / Window menu bar. The app's own top bar is the title bar, and Windows
-// draws the minimize, maximize and close buttons into its corner (Electron's
-// window controls overlay), so snap layouts and keyboard shortcuts keep working.
+// "Compact" (the default on Windows): no native title bar. The app's own top
+// bar is the title bar: it drags the window, and it holds the app's own
+// minimize, maximize and close buttons (public/window-chrome.js).
 //
 // "Native": the standard Windows frame. It is the only frame on Linux and macOS.
+//
+// Neither has a File / Edit / View / Window menu bar: the app never used it.
+// macOS keeps its menu, which lives in the system bar and carries Quit, Copy
+// and Paste.
 //
 // The choice is made in Settings and saved in the window's own storage. This
 // process keeps a copy in a small file, because it has to know before the
@@ -15,19 +18,18 @@
 
 const fs = require("fs");
 
-const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+// Passed to the window's preload script, so the page knows its frame before
+// it draws anything.
+const COMPACT_TITLE_BAR_ARG = "--gvl-compact-titlebar";
 
-// Used until the window reports its theme's colors.
-const DEFAULT_OVERLAY = Object.freeze({
-  color: "#7f0d18",
-  symbolColor: "#ffffff",
-  height: 40,
-});
-const MIN_OVERLAY_HEIGHT = 28;
-const MAX_OVERLAY_HEIGHT = 64;
+const WINDOW_CONTROL_ACTIONS = Object.freeze(["minimize", "toggle-maximize", "close"]);
 
 function compactTitleBarSupported(platform = process.platform) {
   return platform === "win32";
+}
+
+function appMenuNeeded(platform = process.platform) {
+  return platform === "darwin";
 }
 
 function readNativeTitleBar(filePath, fsImpl = fs) {
@@ -44,33 +46,32 @@ function writeNativeTitleBar(filePath, value, fsImpl = fs) {
   fsImpl.renameSync(temp, filePath);
 }
 
-// Keeps only what Electron's setTitleBarOverlay accepts, so a broken or
-// hostile value from the window can never throw in this process.
-function cleanOverlay(input, fallback = DEFAULT_OVERLAY) {
-  const source = input && typeof input === "object" ? input : {};
-  const height = Math.round(Number(source.height));
-  return {
-    color: HEX_COLOR.test(source.color) ? source.color.toLowerCase() : fallback.color,
-    symbolColor: HEX_COLOR.test(source.symbolColor)
-      ? source.symbolColor.toLowerCase()
-      : fallback.symbolColor,
-    height: Number.isFinite(height)
-      ? Math.min(MAX_OVERLAY_HEIGHT, Math.max(MIN_OVERLAY_HEIGHT, height))
-      : fallback.height,
-  };
+// BrowserWindow options for the chosen frame. Empty for the native frame.
+// "hidden" removes the title bar and keeps the Windows frame itself: resizing
+// from the edges, the shadow, rounded corners and snapping to screen edges.
+function titleBarWindowOptions({ platform = process.platform, nativeTitleBar = false } = {}) {
+  if (!compactTitleBarSupported(platform) || nativeTitleBar) return {};
+  return { titleBarStyle: "hidden" };
 }
 
-// BrowserWindow options for the chosen frame. Empty for the native frame.
-function titleBarWindowOptions({ platform = process.platform, nativeTitleBar = false, overlay } = {}) {
-  if (!compactTitleBarSupported(platform) || nativeTitleBar) return {};
-  return { titleBarStyle: "hidden", titleBarOverlay: cleanOverlay(overlay) };
+// Runs one of the window's own buttons. Anything else is ignored.
+function runWindowControl(win, action) {
+  if (!win || win.isDestroyed() || !WINDOW_CONTROL_ACTIONS.includes(action)) return false;
+  if (action === "minimize") win.minimize();
+  else if (action === "close") win.close();
+  else if (win.isFullScreen()) win.setFullScreen(false);
+  else if (win.isMaximized()) win.unmaximize();
+  else win.maximize();
+  return true;
 }
 
 module.exports = {
-  DEFAULT_OVERLAY,
-  cleanOverlay,
+  COMPACT_TITLE_BAR_ARG,
+  WINDOW_CONTROL_ACTIONS,
+  appMenuNeeded,
   compactTitleBarSupported,
   readNativeTitleBar,
+  runWindowControl,
   titleBarWindowOptions,
   writeNativeTitleBar,
 };

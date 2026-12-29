@@ -71,6 +71,22 @@
                 <i class="fas fa-cog"></i>
             </button>
         </div>
+        <!-- The window's own minimize, maximize and close buttons. Shown only in the
+             desktop app on Windows with the compact top bar (public/window-chrome.js). -->
+        <div class="window-controls window-controls-flush" id="windowControls">
+            <button type="button" class="window-control window-minimize" id="windowMinimizeBtn" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9"/></svg>
+            </button>
+            <button type="button" class="window-control window-maximize" id="windowMaximizeBtn" aria-label="Maximize" title="Maximize">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1.2"/></svg>
+            </button>
+            <button type="button" class="window-control window-restore" id="windowRestoreBtn" aria-label="Restore" title="Restore">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 3.5V2.7c0-.7.5-1.2 1.2-1.2h4.1c.7 0 1.2.5 1.2 1.2v4.1c0 .7-.5 1.2-1.2 1.2h-.8"/><rect x="1.5" y="3.5" width="7" height="7" rx="1.2"/></svg>
+            </button>
+            <button type="button" class="window-control window-close" id="windowCloseBtn" aria-label="Close" title="Close">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg>
+            </button>
+        </div>
     </header>
 
     <nav class="navigation main-nav">
@@ -469,7 +485,7 @@
                             <!-- Windows only: shown once the desktop app says the compact top bar applies (see syncWindowChrome). -->
                             <div class="setting-item checkbox-group" id="nativeTitleBarRow" hidden>
                                 <label for="nativeTitleBar"><span class="setting-label">Use the Windows title
-                                        bar</span><span class="setting-desc">Show the standard title bar and menu
+                                        bar</span><span class="setting-desc">Show the standard title bar
                                         instead of the compact top bar. Takes effect after a restart.</span></label>
                                 <input type="checkbox" id="nativeTitleBar" name="nativeTitleBar">
                             </div>

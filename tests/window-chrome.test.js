@@ -6,10 +6,11 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const {
-  DEFAULT_OVERLAY,
-  cleanOverlay,
+  COMPACT_TITLE_BAR_ARG,
+  appMenuNeeded,
   compactTitleBarSupported,
   readNativeTitleBar,
+  runWindowControl,
   titleBarWindowOptions,
   writeNativeTitleBar,
 } = require("../backend/services/window-chrome");
@@ -22,10 +23,8 @@ test("the compact top bar is the default on Windows and never used elsewhere", (
   assert.equal(compactTitleBarSupported("linux"), false);
   assert.equal(compactTitleBarSupported("darwin"), false);
 
-  assert.deepEqual(titleBarWindowOptions({ platform: "win32" }), {
-    titleBarStyle: "hidden",
-    titleBarOverlay: { ...DEFAULT_OVERLAY },
-  });
+  // No overlay: the buttons are the app's own, not drawn by Windows.
+  assert.deepEqual(titleBarWindowOptions({ platform: "win32" }), { titleBarStyle: "hidden" });
   assert.deepEqual(titleBarWindowOptions({ platform: "win32", nativeTitleBar: true }), {});
   assert.deepEqual(titleBarWindowOptions({ platform: "linux" }), {});
   assert.deepEqual(titleBarWindowOptions({ platform: "darwin", nativeTitleBar: false }), {});
@@ -52,35 +51,64 @@ test("the saved choice survives a restart and a missing or broken file means com
   }
 });
 
-test("window button colors from the window are checked before Electron gets them", () => {
-  assert.deepEqual(cleanOverlay({ color: "#8E1120", symbolColor: "#FFFFFF", height: 44.4 }), {
-    color: "#8e1120",
-    symbolColor: "#ffffff",
-    height: 44,
+test("the window's own buttons minimize, maximize, restore and close, and nothing else", () => {
+  const calls = [];
+  const fake = (state = {}) => ({
+    isDestroyed: () => state.destroyed === true,
+    isMaximized: () => state.maximized === true,
+    isFullScreen: () => state.fullScreen === true,
+    minimize: () => calls.push("minimize"),
+    maximize: () => calls.push("maximize"),
+    unmaximize: () => calls.push("unmaximize"),
+    setFullScreen: (value) => calls.push(`fullscreen:${value}`),
+    close: () => calls.push("close"),
   });
-  for (const bad of [null, undefined, "red", 7, [], { color: "red", symbolColor: "#fff", height: "tall" }]) {
-    assert.deepEqual(cleanOverlay(bad), { ...DEFAULT_OVERLAY });
+  assert.equal(runWindowControl(fake(), "minimize"), true);
+  assert.equal(runWindowControl(fake(), "toggle-maximize"), true);
+  assert.equal(runWindowControl(fake({ maximized: true }), "toggle-maximize"), true);
+  assert.equal(runWindowControl(fake({ fullScreen: true, maximized: true }), "toggle-maximize"), true);
+  assert.equal(runWindowControl(fake(), "close"), true);
+  assert.deepEqual(calls, ["minimize", "maximize", "unmaximize", "fullscreen:false", "close"]);
+
+  for (const bad of ["destroy", "", "CLOSE", "__proto__", undefined, null, 7]) {
+    assert.equal(runWindowControl(fake(), bad), false);
   }
-  assert.equal(cleanOverlay({ color: "url(javascript:1)" }).color, DEFAULT_OVERLAY.color);
-  assert.equal(cleanOverlay({ color: "#12345678" }).color, DEFAULT_OVERLAY.color);
-  assert.equal(cleanOverlay({ height: 5 }).height, 28);
-  assert.equal(cleanOverlay({ height: 4000 }).height, 64);
-  assert.equal(cleanOverlay({ height: Infinity }).height, DEFAULT_OVERLAY.height);
+  assert.equal(runWindowControl(null, "close"), false);
+  assert.equal(runWindowControl(fake({ destroyed: true }), "close"), false);
+  assert.equal(calls.length, 5);
 });
 
-test("the main window is built with the chosen frame and keeps the menu out of sight", () => {
+test("there is no File / Edit / View / Window menu bar, except the system menu on macOS", () => {
+  assert.equal(appMenuNeeded("win32"), false);
+  assert.equal(appMenuNeeded("linux"), false);
+  assert.equal(appMenuNeeded("darwin"), true);
+  const main = read("electron-main.js");
+  const removed = main.indexOf("if (!appMenuNeeded()) Menu.setApplicationMenu(null);");
+  assert.ok(removed > 0);
+  assert.ok(removed < main.indexOf("app.on('ready'"), "removed before the app is ready");
+});
+
+test("the main window is built with the chosen frame and its buttons check who is calling", () => {
   const main = read("electron-main.js");
   assert.match(main, /Object\.assign\(winOptions, titleBarWindowOptions\(/);
-  assert.match(main, /if \(compactTitleBarActive\) mainWindow\.setMenuBarVisibility\(false\)/);
-  // Every channel checks who is calling.
+  // The page learns its frame through the preload script, before it draws.
+  assert.match(main, /if \(compactTitleBarActive\) winOptions\.webPreferences\.additionalArguments = \[COMPACT_TITLE_BAR_ARG\];/);
+  const preload = read("preload.js");
+  assert.ok(preload.includes(`compactTitleBar: process.argv.includes("${COMPACT_TITLE_BAR_ARG}")`));
+  assert.doesNotMatch(main + preload, /titleBarOverlay|setTitleBarOverlay/);
   for (const channel of ["window-chrome:state", "window-chrome:set-native", "window-chrome:restart"]) {
     const start = main.indexOf(`ipcMain.handle('${channel}'`);
     assert.ok(start > 0, `${channel} is handled`);
     assert.match(main.slice(start, start + 200), /assertTrustedIpcSender\(event\)/);
   }
-  const overlay = main.indexOf("ipcMain.on('window-chrome:overlay'");
-  assert.ok(overlay > 0);
-  assert.match(main.slice(overlay, overlay + 200), /assertTrustedIpcSender\(event\)/);
+  const control = main.indexOf("ipcMain.on('window-chrome:control'");
+  assert.ok(control > 0);
+  const handler = main.slice(control, control + 400);
+  assert.match(handler, /assertTrustedIpcSender\(event\)/);
+  assert.match(handler, /event\.sender !== mainWindow\.webContents\) return;/);
+  assert.match(handler, /runWindowControl\(mainWindow, String\(action \|\| ''\)\)/);
+  // The Maximize button turns into Restore when the window fills the screen.
+  assert.match(main, /for \(const name of \['maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen'\]\)/);
 });
 
 test("the top bar is the drag handle, and nothing clickable or layered over it drags the window", () => {
@@ -91,12 +119,23 @@ test("the top bar is the drag handle, and nothing clickable or layered over it d
   for (const selector of [".header .logo", ".header .logo-text", ".header-buttons > *", ".header button", ".header select", ".modal", ".onboarding-modal", ".failure-popup", ".app-update-card"]) {
     assert.ok(noDrag[1].includes(selector), `${selector} does not drag the window`);
   }
-  // Room for the window buttons comes from the measured overlay, not a guess.
-  assert.match(css, /border-right: var\(--window-controls-right, 0px\) solid transparent;/);
-  assert.match(css, /border-left: var\(--window-controls-left, 0px\) solid transparent;/);
+});
+
+test("the window buttons are in the header, hidden unless the compact top bar is on", () => {
+  const html = read("index.html");
+  const header = html.slice(html.indexOf('<header class="header">'), html.indexOf("</header>"));
+  for (const [id, label] of [["windowMinimizeBtn", "Minimize"], ["windowMaximizeBtn", "Maximize"], ["windowRestoreBtn", "Restore"], ["windowCloseBtn", "Close"]]) {
+    assert.match(header, new RegExp(`<button type="button" class="window-control [a-z-]+" id="${id}" aria-label="${label}" title="${label}">`));
+  }
+  const css = read("style.css");
+  assert.match(css, /\.window-controls \{\s*display: none;/);
+  assert.match(css, /html\.compact-titlebar \.window-controls \{\s*display: flex;/);
+  assert.match(css, /\.window-restore,\s*html\.window-maximized \.window-maximize \{\s*display: none;/);
   const script = read("public/window-chrome.js");
-  assert.match(script, /overlay\.getTitlebarAreaRect\(\)/);
-  assert.match(script, /classList\.toggle\('compact-titlebar', visible\)/);
+  assert.match(script, /api\.compactTitleBar !== true/);
+  for (const [id, action] of [["windowMinimizeBtn", "minimize"], ["windowMaximizeBtn", "toggle-maximize"], ["windowRestoreBtn", "toggle-maximize"], ["windowCloseBtn", "close"]]) {
+    assert.ok(script.includes(`${id}: '${action}'`), `${id} is wired`);
+  }
 });
 
 test("the setting is offered on Windows only and asks for a restart", () => {

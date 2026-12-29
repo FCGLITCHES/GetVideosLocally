@@ -295,21 +295,24 @@ function saveWindowState(win) {
   }
 }
 
-// The main window's frame: the app's own top bar with the window buttons in its
-// corner (Windows), or the standard title bar and menu.
-// See backend/services/window-chrome.js.
+// The main window's frame: the app's own top bar with its own window buttons
+// (Windows), or the standard title bar. See backend/services/window-chrome.js.
 const {
-  cleanOverlay,
+  COMPACT_TITLE_BAR_ARG,
+  appMenuNeeded,
   compactTitleBarSupported,
   readNativeTitleBar,
+  runWindowControl,
   titleBarWindowOptions,
   writeNativeTitleBar,
 } = require('./backend/services/window-chrome');
+// No File / Edit / View / Window menu bar. Set before the app is ready, so
+// Electron never builds its default menu.
+if (!appMenuNeeded()) Menu.setApplicationMenu(null);
 const windowChromePath = path.join(app.getPath('userData'), 'window-chrome.json');
 let nativeTitleBarSaved = readNativeTitleBar(windowChromePath);
 // Fixed for this run: a window's frame cannot change once it exists.
 const compactTitleBarActive = compactTitleBarSupported() && !nativeTitleBarSaved;
-let titleBarOverlay = cleanOverlay(null);
 
 // Add server readiness check
 function waitForServer(port, maxAttempts = 100) {
@@ -599,15 +602,32 @@ async function createWindow() {
       winOptions.y = lastState.y;
     }
 
-    Object.assign(winOptions, titleBarWindowOptions({
-      nativeTitleBar: nativeTitleBarSaved,
-      overlay: titleBarOverlay,
-    }));
+    Object.assign(winOptions, titleBarWindowOptions({ nativeTitleBar: nativeTitleBarSaved }));
+    // Tells the page, before it draws, that it has to show its own window buttons.
+    if (compactTitleBarActive) winOptions.webPreferences.additionalArguments = [COMPACT_TITLE_BAR_ARG];
 
     mainWindow = new BrowserWindow(winOptions);
-    // Without the native frame there is no menu bar to show. The menu itself
-    // stays set, so its keyboard shortcuts (zoom, full screen) keep working.
-    if (compactTitleBarActive) mainWindow.setMenuBarVisibility(false);
+    const createdWindow = mainWindow;
+    // The page swaps its Maximize button for Restore, and back.
+    const reportMaximized = () => {
+      if (createdWindow.isDestroyed() || createdWindow.webContents.isDestroyed()) return;
+      createdWindow.webContents.send(
+        'window-chrome:maximized',
+        createdWindow.isMaximized() || createdWindow.isFullScreen(),
+      );
+    };
+    for (const name of ['maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen']) {
+      createdWindow.on(name, reportMaximized);
+    }
+    // The menu used to carry this shortcut. Developer tools exist in source runs only.
+    if (!app.isPackaged) {
+      createdWindow.webContents.on('before-input-event', (_event, input) => {
+        const key = String(input.key || '').toLowerCase();
+        if (input.type === 'keyDown' && (key === 'f12' || (input.control && input.shift && key === 'i'))) {
+          createdWindow.webContents.toggleDevTools();
+        }
+      });
+    }
     secureWindowNavigation(mainWindow);
 
     // Wait for server to be truly ready before loading
@@ -909,6 +929,8 @@ ipcMain.handle('window-chrome:state', (event) => {
     supported: compactTitleBarSupported(),
     compact: compactTitleBarActive,
     nativeTitleBar: nativeTitleBarSaved,
+    maximized: !!mainWindow && !mainWindow.isDestroyed()
+      && (mainWindow.isMaximized() || mainWindow.isFullScreen()),
   };
 });
 // Settings saves the choice here too, so it is known before the next window is built.
@@ -922,17 +944,12 @@ ipcMain.handle('window-chrome:set-native', (event, value) => {
   const wantsCompact = compactTitleBarSupported() && !nativeTitleBarSaved;
   return { restartNeeded: wantsCompact !== compactTitleBarActive };
 });
-// The window buttons take the colors of the top bar they sit in (they differ by theme).
-ipcMain.on('window-chrome:overlay', (event, style) => {
+// The app's own minimize, maximize and close buttons. Close goes through the
+// window's normal close path, so running downloads are still asked about.
+ipcMain.on('window-chrome:control', (event, action) => {
   try { assertTrustedIpcSender(event); } catch (_) { return; }
-  if (!compactTitleBarActive || !mainWindow || mainWindow.isDestroyed()) return;
-  if (event.sender !== mainWindow.webContents) return;
-  titleBarOverlay = cleanOverlay(style, titleBarOverlay);
-  try {
-    mainWindow.setTitleBarOverlay(titleBarOverlay);
-  } catch (error) {
-    console.warn('Could not style the window buttons:', error.message);
-  }
+  if (!mainWindow || mainWindow.isDestroyed() || event.sender !== mainWindow.webContents) return;
+  runWindowControl(mainWindow, String(action || ''));
 });
 // Requests the backend is still preparing. A playlist that is being read has no
 // download card yet, so the window's own count misses it. No answer counts as none.

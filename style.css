@@ -10435,15 +10435,161 @@ html[data-script="urdu"] .gvl-select-option {
 
 /* ===== COMPACT TOP BAR (WINDOWS) =====
    No native title bar: the header is the window's title bar. Drag it to move the
-   window, double-click it to maximize. Windows draws the minimize, maximize and
-   close buttons over its end corner; public/window-chrome.js measures the room
-   they take. The transparent borders keep that room free at every header size,
-   and the header's background runs on underneath them. */
+   window, double-click it to maximize. The minimize, maximize and close buttons
+   at its end are the app's own; public/window-chrome.js wires them up. */
 html.compact-titlebar .header {
     -webkit-app-region: drag;
-    border-left: var(--window-controls-left, 0px) solid transparent;
-    border-right: var(--window-controls-right, 0px) solid transparent;
-    background-origin: border-box;
+}
+
+/* The window's own buttons. They are part of the header, so they follow its
+   color, its text size and the reading direction. */
+.window-controls {
+    display: none;
+    flex: 0 0 auto;
+    align-items: center;
+    --window-control-hover: color-mix(in srgb, var(--header-text) 16%, transparent);
+}
+
+html.compact-titlebar .window-controls {
+    display: flex;
+}
+
+.window-control {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--header-text);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+}
+
+.window-control svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.window-control:hover {
+    background: var(--window-control-hover);
+}
+
+.window-control:focus-visible {
+    outline: 2px solid var(--header-text);
+    outline-offset: -3px;
+}
+
+/* Close answers in the opposite colors, so it never reads as just another button. */
+.window-close:hover {
+    background: var(--header-text);
+    color: #a3121f;
+}
+
+/* One of the two is shown: Maximize, or Restore while the window fills the screen. */
+.window-restore,
+html.window-maximized .window-maximize {
+    display: none;
+}
+
+html.window-maximized .window-restore {
+    display: grid;
+}
+
+/* Style 1, "Flush": full-height buttons in the corner, the way Windows draws them.
+   They are placed against the header's edges, whatever its padding is, and the
+   header keeps their width free. */
+.window-controls-flush {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    align-items: stretch;
+}
+
+html.compact-titlebar .header:has(.window-controls-flush) {
+    padding-inline-end: calc(3 * 2.9rem + 1rem);
+}
+
+.window-controls-flush .window-control {
+    width: 2.9rem;
+}
+
+/* Style 2, "Pill": one capsule, the same shape as the download counts next to it. */
+.window-controls-pill {
+    margin-inline-start: 0.4rem;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--header-text) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--header-text) 18%, transparent);
+}
+
+.window-controls-pill .window-control {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+}
+
+.window-controls-pill .window-control svg {
+    stroke-width: 1.4;
+}
+
+/* Style 3, "Dots": three small colored dots. The symbol shows when the pointer is near. */
+.window-controls-dots {
+    margin-inline-start: 0.6rem;
+    gap: 0.1rem;
+}
+
+.window-controls-dots .window-control {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+}
+
+.window-controls-dots .window-control:hover {
+    background: none;
+}
+
+.window-controls-dots .window-control::before {
+    content: "";
+    grid-area: 1 / 1;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 50%;
+    background: var(--window-dot);
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--header-text) 85%, transparent);
+    transition: transform 0.12s ease;
+}
+
+.window-controls-dots .window-control:hover::before {
+    transform: scale(1.12);
+}
+
+.window-controls-dots .window-minimize { --window-dot: #ffc531; }
+.window-controls-dots :is(.window-maximize, .window-restore) { --window-dot: #34c759; }
+.window-controls-dots .window-close { --window-dot: #ff5f57; }
+
+.window-controls-dots .window-control svg {
+    grid-area: 1 / 1;
+    width: 0.5rem;
+    height: 0.5rem;
+    /* The dot is scaled on hover, which would otherwise paint it over the symbol. */
+    position: relative;
+    z-index: 1;
+    stroke: rgba(0, 0, 0, 0.72);
+    stroke-width: 1.8;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.window-controls-dots:hover .window-control svg,
+.window-controls-dots .window-control:focus-visible svg {
+    opacity: 1;
 }
 
 /* A drag region takes every click inside it, even under a dialog. So everything
@@ -10452,10 +10598,16 @@ html.compact-titlebar :is(.header .logo, .header .logo-text, .header-buttons > *
     -webkit-app-region: no-drag;
 }
 
-/* In a narrow window the buttons take room the name needs: it gets smaller rather than cut off. */
+/* In a narrow window the window buttons take room the name needs: it gets smaller rather than cut off. */
 @media (max-width: 680px) {
     html.compact-titlebar .logo-text {
         font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 620px) {
+    html.compact-titlebar .logo-text {
+        font-size: 1rem;
     }
 }
 
