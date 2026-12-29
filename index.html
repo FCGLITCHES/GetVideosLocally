@@ -73,7 +73,7 @@
         </div>
         <!-- The window's own minimize, maximize and close buttons. Shown only in the
              desktop app on Windows with the compact top bar (public/window-chrome.js). -->
-        <div class="window-controls window-controls-flush" id="windowControls">
+        <div class="window-controls" id="windowControls">
             <button type="button" class="window-control window-minimize" id="windowMinimizeBtn" aria-label="Minimize" title="Minimize">
                 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9"/></svg>
             </button>
@@ -89,6 +89,10 @@
         </div>
     </header>
 
+    <!-- Everything that scrolls. With the compact top bar this is the scrolling box,
+         so the scrollbar starts under the top bar; otherwise the page itself scrolls
+         and this is not a box at all (style.css). -->
+    <div class="app-scroll" id="appScroll">
     <nav class="navigation main-nav">
         <a href="#" id="youtubeTab" class="nav-link active">Downloads</a>
         <a href="#" id="historyTab" class="nav-link">History</a>
@@ -398,6 +402,8 @@
     </div>
 
     <!-- Removed: How to Use and Features sections -->
+
+    </div>
 
     <footer class="footer">
         <div class="container">

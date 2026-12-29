@@ -10441,28 +10441,38 @@ html.compact-titlebar .header {
     -webkit-app-region: drag;
 }
 
-/* The window's own buttons. They are part of the header, so they follow its
-   color, its text size and the reading direction. */
+/* The window's own buttons: full-height, in the header's end corner, the way
+   Windows draws them. They are part of the header, so they follow its color,
+   its text size and the reading direction. They are placed against the header's
+   edges, whatever its padding is, and the header keeps their width free. */
 .window-controls {
     display: none;
-    flex: 0 0 auto;
-    align-items: center;
-    --window-control-hover: color-mix(in srgb, var(--header-text) 16%, transparent);
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    align-items: stretch;
 }
 
 html.compact-titlebar .window-controls {
     display: flex;
 }
 
+html.compact-titlebar .header {
+    padding-inline-end: calc(3 * 2.9rem + 1rem);
+    /* The page is as tall as the window now: the top bar keeps its height. */
+    flex-shrink: 0;
+}
+
 .window-control {
     display: grid;
     place-items: center;
+    width: 2.9rem;
     padding: 0;
     border: 0;
     background: none;
     color: var(--header-text);
     cursor: pointer;
-    transition: background-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+    transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .window-control svg {
@@ -10477,7 +10487,7 @@ html.compact-titlebar .window-controls {
 }
 
 .window-control:hover {
-    background: var(--window-control-hover);
+    background: color-mix(in srgb, var(--header-text) 16%, transparent);
 }
 
 .window-control:focus-visible {
@@ -10501,95 +10511,43 @@ html.window-maximized .window-restore {
     display: grid;
 }
 
-/* Style 1, "Flush": full-height buttons in the corner, the way Windows draws them.
-   They are placed against the header's edges, whatever its padding is, and the
-   header keeps their width free. */
-.window-controls-flush {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    align-items: stretch;
+/* The scrolling part of the page. Normally the page itself scrolls and this is
+   not a box at all. With the compact top bar it is the scrolling box, so the
+   scrollbar starts under the top bar instead of running up beside it, and the
+   footer is a row under it instead of floating over it. The tabs move with the
+   content, as they do when the page scrolls. */
+.app-scroll {
+    display: contents;
 }
 
-html.compact-titlebar .header:has(.window-controls-flush) {
-    padding-inline-end: calc(3 * 2.9rem + 1rem);
+html.compact-titlebar body {
+    height: 100dvh;
+    min-height: 0;
+    padding-bottom: 0;
+    overflow: hidden;
 }
 
-.window-controls-flush .window-control {
-    width: 2.9rem;
+html.compact-titlebar .app-scroll {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 1rem;
 }
 
-/* Style 2, "Pill": one capsule, the same shape as the download counts next to it. */
-.window-controls-pill {
-    margin-inline-start: 0.4rem;
-    padding: 3px;
-    gap: 2px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--header-text) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--header-text) 18%, transparent);
+/* Nothing in the scrolling box is squeezed to make it fit: it scrolls instead. */
+html.compact-titlebar .app-scroll > * {
+    flex-shrink: 0;
 }
 
-.window-controls-pill .window-control {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
+html.compact-titlebar .main-nav {
+    position: static;
 }
 
-.window-controls-pill .window-control svg {
-    stroke-width: 1.4;
-}
-
-/* Style 3, "Dots": three small colored dots. The symbol shows when the pointer is near. */
-.window-controls-dots {
-    margin-inline-start: 0.6rem;
-    gap: 0.1rem;
-}
-
-.window-controls-dots .window-control {
-    width: 1.6rem;
-    height: 1.6rem;
-    border-radius: 50%;
-}
-
-.window-controls-dots .window-control:hover {
-    background: none;
-}
-
-.window-controls-dots .window-control::before {
-    content: "";
-    grid-area: 1 / 1;
-    width: 0.95rem;
-    height: 0.95rem;
-    border-radius: 50%;
-    background: var(--window-dot);
-    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--header-text) 85%, transparent);
-    transition: transform 0.12s ease;
-}
-
-.window-controls-dots .window-control:hover::before {
-    transform: scale(1.12);
-}
-
-.window-controls-dots .window-minimize { --window-dot: #ffc531; }
-.window-controls-dots :is(.window-maximize, .window-restore) { --window-dot: #34c759; }
-.window-controls-dots .window-close { --window-dot: #ff5f57; }
-
-.window-controls-dots .window-control svg {
-    grid-area: 1 / 1;
-    width: 0.5rem;
-    height: 0.5rem;
-    /* The dot is scaled on hover, which would otherwise paint it over the symbol. */
-    position: relative;
-    z-index: 1;
-    stroke: rgba(0, 0, 0, 0.72);
-    stroke-width: 1.8;
-    opacity: 0;
-    transition: opacity 0.12s ease;
-}
-
-.window-controls-dots:hover .window-control svg,
-.window-controls-dots .window-control:focus-visible svg {
-    opacity: 1;
+html.compact-titlebar .footer {
+    position: static;
 }
 
 /* A drag region takes every click inside it, even under a dialog. So everything

@@ -31,6 +31,30 @@
         }
     }
 
+    // The content scrolls in its own box here (#appScroll, see style.css), not the
+    // page. Keys pressed with nothing focused used to scroll the page, so they
+    // are passed on to the box.
+    function scrollKeys(event) {
+        if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
+        if (event.target !== document.body && event.target !== root) return;
+        // A dialog is open: the page behind it stays where it is.
+        if (document.body.classList.contains('modal-open') || document.body.style.overflow === 'hidden') return;
+        const box = document.getElementById('appScroll');
+        if (!box) return;
+        const page = Math.max(40, box.clientHeight * 0.875);
+        let top;
+        if (event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey)) top = box.scrollTop + page;
+        else if (event.key === 'PageUp' || (event.key === ' ' && event.shiftKey)) top = box.scrollTop - page;
+        else if (event.key === 'ArrowDown') top = box.scrollTop + 40;
+        else if (event.key === 'ArrowUp') top = box.scrollTop - 40;
+        else if (event.key === 'Home') top = 0;
+        else if (event.key === 'End') top = box.scrollHeight;
+        else return;
+        event.preventDefault();
+        box.scrollTo({ top });
+    }
+    document.addEventListener('keydown', scrollKeys);
+
     if (typeof api.onWindowMaximized === 'function') api.onWindowMaximized(setMaximized);
     if (typeof api.getWindowChrome === 'function') {
         api.getWindowChrome().then((state) => setMaximized(state && state.maximized === true)).catch(() => {});

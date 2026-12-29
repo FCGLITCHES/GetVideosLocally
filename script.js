@@ -7895,9 +7895,15 @@ function initScrollToTop() {
     const scrollToTopBtn = document.getElementById('scrollToTopBtn');
     if (!scrollToTopBtn) return;
 
+    // With the compact top bar the content scrolls in its own box, not the page.
+    const scrollBox = document.documentElement.classList.contains('compact-titlebar')
+        ? document.getElementById('appScroll')
+        : null;
+    const scrollTarget = scrollBox || window;
+
     // Show/hide button based on scroll position
     function toggleScrollButton() {
-        if (window.pageYOffset > 300) {
+        if ((scrollBox ? scrollBox.scrollTop : window.pageYOffset) > 300) {
             scrollToTopBtn.classList.add('show');
         } else {
             scrollToTopBtn.classList.remove('show');
@@ -7906,14 +7912,14 @@ function initScrollToTop() {
 
     // Scroll to top when button is clicked
     scrollToTopBtn.addEventListener('click', () => {
-        window.scrollTo({
+        scrollTarget.scrollTo({
             top: 0,
             behavior: 'smooth'
         });
     });
 
     // Listen for scroll events
-    window.addEventListener('scroll', toggleScrollButton);
+    scrollTarget.addEventListener('scroll', toggleScrollButton);
 
     // Initial check
     toggleScrollButton();

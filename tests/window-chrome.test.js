@@ -189,3 +189,31 @@ test("only the Save button saves the Settings form, and a failed save is shown",
   assert.doesNotMatch(handler, /^\s*saveSettings\(\);/m);
   assert.match(script, /if \(announce\) showNotification\(t\('Could not save this change\.'\), 'error'\);/);
 });
+
+test("with the compact top bar the content scrolls in its own box, under the top bar", () => {
+  const html = read("index.html");
+  const open = html.indexOf('<div class="app-scroll" id="appScroll">');
+  const footer = html.indexOf('<footer class="footer">');
+  assert.ok(open > html.indexOf("</header>") && open < html.indexOf('<nav class="navigation main-nav">'));
+  for (const inside of ['<main class="container">', 'id="historyPanel"']) {
+    const at = html.indexOf(inside);
+    assert.ok(at > open && at < footer, `${inside} scrolls`);
+  }
+  assert.match(html.slice(open, footer), /<\/div>\s*$/);
+
+  const css = read("style.css");
+  // Without the compact top bar the wrapper is not a box, so nothing changes there.
+  assert.match(css, /\n\.app-scroll \{\s*display: contents;\s*\}/);
+  assert.match(css, /html\.compact-titlebar body \{[^}]*height: 100dvh;[^}]*overflow: hidden;/);
+  assert.match(css, /html\.compact-titlebar \.app-scroll \{[^}]*flex: 1 1 0;[^}]*overflow-y: auto;/);
+  assert.match(css, /html\.compact-titlebar \.footer \{\s*position: static;/);
+  assert.match(css, /html\.compact-titlebar \.header \{[^}]*flex-shrink: 0;/);
+
+  // The scroll-to-top button and the keyboard follow the box.
+  const script = read("script.js");
+  assert.match(script, /scrollBox \? scrollBox\.scrollTop : window\.pageYOffset/);
+  assert.match(script, /scrollTarget\.addEventListener\('scroll', toggleScrollButton\)/);
+  const chrome = read("public/window-chrome.js");
+  assert.match(chrome, /document\.addEventListener\('keydown', scrollKeys\)/);
+  assert.match(chrome, /if \(event\.target !== document\.body && event\.target !== root\) return;/);
+});
