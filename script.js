@@ -4288,6 +4288,7 @@ document.addEventListener('DOMContentLoaded', () => {
             themePreset: 'light',
             keepPcAwake: true,
             uiScale: 1.0, // Add UI scale default
+            nativeTitleBar: false, // Windows: the standard title bar and menu instead of the compact top bar
             autoUpdateTools: true, // Enable auto-updates by default
             autoCheckUpdates: true, // Look for new app versions on launch and every few hours
             betaUpdates: false, // Opt-in: also offer beta versions (GitHub pre-releases)
@@ -4362,6 +4363,9 @@ document.addEventListener('DOMContentLoaded', () => {
             themePreset: themePresetSelect ? themePresetSelect.value : 'light',
             keepPcAwake: keepPcAwakeCheckbox ? keepPcAwakeCheckbox.checked : true,
             uiScale: document.getElementById('uiScale') ? parseFloat(document.getElementById('uiScale').value) || 1.0 : 1.0,
+            nativeTitleBar: document.getElementById('nativeTitleBar')
+                ? document.getElementById('nativeTitleBar').checked
+                : userSettings.nativeTitleBar === true,
             autoUpdateTools: autoUpdateToolsCheckbox ? autoUpdateToolsCheckbox.checked : true,
             autoCheckUpdates: document.getElementById('autoCheckUpdates')
                 ? document.getElementById('autoCheckUpdates').checked
@@ -4464,7 +4468,48 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         console.log("Settings saved:", userSettings);
         applyLanguageChange(previousLanguage);
+        void syncWindowChrome({ announce: true });
     }
+
+    // ----- Window frame (Windows): the compact top bar, or the standard title bar and menu -----
+    // The frame is chosen when the window is built, so a change waits for a restart.
+    function showWindowChromeRestart(needed) {
+        const row = document.getElementById('restartForTitleBarRow');
+        const text = document.getElementById('restartForTitleBarText');
+        if (text) text.textContent = t('Restart the app to change the title bar.');
+        if (row) row.hidden = needed !== true;
+    }
+
+    // Tells the desktop app which frame the next window gets. `announce` is for a
+    // change the user has just saved in Settings.
+    async function syncWindowChrome({ announce = false } = {}) {
+        const api = window.electronAPI;
+        if (!api?.getWindowChrome || !api?.setNativeTitleBar) return;
+        try {
+            const state = await api.getWindowChrome();
+            const row = document.getElementById('nativeTitleBarRow');
+            if (row) row.hidden = state?.supported !== true;
+            if (state?.supported !== true) return;
+            const result = await api.setNativeTitleBar(userSettings.nativeTitleBar === true);
+            const restartNeeded = result?.restartNeeded === true;
+            showWindowChromeRestart(restartNeeded);
+            if (announce && restartNeeded) showNotification(t('Restart the app to change the title bar.'), 'warning');
+        } catch (error) {
+            console.warn('Could not save the title bar choice:', error);
+        }
+    }
+
+    document.getElementById('restartForTitleBarBtn')?.addEventListener('click', async () => {
+        try {
+            const result = await window.electronAPI?.restartApp?.();
+            if (result && result.restarting !== true) {
+                const text = document.getElementById('restartForTitleBarText');
+                if (text) text.textContent = t('Downloads are still running. Restart the app once they finish.');
+            }
+        } catch (error) {
+            console.warn('Could not restart the app:', error);
+        }
+    });
 
     // Fill Settings → Language: "Match my device (…)" first, then every shipped
     // language in its own name, plus its name in the current UI language.
@@ -4582,6 +4627,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (autoUpdateToolsCheckbox) autoUpdateToolsCheckbox.checked = userSettings.autoUpdateTools !== false; // Default to true
         const autoCheckUpdatesCheckbox = document.getElementById('autoCheckUpdates');
         if (autoCheckUpdatesCheckbox) autoCheckUpdatesCheckbox.checked = userSettings.autoCheckUpdates !== false;
+        const nativeTitleBarCheckbox = document.getElementById('nativeTitleBar');
+        if (nativeTitleBarCheckbox) nativeTitleBarCheckbox.checked = userSettings.nativeTitleBar === true;
+        void syncWindowChrome();
         const betaUpdatesCheckbox = document.getElementById('betaUpdates');
         if (betaUpdatesCheckbox) betaUpdatesCheckbox.checked = userSettings.betaUpdates === true;
         showBrowserDownloadChoices();
@@ -5790,6 +5838,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Initializations ---
     applyTheme(userSettings.themePreset || 'light');
     applyUIScale(userSettings.uiScale || 1.0); // Add this line
+    // Settings restored from a backup may hold a different title bar choice than the desktop app saved.
+    void syncWindowChrome();
 
     if (document.getElementById('youtubeDownloader')) {
         showTab(activeDownloader);

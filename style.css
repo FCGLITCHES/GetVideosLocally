@@ -10433,6 +10433,36 @@ html[data-script="urdu"] .gvl-select-option {
     }
 }
 
+/* ===== COMPACT TOP BAR (WINDOWS) =====
+   No native title bar: the header is the window's title bar. Drag it to move the
+   window, double-click it to maximize. Windows draws the minimize, maximize and
+   close buttons over its end corner; public/window-chrome.js measures the room
+   they take. The transparent borders keep that room free at every header size,
+   and the header's background runs on underneath them. */
+html.compact-titlebar .header {
+    -webkit-app-region: drag;
+    border-left: var(--window-controls-left, 0px) solid transparent;
+    border-right: var(--window-controls-right, 0px) solid transparent;
+    background-origin: border-box;
+}
+
+/* A drag region takes every click inside it, even under a dialog. So everything
+   clickable in the header, and every layer that can cover it, opts out. */
+html.compact-titlebar :is(.header .logo, .header .logo-text, .header-buttons > *, .header button, .header select, .modal, .onboarding-modal, .failure-popup, .app-update-card) {
+    -webkit-app-region: no-drag;
+}
+
+/* In a narrow window the buttons take room the name needs: it gets smaller rather than cut off. */
+@media (max-width: 680px) {
+    html.compact-titlebar .logo-text {
+        font-size: 1.1rem;
+    }
+}
+
+#settingsModal .setting-item[hidden] {
+    display: none;
+}
+
 /* ===== FOCUS OUTLINES STAY WHOLE =====
    Rows that cut off overflowing content still leave room for the keyboard
    focus ring of the controls at their edges. */

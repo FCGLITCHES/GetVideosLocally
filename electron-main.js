@@ -295,6 +295,22 @@ function saveWindowState(win) {
   }
 }
 
+// The main window's frame: the app's own top bar with the window buttons in its
+// corner (Windows), or the standard title bar and menu.
+// See backend/services/window-chrome.js.
+const {
+  cleanOverlay,
+  compactTitleBarSupported,
+  readNativeTitleBar,
+  titleBarWindowOptions,
+  writeNativeTitleBar,
+} = require('./backend/services/window-chrome');
+const windowChromePath = path.join(app.getPath('userData'), 'window-chrome.json');
+let nativeTitleBarSaved = readNativeTitleBar(windowChromePath);
+// Fixed for this run: a window's frame cannot change once it exists.
+const compactTitleBarActive = compactTitleBarSupported() && !nativeTitleBarSaved;
+let titleBarOverlay = cleanOverlay(null);
+
 // Add server readiness check
 function waitForServer(port, maxAttempts = 100) {
   return new Promise((resolve, reject) => {
@@ -583,7 +599,15 @@ async function createWindow() {
       winOptions.y = lastState.y;
     }
 
+    Object.assign(winOptions, titleBarWindowOptions({
+      nativeTitleBar: nativeTitleBarSaved,
+      overlay: titleBarOverlay,
+    }));
+
     mainWindow = new BrowserWindow(winOptions);
+    // Without the native frame there is no menu bar to show. The menu itself
+    // stays set, so its keyboard shortcuts (zoom, full screen) keep working.
+    if (compactTitleBarActive) mainWindow.setMenuBarVisibility(false);
     secureWindowNavigation(mainWindow);
 
     // Wait for server to be truly ready before loading
@@ -877,6 +901,48 @@ ipcMain.on('ui-language:set', (event, code) => {
   setCurrentLanguage(match);
   console.log(`[i18n] Native UI language: ${match}`);
   updateTrayMenu();
+});
+// ===== Window frame =====
+ipcMain.handle('window-chrome:state', (event) => {
+  assertTrustedIpcSender(event);
+  return {
+    supported: compactTitleBarSupported(),
+    compact: compactTitleBarActive,
+    nativeTitleBar: nativeTitleBarSaved,
+  };
+});
+// Settings saves the choice here too, so it is known before the next window is built.
+ipcMain.handle('window-chrome:set-native', (event, value) => {
+  assertTrustedIpcSender(event);
+  const next = value === true;
+  if (next !== nativeTitleBarSaved) {
+    writeNativeTitleBar(windowChromePath, next);
+    nativeTitleBarSaved = next;
+  }
+  const wantsCompact = compactTitleBarSupported() && !nativeTitleBarSaved;
+  return { restartNeeded: wantsCompact !== compactTitleBarActive };
+});
+// The window buttons take the colors of the top bar they sit in (they differ by theme).
+ipcMain.on('window-chrome:overlay', (event, style) => {
+  try { assertTrustedIpcSender(event); } catch (_) { return; }
+  if (!compactTitleBarActive || !mainWindow || mainWindow.isDestroyed()) return;
+  if (event.sender !== mainWindow.webContents) return;
+  titleBarOverlay = cleanOverlay(style, titleBarOverlay);
+  try {
+    mainWindow.setTitleBarOverlay(titleBarOverlay);
+  } catch (error) {
+    console.warn('Could not style the window buttons:', error.message);
+  }
+});
+// "Restart now" in Settings, after the title bar choice changed.
+ipcMain.handle('window-chrome:restart', (event) => {
+  assertTrustedIpcSender(event);
+  if (activeDownloadCount > 0) return { restarting: false, reason: 'downloads' };
+  flushRendererStorage();
+  app.relaunch();
+  isQuitting = true;
+  app.quit();
+  return { restarting: true };
 });
 ipcMain.handle('settings-backup:write', async (event, snapshot) => {
   assertTrustedIpcSender(event);

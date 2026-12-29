@@ -157,4 +157,15 @@ contextBridge.exposeInMainWorld("electronAPI", {
   // Tell the main process the resolved UI language (e.g. "de") so the tray
   // menu and native dialogs follow it.
   setUiLanguage: (code) => ipcRenderer.send("ui-language:set", String(code || "")),
+  // Window frame: the compact top bar with the window buttons in it, or the
+  // standard Windows title bar and menu.
+  getWindowChrome: () => ipcRenderer.invoke("window-chrome:state"),
+  setNativeTitleBar: (value) => ipcRenderer.invoke("window-chrome:set-native", value === true),
+  setTitleBarOverlay: (style) =>
+    ipcRenderer.send("window-chrome:overlay", {
+      color: String(style?.color || ""),
+      symbolColor: String(style?.symbolColor || ""),
+      height: Number(style?.height),
+    }),
+  restartApp: () => ipcRenderer.invoke("window-chrome:restart"),
 });
