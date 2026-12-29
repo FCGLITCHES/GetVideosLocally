@@ -1801,7 +1801,19 @@ const env = loadEnv(process.env);
   }
 
   // ==================== DOWNLOAD REQUEST HANDLING ====================
+  // Requests the backend has accepted and is still working on. A playlist that
+  // is being read has no download card yet, so the window cannot count it.
+  let downloadRequestsInFlight = 0;
   async function handleDownloadRequest(clientId, requestData) {
+    downloadRequestsInFlight += 1;
+    try {
+      return await runDownloadRequest(clientId, requestData);
+    } finally {
+      downloadRequestsInFlight -= 1;
+    }
+  }
+
+  async function runDownloadRequest(clientId, requestData) {
     const {
       url: requestedUrl,
       format,
@@ -5521,6 +5533,7 @@ const env = loadEnv(process.env);
     retryAllFailedDownloads,
     dismissDownloadItem,
     previewPlaylist,
+    getDownloadRequestsInFlight: () => downloadRequestsInFlight,
     collectDiagnostics: (options) => collectDiagnostics(diagnosticsContext, options),
     getCookieHealth: async () => {
       const now = Date.now();

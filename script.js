@@ -4496,6 +4496,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (announce && restartNeeded) showNotification(t('Restart the app to change the title bar.'), 'warning');
         } catch (error) {
             console.warn('Could not save the title bar choice:', error);
+            if (announce) showNotification(t('Could not save this change.'), 'error');
         }
     }
 
@@ -6191,7 +6192,8 @@ document.addEventListener('DOMContentLoaded', () => {
             userSettings.themePreset = theme;
             saveUserSettingsToStorage();
             applyTheme(theme);
-            saveSettings();
+            // No saveSettings() here: it reads the whole Settings form, so it would
+            // also save changes the user made there and then closed without saving.
         });
     }
 

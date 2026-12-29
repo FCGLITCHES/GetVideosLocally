@@ -110,3 +110,43 @@ test("the setting is offered on Windows only and asks for a restart", () => {
   assert.match(script, /nativeTitleBar: false,/);
   assert.match(script, /setNativeTitleBar\(/);
 });
+
+test("a restart is refused while downloads run or a request is still being prepared", () => {
+  const main = read("electron-main.js");
+  const start = main.indexOf("ipcMain.handle('window-chrome:restart'");
+  const handler = main.slice(start, main.indexOf("ipcMain.handle('settings-backup:write'", start));
+  const guard = handler.indexOf("activeDownloadCount > 0 || await downloadRequestsInFlight() > 0");
+  assert.ok(guard > 0, "both counts are checked");
+  assert.ok(guard < handler.indexOf("app.relaunch()"), "the check comes before the relaunch");
+  assert.match(main, /path: '\/download-requests\/in-flight',\s*headers: \{ 'X-Server-Token': serverToken/);
+
+  // The backend counts a request from the moment it is accepted until it is done.
+  const server = read("server.js");
+  assert.match(server, /downloadRequestsInFlight \+= 1;\s*try \{\s*return await runDownloadRequest\(clientId, requestData\);\s*\} finally \{\s*downloadRequestsInFlight -= 1;/);
+  const routes = new Map();
+  const app = new Proxy({}, { get: (_, method) => (route, handler) => routes.set(`${method} ${route}`, handler) });
+  let inFlight = 2;
+  require("../backend/routes/api-routes").registerApiRoutes(app, {
+    logger: { log() {}, info() {}, warn() {}, error() {} },
+    getDownloadRequestsInFlight: () => inFlight,
+  });
+  const ask = () => {
+    let body;
+    routes.get("get /download-requests/in-flight")({}, { json: (value) => { body = value; } });
+    return body;
+  };
+  assert.deepEqual(ask(), { count: 2 });
+  inFlight = 0;
+  assert.deepEqual(ask(), { count: 0 });
+});
+
+test("only the Save button saves the Settings form, and a failed save is shown", () => {
+  const script = read("script.js");
+  // The header theme picker used to save the whole form, unsaved title bar choice included.
+  const picker = script.indexOf("headerThemeSelect.addEventListener('change'");
+  assert.ok(picker > 0);
+  const handler = script.slice(picker, script.indexOf("});", picker));
+  assert.match(handler, /saveUserSettingsToStorage\(\);\s*applyTheme\(theme\);/);
+  assert.doesNotMatch(handler, /^\s*saveSettings\(\);/m);
+  assert.match(script, /if \(announce\) showNotification\(t\('Could not save this change\.'\), 'error'\);/);
+});

@@ -934,10 +934,33 @@ ipcMain.on('window-chrome:overlay', (event, style) => {
     console.warn('Could not style the window buttons:', error.message);
   }
 });
+// Requests the backend is still preparing. A playlist that is being read has no
+// download card yet, so the window's own count misses it. No answer counts as none.
+function downloadRequestsInFlight() {
+  if (!serverProcess || !serverPort) return Promise.resolve(0);
+  return new Promise((resolve) => {
+    const request = require('http').get({
+      hostname: '127.0.0.1', port: serverPort, path: '/download-requests/in-flight',
+      headers: { 'X-Server-Token': serverToken || '' }, timeout: 3000,
+    }, (response) => {
+      let body = '';
+      response.setEncoding('utf8');
+      response.on('data', (chunk) => { if (body.length < 1000) body += chunk; });
+      response.on('error', () => resolve(0));
+      response.on('end', () => {
+        try { resolve(Number(JSON.parse(body).count) || 0); } catch (_) { resolve(0); }
+      });
+    });
+    request.on('error', () => resolve(0));
+    request.on('timeout', () => request.destroy());
+  });
+}
 // "Restart now" in Settings, after the title bar choice changed.
-ipcMain.handle('window-chrome:restart', (event) => {
+ipcMain.handle('window-chrome:restart', async (event) => {
   assertTrustedIpcSender(event);
-  if (activeDownloadCount > 0) return { restarting: false, reason: 'downloads' };
+  if (activeDownloadCount > 0 || await downloadRequestsInFlight() > 0) {
+    return { restarting: false, reason: 'downloads' };
+  }
   flushRendererStorage();
   app.relaunch();
   isQuitting = true;
