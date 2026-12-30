@@ -112,8 +112,8 @@ function readEmbedPage(html, postId) {
     };
   }
   if (post.type === "image" || post.type === "gallery") return { kind: "picture" };
-  // Another site's video, for example YouTube. Only an address on the public
-  // internet is followed.
+  // Another site's video, for example YouTube. An address that names a machine
+  // on the local network is dropped here; findPost also looks the name up.
   const outside = checkPageUrl(post.url);
   return outside && !isRedditHost(outside.hostname.toLowerCase()) ? { kind: "link", address: outside.href } : null;
 }
@@ -158,6 +158,19 @@ function createRedditPosts({
   const kept = new Map();
   const ask = (address, type) => readPage(new URL(address), { get, lookup, timeoutMs, type });
 
+  // Whether a site's name leads to the public internet. The writer of a post
+  // chose the link, so a name pointing into the local network is not followed.
+  // yt-dlp connects by itself afterwards, as it does for any pasted link.
+  function isPublicSite(address) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(false), timeoutMs);
+      lookup(new URL(address).hostname.replace(/^\[|\]$/g, ""), { all: true }, (error) => {
+        clearTimeout(timer);
+        resolve(!error);
+      });
+    });
+  }
+
   async function findPost(named) {
     let target = named;
     if (target.share) {
@@ -173,6 +186,7 @@ function createRedditPosts({
     let page = await ask(address);
     if (page.html === undefined) page = await ask(address);
     const post = readEmbedPage(page.html, target.post);
+    if (post?.kind === "link" && !(await isPublicSite(post.address))) return null;
     if (post?.kind === "video" && !post.title) {
       // Posts marked as adult show no title on the page; Reddit's embed
       // description still has it.
@@ -228,7 +242,9 @@ function createRedditPosts({
     const post = await find(link);
     if (post?.kind === "picture") throw noVideoError();
     if (post?.kind !== "video") return args;
-    return [...args.slice(0, at), ...describeArgs(post, link), post.address, ...args.slice(at + 1)];
+    // The address goes first: the runner takes the first argument that looks
+    // like a link as the one being read, and a post's title can start with one.
+    return [...args.slice(0, at), post.address, ...describeArgs(post, link), ...args.slice(at + 1)];
   }
 
   return { find, followLink, forYtDlp };

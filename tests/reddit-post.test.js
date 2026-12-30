@@ -41,7 +41,8 @@ function site(answers) {
     });
     return request;
   };
-  return { asked, posts: (more = {}) => createRedditPosts({ get, logger: quiet, ...more }) };
+  const lookup = (_host, _options, done) => done(null, [{ address: "93.184.216.34", family: 4 }]);
+  return { asked, posts: (more = {}) => createRedditPosts({ get, lookup, logger: quiet, ...more }) };
 }
 
 const POST = "https://www.reddit.com/r/oddlysatisfying/comments/1yrshi1/creating_a_card/";
@@ -95,13 +96,13 @@ test("yt-dlp gets the video's own address, with the post's name, account and dat
   const reddit = posts();
   const args = await reddit.forYtDlp(["--no-playlist", "-o", "C:\\x\\a.%(ext)s", POST, "--embed-metadata"]);
   assert.deepEqual(args, [
-    "--no-playlist", "-o", "C:\\x\\a.%(ext)s",
+    "--no-playlist", "-o", "C:\\x\\a.%(ext)s", VIDEO,
     "--replace-in-metadata", "title", "(?s)^.*$", "A card & a pen: 100%",
     "--parse-metadata", "u/Some-One_1:%(uploader)s",
     "--parse-metadata", "20261224:%(upload_date)s",
     "--parse-metadata", "https\\://external-preview.redd.it/a.png?format=pjpg&auto=webp&s=1%%2F2:%(thumbnail)s",
     "--parse-metadata", "https\\://www.reddit.com/r/oddlysatisfying/comments/1yrshi1/creating_a_card/:%(webpage_url)s",
-    VIDEO, "--embed-metadata",
+    "--embed-metadata",
   ]);
   // Reading the details and downloading are two runs; the post is read once.
   await reddit.forYtDlp([POST]);
@@ -125,8 +126,8 @@ test("a share link that leads away from Reddit is not followed", async () => {
 test("a video's bare address needs no page at all", async () => {
   const { asked, posts } = site({});
   const args = await posts().forYtDlp(["https://v.redd.it/m76t4x0r1b9i1"]);
-  assert.equal(args.at(-1), VIDEO);
-  assert.equal(args[3], "Reddit video");
+  assert.equal(args[0], VIDEO);
+  assert.equal(args[4], "Reddit video");
   assert.deepEqual(asked, []);
 });
 
@@ -137,7 +138,15 @@ test("a title missing from the page comes from Reddit's description of the post"
     [about]: { type: "application/json", body: JSON.stringify({ title: "Named \\ here", author_name: "x y" }) },
   });
   const args = await posts().forYtDlp([POST]);
-  assert.equal(args[3], "Named \\\\ here");
+  assert.equal(args[4], "Named \\\\ here");
+});
+
+test("a title that starts with a link is not taken for the video's address", async () => {
+  const title = "https://example.com needs a fix";
+  const { posts } = site({ [EMBED]: { body: embedPage({ title }) } });
+  const args = await posts().forYtDlp(["--no-playlist", POST]);
+  assert.equal(args.find((arg) => /^https?:\/\//i.test(arg)), VIDEO);
+  assert.ok(args.includes(title));
 });
 
 test("a post Reddit does not show goes to yt-dlp unchanged, and is asked for again later", async () => {
@@ -149,7 +158,7 @@ test("a post Reddit does not show goes to yt-dlp unchanged, and is asked for aga
   assert.equal(await reddit.forYtDlp(args), args);
   assert.equal(asked.length, 2);
   time = 60_000;
-  assert.equal((await reddit.forYtDlp(args)).at(-1), VIDEO);
+  assert.equal((await reddit.forYtDlp(args))[1], VIDEO);
 });
 
 test("a post that only points to another site is read there", async () => {
@@ -162,6 +171,19 @@ test("a post that only points to another site is read there", async () => {
   }
   assert.equal(await posts().followLink("https://vimeo.com/1"), "https://vimeo.com/1");
   assert.equal(await posts().followLink(undefined), undefined);
+});
+
+test("a post is not followed to a name that leads into the local network", async () => {
+  const { posts } = site({ [EMBED]: { body: embedPage({ url: "https://example.com/v", type: "link" }) } });
+  const names = [];
+  const lookup = (host, _options, done) => {
+    names.push(host);
+    done(Object.assign(new Error("Not a public address"), { code: "ENOTPUBLIC" }));
+  };
+  assert.equal(await posts({ lookup }).followLink(POST), POST);
+  assert.deepEqual(names, ["example.com"]);
+  // A name that never answers does not hold the download up.
+  assert.equal(await posts({ lookup() {}, timeoutMs: 20 }).followLink(POST), POST);
 });
 
 test("a photo post says there is no video, instead of asking for a sign-in", async () => {
