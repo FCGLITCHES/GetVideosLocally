@@ -462,6 +462,7 @@
   "How to get cookies:": "Slik får du informasjonskapsler:",
   "HTTP error {status}": "HTTP-feil {status}",
   "I confirm I have the rights/permission to download this content": "Jeg bekrefter at jeg har rettighetene/tillatelsen til å laste ned dette innholdet",
+  "There is no video in this Reddit post, only pictures.": "Det er ingen video i dette Reddit-innlegget, bare bilder.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Fant ingen informasjonskapsler – legg til informasjonskapsler for bedre tilgang",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Hvis det fortsetter å mislykkes, kan du rapportere det med diagnostikk vedlagt, slik at den nøyaktige feilen kan undersøkes.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Hvis det fortsatt mislykkes, kan du lage diagnostikk slik at du kan rapportere den nøyaktige feilen fra uttrekkeren.",

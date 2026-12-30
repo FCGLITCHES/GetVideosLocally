@@ -42,6 +42,7 @@ const { createExtensionRouter, listPairings: listExtensionPairings } = require("
 const { createDownloadProgress } = require("./backend/services/download-progress");
 const tiktokPhoto = require("./backend/services/tiktok-photo");
 const { postAddress } = require("./backend/services/post-address");
+const { createRedditPosts } = require("./backend/services/reddit-post");
 // Ports the browser extension tries, in order. Keep in step with
 // browser-extension/background.js.
 const EXTENSION_PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
@@ -918,6 +919,7 @@ const env = loadEnv(process.env);
   const scheduledDownloadTimers = new Map();
   const siteRetryState = new Map();
   const cookieBurstValidationCache = new Map();
+  const redditPosts = createRedditPosts({ logger });
   const siteRequestGuard = createSiteRequestGuard({
     logger: logger,
   });
@@ -1815,7 +1817,8 @@ const env = loadEnv(process.env);
     } = requestData;
     // A TikTok "/photo/" link is read under its "/video/" form, and a LinkedIn
     // feed link under the address of the post it shows.
-    const videoUrl = postAddress(requestedUrl);
+    // A Reddit post that only points to another site is read there.
+    const videoUrl = await redditPosts.followLink(postAddress(requestedUrl));
     // Set when the link came from the browser extension; the card shows its icon.
     const fromBrowser =
       typeof settings.fromBrowser === "string" ? settings.fromBrowser.slice(0, 40) : "";
@@ -4317,6 +4320,8 @@ const env = loadEnv(process.env);
       baseArgs.includes("--print-json") ||
       baseArgs.includes("--print");
     const maxAttempts = siteKey === "youtube" ? (isInfoOnly ? 2 : 3) : 1;
+    // A Reddit post is read by its video's own address, which needs no sign-in.
+    baseArgs = await redditPosts.forYtDlp(baseArgs);
 
     let attempt = 0;
     let lastError = null;

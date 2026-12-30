@@ -416,6 +416,7 @@
   "How to get cookies:": "Cookieの取得方法：",
   "HTTP error {status}": "HTTPエラー {status}",
   "I confirm I have the rights/permission to download this content": "このコンテンツをダウンロードする権利または許可があることを確認しました",
+  "There is no video in this Reddit post, only pictures.": "この Reddit の投稿に動画はなく、画像のみです。",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Cookieが見つかりません。アクセスを強化するにはCookieを追加してください",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "それでも失敗する場合は、診断を添付して報告してください。正確なエラーを確認できます。",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "それでも失敗する場合は、診断を生成して、抽出時の正確なエラーを報告できるようにしてください。",

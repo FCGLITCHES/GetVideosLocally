@@ -416,6 +416,7 @@
   "How to get cookies:": "Cách lấy cookie:",
   "HTTP error {status}": "Lỗi HTTP {status}",
   "I confirm I have the rights/permission to download this content": "Tôi xác nhận rằng tôi có quyền/sự cho phép để tải xuống nội dung này",
+  "There is no video in this Reddit post, only pictures.": "Bài đăng Reddit này không có video, chỉ có hình ảnh.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Không tìm thấy cookie - hãy thêm cookie để truy cập tốt hơn",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Nếu vẫn thất bại, hãy báo cáo kèm chẩn đoán để có thể xem xét chính xác lỗi.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Nếu vẫn thất bại, hãy tạo chẩn đoán để bạn có thể báo cáo chính xác lỗi của trình trích xuất.",

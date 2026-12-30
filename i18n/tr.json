@@ -462,6 +462,7 @@
   "How to get cookies:": "Çerezler nasıl alınır:",
   "HTTP error {status}": "HTTP hatası {status}",
   "I confirm I have the rights/permission to download this content": "Bu içeriği indirme hakkına/iznine sahip olduğumu onaylıyorum",
+  "There is no video in this Reddit post, only pictures.": "Bu Reddit gönderisinde video yok, yalnızca resimler var.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Çerez bulunamadı - gelişmiş erişim için çerez ekleyin",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Başarısız olmaya devam ederse tam hatanın incelenebilmesi için tanılama ekleyerek bildirin.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Yine de başarısız olursa tam çıkarıcı hatasını bildirebilmeniz için tanılama oluşturun.",

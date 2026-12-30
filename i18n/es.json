@@ -478,6 +478,7 @@
   "How to get cookies:": "Cómo obtener las cookies:",
   "HTTP error {status}": "Error HTTP {status}",
   "I confirm I have the rights/permission to download this content": "Confirmo que tengo los derechos o el permiso para descargar este contenido",
+  "There is no video in this Reddit post, only pictures.": "No hay ningún vídeo en esta publicación de Reddit, solo imágenes.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ No se encontraron cookies: agrega cookies para tener un acceso mejorado",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Si sigue fallando, infórmalo con el diagnóstico adjunto para que se pueda revisar el error exacto.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Si sigue fallando, genera un diagnóstico para poder informar del error exacto del extractor.",

@@ -416,6 +416,7 @@
   "How to get cookies:": "Cara mendapatkan cookie:",
   "HTTP error {status}": "Kesalahan HTTP {status}",
   "I confirm I have the rights/permission to download this content": "Saya menyatakan bahwa saya memiliki hak/izin untuk mengunduh konten ini",
+  "There is no video in this Reddit post, only pictures.": "Tidak ada video di postingan Reddit ini, hanya gambar.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Cookie tidak ditemukan - tambahkan cookie untuk akses yang lebih baik",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Jika terus gagal, laporkan dengan melampirkan diagnostik agar kesalahan persisnya dapat diperiksa.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Jika masih gagal, buat diagnostik agar Anda dapat melaporkan kesalahan ekstraktor yang persis.",

@@ -478,6 +478,7 @@
   "How to get cookies:": "Cum obțineți cookie-uri:",
   "HTTP error {status}": "Eroare HTTP {status}",
   "I confirm I have the rights/permission to download this content": "Confirm că am drepturile/permisiunea de a descărca acest conținut",
+  "There is no video in this Reddit post, only pictures.": "În această postare Reddit nu există niciun videoclip, doar imagini.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Nu s-au găsit cookie-uri - adăugați cookie-uri pentru acces extins",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Dacă continuă să eșueze, raportați problema cu diagnosticarea atașată, ca eroarea exactă să poată fi analizată.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Dacă tot eșuează, generați raportul de diagnosticare pentru a putea raporta eroarea exactă a extractorului.",

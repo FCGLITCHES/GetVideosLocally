@@ -462,6 +462,7 @@
   "How to get cookies:": "Jinsi ya kupata vidakuzi:",
   "HTTP error {status}": "Hitilafu ya HTTP {status}",
   "I confirm I have the rights/permission to download this content": "Nathibitisha kuwa nina haki/ruhusa ya kupakua maudhui haya",
+  "There is no video in this Reddit post, only pictures.": "Hakuna video kwenye chapisho hili la Reddit, ni picha tu.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Hakuna vidakuzi vilivyopatikana - ongeza vidakuzi kwa ufikiaji bora",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Ikiendelea kushindwa, iripoti ukiambatisha uchunguzi ili hitilafu halisi ikaguliwe.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Ikiendelea kushindwa, unda uchunguzi ili uweze kuripoti hitilafu halisi ya kichimbaji.",

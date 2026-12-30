@@ -526,6 +526,7 @@
   "How to get cookies:": "كيفية الحصول على ملفات تعريف الارتباط:",
   "HTTP error {status}": "خطأ HTTP {status}",
   "I confirm I have the rights/permission to download this content": "أؤكد أن لدي الحقوق/الإذن لتنزيل هذا المحتوى",
+  "There is no video in this Reddit post, only pictures.": "لا يوجد فيديو في منشور Reddit هذا، بل صور فقط.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ لم يتم العثور على ملفات تعريف الارتباط - أضف ملفات تعريف الارتباط لتحسين الوصول",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "إذا استمر الفشل، أبلغ عنه مع إرفاق التشخيص حتى يمكن مراجعة الخطأ بدقة.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "إذا استمر الفشل، أنشئ تقرير التشخيص لتتمكن من الإبلاغ عن خطأ المستخرج بدقة.",

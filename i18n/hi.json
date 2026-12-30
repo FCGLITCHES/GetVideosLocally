@@ -462,6 +462,7 @@
   "How to get cookies:": "कुकीज़ कैसे पाएँ:",
   "HTTP error {status}": "HTTP त्रुटि {status}",
   "I confirm I have the rights/permission to download this content": "पुष्टि: मेरे पास इस सामग्री को डाउनलोड करने का अधिकार/अनुमति है",
+  "There is no video in this Reddit post, only pictures.": "इस Reddit पोस्ट में कोई वीडियो नहीं है, सिर्फ़ तस्वीरें हैं।",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ कोई कुकीज़ नहीं मिलीं - बेहतर एक्सेस के लिए कुकीज़ जोड़ें",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "अगर यह बार-बार विफल होता है, तो डायग्नोस्टिक्स संलग्न करके इसकी रिपोर्ट करें ताकि सटीक त्रुटि की समीक्षा हो सके।",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "अगर फिर भी विफल हो, तो डायग्नोस्टिक्स बनाएँ ताकि आप एक्सट्रैक्टर की सटीक त्रुटि की रिपोर्ट कर सकें।",

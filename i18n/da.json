@@ -462,6 +462,7 @@
   "How to get cookies:": "Sådan får du cookies:",
   "HTTP error {status}": "HTTP-fejl {status}",
   "I confirm I have the rights/permission to download this content": "Jeg bekræfter, at jeg har ret og tilladelse til at downloade dette indhold",
+  "There is no video in this Reddit post, only pictures.": "Der er ingen video i dette Reddit-opslag, kun billeder.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Der blev ikke fundet cookies – tilføj cookies for bedre adgang",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Hvis det bliver ved med at mislykkes, så rapportér det med diagnose vedhæftet, så den præcise fejl kan gennemgås.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Hvis det stadig mislykkes, så opret en diagnose, så du kan rapportere den præcise fejl fra extractoren.",

@@ -462,6 +462,7 @@
   "How to get cookies:": "Így szerezhet sütiket:",
   "HTTP error {status}": "HTTP-hiba: {status}",
   "I confirm I have the rights/permission to download this content": "Megerősítem, hogy jogosult vagyok a tartalom letöltésére",
+  "There is no video in this Reddit post, only pictures.": "Ebben a Reddit-bejegyzésben nincs videó, csak képek.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Nem találhatók sütik – a bővített eléréshez adjon hozzá sütiket",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Ha továbbra is sikertelen, jelentse a diagnosztikával együtt, hogy a pontos hiba megvizsgálható legyen.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Ha még mindig sikertelen, hozzon létre diagnosztikát, hogy jelenteni tudja a pontos kinyerési hibát.",

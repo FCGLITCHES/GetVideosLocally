@@ -462,6 +462,7 @@
   "How to get cookies:": "Πώς θα πάρετε cookies:",
   "HTTP error {status}": "Σφάλμα HTTP {status}",
   "I confirm I have the rights/permission to download this content": "Επιβεβαιώνω ότι έχω τα δικαιώματα/την άδεια να κατεβάσω αυτό το περιεχόμενο",
+  "There is no video in this Reddit post, only pictures.": "Δεν υπάρχει βίντεο σε αυτήν την ανάρτηση του Reddit, μόνο εικόνες.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Δεν βρέθηκαν cookies - προσθέστε cookies για βελτιωμένη πρόσβαση",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Αν εξακολουθεί να αποτυγχάνει, αναφέρετέ το με επισυναπτόμενα διαγνωστικά, ώστε να εξεταστεί το ακριβές σφάλμα.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Αν εξακολουθεί να αποτυγχάνει, δημιουργήστε διαγνωστικά ώστε να αναφέρετε το ακριβές σφάλμα του εξαγωγέα.",
