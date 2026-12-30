@@ -416,6 +416,7 @@
   "How to get cookies:": "如何取得 Cookie：",
   "HTTP error {status}": "HTTP 錯誤 {status}",
   "I confirm I have the rights/permission to download this content": "我確認我有權下載此內容",
+  "There is no video in this Reddit post, only pictures.": "這則 Reddit 貼文沒有影片，只有圖片。",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ 找不到 Cookie - 新增 Cookie 可獲得更多存取權限",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "如果仍然失敗，請附上診斷資料回報，以便查看具體錯誤。",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "如果仍然失敗，請產生診斷資料，以便回報具體的擷取器錯誤。",

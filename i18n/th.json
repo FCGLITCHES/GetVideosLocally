@@ -416,6 +416,7 @@
   "How to get cookies:": "วิธีรับคุกกี้:",
   "HTTP error {status}": "ข้อผิดพลาด HTTP {status}",
   "I confirm I have the rights/permission to download this content": "ฉันยืนยันว่าฉันมีสิทธิ์/ได้รับอนุญาตให้ดาวน์โหลดเนื้อหานี้",
+  "There is no video in this Reddit post, only pictures.": "โพสต์ Reddit นี้ไม่มีวิดีโอ มีแต่รูปภาพ",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ ไม่พบคุกกี้ - เพิ่มคุกกี้เพื่อการเข้าถึงที่ดีขึ้น",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "หากยังล้มเหลวอยู่ ให้รายงานพร้อมแนบการวินิจฉัย เพื่อให้ตรวจสอบข้อผิดพลาดที่แน่ชัดได้",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "หากยังล้มเหลว ให้สร้างการวินิจฉัยเพื่อรายงานข้อผิดพลาดของตัวดึงข้อมูลที่แน่ชัด",

@@ -462,6 +462,7 @@
   "How to get cookies:": "Näin saat evästeet:",
   "HTTP error {status}": "HTTP-virhe {status}",
   "I confirm I have the rights/permission to download this content": "Vahvistan, että minulla on oikeudet ladata tämä sisältö",
+  "There is no video in this Reddit post, only pictures.": "Tässä Reddit-julkaisussa ei ole videota, vain kuvia.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Evästeitä ei löytynyt – lisää evästeet laajempaa pääsyä varten",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Jos lataus epäonnistuu jatkuvasti, ilmoita siitä diagnostiikka liitettynä, jotta tarkka virhe voidaan tutkia.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Jos lataus epäonnistuu edelleen, luo diagnostiikka, jotta voit ilmoittaa poimijan tarkan virheen.",

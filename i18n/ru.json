@@ -494,6 +494,7 @@
   "How to get cookies:": "Как получить cookies:",
   "HTTP error {status}": "Ошибка HTTP {status}",
   "I confirm I have the rights/permission to download this content": "Подтверждаю, что у меня есть права или разрешение на загрузку этого контента",
+  "There is no video in this Reddit post, only pictures.": "В этой публикации Reddit нет видео, только изображения.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Cookies не найдены — добавьте cookies для расширенного доступа",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Если ошибка повторяется, отправьте сообщение с приложенной диагностикой, чтобы можно было разобрать точную ошибку.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Если не получается и в этот раз, создайте диагностику, чтобы сообщить точную ошибку извлечения.",

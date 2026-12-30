@@ -462,6 +462,7 @@
   "How to get cookies:": "Paano kumuha ng mga cookie:",
   "HTTP error {status}": "HTTP error {status}",
   "I confirm I have the rights/permission to download this content": "Kinukumpirma kong may karapatan/pahintulot akong i-download ang nilalamang ito",
+  "There is no video in this Reddit post, only pictures.": "Walang video sa Reddit post na ito, mga larawan lang.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Walang nakitang mga cookie - magdagdag ng mga cookie para sa mas malawak na access",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Kung patuloy itong mabigo, iulat ito kasama ang diagnostics para masuri ang eksaktong error.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Kung nabigo pa rin, gumawa ng diagnostics para maiulat mo ang eksaktong error ng extractor.",

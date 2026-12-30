@@ -478,6 +478,7 @@
   "How to get cookies:": "איך משיגים קובצי Cookie:",
   "HTTP error {status}": "שגיאת HTTP {status}",
   "I confirm I have the rights/permission to download this content": "אני מאשר שיש לי הזכויות/ההרשאה להוריד תוכן זה",
+  "There is no video in this Reddit post, only pictures.": "אין סרטון בפוסט הזה ב-Reddit, רק תמונות.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ לא נמצאו קובצי Cookie - הוסף קובצי Cookie לגישה משופרת",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "אם הבעיה נמשכת, דווח עליה עם האבחון מצורף כדי שניתן יהיה לבדוק את השגיאה המדויקת.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "אם ההורדה עדיין נכשלת, צור אבחון כדי שתוכל לדווח על שגיאת המחלץ המדויקת.",

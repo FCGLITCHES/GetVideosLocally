@@ -462,6 +462,7 @@
   "How to get cookies:": "Как да получите бисквитки:",
   "HTTP error {status}": "HTTP грешка {status}",
   "I confirm I have the rights/permission to download this content": "Потвърждавам, че имам права/разрешение да изтегля това съдържание",
+  "There is no video in this Reddit post, only pictures.": "В тази публикация в Reddit няма видео, а само снимки.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Не са намерени бисквитки - добавете бисквитки за по-широк достъп",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Ако продължава да се проваля, подайте сигнал с прикачена диагностика, за да може точната грешка да бъде прегледана.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Ако още не се получава, генерирайте диагностика, за да можете да подадете сигнал за точната грешка на екстрактора.",

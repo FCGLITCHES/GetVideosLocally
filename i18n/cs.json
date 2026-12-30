@@ -494,6 +494,7 @@
   "How to get cookies:": "Jak získat soubory cookie:",
   "HTTP error {status}": "Chyba HTTP {status}",
   "I confirm I have the rights/permission to download this content": "Potvrzuji, že mám právo a svolení stáhnout tento obsah",
+  "There is no video in this Reddit post, only pictures.": "V tomto příspěvku na Redditu není žádné video, jen obrázky.",
   "ℹ️ No cookies found - add cookies for enhanced access": "ℹ️ Nenalezeny žádné soubory cookie - přidejte je pro rozšířený přístup",
   "If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.": "Pokud to stále selhává, nahlaste to s přiloženou diagnostikou, aby bylo možné přesnou chybu prověřit.",
   "If it still fails, generate diagnostics so you can report the exact extractor error.": "Pokud to stále selhává, vytvořte diagnostiku, abyste mohli nahlásit přesnou chybu extraktoru.",
