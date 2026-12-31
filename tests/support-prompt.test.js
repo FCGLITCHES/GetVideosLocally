@@ -221,6 +221,11 @@ test('the popup reports shown, donate and dismissed to the statistics service', 
     const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
     const script = read('script.js');
     const routes = read('backend/routes/api-routes.js');
+    const donationUrl = new URL(script.match(/const SUPPORT_DONATION_URL = '([^']+)'/)[1]);
+    const footerUrl = new URL(read('index.html').match(/href="([^"]+)" target="_blank" class="support-btn"/)[1]);
+    assert.equal(donationUrl.searchParams.get('client_reference_id'), 'gvl-app');
+    assert.equal(footerUrl.href, donationUrl.href);
+    assert.match(script, /window\.open\(SUPPORT_DONATION_URL, '_blank', 'noopener,noreferrer'\)/);
     assert.ok(routes.includes('app.post("/api/usage-stats/support-prompt"'), 'the local route exists');
     assert.match(script, /supportPrompt\.markShown\(\);\s*supportPopupOpen = true;\s*reportSupportPrompt\('shown', supportPrompt\);/);
     assert.match(script, /supportPrompt\.markDonated\(\);\s*reportSupportPrompt\('donate', supportPrompt\);\s*closeSupportPopup\(\{ donated: true \}\);/);

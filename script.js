@@ -36,7 +36,7 @@ const SUPPORT_POPUP_LAST_VERSION_KEY = 'gvl_supportPopupLastShownVersion';
 const SUPPORT_POPUP_DELAY_MS = 1500;
 const SUPPORT_POPUP_RETRY_MS = 3000;
 const SUPPORT_COUNT_UP_MS = 900;
-const SUPPORT_DONATION_URL = 'https://donate.stripe.com/6oU00i73R6eh2yc0oU5AQ00';
+const SUPPORT_DONATION_URL = 'https://donate.stripe.com/6oU00i73R6eh2yc0oU5AQ00?client_reference_id=gvl-app';
 const LOCAL_THUMBNAIL_PLACEHOLDER = '/assets/thumbnail-placeholder.svg';
 const SETUP_HEALTH_RUN_KEY = 'gvlSetupHealthHasRun';
 const HTML_ESCAPE_MAP = {
