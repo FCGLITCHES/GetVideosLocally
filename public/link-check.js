@@ -30,8 +30,9 @@
     // a missing https:// ("youtube.com/watch?v=..."). Anything else is unchanged.
     function tidyLink(text) {
         const value = String(text || '').trim();
-        const links = value.match(/https?:\/\/[^\s<>"']+/gi) || [];
-        if (links.length === 1 && links[0] !== value) return links[0].replace(/[),.;!?]+$/, '');
+        if (/^https?:\/\/[^\s<>"]+$/i.test(value)) return value;
+        const links = value.match(/https?:\/\/[^\s<>"]+/gi) || [];
+        if (links.length === 1) return links[0].replace(/[),.;!?'’]+$/, '');
         if (!links.length && /^(?:[\w-]+\.)+[a-z]{2,}\/\S+$/i.test(value)) return `https://${value}`;
         return value;
     }
@@ -46,23 +47,28 @@
         let parsed;
         try { parsed = new URL(value); } catch (_) { return { id: 'incomplete' }; }
         const host = parsed.hostname.toLowerCase();
-        if (!host.includes('.') && !host.startsWith('[')) return host === 'localhost' ? null : { id: 'incomplete' };
+        // A cut-off site name; a computer on the home network (http://nas/a.mp4) is fine.
+        if (/^[^.[]+$/.test(host) && host !== 'localhost' && !parsed.port && parsed.pathname === '/') return { id: 'incomplete' };
+        const has = (name) => Boolean(parsed.searchParams.get(name));
         const locked = LOCKED.find(([pattern]) => pattern.test(host));
         if (locked) return { id: 'locked', site: locked[1] };
         if (/(^|\.)youtu\.be$/.test(host)) {
-            return ID.test(parsed.pathname.split('/')[1] || '') || parsed.searchParams.has('list') ? null : { id: 'incomplete' };
+            return ID.test(parsed.pathname.split('/')[1] || '') || has('list') ? null : { id: 'incomplete' };
         }
         const youtube = /(^|\.)youtube\.com$/.test(host);
         if (youtube && /^\/watch\/?$/.test(parsed.pathname)) {
-            return ID.test(parsed.searchParams.get('v') || '') || parsed.searchParams.has('list') ? null : { id: 'incomplete' };
+            return ID.test(parsed.searchParams.get('v') || '') || has('list') ? null : { id: 'incomplete' };
         }
         const shorts = youtube && /^\/(?:shorts|live)\/([^/]*)/.exec(parsed.pathname);
         if (shorts) return ID.test(shorts[1]) ? null : { id: 'incomplete' };
         // A video opened over a list keeps the list's path: /?v=..., /watch?v=...
-        const hasVideo = ['v', 'video_id', 'story_fbid', 'clip', 'modal_id'].some((name) => parsed.searchParams.has(name));
+        const hasVideo = ['v', 'video_id', 'story_fbid', 'clip', 'modal_id'].some(has);
         const list = LISTS.find(([pattern]) => pattern.test(host));
         return list && !hasVideo && list[1].test(parsed.pathname) ? { id: 'list' } : null;
     }
+
+    // What sites add to a link for counting visits; the rest may name the video.
+    const TRACKING = /^(?:utm_|ig_|_)|^(?:si|t|q|feature|igshid?|fbclid|gclid|mibextid|is_from_webapp|sender_\w+|web_id|ref|ref_\w+|share_\w+|s)$/i;
 
     // The same video, however its link is written (youtu.be, extra parameters).
     function sameVideo(a, b) {
@@ -72,7 +78,9 @@
                 const host = parsed.hostname.toLowerCase().replace(/^(?:www|m|music)\./, '');
                 const id = host === 'youtu.be' ? parsed.pathname.slice(1, 12)
                     : host === 'youtube.com' ? parsed.searchParams.get('v') || /^\/(?:shorts|live)\/([\w-]{11})/.exec(parsed.pathname)?.[1] : '';
-                return id ? `youtube:${id}` : `${host}${parsed.pathname.replace(/\/+$/, '')}`;
+                if (id) return `youtube:${id}`;
+                const rest = [...parsed.searchParams].filter(([name]) => !TRACKING.test(name)).map((pair) => pair.join('=')).sort();
+                return [`${host}${parsed.pathname.replace(/\/+$/, '')}`, ...rest].join('&');
             } catch (_) {
                 return null;
             }

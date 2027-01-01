@@ -1224,7 +1224,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function openSignInFix({ url, group }) {
         if (!signInFixModal || !url) return openCookiesHelperFlow();
         await Promise.all([loadExtensionInstallInfo(), refreshExtensionStatus()]);
-        signInFix = { url, group, site: siteNameOf(url), browser: null, opened: false, done: false, notSignedIn: false };
+        signInFix = { url, group, site: siteNameOf(url), browser: null, opened: false, done: false, notSignedIn: false, coversLink: false };
         renderSignInFix();
         if (signInFixModal.style.display !== 'flex') openModalWithFocus(signInFixModal, signInFixModal.querySelector('.ext-step.is-current button'));
     }
@@ -1292,11 +1292,12 @@ document.addEventListener('DOMContentLoaded', () => {
         signInFix.done = !signInFix.notSignedIn;
         renderSignInFix();
         updateLinkHint();
-        if (!signInFix.done) return;
-        document.getElementById('signInFixDoneBtn').focus();
         const { group } = signInFix;
         const waiting = [...downloadItemsState].filter(([, state]) => state.status === 'error' && state.retryable
             && window.failureHelp.SIGN_IN_GROUPS.has(state.failureKind) && sameSite(url, state.videoUrl));
+        signInFix.coversLink = waiting.some(([, state]) => window.linkCheck.sameVideo(state.videoUrl, signInFix.url));
+        if (!signInFix.done) return;
+        document.getElementById('signInFixDoneBtn').focus();
         for (const [itemId] of waiting) await handleRetryDownload(itemId);
         if (waiting.length) hideFailureHelp();
         else if (group) scheduleYoutubePreview({ immediate: true, forceRefresh: true });
@@ -1324,11 +1325,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (help.id === 'bot_check' && url) localStorage.setItem(SIGN_IN_ASKED_KEY, siteNameOf(url));
     }
 
-    // The button in the browser also sends the video itself. When that video is
-    // the one that failed, its retry is enough.
+    // The button in the browser sends the video right after the sign-in. When
+    // that video is the one that failed, its retry is enough. Only that one link
+    // is skipped: the next press of the button is a new download.
     function linkAnswersSignInFix(url) {
-        return Boolean(signInFix && window.linkCheck.sameVideo(url, signInFix.url)
-            && (signInFix.done || [...downloadItemsState.values()].some((state) => state.status === 'error' && window.linkCheck.sameVideo(state.videoUrl, url))));
+        if (!signInFix?.coversLink || !window.linkCheck.sameVideo(url, signInFix.url)) return false;
+        signInFix.coversLink = false;
+        return true;
     }
 
     document.getElementById('signInFixAddBtn')?.addEventListener('click', () => {
@@ -3625,6 +3628,11 @@ document.addEventListener('DOMContentLoaded', () => {
         let lastError = null;
         const startedLinks = [];
         for (const link of urls) {
+            const problem = window.linkCheck.checkLink(link);
+            if (problem) {
+                lastError = new Error(linkProblemText(problem));
+                continue;
+            }
             const playlistAction = batchPlaylistAction(link);
             try {
                 const accepted = await startDownloadCommon(link, format, quality, 'youtube', playlistAction,
