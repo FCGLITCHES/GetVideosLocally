@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "Laajennuskansion valmistelu epäonnistui: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Eikö avautunut? Liitä {page} osoiteriville. Se on jo kopioitu.",
   "Download straight from your browser": "Lataa suoraan selaimesta",
-  "Download video": "Lataa video",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Vedä korostettu <b>browser-extension</b>-kansio laajennussivulle. Tai napsauta <b>Lataa pakkaamaton</b> ja liitä kansion sijainti, joka on jo kopioitu.",
   "Folder location copied: {folder}": "Kansion sijainti kopioitu: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Tuo tuoreet evästeet, jotta kirjautumista vaativat lataukset toimivat edelleen. Napsauta tästä ja tee se nyt.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Laajennuksen versiossa 1.1 voit valita laadun, ja sen painike näyttää latausten edistymisen. Selaimesi päivittää sen itse.",
   "TikTok photo posts": "TikTokin kuvajulkaisut",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTokin kuvalinkit latautuvat nyt: kuvista ja niiden äänestä tehtynä videona tai pelkkänä äänenä.",
-  "A clearer Following list": "Selkeämpi seurattujen kanavien luettelo",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Jokainen seurattu kanava näyttää kuvansa, muodon, laadun ja ladattujen videoiden määrän. Pitkä luettelo näyttää kolme ensimmäistä ja painikkeen loppuja varten.",
-  "Following on other sites": "Seuraaminen muilla sivustoilla",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTokin, Twitchin, SoundCloudin ja muiden sivustojen tilit näyttävät kuvansa ja nimensä, ja uusimpia videoita ladattaessa valitaan nyt oikeasti uusimmat.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Selaimesta tulleita linkkejä valmiina: {count}. Lataa kaikki painamalla ”Aloita lataus”.",
     "other": "Selaimesta tulleita linkkejä valmiina: {count}. Lataa kaikki painamalla ”Aloita lataus”."
   },
-  "Help when YouTube blocks your network": "Apua, kun YouTube estää verkkosi",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Jos tämä toistuu, yhdistä selainlaajennus tai tuo evästeet evästeapurilla.",
   "Off. Browser links collect in the link box until you press Start.": "Pois. Selaimen linkit kerääntyvät linkkikenttään, kunnes painat ”Aloita lataus”.",
   "Or wait an hour or so, then retry.": "Tai odota noin tunti ja yritä sitten uudelleen.",
   "Turn off any VPN or proxy and retry.": "Poista VPN tai välityspalvelin käytöstä ja yritä uudelleen.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Kun YouTube pyytää vahvistamaan, ettet ole botti, sovellus kertoo nyt, mitä tehdä, eikä avaa ikkunaa, jossa ei ole mitään klikattavaa.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube estää toistaiseksi lataukset verkostasi. Poista VPN tai välityspalvelin käytöstä tai odota hetki ja yritä sitten uudelleen. Jos tämä toistuu, yhdistä selainlaajennus tai tuo evästeet.",
   "YouTube is blocking your network for now.": "YouTube estää verkkosi toistaiseksi.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube pysäyttää joskus lataukset tietystä verkosta, usein VPN:stä, jaetusta verkosta tai monen peräkkäisen latauksen jälkeen. Ikkunassa ei ole suoritettavaa tarkistusta.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "VPN-yhteytesi tai välityspalvelimesi tuli tielle",
   "Help": "Ohje",
   "More help": "Lisää ohjeita",
-  "Wait about an hour. Trying over and over does not help.": "Odota noin tunti. Yhä uudelleen yrittäminen ei auta."
+  "Wait about an hour. Trying over and over does not help.": "Odota noin tunti. Yhä uudelleen yrittäminen ei auta.",
+  "A cleaner window": "Selkeämpi ikkuna",
+  "Clear help when a download fails": "Selkeä apu, kun lataus epäonnistuu",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Yksi pieni yläpalkki, ei ylimääräistä valikkoa. Windowsin otsikkorivin saa takaisin kohdasta ”Asetukset”.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Liitä Reddit-julkaisun linkki, niin sen video latautuu ilman Reddit-tiliä.",
+  "Reddit links without signing in": "Reddit-linkit kirjautumatta",
+  "The app says what went wrong in plain words, with one button for the next step.": "Sovellus kertoo selkeästi, mikä meni pieleen, ja antaa yhden painikkeen seuraavaan vaiheeseen."
 }

@@ -3,17 +3,10 @@
   "extDescription": { "message": "ఒకే క్లిక్‌తో మీ బ్రౌజర్ నుండి GetVideosLocally యాప్‌కు వీడియోలను పంపండి, మీ సైన్-ఇన్‌లను తాజాగా ఉంచండి." },
   "actionTitle": { "message": "GetVideosLocallyతో డౌన్‌లోడ్ చేయండి" },
   "menuDownloadPage": { "message": "GetVideosLocallyతో ఈ పేజీని డౌన్‌లోడ్ చేయండి" },
-  "downloadVideo": { "message": "వీడియోను డౌన్‌లోడ్ చేయండి" },
-  "downloadAudio": { "message": "ఆడియో మాత్రమే" },
   "notAPage": { "message": "డౌన్‌లోడ్ చేయడానికి వీడియో ఉన్న పేజీని తెరవండి." },
-  "sent": { "message": "GetVideosLocallyకు పంపబడింది." },
   "openedApp": { "message": "ఈ లింక్‌తో GetVideosLocally తెరవబడుతోంది…" },
   "blocked": { "message": "ఈ సైట్ యాప్‌లో బ్లాక్ చేయబడింది." },
   "failed": { "message": "GetVideosLocallyని చేరుకోలేకపోయాం. యాప్ ఇన్‌స్టాల్ చేసి, తెరిచి ఉందని నిర్ధారించుకోండి." },
-  "syncLabel": {
-    "message": "యాప్‌లో నా $SITE$ సైన్-ఇన్‌ను తాజాగా ఉంచు",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "ప్రైవేట్, సభ్యులకు మాత్రమే లేదా వయస్సు పరిమితి ఉన్న వీడియోల కోసం. $SITE$ కుకీలు మాత్రమే పంపబడతాయి, అది కూడా ఈ కంప్యూటర్‌లోని యాప్‌కు మాత్రమే.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "GetVideosLocally విండోలో మీరు నిర్ధారించే వరకు వేచి ఉంది…" },
   "connect": { "message": "కనెక్ట్ చేయండి" },
-  "thisPage": { "message": "ఈ పేజీ" },
   "sending": { "message": "పంపుతోంది…" },
-  "connectedShort": { "message": "కనెక్ట్ అయింది" },
-  "connectingShort": { "message": "కనెక్ట్ అవుతోంది" },
-  "notConnectedShort": { "message": "కనెక్ట్ కాలేదు" },
-  "appClosedShort": { "message": "యాప్ మూసి ఉంది" },
-  "setupKicker": { "message": "చివరి ఒక్క దశ" },
   "setupConnectTitle": { "message": "యాప్‌కు కనెక్ట్ చేయండి" },
-  "setupConnectText": { "message": "అప్పుడు మీరు ఇక్కడ ఎంచుకునే వీడియోలు నేరుగా GetVideosLocallyకు వెళ్తాయి." },
   "setupStartTitle": { "message": "సెటప్ చేద్దాం" },
   "setupStartText": { "message": "దీనికి సుమారు ఒక నిమిషం పడుతుంది. ఈ కంప్యూటర్‌లో GetVideosLocally ఇన్‌స్టాల్ చేసి ఉండాలి." },
   "setupButton": { "message": "ఎక్స్‌టెన్షన్‌ను సెటప్ చేయండి" },
   "showSteps": { "message": "దశలను చూపించు" },
   "closedTitle": { "message": "GetVideosLocally మూసి ఉంది" },
-  "closedText": { "message": "వీడియోలను పంపడానికి దాన్ని తెరవండి, లేదా డౌన్‌లోడ్ నొక్కితే వీడియోతో సహా అది తెరుచుకుంటుంది." },
   "openApp": { "message": "యాప్‌ను తెరవండి" },
   "getApp": { "message": "ఇంకా యాప్ లేదా? ఉచితంగా పొందండి" },
-  "rightClickTip": { "message": "చిట్కా: ఏ వీడియో లింక్‌పైనైనా రైట్-క్లిక్ చేసి GetVideosLocallyతో డౌన్‌లోడ్ చేయండి ఎంచుకోండి." },
   "syncNeedsPermission": {
     "message": "మీ బ్రౌజర్ అడిగినప్పుడు $SITE$కు యాక్సెస్ అనుమతించండి, అప్పుడు ఎక్స్‌టెన్షన్ దాని సైన్-ఇన్‌ను చదవగలదు.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "కనెక్ట్ అయింది! అంతా సిద్ధం." },
   "tryAgain": { "message": "మళ్లీ ప్రయత్నించండి" },
   "stepUseTitle": { "message": "ఏ పేజీ నుండైనా డౌన్‌లోడ్ చేయండి" },
-  "stepUseClick": { "message": "వీడియో ఉన్న పేజీలో, GetVideosLocally బటన్‌ను క్లిక్ చేసి వీడియోను డౌన్‌లోడ్ చేయండి లేదా ఆడియో మాత్రమే ఎంచుకోండి." },
+  "stepUseClick": { "message": "వీడియో ఉన్న పేజీలో, GetVideosLocally బటన్‌ను క్లిక్ చేయండి. అది కనుగొన్న వీడియోను చూపిస్తుంది. “డౌన్‌లోడ్” నొక్కండి." },
   "stepUseRightClick": { "message": "లేదా వీడియో లింక్‌పై రైట్-క్లిక్ చేసి GetVideosLocallyతో డౌన్‌లోడ్ చేయండి ఎంచుకోండి." },
-  "stepUseSignIn": { "message": "ప్రైవేట్ లేదా సభ్యులకు మాత్రమే ఉన్న వీడియోల కోసం, అదే మెనూలో “నా సైన్-ఇన్‌ను తాజాగా ఉంచు”ని ఆన్ చేయండి. ఇక కుకీ ఫైళ్లు అవసరం లేదు." },
+  "stepUseSignIn": { "message": "ప్రైవేట్ లేదా సభ్యులకు మాత్రమే ఉన్న వీడియోల కోసం, అదే మెనూలో “సైన్ ఇన్‌లోనే ఉంచు”ని ఆన్ చేయండి. ఇక కుకీ ఫైళ్లు అవసరం లేదు." },
   "quality": { "message": "నాణ్యత" },
   "qualityAuto": { "message": "ఆటో" },
-  "qualityAutoHint": { "message": "యాప్‌లో సెట్ చేసిన నాణ్యతను వాడుతుంది." },
   "queued": { "message": "సేవ్ అయింది. GetVideosLocally తెరిచినప్పుడు మొదలవుతుంది." },
   "queueWaiting": {
     "message": "యాప్ కోసం వేచి ఉన్నవి: $COUNT$",
@@ -83,5 +66,20 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "ఈ పేజీలోని వీడియోను డౌన్‌లోడ్ చేయి" },
-  "commandAudio": { "message": "ఈ పేజీ ఆడియోను డౌన్‌లోడ్ చేయి" }
+  "commandAudio": { "message": "ఈ పేజీ ఆడియోను డౌన్‌లోడ్ చేయి" },
+  "download": { "message": "డౌన్‌లోడ్" },
+  "fileType": { "message": "ఫైల్ రకం" },
+  "typeVideo": { "message": "వీడియో" },
+  "typeAudio": { "message": "ఆడియో" },
+  "qualityBest": { "message": "ఉత్తమమైనది" },
+  "smartLabel": { "message": "స్మార్ట్ డౌన్‌లోడ్" },
+  "noVideo": { "message": "ఇక్కడ వీడియో లేదు" },
+  "tryAnyway": { "message": "అయినా ప్రయత్నించు" },
+  "staySignedIn": { "message": "సైన్ ఇన్‌లోనే ఉంచు" },
+  "moreInfo": { "message": "మరింత సమాచారం" },
+  "smartHint": {
+    "message": "ఆన్: ఒకే క్లిక్‌తో $CHOICE$గా డౌన్‌లోడ్ అవుతుంది. ఆఫ్: ప్రతిసారీ మీరే ఎంచుకుంటారు.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "పంపబడింది" }
 }

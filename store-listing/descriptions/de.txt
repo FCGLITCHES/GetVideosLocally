@@ -1,7 +1,7 @@
 Senden Sie jedes Video mit einem Klick aus Ihrem Browser an GetVideosLocally, den kostenlosen Video-Downloader für den Desktop.
 
-• Ein Klick: Klicken Sie auf einer Videoseite auf die GetVideosLocally-Schaltfläche und wählen Sie „Video herunterladen“ oder „Nur Audio“. Die App startet den Download mit Ihrem gewohnten Format und Ihrer gewohnten Qualität.
-• Qualität wählen: Auto, 4K, 1080p, 720p oder 480p, direkt im Pop-up. Ihre Auswahl wird gespeichert.
+• Erst ansehen: Klicken Sie auf einer Seite mit Video auf die GetVideosLocally-Schaltfläche. Sie zeigt das gefundene Video mit Bild, Titel und Länge. Klicken Sie auf „Herunterladen“.
+• Ein Klick oder eigene Wahl: Ist „Smart-Download“ eingeschaltet, nutzt die App Ihr gewohntes Format und Ihre gewohnte Qualität. Schalten Sie es aus, um Dateityp und Qualität selbst zu wählen.
 • Rechtsklick: Wählen Sie bei einem beliebigen Videolink oder Player „Mit GetVideosLocally herunterladen“.
 • Tastenkürzel: Drücken Sie Alt+Shift+D, um das Video auf der aktuellen Seite herunterzuladen. Die Tasten können Sie in den Einstellungen Ihres Browsers ändern.
 • Fortschritt sehen: Während die App herunterlädt, zeigt die Schaltfläche der Erweiterung den Fortschritt in Prozent.

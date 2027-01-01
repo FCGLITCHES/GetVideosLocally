@@ -3,17 +3,10 @@
   "extDescription": { "message": "Videoları tarayıcınızdan GetVideosLocally uygulamasına tek tıkla gönderin ve oturumlarınızı güncel tutun." },
   "actionTitle": { "message": "GetVideosLocally ile indir" },
   "menuDownloadPage": { "message": "Bu sayfayı GetVideosLocally ile indir" },
-  "downloadVideo": { "message": "Videoyu indir" },
-  "downloadAudio": { "message": "Yalnızca ses" },
   "notAPage": { "message": "İndirmek için videonun olduğu bir sayfa açın." },
-  "sent": { "message": "GetVideosLocally'ye gönderildi." },
   "openedApp": { "message": "GetVideosLocally bu bağlantıyla açılıyor…" },
   "blocked": { "message": "Bu site uygulamada engellenmiş." },
   "failed": { "message": "GetVideosLocally'ye ulaşılamadı. Uygulamanın yüklü ve açık olduğundan emin olun." },
-  "syncLabel": {
-    "message": "$SITE$ oturumumu uygulamada güncel tut",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Özel, yalnızca üyelere açık veya yaş sınırlı videolar için. Yalnızca $SITE$ çerezleri gönderilir, o da yalnızca bu bilgisayardaki uygulamaya.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "GetVideosLocally penceresinde onaylamanız bekleniyor…" },
   "connect": { "message": "Bağla" },
-  "thisPage": { "message": "Bu sayfa" },
   "sending": { "message": "Gönderiliyor…" },
-  "connectedShort": { "message": "Bağlı" },
-  "connectingShort": { "message": "Bağlanıyor" },
-  "notConnectedShort": { "message": "Bağlı değil" },
-  "appClosedShort": { "message": "Uygulama kapalı" },
-  "setupKicker": { "message": "Son bir adım" },
   "setupConnectTitle": { "message": "Uygulamaya bağlanın" },
-  "setupConnectText": { "message": "Sonra burada seçtiğiniz videolar doğrudan GetVideosLocally'ye gider." },
   "setupStartTitle": { "message": "Hadi kuralım" },
   "setupStartText": { "message": "Yaklaşık bir dakika sürer. GetVideosLocally'nin bu bilgisayarda yüklü olması gerekir." },
   "setupButton": { "message": "Eklentiyi kur" },
   "showSteps": { "message": "Adımları göster" },
   "closedTitle": { "message": "GetVideosLocally kapalı" },
-  "closedText": { "message": "Video göndermek için açın ya da İndir'e basın; uygulama video hazır şekilde açılır." },
   "openApp": { "message": "Uygulamayı aç" },
   "getApp": { "message": "Uygulamanız yok mu? Ücretsiz edinin" },
-  "rightClickTip": { "message": "İpucu: herhangi bir video bağlantısına sağ tıklayıp GetVideosLocally ile indir'i seçin." },
   "syncNeedsPermission": {
     "message": "Tarayıcınız sorduğunda $SITE$ erişimine izin verin, böylece eklenti oturum bilgisini okuyabilir.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Bağlandı! Her şey hazır." },
   "tryAgain": { "message": "Yeniden dene" },
   "stepUseTitle": { "message": "Her sayfadan indirin" },
-  "stepUseClick": { "message": "Video olan bir sayfada GetVideosLocally düğmesine tıklayın ve Videoyu indir ya da Yalnızca ses'i seçin." },
+  "stepUseClick": { "message": "Video olan bir sayfada GetVideosLocally düğmesine tıklayın. Bulduğu videoyu gösterir. “İndir” düğmesine basın." },
   "stepUseRightClick": { "message": "Ya da bir video bağlantısına sağ tıklayıp GetVideosLocally ile indir'i seçin." },
-  "stepUseSignIn": { "message": "Özel ya da yalnızca üyelere açık videolar için aynı menüde “Oturumumu güncel tut” seçeneğini açın. Artık çerez dosyası yok." },
+  "stepUseSignIn": { "message": "Özel ya da yalnızca üyelere açık videolar için aynı menüde “Oturumum açık kalsın” seçeneğini açın. Artık çerez dosyası yok." },
   "quality": { "message": "Kalite" },
   "qualityAuto": { "message": "Otomatik" },
-  "qualityAutoHint": { "message": "Uygulamada ayarlanan kaliteyi kullanır." },
   "queued": { "message": "Kaydedildi. GetVideosLocally açılınca başlar." },
   "queueWaiting": {
     "message": "Uygulamayı bekleyenler: $COUNT$",
@@ -83,5 +66,20 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Bu sayfadaki videoyu indir" },
-  "commandAudio": { "message": "Bu sayfanın sesini indir" }
+  "commandAudio": { "message": "Bu sayfanın sesini indir" },
+  "download": { "message": "İndir" },
+  "fileType": { "message": "Dosya türü" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Ses" },
+  "qualityBest": { "message": "En iyi" },
+  "smartLabel": { "message": "Akıllı indirme" },
+  "noVideo": { "message": "Bu sayfada video yok" },
+  "tryAnyway": { "message": "Yine de dene" },
+  "staySignedIn": { "message": "Oturumum açık kalsın" },
+  "moreInfo": { "message": "Daha fazla bilgi" },
+  "smartHint": {
+    "message": "Açık: tek tıkla $CHOICE$ olarak indirir. Kapalı: her seferinde siz seçersiniz.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Gönderildi" }
 }

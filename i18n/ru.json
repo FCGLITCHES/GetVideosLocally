@@ -1217,7 +1217,6 @@
   "Could not prepare the extension folder: {error}": "Не удалось подготовить папку расширения: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Не открылось? Вставьте {page} в адресную строку. Адрес уже скопирован.",
   "Download straight from your browser": "Загружайте прямо из браузера",
-  "Download video": "Загрузить видео",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Перетащите выделенную папку <b>browser-extension</b> на страницу расширений. Или нажмите <b>Загрузить распакованное расширение</b> и вставьте путь к ней — он уже скопирован.",
   "Folder location copied: {folder}": "Путь к папке скопирован: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Импортируйте свежие cookies, чтобы загрузки со входом в аккаунт продолжали работать. Нажмите здесь, чтобы сделать это сейчас.",
@@ -1376,22 +1375,16 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Версия 1.1 расширения позволяет выбрать качество и показывает ход загрузок на своей кнопке. Браузер обновляет его сам.",
   "TikTok photo posts": "Публикации с фото в TikTok",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Ссылки на фото в TikTok теперь скачиваются: как видео из фотографий с их звуком или только звук.",
-  "A clearer Following list": "Более наглядный список отслеживаемых",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "У каждого отслеживаемого канала показаны его изображение, формат, качество и число загруженных видео. Длинный список показывает первые три канала и кнопку для остальных.",
-  "Following on other sites": "Отслеживание на других сайтах",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Аккаунты TikTok, Twitch, SoundCloud и других сайтов показывают своё изображение и имя, а при загрузке их последних видео теперь выбираются самые новые.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Ссылки из браузера готовы: {count}. Нажмите «Начать загрузку», чтобы загрузить их все.",
     "few": "Ссылки из браузера готовы: {count}. Нажмите «Начать загрузку», чтобы загрузить их все.",
     "many": "Ссылки из браузера готовы: {count}. Нажмите «Начать загрузку», чтобы загрузить их все.",
     "other": "Ссылки из браузера готовы: {count}. Нажмите «Начать загрузку», чтобы загрузить их все."
   },
-  "Help when YouTube blocks your network": "Помощь, когда YouTube блокирует вашу сеть",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Если это повторяется, подключите расширение для браузера или импортируйте cookies с помощью помощника cookies.",
   "Off. Browser links collect in the link box until you press Start.": "Выключено. Ссылки из браузера собираются в поле ссылок, пока вы не нажмёте «Начать загрузку».",
   "Or wait an hour or so, then retry.": "Или подождите около часа и попробуйте снова.",
   "Turn off any VPN or proxy and retry.": "Отключите VPN или прокси и попробуйте снова.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Когда YouTube просит подтвердить, что вы не робот, приложение теперь подсказывает, что делать, вместо того чтобы открывать окно, в котором нечего нажать.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube пока блокирует загрузки из вашей сети. Отключите VPN или прокси либо немного подождите и попробуйте снова. Если это повторяется, подключите расширение для браузера или импортируйте cookies.",
   "YouTube is blocking your network for now.": "YouTube пока блокирует вашу сеть.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube иногда останавливает загрузки из какой-то сети, часто через VPN, общую сеть или после множества загрузок подряд. Проверки, которую можно пройти в окне, нет.",
@@ -1486,5 +1479,11 @@
   "Your VPN or proxy got in the way": "Помешал VPN или прокси",
   "Help": "Помощь",
   "More help": "Ещё помощь",
-  "Wait about an hour. Trying over and over does not help.": "Подождите около часа. Пробовать снова и снова не поможет."
+  "Wait about an hour. Trying over and over does not help.": "Подождите около часа. Пробовать снова и снова не поможет.",
+  "A cleaner window": "Ничего лишнего в окне",
+  "Clear help when a download fails": "Понятная помощь, если загрузка не удалась",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Одна узкая панель сверху и никакого лишнего меню. Чтобы вернуть строку заголовка Windows, откройте «Настройки».",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Вставьте ссылку на пост в Reddit, и видео из него загрузится. Аккаунт Reddit не нужен.",
+  "Reddit links without signing in": "Ссылки Reddit без входа в аккаунт",
+  "The app says what went wrong in plain words, with one button for the next step.": "Приложение простыми словами объяснит, что пошло не так, и покажет одну кнопку для следующего шага."
 }

@@ -1,7 +1,7 @@
 Lähetä mikä tahansa video selaimesta yhdellä napsautuksella GetVideosLocally-sovellukseen, joka on ilmainen videoiden latausohjelma tietokoneelle.
 
-• Yksi napsautus: paina videosivulla GetVideosLocally-painiketta ja valitse Lataa video tai Vain ääni. Sovellus aloittaa latauksen samalla muodolla ja laadulla, joita yleensä käytät.
-• Valitse laatu: Automaattinen, 4K, 1080p, 720p tai 480p suoraan ponnahdusikkunassa. Valintasi muistetaan.
+• Katso ensin: paina videosivulla GetVideosLocally-painiketta. Se näyttää löytämänsä videon sekä sen kuvan, nimen ja pituuden. Paina ”Lataa”.
+• Yksi napsautus tai oma valinta: kun ”Älykäs lataus” on päällä, sovellus käyttää tavallista muotoasi ja laatuasi. Ota se pois päältä, jos haluat valita tiedostotyypin ja laadun itse.
 • Hiiren kakkospainike: valitse minkä tahansa videolinkin tai soittimen kohdalla ”Lataa GetVideosLocally-sovelluksella”.
 • Pikanäppäin: paina Alt+Shift+D, niin avoinna olevan sivun video ladataan. Voit vaihtaa näppäimet selaimen asetuksista.
 • Näe edistyminen: kun sovellus lataa, laajennuksen painike näyttää prosenttiluvun.

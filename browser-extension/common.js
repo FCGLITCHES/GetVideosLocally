@@ -6,6 +6,11 @@
   // in the app's server.js.
   const PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
 
+  // File types the app saves. Keep in step with VIDEO_FORMATS and
+  // AUDIO_FORMATS in the app's backend/routes/extension-routes.js.
+  const VIDEO_TYPES = ["mp4", "mkv", "mov", "webm"];
+  const AUDIO_TYPES = ["mp3", "m4a", "opus", "flac", "wav"];
+
   // Second-level labels that are part of a country suffix (example.co.uk).
   const SECOND_LEVEL = new Set(["co", "com", "net", "org", "gov", "edu", "ac", "ne", "or", "go", "gob", "nic"]);
 
@@ -128,5 +133,5 @@
     return DATA_KINDS.length ? { origins, data_collection: DATA_KINDS } : { origins };
   }
 
-  root.GVL = { ALL_SITES, PORTS, SHARED_HOSTS, appKeepsApart, isSharedHost, isTurnedOff, isWebPage, originsFor, registrableDomain, sharedHostOf, signInAccess };
+  root.GVL = { ALL_SITES, AUDIO_TYPES, PORTS, SHARED_HOSTS, VIDEO_TYPES, appKeepsApart, isSharedHost, isTurnedOff, isWebPage, originsFor, registrableDomain, sharedHostOf, signInAccess };
 })(typeof self !== "undefined" ? self : globalThis);

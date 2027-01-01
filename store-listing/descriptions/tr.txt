@@ -1,7 +1,7 @@
 Tarayıcınızdaki herhangi bir videoyu, ücretsiz masaüstü video indirici GetVideosLocally'ye tek tıkla gönderin.
 
-• Tek tık: video sayfasında GetVideosLocally düğmesine basın ve Videoyu indir ya da Yalnızca ses seçeneğini seçin. Uygulama, indirmeyi her zamanki biçim ve kalitenizle başlatır.
-• Kaliteyi seçin: Otomatik, 4K, 1080p, 720p veya 480p; doğrudan açılır pencerede. Seçiminiz hatırlanır.
+• Önce görün: video olan bir sayfada GetVideosLocally düğmesine basın. Bulduğu videoyu resmi, başlığı ve süresiyle gösterir. “İndir” düğmesine basın.
+• Tek tık ya da sizin seçiminiz: “Akıllı indirme” açıkken uygulama her zamanki biçim ve kalitenizi kullanır. Dosya türünü ve kaliteyi kendiniz seçmek için kapatın.
 • Sağ tık: herhangi bir video bağlantısında veya oynatıcıda “GetVideosLocally ile indir” seçeneğini seçin.
 • Kısayol: bulunduğunuz sayfadaki videoyu indirmek için Alt+Shift+D tuşlarına basın. Tuşları tarayıcınızın ayarlarından değiştirebilirsiniz.
 • İlerlemeyi görün: uygulama indirirken eklentinin düğmesi yüzdeyi gösterir.

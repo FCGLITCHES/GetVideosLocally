@@ -120,6 +120,7 @@ function flushSettingsToDisk() {
 function saveUserSettingsToStorage(settings = userSettings) {
     localStorage.setItem('ytdUserSettings', JSON.stringify(settings));
     flushSettingsToDisk();
+    window.dispatchEvent(new Event('gvl:settings-saved'));
 }
 
 // Anonymous usage statistics. The backend owns the install ID and queue and
@@ -1439,6 +1440,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const EXTERNAL_AUDIO_FORMATS = ['mp3', 'wav', 'm4a', 'opus', 'flac'];
     // Video heights the extension's quality buttons can ask for.
     const BROWSER_VIDEO_QUALITIES = ['4320', '2160', '1440', '1080', '720', '480', '360'];
+    const BROWSER_VIDEO_FORMATS = ['mp4', 'mkv', 'mov', 'webm'];
+    const BROWSER_AUDIO_QUALITIES = ['320', '256', '192', '128'];
 
     // A link from the browser extension (autoStart) or a getvideoslocally://
     // link (filled in for the person to start). Downloads use the formats and
@@ -1447,7 +1450,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = typeof link?.url === 'string' ? link.url : '';
         if (!url || !formatSelect || !qualitySelect) return;
         const smartDownload = userSettings.browserSmartDownload !== false;
-        const { format, quality } = browserLinkFormat(link.kind, smartDownload, link.quality);
+        // A file type picked in the extension's popup is an answer already,
+        // so that link starts right away even with Smart download off.
+        const picked = browserPickedFormat(link);
+        const { format, quality } = picked || browserLinkFormat(link.kind, smartDownload, link.quality);
         const browser = typeof link.browser === 'string' ? link.browser : '';
 
         // YouTube's home page or search results: there is no one video to get.
@@ -1479,7 +1485,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // line under the Start button keeps saying what downloading confirms.
         if (link.autoStart) acceptRightsConfirmation();
 
-        if (!link.autoStart || !smartDownload) {
+        if (!link.autoStart || !(smartDownload || picked)) {
             if (formatSelect.value !== format) {
                 formatSelect.value = format;
                 formatSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1547,6 +1553,52 @@ document.addEventListener('DOMContentLoaded', () => {
             ? { format: baseFormat, quality: baseQuality }
             : { format: wantsAudio ? 'mp3' : 'mp4', quality: 'highest' };
     }
+
+    function browserPickedFormat(link) {
+        const isAudio = EXTERNAL_AUDIO_FORMATS.includes(link.format);
+        if (!isAudio && !BROWSER_VIDEO_FORMATS.includes(link.format)) return null;
+        const known = isAudio ? BROWSER_AUDIO_QUALITIES : BROWSER_VIDEO_QUALITIES;
+        return { format: link.format, quality: known.includes(link.quality) ? link.quality : 'highest' };
+    }
+
+    // Tells the backend what a link from the browser downloads as, so the
+    // extension's popup shows the same. Sent when it changes.
+    let reportedBrowserChoices = '';
+    function reportBrowserChoices() {
+        if (!formatSelect || !qualitySelect) return;
+        const smart = userSettings.browserSmartDownload !== false;
+        const body = JSON.stringify({ smart, ...browserLinkFormat('video', true) });
+        if (body === reportedBrowserChoices) return;
+        reportedBrowserChoices = body;
+        void window.localApiAuth.authorizedFetch('/api/browser-choices', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+        }).then((response) => { if (!response.ok) reportedBrowserChoices = ''; }, () => { reportedBrowserChoices = ''; });
+    }
+
+    // The Smart download switch in the extension's popup is this app's setting.
+    function applyBrowserChoices({ smart, quality }) {
+        if (typeof smart === 'boolean') userSettings.browserSmartDownload = smart;
+        if (BROWSER_VIDEO_QUALITIES.includes(quality)) {
+            const { format } = browserLinkFormat('video', true);
+            if (BROWSER_VIDEO_FORMATS.includes(format)) {
+                userSettings.browserFormat = format;
+                userSettings.browserQuality = quality;
+            }
+        }
+        saveUserSettingsToStorage();
+        // Settings may be open with other changes not saved yet: those stay.
+        if (quality) showBrowserDownloadChoices();
+        else if (browserSmartDownloadCheckbox) {
+            browserSmartDownloadCheckbox.checked = userSettings.browserSmartDownload !== false;
+            refreshBrowserDownloadSummary();
+        }
+    }
+    const reportBrowserChoicesSoon = () => window.setTimeout(reportBrowserChoices, 0);
+    window.addEventListener('gvl:settings-saved', reportBrowserChoicesSoon);
+    formatSelect?.addEventListener('change', reportBrowserChoicesSoon);
+    qualitySelect?.addEventListener('change', reportBrowserChoicesSoon);
 
     const browserDownloadsSection = document.getElementById('browserDownloadsSection');
     const browserSmartDownloadCheckbox = document.getElementById('browserSmartDownload');
@@ -2232,6 +2284,8 @@ document.addEventListener('DOMContentLoaded', () => {
         window.ws = ws; // Make it globally accessible
 
         ws.onopen = () => {
+            reportedBrowserChoices = '';
+            reportBrowserChoicesSoon();
             void flushDismissedDownloads();
             console.log('WebSocket connection established.');
             setServerConnection('ready');
@@ -2308,6 +2362,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (type === 'external_link') {
             void handleExternalLink(data);
+            return;
+        }
+        if (type === 'browser_choices') {
+            applyBrowserChoices(data);
             return;
         }
         if (type === 'sign_in_saved') {
@@ -7807,18 +7865,18 @@ const UPDATE_LAST_SEEN_KEY = 'gvl_lastSeenVersion';
 const UPDATE_POPUP_DELAY_MS = 2500;
 // The server stamps the running version into <html data-app-version>; this is
 // only a fallback. Keep the changelog below in step with each release.
-const DEFAULT_APP_VERSION = '3.3.3';
+const DEFAULT_APP_VERSION = '3.4.0';
 const FALLBACK_APP_CHANGELOG = {
-    version: '3.3.3',
-    title: t("What's new in {version}", { version: '3.3.3' }),
-    date: 'December 2026',
+    version: '3.4.0',
+    title: t("What's new in {version}", { version: '3.4.0' }),
+    date: 'January 2027',
     required: false,
     badge: '',
     summary: '',
     items: [
-        { icon: 'fa-rss', title: t("A clearer Following list"), desc: t("Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.") },
-        { icon: 'fa-globe', title: t("Following on other sites"), desc: t("Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.") },
-        { icon: 'fa-life-ring', title: t("Help when YouTube blocks your network"), desc: t("When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.") }
+        { icon: 'fa-life-ring', title: t("Clear help when a download fails"), desc: t("The app says what went wrong in plain words, with one button for the next step.") },
+        { icon: 'fa-window-maximize', title: t("A cleaner window"), desc: t("One compact top bar and no extra menu. Settings can bring the Windows title bar back.") },
+        { icon: 'fa-link', title: t("Reddit links without signing in"), desc: t("Paste a Reddit post and its video downloads, with no Reddit account.") }
     ]
 };
 let updatePopupTimer = null;

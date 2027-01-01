@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "நீட்டிப்புக் கோப்புறையைத் தயார்செய்ய முடியவில்லை: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "திறக்கவில்லையா? முகவரிப் பட்டியில் {page} என்பதை ஒட்டவும். அது ஏற்கெனவே நகலெடுக்கப்பட்டுள்ளது.",
   "Download straight from your browser": "உங்கள் உலாவியிலிருந்து நேரடியாகப் பதிவிறக்குங்கள்",
-  "Download video": "வீடியோவைப் பதிவிறக்கு",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "தனிப்படுத்தப்பட்ட <b>browser-extension</b> கோப்புறையை நீட்டிப்புகள் பக்கத்துக்கு இழுக்கவும். அல்லது <b>தொகுக்கப்படாததை ஏற்று</b> என்பதைக் கிளிக் செய்து, அதன் இருப்பிடத்தை ஒட்டவும். அது ஏற்கெனவே நகலெடுக்கப்பட்டுள்ளது.",
   "Folder location copied: {folder}": "கோப்புறை இருப்பிடம் நகலெடுக்கப்பட்டது: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "உள்நுழைவு தேவைப்படும் பதிவிறக்கங்கள் தொடர்ந்து வேலைசெய்ய, புதிய குக்கீகளை இறக்குமதி செய்யவும். இப்போதே செய்ய இங்கே கிளிக் செய்யவும்.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "நீட்டிப்பின் 1.1 பதிப்பில் தரத்தைத் தேர்வு செய்யலாம்; அதன் பொத்தானில் பதிவிறக்க முன்னேற்றம் தெரியும். உங்கள் உலாவி அதைத் தானாகவே புதுப்பிக்கும்.",
   "TikTok photo posts": "TikTok புகைப்பட இடுகைகள்",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok புகைப்பட இணைப்புகள் இப்போது பதிவிறக்கமாகும்: ஒலியுடன் கூடிய புகைப்படங்களின் வீடியோவாக, அல்லது ஒலி மட்டும்.",
-  "A clearer Following list": "தெளிவான பின்தொடர்பவை பட்டியல்",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "நீங்கள் பின்தொடரும் ஒவ்வொரு சேனலும் அதன் படம், வடிவம், தரம் மற்றும் எத்தனை வீடியோக்கள் பதிவிறக்கப்பட்டன என்பதைக் காட்டுகிறது. நீளமான பட்டியல் முதல் மூன்றைக் காட்டும்; மீதமுள்ளவற்றுக்கு ஒரு பொத்தான் உள்ளது.",
-  "Following on other sites": "பிற தளங்களில் பின்தொடர்தல்",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud மற்றும் பிற தளங்களின் கணக்குகள் அவற்றின் படத்தையும் பெயரையும் காட்டுகின்றன; அவற்றின் சமீபத்திய வீடியோக்களைப் பதிவிறக்கும்போது இப்போது மிகப் புதியவை தேர்ந்தெடுக்கப்படுகின்றன.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "உங்கள் உலாவியிலிருந்து வந்த இணைப்புகள் தயார்: {count}. அனைத்தையும் பதிவிறக்க “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தவும்.",
     "other": "உங்கள் உலாவியிலிருந்து வந்த இணைப்புகள் தயார்: {count}. அனைத்தையும் பதிவிறக்க “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தவும்."
   },
-  "Help when YouTube blocks your network": "YouTube உங்கள் நெட்வொர்க்கைத் தடுக்கும்போது உதவி",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "தொடர்ந்து இப்படி நடந்தால், உலாவி நீட்டிப்பை இணைக்கவும் அல்லது குக்கீ உதவியாளர் மூலம் குக்கீகளை இறக்குமதி செய்யவும்.",
   "Off. Browser links collect in the link box until you press Start.": "அணைவு. “பதிவிறக்கத்தைத் தொடங்கு” என்பதை அழுத்தும் வரை உலாவி இணைப்புகள் இணைப்புப் பெட்டியில் சேரும்.",
   "Or wait an hour or so, then retry.": "அல்லது சுமார் ஒரு மணி நேரம் காத்திருந்து மீண்டும் முயலவும்.",
   "Turn off any VPN or proxy and retry.": "VPN அல்லது ப்ராக்ஸி இருந்தால் அதை அணைத்து மீண்டும் முயலவும்.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "நீங்கள் பாட் அல்ல என்பதை உறுதிசெய்ய YouTube கேட்கும்போது, கிளிக் செய்ய எதுவுமில்லாத சாளரத்தைத் திறப்பதற்குப் பதிலாக, என்ன செய்ய வேண்டும் என்று இப்போது ஆப் சொல்கிறது.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube தற்போது உங்கள் நெட்வொர்க்கிலிருந்து பதிவிறக்கங்களைத் தடுக்கிறது. VPN அல்லது ப்ராக்ஸியை அணைக்கவும், அல்லது சிறிது நேரம் காத்திருக்கவும், பிறகு மீண்டும் முயலவும். தொடர்ந்து இப்படி நடந்தால், உலாவி நீட்டிப்பை இணைக்கவும் அல்லது குக்கீகளை இறக்குமதி செய்யவும்.",
   "YouTube is blocking your network for now.": "YouTube தற்போது உங்கள் நெட்வொர்க்கைத் தடுக்கிறது.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "VPN, பகிரப்பட்ட நெட்வொர்க் அல்லது தொடர்ச்சியாகப் பல பதிவிறக்கங்களுக்குப் பிறகு, YouTube சில நேரங்களில் ஒரு நெட்வொர்க்கிலிருந்து பதிவிறக்கங்களை நிறுத்துகிறது. சாளரத்தில் முடிக்க வேண்டிய சரிபார்ப்பு எதுவும் இல்லை.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "உங்கள் VPN அல்லது ப்ராக்ஸி தடையாக இருந்தது",
   "Help": "உதவி",
   "More help": "மேலும் உதவி",
-  "Wait about an hour. Trying over and over does not help.": "சுமார் ஒரு மணிநேரம் காத்திருங்கள். திரும்பத் திரும்ப முயல்வது உதவாது."
+  "Wait about an hour. Trying over and over does not help.": "சுமார் ஒரு மணிநேரம் காத்திருங்கள். திரும்பத் திரும்ப முயல்வது உதவாது.",
+  "A cleaner window": "இன்னும் நேர்த்தியான சாளரம்",
+  "Clear help when a download fails": "பதிவிறக்கம் தோல்வியடைந்தால் தெளிவான உதவி",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "மேலே ஒரே ஒரு சிறிய பட்டி, கூடுதல் மெனு இல்லை. Windows தலைப்புப் பட்டி வேண்டுமென்றால் “அமைப்புகள்” பகுதியில் மீண்டும் கொண்டுவரலாம்.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Reddit பதிவின் இணைப்பை ஒட்டினால், அதன் வீடியோ பதிவிறங்கும். Reddit கணக்கு தேவையில்லை.",
+  "Reddit links without signing in": "உள்நுழையாமலே Reddit இணைப்புகள்",
+  "The app says what went wrong in plain words, with one button for the next step.": "என்ன தவறு என்று ஆப்ஸ் எளிய சொற்களில் சொல்லும். அடுத்த படிக்கு ஒரே பொத்தான் இருக்கும்."
 }

@@ -7,12 +7,6 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <header>
-    <img src="icons/32.png" alt="" width="22" height="22">
-    <span class="brand" data-i18n="extName"></span>
-    <span id="connection" class="connection"><span class="dot"></span><span id="connectionText"></span></span>
-  </header>
-
   <main>
     <section id="setupCard" class="setup" hidden>
       <h1 id="setupTitle"></h1>
@@ -22,27 +16,23 @@
     </section>
 
     <section class="page">
-      <p id="pageHost" class="page-host"></p>
-      <div class="actions">
-        <button id="downloadVideo" class="primary" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-          <span data-i18n="downloadVideo"></span>
-        </button>
-        <button id="downloadAudio" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
-          <span data-i18n="downloadAudio"></span>
-        </button>
-      </div>
-      <div id="qualityRow" class="quality" hidden>
-        <span id="qualityLabel" class="sr-only" data-i18n="quality"></span>
-        <div id="qualityChoices" class="chips" role="radiogroup" aria-labelledby="qualityLabel">
-          <button type="button" role="radio" data-quality="" data-i18n="qualityAuto"></button>
-          <button type="button" role="radio" data-quality="2160">4K</button>
-          <button type="button" role="radio" data-quality="1080">1080p</button>
-          <button type="button" role="radio" data-quality="720">720p</button>
-          <button type="button" role="radio" data-quality="480">480p</button>
+      <div id="card" class="card" data-state="looking">
+        <div class="picture">
+          <img id="picture" alt="" referrerpolicy="no-referrer" hidden>
+          <svg class="picture-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <span id="duration" class="duration" hidden></span>
         </div>
+        <p id="videoTitle" class="video-title"></p>
       </div>
+      <div id="choices" class="choices" hidden>
+        <select id="fileType" data-i18n-label="fileType"></select>
+        <select id="quality" data-i18n-label="quality"></select>
+      </div>
+      <button id="download" class="primary download" type="button">
+        <span id="fill" class="fill" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+        <span id="downloadLabel" data-i18n="download"></span>
+      </button>
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <p id="queueLine" class="queue" hidden>
         <span id="queueText"></span>
@@ -50,21 +40,23 @@
       </p>
     </section>
 
-    <section id="signIn" class="sign-in" hidden>
-      <label class="switch-row">
-        <span>
-          <span id="syncLabel" class="switch-label"></span>
-          <small id="syncHint"></small>
-        </span>
-        <span class="switch"><input type="checkbox" id="syncToggle" aria-describedby="syncHint"><span></span></span>
-      </label>
-    </section>
+    <div class="switches">
+      <div id="smart" class="switch-row" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13z"/></svg>
+        <label for="smartToggle" data-i18n="smartLabel"></label>
+        <button class="info" type="button" data-i18n-label="moreInfo" aria-describedby="smartTip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button>
+        <span id="smartTip" class="tip" role="tooltip"></span>
+        <span class="switch"><input type="checkbox" role="switch" id="smartToggle"><span></span></span>
+      </div>
+      <div id="signIn" class="switch-row" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.6-8 6v1h16v-1c0-3.4-3.6-6-8-6Z"/></svg>
+        <label for="syncToggle" data-i18n="staySignedIn"></label>
+        <button class="info" type="button" data-i18n-label="moreInfo" aria-describedby="signInTip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button>
+        <span id="signInTip" class="tip" role="tooltip"></span>
+        <span class="switch"><input type="checkbox" role="switch" id="syncToggle"><span></span></span>
+      </div>
+    </div>
   </main>
-
-  <footer>
-    <span id="shortcutTip" hidden></span>
-    <span id="version" class="version"></span>
-  </footer>
 
   <script src="common.js"></script>
   <script src="popup.js"></script>

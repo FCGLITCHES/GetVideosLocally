@@ -3,17 +3,10 @@
   "extDescription": { "message": "Hantar video daripada pelayar ke apl GetVideosLocally dengan satu klik, dan pastikan log masuk anda sentiasa terkini." },
   "actionTitle": { "message": "Muat turun dengan GetVideosLocally" },
   "menuDownloadPage": { "message": "Muat turun halaman ini dengan GetVideosLocally" },
-  "downloadVideo": { "message": "Muat turun video" },
-  "downloadAudio": { "message": "Audio sahaja" },
   "notAPage": { "message": "Buka halaman yang ada video untuk memuat turunnya." },
-  "sent": { "message": "Dihantar ke GetVideosLocally." },
   "openedApp": { "message": "Membuka GetVideosLocally dengan pautan ini…" },
   "blocked": { "message": "Tapak ini disekat dalam apl." },
   "failed": { "message": "Tidak dapat mencapai GetVideosLocally. Pastikan apl dipasang dan dibuka." },
-  "syncLabel": {
-    "message": "Pastikan log masuk $SITE$ saya sentiasa terkini dalam apl",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Untuk video peribadi, khas ahli atau terhad umur. Hanya kuki $SITE$ dihantar, dan hanya ke apl pada komputer ini.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Menunggu anda mengesahkan dalam tetingkap GetVideosLocally…" },
   "connect": { "message": "Sambung" },
-  "thisPage": { "message": "Halaman ini" },
   "sending": { "message": "Menghantar…" },
-  "connectedShort": { "message": "Disambungkan" },
-  "connectingShort": { "message": "Menyambung" },
-  "notConnectedShort": { "message": "Tidak disambungkan" },
-  "appClosedShort": { "message": "Apl ditutup" },
-  "setupKicker": { "message": "Satu langkah terakhir" },
   "setupConnectTitle": { "message": "Sambung ke apl" },
-  "setupConnectText": { "message": "Kemudian video yang anda pilih di sini terus ke GetVideosLocally." },
   "setupStartTitle": { "message": "Mari sediakannya" },
   "setupStartText": { "message": "Ia mengambil masa kira-kira seminit. GetVideosLocally perlu dipasang pada komputer ini." },
   "setupButton": { "message": "Sediakan sambungan" },
   "showSteps": { "message": "Tunjukkan langkahnya" },
   "closedTitle": { "message": "GetVideosLocally ditutup" },
-  "closedText": { "message": "Bukanya untuk menghantar video, atau tekan Muat turun dan ia akan dibuka dengan video sedia." },
   "openApp": { "message": "Buka apl" },
   "getApp": { "message": "Belum ada apl? Dapatkannya percuma" },
-  "rightClickTip": { "message": "Petua: klik kanan mana-mana pautan video dan pilih Muat turun dengan GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Benarkan akses ke $SITE$ apabila pelayar anda bertanya, supaya sambungan boleh membaca log masuknya.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Disambungkan! Semuanya sedia." },
   "tryAgain": { "message": "Cuba lagi" },
   "stepUseTitle": { "message": "Muat turun dari mana-mana halaman" },
-  "stepUseClick": { "message": "Pada halaman yang ada video, klik butang GetVideosLocally dan pilih Muat turun video atau Audio sahaja." },
+  "stepUseClick": { "message": "Pada halaman yang ada video, klik butang GetVideosLocally. Ia menunjukkan video yang ditemui. Tekan Muat turun." },
   "stepUseRightClick": { "message": "Atau klik kanan pautan video dan pilih Muat turun dengan GetVideosLocally." },
-  "stepUseSignIn": { "message": "Untuk video peribadi atau khas ahli, hidupkan “Pastikan log masuk saya sentiasa terkini” dalam menu yang sama. Tiada lagi fail kuki." },
+  "stepUseSignIn": { "message": "Untuk video peribadi atau khas ahli, hidupkan “Kekal log masuk” dalam menu yang sama. Tiada lagi fail kuki." },
   "quality": { "message": "Kualiti" },
   "qualityAuto": { "message": "Auto" },
-  "qualityAutoHint": { "message": "Menggunakan kualiti yang ditetapkan dalam aplikasi." },
   "queued": { "message": "Disimpan. Ia bermula apabila GetVideosLocally dibuka." },
   "queueWaiting": {
     "message": "Menunggu aplikasi: $COUNT$",
@@ -83,5 +66,20 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Muat turun video di halaman ini" },
-  "commandAudio": { "message": "Muat turun audio halaman ini" }
+  "commandAudio": { "message": "Muat turun audio halaman ini" },
+  "download": { "message": "Muat turun" },
+  "fileType": { "message": "Jenis fail" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Audio" },
+  "qualityBest": { "message": "Terbaik" },
+  "smartLabel": { "message": "Muat turun pintar" },
+  "noVideo": { "message": "Tiada video di halaman ini" },
+  "tryAnyway": { "message": "Cuba juga" },
+  "staySignedIn": { "message": "Kekal log masuk" },
+  "moreInfo": { "message": "Maklumat lanjut" },
+  "smartHint": {
+    "message": "Hidup: satu klik memuat turun sebagai $CHOICE$. Mati: anda pilih setiap kali.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Dihantar" }
 }

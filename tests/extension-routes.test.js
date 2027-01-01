@@ -10,6 +10,7 @@ const test = require("node:test");
 const express = require("express");
 const {
   addPairing,
+  cleanBrowserChoices,
   createExtensionRouter,
   hashKey,
   listPairings,
@@ -41,6 +42,7 @@ async function startApp(t, options = {}) {
     },
     ...(options.getProgress ? { getProgress: options.getProgress } : {}),
     ...(options.onSignInSaved ? { onSignInSaved: options.onSignInSaved } : {}),
+    ...(options.getBrowserChoices ? { getBrowserChoices: options.getBrowserChoices, changeBrowserChoices: options.changeBrowserChoices } : {}),
     isBlockedUrl: (url) => url.includes("blocked.example"),
     logger: { info() {}, warn() {} },
   }));
@@ -138,7 +140,7 @@ test("a video link can carry a quality from the popup; anything else is left to 
 
 test("the app says what it understands and reports progress as numbers, to a paired extension only", async (t) => {
   const { request, userDataPath } = await startApp(t, { getProgress: () => ({ active: 2, queued: 1, percent: 37, title: "private.mp4" }) });
-  assert.deepEqual((await request("GET", "/hello")).body.features, ["quality", "progress", "shared-hosts"]);
+  assert.deepEqual((await request("GET", "/hello")).body.features, ["quality", "progress", "shared-hosts", "choices"]);
   assert.equal((await request("POST", "/progress", { key: KEY })).status, 401);
   addPairing(userDataPath, KEY, "Chrome");
   // Without an extension's origin nobody is answered, key or not. A browser
@@ -287,4 +289,41 @@ test("every extension language has the same messages and keeps its placeholders"
       }
     }
   }
+});
+
+test("a link can carry a file type, and only one the app knows", async (t) => {
+  const { request, delivered, userDataPath } = await startApp(t);
+  addPairing(userDataPath, KEY, "Chrome");
+  const url = "https://vimeo.com/1";
+  for (const body of [
+    { url, kind: "video", format: "mkv", quality: "1440" },
+    { url, kind: "video", format: "flac", quality: "1440" },
+    { url, kind: "video", format: "exe", quality: "720" },
+  ]) assert.equal((await request("POST", "/download", { key: KEY, body })).status, 200);
+  assert.deepEqual(delivered, [
+    { url, kind: "video", format: "mkv", quality: "1440", browser: "Chrome" },
+    { url, kind: "audio", format: "flac", quality: "highest", browser: "Chrome" },
+    { url, kind: "video", quality: "720", browser: "Chrome" },
+  ]);
+});
+
+test("Smart download is shared with a connected browser, which can switch it", async (t) => {
+  const choices = cleanBrowserChoices({ smart: true, format: "mp4", quality: "1080" });
+  assert.equal(cleanBrowserChoices({ smart: "yes", format: "mp4" }), null);
+  assert.equal(cleanBrowserChoices({ smart: true, format: "exe" }), null);
+  const changes = [];
+  let open = true;
+  const { request, userDataPath } = await startApp(t, {
+    getBrowserChoices: () => choices,
+    changeBrowserChoices: (change) => { if (!open) return false; changes.push(change); return { ...choices, ...change }; },
+  });
+  assert.equal((await request("GET", "/hello")).body.choices, undefined);
+  assert.equal((await request("POST", "/choices", { key: KEY, body: { smart: false } })).status, 401);
+  addPairing(userDataPath, KEY, "Chrome");
+  assert.deepEqual((await request("GET", "/hello", { key: KEY })).body.choices, choices);
+  assert.deepEqual((await request("POST", "/choices", { key: KEY, body: { smart: false } })).body, { ok: true, choices: { ...choices, smart: false } });
+  assert.equal((await request("POST", "/choices", { key: KEY, body: { smart: "off" } })).status, 400);
+  open = false;
+  assert.equal((await request("POST", "/choices", { key: KEY, body: { smart: true } })).status, 503);
+  assert.deepEqual(changes, [{ smart: false }]);
 });

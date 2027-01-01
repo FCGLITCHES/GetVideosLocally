@@ -1,7 +1,7 @@
 Invia qualsiasi video dal tuo browser a GetVideosLocally, il downloader di video gratuito per computer, con un clic.
 
-• Un clic: premi il pulsante GetVideosLocally su una pagina con un video e scegli Scarica video o Solo audio. L’app avvia il download con il formato e la qualità che usi di solito.
-• Scegli la qualità: Auto, 4K, 1080p, 720p o 480p, direttamente nel menu dell’estensione. La tua scelta viene ricordata.
+• Prima lo vedi: premi il pulsante GetVideosLocally su una pagina con un video. Ti mostra il video trovato, con immagine, titolo e durata. Premi Scarica.
+• Un clic o scegli tu: con Download intelligente attivo, l’app usa il formato e la qualità che usi di solito. Disattivalo per scegliere tu il tipo di file e la qualità.
 • Clic destro: scegli “Scarica con GetVideosLocally” su qualsiasi link video o lettore video.
 • Scorciatoia: premi Alt+Shift+D per scaricare il video della pagina in cui ti trovi. Puoi cambiare i tasti nelle impostazioni del browser.
 • Segui l’avanzamento: mentre l’app scarica, il pulsante dell’estensione mostra la percentuale.

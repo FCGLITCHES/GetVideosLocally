@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "آماده‌سازی پوشهٔ افزونه ممکن نشد: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "باز نشد؟ {page} را در نوار نشانی جای‌گذاری کنید. از قبل کپی شده است.",
   "Download straight from your browser": "دانلود مستقیم از مرورگر",
-  "Download video": "دانلود ویدیو",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "پوشهٔ مشخص‌شدهٔ <b>browser-extension</b> را به صفحهٔ افزونه‌ها بکشید. یا روی <b>بارگیری بسته‌نشده</b> کلیک کنید و مسیر آن را که از قبل کپی شده جای‌گذاری کنید.",
   "Folder location copied: {folder}": "مسیر پوشه کپی شد: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "کوکی‌های تازه وارد کنید تا دانلودهایی که ورود لازم دارند همچنان کار کنند. برای انجامش همین حالا اینجا کلیک کنید.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "نسخهٔ ۱٫۱ افزونه به شما امکان می‌دهد کیفیت را انتخاب کنید و پیشرفت دانلود را روی دکمه‌اش نشان می‌دهد. مرورگرتان خودش آن را به‌روز می‌کند.",
   "TikTok photo posts": "پست‌های عکس TikTok",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "پیوندهای عکس TikTok اکنون دانلود می‌شوند: به‌صورت ویدیویی از عکس‌ها با صدایشان، یا فقط صدا.",
-  "A clearer Following list": "فهرست دنبال‌شده‌های واضح‌تر",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "هر کانالی که دنبال می‌کنید تصویر، قالب، کیفیت و تعداد ویدیوهای دانلودشده‌اش را نشان می‌دهد. فهرست طولانی سه مورد اول را نشان می‌دهد و دکمه‌ای برای بقیه دارد.",
-  "Following on other sites": "دنبال کردن در سایت‌های دیگر",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "حساب‌های TikTok، Twitch، SoundCloud و سایت‌های دیگر تصویر و نام خود را نشان می‌دهند و هنگام دانلود آخرین ویدیوهایشان اکنون جدیدترین‌ها انتخاب می‌شوند.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "پیوندهای آماده از مرورگر شما: {count}. برای دانلود همه، «شروع دانلود» را بزنید.",
     "other": "پیوندهای آماده از مرورگر شما: {count}. برای دانلود همه، «شروع دانلود» را بزنید."
   },
-  "Help when YouTube blocks your network": "کمک وقتی YouTube شبکهٔ شما را مسدود می‌کند",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "اگر تکرار شد، افزونهٔ مرورگر را متصل کنید یا با کمک‌کنندهٔ کوکی، کوکی‌ها را وارد کنید.",
   "Off. Browser links collect in the link box until you press Start.": "خاموش. پیوندهای مرورگر تا زدن «شروع دانلود» در کادر پیوندها جمع می‌شوند.",
   "Or wait an hour or so, then retry.": "یا حدود یک ساعت صبر کنید و دوباره امتحان کنید.",
   "Turn off any VPN or proxy and retry.": "هر VPN یا پروکسی را خاموش کنید و دوباره امتحان کنید.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "وقتی YouTube از شما می‌خواهد تأیید کنید ربات نیستید، برنامه اکنون می‌گوید چه کنید، به‌جای باز کردن پنجره‌ای که چیزی برای کلیک ندارد.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube فعلاً دانلودها از شبکهٔ شما را مسدود کرده است. هر VPN یا پروکسی را خاموش کنید، یا کمی صبر کنید، سپس دوباره امتحان کنید. اگر تکرار شد، افزونهٔ مرورگر را متصل کنید یا کوکی‌ها را وارد کنید.",
   "YouTube is blocking your network for now.": "YouTube فعلاً شبکهٔ شما را مسدود کرده است.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube گاهی دانلودها از یک شبکه را متوقف می‌کند، اغلب VPN، شبکهٔ مشترک یا پس از دانلودهای پشت‌سرهم. هیچ بررسی‌ای برای انجام در پنجره وجود ندارد.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "VPN یا پروکسی شما جلوی کار را گرفت",
   "Help": "راهنما",
   "More help": "راهنمایی بیشتر",
-  "Wait about an hour. Trying over and over does not help.": "حدود یک ساعت صبر کنید. پشت سر هم امتحان کردن کمکی نمی‌کند."
+  "Wait about an hour. Trying over and over does not help.": "حدود یک ساعت صبر کنید. پشت سر هم امتحان کردن کمکی نمی‌کند.",
+  "A cleaner window": "پنجره‌ای خلوت‌تر",
+  "Clear help when a download fails": "راهنمایی روشن وقتی دانلود ناموفق است",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "یک نوار کوچک در بالا، بدون منوی اضافه. از «تنظیمات» می‌توانید نوار عنوان Windows را برگردانید.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "پیوند یک پست Reddit را جای‌گذاری کنید تا ویدیویش دانلود شود، بدون حساب Reddit.",
+  "Reddit links without signing in": "پیوندهای Reddit بدون ورود به حساب",
+  "The app says what went wrong in plain words, with one button for the next step.": "برنامه با کلمه‌های ساده می‌گوید چه مشکلی پیش آمده و یک دکمه برای قدم بعدی نشان می‌دهد."
 }

@@ -31,9 +31,31 @@ const MAX_COOKIES = 3000;
 // What this app understands beyond links and sign-ins, so the extension
 // only offers what works: a video quality with a link, download progress, and
 // sites on a shared hosting address kept apart (foo.github.io is its own site).
-const FEATURES = ["quality", "progress", "shared-hosts"];
+// "choices": it tells the extension about Smart download and takes a file type
+// with a link.
+const FEATURES = ["quality", "progress", "shared-hosts", "choices"];
 // Video heights the extension's quality buttons may ask for.
 const VIDEO_QUALITIES = new Set(["4320", "2160", "1440", "1080", "720", "480", "360"]);
+// File types the extension may ask for, with the qualities of each kind.
+const VIDEO_FORMATS = new Set(["mp4", "mkv", "mov", "webm"]);
+const AUDIO_FORMATS = new Set(["mp3", "wav", "m4a", "opus", "flac"]);
+const AUDIO_QUALITIES = new Set(["320", "256", "192", "128"]);
+
+// A file type and quality the app knows, or null. "highest" is the best there is.
+function cleanChoice(format, quality) {
+  const name = String(format || "");
+  const isAudio = AUDIO_FORMATS.has(name);
+  if (!isAudio && !VIDEO_FORMATS.has(name)) return null;
+  const known = isAudio ? AUDIO_QUALITIES : VIDEO_QUALITIES;
+  return { format: name, quality: known.has(String(quality)) ? String(quality) : "highest" };
+}
+
+// What the app's window says about links from the browser: whether Smart
+// download is on, and the file type and quality it uses. Null if it makes no sense.
+function cleanBrowserChoices(value) {
+  const choice = cleanChoice(value?.format, value?.quality);
+  return choice && typeof value.smart === "boolean" ? { smart: value.smart, ...choice } : null;
+}
 
 function hashKey(key) {
   return crypto.createHash("sha256").update(String(key)).digest("hex");
@@ -143,6 +165,8 @@ function createExtensionRouter({
   appVersion,
   deliverLink,
   getProgress = () => ({ active: 0, queued: 0, percent: 0 }),
+  getBrowserChoices = () => null,
+  changeBrowserChoices = () => false,
   isBlockedUrl = () => false,
   onSignInSaved = () => {},
   limiter = (_req, _res, next) => next(),
@@ -181,6 +205,8 @@ function createExtensionRouter({
       features: FEATURES,
       connected: Boolean(pairing),
       proof: pairing && nonce ? proofFor(pairing.keyHash, nonce) : undefined,
+      // Only a connected browser hears what the person chose.
+      choices: pairing ? getBrowserChoices() || undefined : undefined,
     });
   });
 
@@ -196,11 +222,19 @@ function createExtensionRouter({
     const url = normalizePageUrl(req.body?.url);
     if (!url) return res.status(400).json({ error: "This page cannot be downloaded." });
     if (isBlockedUrl(url)) return res.status(403).json({ error: "This site is blocked in the app." });
+    // A file type and quality picked in the popup: this download uses them
+    // and starts right away, whatever Smart download is set to.
+    const picked = cleanChoice(req.body?.format, req.body?.quality);
+    if (picked) return deliver(req, res, { url, kind: AUDIO_FORMATS.has(picked.format) ? "audio" : "video", ...picked });
     const kind = req.body?.kind === "audio" ? "audio" : "video";
     // A quality picked in the extension's popup. Without one, the app's own
     // "Downloads from your browser" choices apply.
     const quality = kind === "video" && VIDEO_QUALITIES.has(String(req.body?.quality)) ? String(req.body.quality) : undefined;
-    const delivered = deliverLink({ url, kind, ...(quality ? { quality } : {}), browser: req.pairing.browser || "" });
+    return deliver(req, res, { url, kind, ...(quality ? { quality } : {}) });
+  });
+
+  function deliver(req, res, link) {
+    const delivered = deliverLink({ ...link, browser: req.pairing.browser || "" });
     if (!delivered) {
       return res.status(503).json({ error: "The app window is not ready." });
     }
@@ -209,10 +243,21 @@ function createExtensionRouter({
     const duplicate = delivered === "duplicate";
     logger.info?.(
       duplicate
-        ? `[Extension] Received a ${kind} link that is already downloading.`
-        : `[Extension] Received a ${kind} link from the browser extension.`,
+        ? `[Extension] Received a ${link.kind} link that is already downloading.`
+        : `[Extension] Received a ${link.kind} link from the browser extension.`,
     );
     return res.json(duplicate ? { ok: true, duplicate: true } : { ok: true });
+  }
+
+  // The popup's Smart download switch is the app's own setting, so the app's
+  // window saves it. `quality` is the one picked in the popup before 1.3.
+  router.post("/choices", (req, res) => {
+    const smart = typeof req.body?.smart === "boolean" ? req.body.smart : undefined;
+    const quality = VIDEO_QUALITIES.has(String(req.body?.quality)) ? String(req.body.quality) : undefined;
+    if (smart === undefined && !quality) return res.status(400).json({ error: "Nothing to change." });
+    const choices = changeBrowserChoices({ ...(smart === undefined ? {} : { smart }), ...(quality ? { quality } : {}) });
+    if (!choices) return res.status(503).json({ error: "The app window is not ready." });
+    return res.json({ ok: true, choices });
   });
 
   // How the app's downloads are doing, for the extension's toolbar button.
@@ -259,6 +304,7 @@ module.exports = {
   FEATURES,
   VIDEO_QUALITIES,
   addPairing,
+  cleanBrowserChoices,
   cookiesTextForSite,
   createExtensionRouter,
   findPairing,

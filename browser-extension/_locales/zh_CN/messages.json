@@ -3,17 +3,10 @@
   "extDescription": { "message": "一键将浏览器中的视频发送到 GetVideosLocally 应用，并让你的登录保持最新。" },
   "actionTitle": { "message": "用 GetVideosLocally 下载" },
   "menuDownloadPage": { "message": "用 GetVideosLocally 下载此页面" },
-  "downloadVideo": { "message": "下载视频" },
-  "downloadAudio": { "message": "仅音频" },
   "notAPage": { "message": "打开一个有视频的页面即可下载。" },
-  "sent": { "message": "已发送到 GetVideosLocally。" },
   "openedApp": { "message": "正在用此链接打开 GetVideosLocally…" },
   "blocked": { "message": "此网站已在应用中被屏蔽。" },
   "failed": { "message": "无法连接到 GetVideosLocally。请确认应用已安装并已打开。" },
-  "syncLabel": {
-    "message": "在应用中让我的 $SITE$ 登录保持最新",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "适用于私密、仅限会员或有年龄限制的视频。只发送 $SITE$ 的 Cookie，而且只发送到这台电脑上的应用。",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "正在等待你在 GetVideosLocally 窗口中确认…" },
   "connect": { "message": "连接" },
-  "thisPage": { "message": "此页面" },
   "sending": { "message": "正在发送…" },
-  "connectedShort": { "message": "已连接" },
-  "connectingShort": { "message": "正在连接" },
-  "notConnectedShort": { "message": "未连接" },
-  "appClosedShort": { "message": "应用已关闭" },
-  "setupKicker": { "message": "最后一步" },
   "setupConnectTitle": { "message": "连接应用" },
-  "setupConnectText": { "message": "之后，你在这里选择的视频会直接发送到 GetVideosLocally。" },
   "setupStartTitle": { "message": "开始设置吧" },
   "setupStartText": { "message": "大约需要一分钟。这台电脑上需要已安装 GetVideosLocally。" },
   "setupButton": { "message": "设置扩展程序" },
   "showSteps": { "message": "查看步骤" },
   "closedTitle": { "message": "GetVideosLocally 已关闭" },
-  "closedText": { "message": "打开它即可发送视频，或点击“下载”，它会打开并准备好视频。" },
   "openApp": { "message": "打开应用" },
   "getApp": { "message": "还没有应用？免费获取" },
-  "rightClickTip": { "message": "提示：右键点击任意视频链接，然后选择“用 GetVideosLocally 下载”。" },
   "syncNeedsPermission": {
     "message": "浏览器询问时，请允许访问 $SITE$，以便扩展程序读取它的登录信息。",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "已连接！一切就绪。" },
   "tryAgain": { "message": "重试" },
   "stepUseTitle": { "message": "在任意页面下载" },
-  "stepUseClick": { "message": "在有视频的页面上，点击 GetVideosLocally 按钮，然后选择“下载视频”或“仅音频”。" },
+  "stepUseClick": { "message": "在有视频的页面上，点击 GetVideosLocally 按钮。它会显示找到的视频。点击“下载”。" },
   "stepUseRightClick": { "message": "或者右键点击视频链接，然后选择“用 GetVideosLocally 下载”。" },
-  "stepUseSignIn": { "message": "对于私密或仅限会员的视频，请在同一菜单中开启“让我的登录保持最新”。不再需要 Cookie 文件。" },
+  "stepUseSignIn": { "message": "对于私密或仅限会员的视频，请在同一菜单中开启“保持登录”。不再需要 Cookie 文件。" },
   "quality": { "message": "画质" },
   "qualityAuto": { "message": "自动" },
-  "qualityAutoHint": { "message": "使用应用中设置的画质。" },
   "queued": { "message": "已保存。GetVideosLocally 打开后开始下载。" },
   "queueWaiting": {
     "message": "等待应用：$COUNT$",
@@ -83,5 +66,20 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "下载此页面的视频" },
-  "commandAudio": { "message": "下载此页面的音频" }
+  "commandAudio": { "message": "下载此页面的音频" },
+  "download": { "message": "下载" },
+  "fileType": { "message": "文件类型" },
+  "typeVideo": { "message": "视频" },
+  "typeAudio": { "message": "音频" },
+  "qualityBest": { "message": "最佳" },
+  "smartLabel": { "message": "智能下载" },
+  "noVideo": { "message": "此页面没有视频" },
+  "tryAnyway": { "message": "仍要尝试" },
+  "staySignedIn": { "message": "保持登录" },
+  "moreInfo": { "message": "更多信息" },
+  "smartHint": {
+    "message": "开启：点一下即下载为 $CHOICE$。关闭：每次由你选择。",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "已发送" }
 }

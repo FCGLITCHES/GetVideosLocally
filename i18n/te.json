@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "ఎక్స్‌టెన్షన్ ఫోల్డర్‌ను సిద్ధం చేయలేకపోయాం: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "తెరుచుకోలేదా? అడ్రస్ బార్‌లో {page}ని పేస్ట్ చేయండి. ఇది ఇప్పటికే కాపీ అయింది.",
   "Download straight from your browser": "మీ బ్రౌజర్ నుండే నేరుగా డౌన్‌లోడ్ చేయండి",
-  "Download video": "వీడియోను డౌన్‌లోడ్ చేయండి",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "హైలైట్ చేసిన <b>browser-extension</b> ఫోల్డర్‌ను ఎక్స్‌టెన్షన్‌ల పేజీలోకి లాగండి. లేదా <b>ప్యాక్ చేయని దాన్ని లోడ్ చేయండి</b> క్లిక్ చేసి, దాని లొకేషన్‌ను పేస్ట్ చేయండి. అది ఇప్పటికే కాపీ అయింది.",
   "Folder location copied: {folder}": "ఫోల్డర్ లొకేషన్ కాపీ అయింది: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "సైన్ ఇన్ అవసరమైన డౌన్‌లోడ్‌లు పని చేస్తూ ఉండేలా కొత్త కుకీలను దిగుమతి చేయండి. ఇప్పుడే చేయడానికి ఇక్కడ క్లిక్ చేయండి.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "ఎక్స్‌టెన్షన్ 1.1 వెర్షన్‌లో మీరు నాణ్యతను ఎంచుకోవచ్చు, దాని బటన్‌పై డౌన్‌లోడ్ పురోగతి కనిపిస్తుంది. మీ బ్రౌజర్ దాన్ని దానంతటదే అప్‌డేట్ చేస్తుంది.",
   "TikTok photo posts": "TikTok ఫోటో పోస్ట్‌లు",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok ఫోటో లింక్‌లు ఇప్పుడు డౌన్‌లోడ్ అవుతాయి: ధ్వనితో కూడిన ఫోటోల వీడియోగా, లేదా ధ్వని మాత్రమే.",
-  "A clearer Following list": "మరింత స్పష్టమైన ఫాలో జాబితా",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "మీరు ఫాలో చేసే ప్రతి ఛానెల్ దాని చిత్రం, ఫార్మాట్, నాణ్యత మరియు ఎన్ని వీడియోలు డౌన్‌లోడ్ అయ్యాయో చూపిస్తుంది. పొడవైన జాబితా మొదటి మూడింటిని చూపిస్తుంది, మిగతా వాటి కోసం ఒక బటన్ ఉంటుంది.",
-  "Following on other sites": "ఇతర సైట్‌లలో ఫాలో చేయడం",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud మరియు ఇతర సైట్‌లలోని ఖాతాలు వాటి చిత్రం మరియు పేరును చూపిస్తాయి, మరియు వాటి తాజా వీడియోలను డౌన్‌లోడ్ చేసేటప్పుడు ఇప్పుడు సరికొత్తవే ఎంపికవుతాయి.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "మీ బ్రౌజర్ నుండి వచ్చిన లింక్‌లు సిద్ధం: {count}. అన్నింటినీ డౌన్‌లోడ్ చేయడానికి \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కండి.",
     "other": "మీ బ్రౌజర్ నుండి వచ్చిన లింక్‌లు సిద్ధం: {count}. అన్నింటినీ డౌన్‌లోడ్ చేయడానికి \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కండి."
   },
-  "Help when YouTube blocks your network": "YouTube మీ నెట్‌వర్క్‌ను అడ్డుకున్నప్పుడు సహాయం",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "ఇలాగే జరుగుతుంటే, బ్రౌజర్ ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయండి లేదా కుకీల సహాయకంతో కుకీలను దిగుమతి చేయండి.",
   "Off. Browser links collect in the link box until you press Start.": "ఆఫ్. \"డౌన్‌లోడ్ ప్రారంభించండి\" నొక్కే వరకు బ్రౌజర్ లింక్‌లు లింక్ బాక్స్‌లో చేరుతూ ఉంటాయి.",
   "Or wait an hour or so, then retry.": "లేదా సుమారు ఒక గంట ఆగి, మళ్లీ ప్రయత్నించండి.",
   "Turn off any VPN or proxy and retry.": "ఏదైనా VPN లేదా ప్రాక్సీని ఆఫ్ చేసి మళ్లీ ప్రయత్నించండి.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "మీరు బాట్ కాదని నిర్ధారించమని YouTube అడిగినప్పుడు, క్లిక్ చేయడానికి ఏమీ లేని విండోను తెరవడానికి బదులు, ఏం చేయాలో యాప్ ఇప్పుడు చెబుతుంది.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube ప్రస్తుతం మీ నెట్‌వర్క్ నుండి డౌన్‌లోడ్‌లను అడ్డుకుంటోంది. ఏదైనా VPN లేదా ప్రాక్సీని ఆఫ్ చేయండి, లేదా కాసేపు ఆగండి, తర్వాత మళ్లీ ప్రయత్నించండి. ఇలాగే జరుగుతుంటే, బ్రౌజర్ ఎక్స్‌టెన్షన్‌ను కనెక్ట్ చేయండి లేదా కుకీలను దిగుమతి చేయండి.",
   "YouTube is blocking your network for now.": "YouTube ప్రస్తుతం మీ నెట్‌వర్క్‌ను అడ్డుకుంటోంది.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "VPN, షేర్ చేసిన నెట్‌వర్క్ లేదా వరుసగా ఎన్నో డౌన్‌లోడ్‌ల తర్వాత, YouTube కొన్నిసార్లు ఒక నెట్‌వర్క్ నుండి డౌన్‌లోడ్‌లను ఆపేస్తుంది. విండోలో పూర్తి చేయాల్సిన తనిఖీ ఏదీ లేదు.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "మీ VPN లేదా ప్రాక్సీ అడ్డుపడింది",
   "Help": "సహాయం",
   "More help": "మరింత సహాయం",
-  "Wait about an hour. Trying over and over does not help.": "ఒక గంట సేపు ఆగండి. పదే పదే ప్రయత్నించడం వల్ల ఉపయోగం లేదు."
+  "Wait about an hour. Trying over and over does not help.": "ఒక గంట సేపు ఆగండి. పదే పదే ప్రయత్నించడం వల్ల ఉపయోగం లేదు.",
+  "A cleaner window": "మరింత నీటైన విండో",
+  "Clear help when a download fails": "డౌన్‌లోడ్ విఫలమైతే స్పష్టమైన సహాయం",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "పైన ఒకే చిన్న బార్, అదనపు మెనూ లేదు. Windows టైటిల్ బార్ కావాలంటే “సెట్టింగ్‌లు” నుండి తిరిగి తెచ్చుకోవచ్చు.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Reddit పోస్ట్ లింక్‌ను పేస్ట్ చేయండి, దాని వీడియో డౌన్‌లోడ్ అవుతుంది. Reddit ఖాతా అవసరం లేదు.",
+  "Reddit links without signing in": "సైన్ ఇన్ చేయకుండానే Reddit లింక్‌లు",
+  "The app says what went wrong in plain words, with one button for the next step.": "ఏం తప్పు జరిగిందో యాప్ సులభమైన మాటల్లో చెబుతుంది. తర్వాతి దశకు ఒకే బటన్ ఉంటుంది."
 }

@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "Hindi maihanda ang folder ng extension: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Hindi bumukas? I-paste ang {page} sa address bar. Nakopya na ito.",
   "Download straight from your browser": "Mag-download nang direkta mula sa browser mo",
-  "Download video": "I-download ang video",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "I-drag ang naka-highlight na folder na <b>browser-extension</b> papunta sa extensions page. O i-click ang <b>I-load ang naka-unpack</b> at i-paste ang lokasyon nito, na nakopya na.",
   "Folder location copied: {folder}": "Nakopya ang lokasyon ng folder: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Mag-import ng bagong mga cookie para gumana pa rin ang mga download na kailangan ng pag-sign in. I-click dito para gawin ito ngayon.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Sa bersyon 1.1 ng extension, mapipili ninyo ang kalidad at ipinapakita ng button nito ang progreso ng mga download. Kusa itong ina-update ng inyong browser.",
   "TikTok photo posts": "Mga photo post sa TikTok",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Nada-download na ang mga photo link ng TikTok: bilang video ng mga larawan na may tunog, o tunog lang.",
-  "A clearer Following list": "Mas malinaw na listahan ng Fina-follow",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Ipinapakita ng bawat channel na fina-follow mo ang larawan, format, kalidad at kung ilang video na ang na-download nito. Ipinapakita ng mahabang listahan ang unang tatlo, na may button para sa iba pa.",
-  "Following on other sites": "Pag-follow sa ibang site",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Ipinapakita ng mga account sa TikTok, Twitch, SoundCloud at iba pang site ang kanilang larawan at pangalan, at ang pag-download ng mga pinakabago nilang video ay pumipili na ngayon ng mga pinakabago.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Mga link mula sa browser mo na handa na: {count}. Pindutin ang \"Simulang Mag-download\" para i-download lahat.",
     "other": "Mga link mula sa browser mo na handa na: {count}. Pindutin ang \"Simulang Mag-download\" para i-download lahat."
   },
-  "Help when YouTube blocks your network": "Tulong kapag hinaharang ng YouTube ang network mo",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Kung paulit-ulit itong nangyayari, ikonekta ang browser extension o mag-import ng cookies gamit ang cookies helper.",
   "Off. Browser links collect in the link box until you press Start.": "Naka-off. Naiipon ang mga link mula sa browser sa kahon ng link hanggang pindutin mo ang \"Simulang Mag-download\".",
   "Or wait an hour or so, then retry.": "O maghintay nang mga isang oras, saka subukang muli.",
   "Turn off any VPN or proxy and retry.": "I-off ang anumang VPN o proxy at subukang muli.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Kapag hiniling ng YouTube na kumpirmahin mong hindi ka bot, sinasabi na ngayon ng app kung ano ang gagawin, sa halip na magbukas ng window na walang mapipindot.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "Hinaharang muna ng YouTube ang mga download mula sa network mo. I-off ang anumang VPN o proxy, o maghintay nang kaunti, saka subukang muli. Kung paulit-ulit itong nangyayari, ikonekta ang browser extension o mag-import ng cookies.",
   "YouTube is blocking your network for now.": "Hinaharang muna ng YouTube ang network mo.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Minsan pinahihinto ng YouTube ang mga download mula sa isang network, kadalasan VPN, shared network, o pagkatapos ng maraming sunod-sunod na download. Walang check na kailangang tapusin sa isang window.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "Nakaharang ang VPN o proxy mo",
   "Help": "Tulong",
   "More help": "Higit pang tulong",
-  "Wait about an hour. Trying over and over does not help.": "Maghintay nang mga isang oras. Hindi nakakatulong ang paulit-ulit na pagsubok."
+  "Wait about an hour. Trying over and over does not help.": "Maghintay nang mga isang oras. Hindi nakakatulong ang paulit-ulit na pagsubok.",
+  "A cleaner window": "Mas malinis na window",
+  "Clear help when a download fails": "Malinaw na tulong kapag nabigo ang download",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Isang maliit na bar sa itaas at walang dagdag na menu. Puwedeng ibalik ang title bar ng Windows sa Mga Setting.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Mag-paste ng Reddit post at mada-download ang video nito, kahit walang Reddit account.",
+  "Reddit links without signing in": "Mga Reddit link nang hindi nagsa-sign in",
+  "The app says what went wrong in plain words, with one button for the next step.": "Sinasabi ng app sa simpleng salita kung ano ang naging problema, na may isang button para sa susunod na hakbang."
 }

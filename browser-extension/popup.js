@@ -1,16 +1,17 @@
 "use strict";
 
-const { ALL_SITES, appKeepsApart, isSharedHost, isTurnedOff, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
+const { ALL_SITES, AUDIO_TYPES, VIDEO_TYPES, appKeepsApart, isSharedHost, isTurnedOff, isWebPage, originsFor, registrableDomain, signInAccess } = self.GVL;
 const msg = (name, substitutions) => chrome.i18n.getMessage(name, substitutions) || name;
 const $ = (id) => document.getElementById(id);
 
 for (const element of document.querySelectorAll("[data-i18n]")) {
   element.textContent = msg(element.dataset.i18n);
 }
+for (const element of document.querySelectorAll("[data-i18n-label]")) {
+  element.setAttribute("aria-label", msg(element.dataset.i18nLabel));
+}
 document.documentElement.lang = chrome.i18n.getUILanguage();
 document.documentElement.dir = msg("@@bidi_dir") || "ltr";
-// The version in the corner tells which update this browser has.
-$("version").textContent = `v${chrome.runtime.getManifest().version}`;
 
 const ask = (message) => chrome.runtime.sendMessage(message);
 // Lets the background worker know when this popup closes.
@@ -27,48 +28,182 @@ function showQueue(count) {
   $("queueText").textContent = count ? msg("queueWaiting", [String(count)]) : "";
 }
 
-// The quality buttons: one stays picked and is used for every video sent
-// from this browser (the popup, a right-click or the shortcut).
-function showQuality(quality) {
-  for (const button of $("qualityChoices").querySelectorAll("button")) {
-    const picked = button.dataset.quality === quality;
-    button.setAttribute("aria-checked", String(picked));
-    button.tabIndex = picked ? 0 : -1;
+// ---------- The video on this page ----------
+
+const clock = (seconds) => {
+  const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+  if (!parts[0]) parts.shift();
+  return parts.map((part, index) => (index ? String(part).padStart(2, "0") : String(part))).join(":");
+};
+
+// Opening this popup lets the extension read the page in view, once. Pages
+// the browser protects (its own, the stores) refuse that. A page that is still
+// loading is looked at again, and `show` gets each better answer.
+async function findVideo(tabId, show) {
+  let best = null;
+  // A very busy page may take a while to answer: do not leave a blank picture.
+  const slow = setTimeout(() => show(null), 1800);
+  for (let round = 0; round < 8; round += 1) {
+    let answer = null;
+    try {
+      const [injected] = await chrome.scripting.executeScript({ target: { tabId }, files: ["page-video.js"], injectImmediately: true });
+      answer = injected?.result || null;
+    } catch (_) {
+      break;
+    }
+    if (answer?.found) {
+      const better = !best || (answer.picture && !best.picture) || (answer.duration && !best.duration);
+      if (better) {
+        clearTimeout(slow);
+        show(best = answer);
+      }
+      if (best.picture && best.duration) return;
+    }
+    if (answer?.loaded && round >= 2) break;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    // Nothing yet: say so, and keep looking a little longer.
+    if (!best && round === 2) show(null);
   }
+  clearTimeout(slow);
+  if (!best) show(null);
 }
 
-function setUpQuality(status) {
-  // Only an app that understands a quality gets the buttons.
-  if (!status.features?.includes("quality")) return;
-  $("qualityRow").hidden = false;
-  $("qualityChoices").querySelector('[data-quality=""]').title = msg("qualityAutoHint");
-  showQuality(status.quality || "");
-  const buttons = [...$("qualityChoices").querySelectorAll("button")];
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      showQuality(button.dataset.quality);
-      void ask({ type: "set-quality", quality: button.dataset.quality });
-    });
-    // Arrow keys move between the choices, as in any group of radio buttons.
-    button.addEventListener("keydown", (event) => {
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-      if (!step) return;
-      event.preventDefault();
-      const turn = document.documentElement.dir === "rtl" && event.key.match(/Left|Right/) ? -step : step;
-      const next = buttons[(buttons.indexOf(button) + turn + buttons.length) % buttons.length];
-      next.focus();
-      next.click();
-    });
-  }
+function showVideo(video, { web, domain }) {
+  $("card").dataset.state = video ? "found" : web ? "none" : "no-page";
+  $("videoTitle").textContent = video ? video.title || domain : msg(web ? "noVideo" : "notAPage");
+  $("duration").hidden = !video?.duration;
+  $("duration").textContent = video?.duration ? clock(video.duration) : "";
+  $("downloadLabel").textContent = msg(web && !video ? "tryAnyway" : "download");
+  $("download").classList.toggle("primary", Boolean(video));
+  if (!/^(https?:|data:image\/)/.test(video?.picture || "")) return;
+  const picture = $("picture");
+  // A picture that does not load leaves the play sign in its place.
+  picture.onload = () => { picture.hidden = false; };
+  picture.src = video.picture;
 }
 
-// Shows the shortcut the browser really has for "download this page".
+// ---------- What it downloads as ----------
+
+const QUALITY_NAMES = { 4320: "8K", 2160: "4K", 1440: "2K" };
+const VIDEO_HEIGHTS = ["highest", "4320", "2160", "1440", "1080", "720", "480", "360"];
+const AUDIO_RATES = ["highest", "320", "256", "192", "128"];
+const isAudio = (format) => AUDIO_TYPES.includes(format) || format === "audio";
+function qualityName(format, quality) {
+  if (!quality) return msg("qualityAuto");
+  if (quality === "highest") return msg("qualityBest");
+  return isAudio(format) ? `${quality} kbps` : QUALITY_NAMES[quality] || `${quality}p`;
+}
+
+function fillSelect(select, options, value) {
+  select.replaceChildren(...options.map(({ value: name, text, group }) => {
+    if (!group) return new Option(text, name);
+    const element = document.createElement("optgroup");
+    element.label = text;
+    element.append(...group.map((item) => new Option(item.text, item.value)));
+    return element;
+  }));
+  select.value = value;
+  if (select.selectedIndex < 0) select.selectedIndex = 0;
+}
+
+// The two menus, and what they stand for when Download is pressed.
+// Smart download on: no menus, the app decides. An app before 3.4 knows no
+// file types, only video or audio and the older quality list.
+function setUpChoices(status, web) {
+  const fileType = $("fileType");
+  const quality = $("quality");
+  const named = (format) => ({ value: format, text: format.toUpperCase() });
+  const older = !status.features?.includes("choices");
+  const smart = () => !older && status.choices?.smart !== false;
+
+  const fillQuality = (value) => {
+    const format = fileType.value;
+    // Nothing is thrown away in these two, so there is one quality.
+    const values = older ? ["", "2160", "1080", "720", "480"] : ["flac", "wav"].includes(format) ? ["highest"] : isAudio(format) ? AUDIO_RATES : VIDEO_HEIGHTS;
+    fillSelect(quality, values.map((name) => ({ value: name, text: qualityName(format, name) })), value);
+    quality.disabled = values.length < 2 || (older && isAudio(format));
+  };
+  if (older) {
+    fillSelect(fileType, [{ value: "video", text: msg("typeVideo") }, { value: "audio", text: msg("typeAudio") }], "video");
+    fillQuality(status.quality || "");
+  } else {
+    const start = status.picked || status.choices || { format: "mp4", quality: "highest" };
+    fillSelect(fileType, [
+      { text: msg("typeVideo"), group: VIDEO_TYPES.map(named) },
+      { text: msg("typeAudio"), group: AUDIO_TYPES.map(named) },
+    ], start.format);
+    fillQuality(start.quality);
+  }
+
+  const show = () => {
+    const on = smart();
+    // Nothing to choose on a page that cannot be downloaded, or before the
+    // browser is connected: the app asks by itself then.
+    $("choices").hidden = on || !web || !status.hasKey || (older && !status.features?.includes("quality"));
+    $("smartToggle").checked = on;
+    // The hint also names what one click saves as.
+    $("smartTip").textContent = status.choices ? msg("smartHint", [`${status.choices.format.toUpperCase()} · ${qualityName(status.choices.format, status.choices.quality)}`]) : "";
+  };
+  // The switch is the app's own setting, so the app has to be open.
+  $("smart").hidden = older || !status.connected || !status.choices;
+  show();
+
+  const remember = () => {
+    if (older) void ask({ type: "set-quality", quality: quality.value });
+    else void ask({ type: "set-pick", pick: { format: fileType.value, quality: quality.value } });
+  };
+  fileType.addEventListener("change", () => {
+    fillQuality(quality.value);
+    remember();
+  });
+  quality.addEventListener("change", remember);
+  $("smartToggle").addEventListener("change", async (event) => {
+    const on = event.target.checked;
+    status.choices = { ...status.choices, smart: on };
+    show();
+    const answer = await ask({ type: "set-smart", smart: on }).catch(() => null);
+    if (answer?.ok) status.choices = answer.choices;
+    else {
+      status.choices = { ...status.choices, smart: !on };
+      setStatus(msg("failed"), "bad");
+    }
+    show();
+  });
+
+  return () => {
+    if ($("choices").hidden) return { kind: "video" };
+    return older ? { kind: fileType.value } : { kind: "video", pick: { format: fileType.value, quality: quality.value } };
+  };
+}
+
+// After a click the button itself tells the rest: sent, then the percent.
+function showOnButton(label, percent = "") {
+  $("download").classList.toggle("is-sent", Boolean(label));
+  $("downloadLabel").textContent = label || msg("download");
+  $("fill").style.width = percent || "0";
+}
+
+async function followProgress() {
+  let seen = false;
+  for (let quiet = 0; quiet < 12; quiet += 1) {
+    const { badge = "", active = false } = (await ask({ type: "progress" }).catch(() => null)) || {};
+    if (/^\d+%$/.test(badge)) {
+      quiet = 0;
+      seen = true;
+      showOnButton(badge, badge);
+    } else if (!active && seen && quiet >= 3) break; // a moment of silence comes before some downloads start
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+  showOnButton("");
+  $("download").disabled = false;
+}
+
+// The button's tooltip names the shortcut the browser really has for it, and
+// the version, which tells which update this browser has.
 async function showShortcut() {
   const commands = (await chrome.commands?.getAll?.().catch(() => [])) || [];
   const keys = commands.find((command) => command.name === "download-video")?.shortcut;
-  if (!keys) return;
-  $("shortcutTip").textContent = msg("shortcutTip", [keys]);
-  $("shortcutTip").hidden = false;
+  $("download").title = [keys ? msg("shortcutTip", [keys]) : "", `v${chrome.runtime.getManifest().version}`].filter(Boolean).join(" · ");
 }
 
 // The setup page walks through connecting step by step, and stays open while
@@ -93,9 +228,6 @@ function showSetup({ title, text = "", button, action, getApp = false, line = fa
 }
 
 function showConnection({ running, connected, connecting, hasKey }) {
-  const badge = $("connection");
-  badge.dataset.tone = connected ? "ok" : "";
-  $("connectionText").textContent = connected ? msg("connectedShort") : connecting ? msg("connectingShort") : running ? msg("notConnectedShort") : msg("appClosedShort");
   $("setupCard").hidden = true;
   document.body.classList.remove("needs-setup");
   if (connected) return;
@@ -120,76 +252,66 @@ function showConnection({ running, connected, connecting, hasKey }) {
   }
 }
 
-// The switch says what it does only while it is off: that is when the
-// person decides. Once it is on, the line is one label.
-function showSyncHint() {
-  $("syncHint").hidden = $("syncToggle").checked;
-}
-
 async function init() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const url = tab?.url || "";
   const web = isWebPage(url);
   const domain = web ? registrableDomain(new URL(url).hostname) : "";
 
-  $("pageHost").textContent = web ? domain : msg("notAPage");
-  $("pageHost").classList.toggle("is-empty", !web);
-  // The buttons wait for the background worker's answer below, so the first
+  // The button waits for the background worker's answer below, so the first
   // download always knows whether the sign-in question is still open.
-  $("downloadVideo").disabled = true;
-  $("downloadAudio").disabled = true;
+  const button = $("download");
+  button.disabled = true;
+  const show = (video) => showVideo(video, { web, domain });
+  if (web) void findVideo(tab.id, show);
+  else show(null);
 
   // Filled in below, once the background worker has answered.
   let status = null;
+  let chosen = () => ({ kind: "video" });
 
-  for (const [button, kind] of [[$("downloadVideo"), "video"], [$("downloadAudio"), "audio"]]) {
-    button.addEventListener("click", async () => {
-      $("downloadVideo").disabled = true;
-      $("downloadAudio").disabled = true;
-      // The first download asks once to keep sign-ins up to date on every
-      // site. The browser's question must open straight from this click.
-      const firstAsk = Boolean(status?.connected && !status.syncAsked);
-      if (firstAsk) {
-        status.syncAsked = true;
-        setStatus(msg("syncNeedsPermission", [domain]));
-        void chrome.permissions.request(signInAccess(ALL_SITES))
-          .catch(() => false)
-          .then((granted) => ask({ type: "sync-all", granted }))
-          .then((answer) => {
-            status.syncAll = Boolean(answer?.syncAll);
-            if (status.syncAll && !isTurnedOff(domain, status)) $("syncToggle").checked = true;
-            showSyncHint();
-            setStatus(msg("sending"));
-          });
-      } else {
-        setStatus(msg("sending"));
-      }
-      const result = await ask({ type: "send", url, kind, afterAccess: firstAsk });
-      if (result?.sent) {
-        setStatus(msg("sent"), "ok");
-        setTimeout(() => window.close(), 1200);
-      } else if (result?.queued) {
-        // Kept until the app answers. More links can be added meanwhile.
-        setStatus(msg("queued"), "ok");
-        showQueue((await ask({ type: "status" }).catch(() => null))?.queued || 0);
-        $("downloadVideo").disabled = false;
-        $("downloadAudio").disabled = false;
-      } else if (result?.opened) {
-        setStatus(msg("openedApp"), "ok");
-      } else {
-        setStatus(result?.reason === "blocked" ? msg("blocked") : msg("failed"), "bad");
-        $("downloadVideo").disabled = false;
-        $("downloadAudio").disabled = false;
-      }
-    });
-  }
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    // The first download asks once to keep sign-ins up to date on every
+    // site. The browser's question must open straight from this click.
+    const firstAsk = Boolean(status?.connected && !status.syncAsked);
+    if (firstAsk) {
+      status.syncAsked = true;
+      setStatus(msg("syncNeedsPermission", [domain]));
+      void chrome.permissions.request(signInAccess(ALL_SITES))
+        .catch(() => false)
+        .then((granted) => ask({ type: "sync-all", granted }))
+        .then((answer) => {
+          status.syncAll = Boolean(answer?.syncAll);
+          if (status.syncAll && !isTurnedOff(domain, status)) $("syncToggle").checked = true;
+          setStatus(msg("sending"));
+        });
+    } else {
+      setStatus(msg("sending"));
+    }
+    const result = await ask({ type: "send", url, ...chosen(), afterAccess: firstAsk });
+    if (result?.sent) {
+      setStatus("");
+      showOnButton(msg("sentShort"));
+      if (status?.features?.includes("progress")) void followProgress();
+      else setTimeout(() => window.close(), 1200);
+    } else if (result?.queued) {
+      // Kept until the app answers. More links can be added meanwhile.
+      setStatus(msg("queued"), "ok");
+      showQueue((await ask({ type: "status" }).catch(() => null))?.queued || 0);
+      button.disabled = false;
+    } else if (result?.opened) {
+      setStatus(msg("openedApp"), "ok");
+    } else {
+      setStatus(result?.reason === "blocked" ? msg("blocked") : msg("failed"), "bad");
+      button.disabled = false;
+    }
+  });
 
   status = (await ask({ type: "status" }).catch(() => null)) || {};
   showConnection(status);
-  $("downloadVideo").disabled = !web;
-  $("downloadAudio").disabled = !web;
-  // Nothing to pick a quality for on a page that cannot be downloaded.
-  if (web) setUpQuality(status);
+  chosen = setUpChoices(status, web);
+  button.disabled = !web;
   showQueue(status.queued || 0);
   void showShortcut();
   $("queueClear").addEventListener("click", async () => {
@@ -204,12 +326,10 @@ async function init() {
   // A shared address (github.io) is many people's sites: no switch for it.
   // Nor for a site on one while the app is too old to keep such sites apart.
   if (web && status.hasKey && !isSharedHost(domain) && appKeepsApart(domain, status.features)) {
-    $("syncLabel").textContent = msg("syncLabel", [domain]);
-    $("syncHint").textContent = msg("syncHint", [domain]);
+    $("signInTip").textContent = msg("syncHint", [domain]);
     const granted = await chrome.permissions.contains(signInAccess(originsFor(domain)));
     const chosen = status.syncAll || status.syncSites?.includes(domain);
     $("syncToggle").checked = Boolean(chosen && !isTurnedOff(domain, status) && granted);
-    showSyncHint();
     $("signIn").hidden = false;
 
     $("syncToggle").addEventListener("change", (event) => {
@@ -218,11 +338,9 @@ async function init() {
       const permission = enabled
         ? chrome.permissions.request(signInAccess(originsFor(domain)))
         : Promise.resolve(true);
-      showSyncHint();
       void permission.then(async (allowed) => {
         if (!allowed) {
           event.target.checked = false;
-          showSyncHint();
           setStatus(msg("syncNeedsPermission", [domain]), "bad");
           return;
         }

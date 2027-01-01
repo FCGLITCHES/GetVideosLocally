@@ -3,17 +3,10 @@
   "extDescription": { "message": "GetVideosLocally ஆப்ஸுக்கு ஒரே கிளிக்கில் வீடியோக்களை அனுப்புங்கள், உள்நுழைவுகளைப் புதுப்பித்த நிலையில் வைத்திருங்கள்." },
   "actionTitle": { "message": "GetVideosLocally மூலம் பதிவிறக்கு" },
   "menuDownloadPage": { "message": "GetVideosLocally மூலம் இந்தப் பக்கத்தைப் பதிவிறக்கு" },
-  "downloadVideo": { "message": "வீடியோவைப் பதிவிறக்கு" },
-  "downloadAudio": { "message": "ஆடியோ மட்டும்" },
   "notAPage": { "message": "பதிவிறக்க, வீடியோ உள்ள பக்கத்தைத் திறக்கவும்." },
-  "sent": { "message": "GetVideosLocally-க்கு அனுப்பப்பட்டது." },
   "openedApp": { "message": "இந்த இணைப்புடன் GetVideosLocally திறக்கப்படுகிறது…" },
   "blocked": { "message": "இந்தத் தளம் ஆப்ஸில் தடுக்கப்பட்டுள்ளது." },
   "failed": { "message": "GetVideosLocally-ஐ அணுக முடியவில்லை. ஆப்ஸ் நிறுவப்பட்டு திறந்திருப்பதை உறுதிசெய்யவும்." },
-  "syncLabel": {
-    "message": "ஆப்ஸில் எனது $SITE$ உள்நுழைவைப் புதுப்பித்த நிலையில் வை",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "தனிப்பட்ட, உறுப்பினர்களுக்கு மட்டுமான அல்லது வயது வரம்புள்ள வீடியோக்களுக்கு. $SITE$ குக்கீகள் மட்டுமே அனுப்பப்படும், அதுவும் இந்தக் கணினியில் உள்ள ஆப்ஸுக்கு மட்டுமே.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "GetVideosLocally சாளரத்தில் நீங்கள் உறுதிப்படுத்தக் காத்திருக்கிறது…" },
   "connect": { "message": "இணை" },
-  "thisPage": { "message": "இந்தப் பக்கம்" },
   "sending": { "message": "அனுப்புகிறது…" },
-  "connectedShort": { "message": "இணைக்கப்பட்டது" },
-  "connectingShort": { "message": "இணைக்கிறது" },
-  "notConnectedShort": { "message": "இணைக்கப்படவில்லை" },
-  "appClosedShort": { "message": "ஆப்ஸ் மூடப்பட்டுள்ளது" },
-  "setupKicker": { "message": "கடைசி ஒரு படி" },
   "setupConnectTitle": { "message": "ஆப்ஸுடன் இணைக்கவும்" },
-  "setupConnectText": { "message": "பிறகு இங்கே நீங்கள் தேர்வுசெய்யும் வீடியோக்கள் நேரடியாக GetVideosLocally-க்குச் செல்லும்." },
   "setupStartTitle": { "message": "அமைக்கத் தொடங்குவோம்" },
   "setupStartText": { "message": "சுமார் ஒரு நிமிடம் ஆகும். இந்தக் கணினியில் GetVideosLocally நிறுவப்பட்டிருக்க வேண்டும்." },
   "setupButton": { "message": "நீட்டிப்பை அமை" },
   "showSteps": { "message": "படிகளைக் காட்டு" },
   "closedTitle": { "message": "GetVideosLocally மூடப்பட்டுள்ளது" },
-  "closedText": { "message": "வீடியோக்களை அனுப்ப அதைத் திறக்கவும், அல்லது பதிவிறக்கு என்பதை அழுத்தினால் வீடியோவுடன் அது திறக்கும்." },
   "openApp": { "message": "ஆப்ஸைத் திற" },
   "getApp": { "message": "இன்னும் ஆப்ஸ் இல்லையா? இலவசமாகப் பெறுங்கள்" },
-  "rightClickTip": { "message": "உதவிக்குறிப்பு: எந்த வீடியோ இணைப்பையும் வலது கிளிக் செய்து GetVideosLocally மூலம் பதிவிறக்கு என்பதைத் தேர்வுசெய்யவும்." },
   "syncNeedsPermission": {
     "message": "உங்கள் உலாவி கேட்கும்போது $SITE$ அணுகலை அனுமதிக்கவும். அப்போதுதான் நீட்டிப்பு அதன் உள்நுழைவைப் படிக்க முடியும்.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "இணைக்கப்பட்டது! எல்லாம் தயார்." },
   "tryAgain": { "message": "மீண்டும் முயலவும்" },
   "stepUseTitle": { "message": "எந்தப் பக்கத்திலிருந்தும் பதிவிறக்குங்கள்" },
-  "stepUseClick": { "message": "வீடியோ உள்ள பக்கத்தில், GetVideosLocally பொத்தானைக் கிளிக் செய்து வீடியோவைப் பதிவிறக்கு அல்லது ஆடியோ மட்டும் என்பதைத் தேர்வுசெய்யவும்." },
+  "stepUseClick": { "message": "வீடியோ உள்ள பக்கத்தில், GetVideosLocally பொத்தானைக் கிளிக் செய்யவும். அது கண்டறிந்த வீடியோவைக் காட்டும். “பதிவிறக்கம்” என்பதை அழுத்தவும்." },
   "stepUseRightClick": { "message": "அல்லது வீடியோ இணைப்பை வலது கிளிக் செய்து GetVideosLocally மூலம் பதிவிறக்கு என்பதைத் தேர்வுசெய்யவும்." },
-  "stepUseSignIn": { "message": "தனிப்பட்ட அல்லது உறுப்பினர்களுக்கு மட்டுமான வீடியோக்களுக்கு, அதே மெனுவில் “எனது உள்நுழைவைப் புதுப்பித்த நிலையில் வை” என்பதை இயக்கவும். இனி குக்கீ கோப்புகள் தேவையில்லை." },
+  "stepUseSignIn": { "message": "தனிப்பட்ட அல்லது உறுப்பினர்களுக்கு மட்டுமான வீடியோக்களுக்கு, அதே மெனுவில் “உள்நுழைந்தே இரு” என்பதை இயக்கவும். இனி குக்கீ கோப்புகள் தேவையில்லை." },
   "quality": { "message": "தரம்" },
   "qualityAuto": { "message": "தானியங்கு" },
-  "qualityAutoHint": { "message": "செயலியில் அமைத்த தரத்தைப் பயன்படுத்தும்." },
   "queued": { "message": "சேமிக்கப்பட்டது. GetVideosLocally திறந்ததும் தொடங்கும்." },
   "queueWaiting": {
     "message": "செயலிக்காகக் காத்திருக்கிறது: $COUNT$",
@@ -83,5 +66,20 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "இந்தப் பக்கத்தின் வீடியோவைப் பதிவிறக்கு" },
-  "commandAudio": { "message": "இந்தப் பக்கத்தின் ஆடியோவைப் பதிவிறக்கு" }
+  "commandAudio": { "message": "இந்தப் பக்கத்தின் ஆடியோவைப் பதிவிறக்கு" },
+  "download": { "message": "பதிவிறக்கம்" },
+  "fileType": { "message": "கோப்பு வகை" },
+  "typeVideo": { "message": "வீடியோ" },
+  "typeAudio": { "message": "ஆடியோ" },
+  "qualityBest": { "message": "சிறந்தது" },
+  "smartLabel": { "message": "ஸ்மார்ட் பதிவிறக்கம்" },
+  "noVideo": { "message": "இங்கு வீடியோ இல்லை" },
+  "tryAnyway": { "message": "முயன்று பார்" },
+  "staySignedIn": { "message": "உள்நுழைந்தே இரு" },
+  "moreInfo": { "message": "மேலும் தகவல்" },
+  "smartHint": {
+    "message": "ஆன்: ஒரே கிளிக்கில் $CHOICE$ ஆகப் பதிவிறங்கும். ஆஃப்: ஒவ்வொரு முறையும் நீங்களே தேர்வுசெய்யலாம்.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "அனுப்பப்பட்டது" }
 }

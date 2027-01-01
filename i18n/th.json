@@ -1059,7 +1059,6 @@
   "Could not prepare the extension folder: {error}": "เตรียมโฟลเดอร์ส่วนขยายไม่ได้: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "ไม่เปิดขึ้นมาใช่ไหม วาง {page} ในแถบที่อยู่ ระบบคัดลอกไว้ให้แล้ว",
   "Download straight from your browser": "ดาวน์โหลดจากเบราว์เซอร์ของคุณได้โดยตรง",
-  "Download video": "ดาวน์โหลดวิดีโอ",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "ลากโฟลเดอร์ <b>browser-extension</b> ที่ไฮไลต์ไว้ไปวางในหน้าส่วนขยาย หรือคลิก <b>โหลดส่วนขยายที่คลายการแพ็กแล้ว</b> แล้ววางตำแหน่งของโฟลเดอร์ ซึ่งคัดลอกไว้ให้แล้ว",
   "Folder location copied: {folder}": "คัดลอกตำแหน่งโฟลเดอร์แล้ว: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "นำเข้าคุกกี้ใหม่เพื่อให้การดาวน์โหลดที่ต้องลงชื่อเข้าใช้ยังใช้ได้ คลิกที่นี่เพื่อทำตอนนี้",
@@ -1198,19 +1197,13 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "ส่วนขยายเวอร์ชัน 1.1 ให้คุณเลือกคุณภาพได้ และแสดงความคืบหน้าการดาวน์โหลดบนปุ่มของส่วนขยาย เบราว์เซอร์จะอัปเดตให้เอง",
   "TikTok photo posts": "โพสต์รูปภาพของ TikTok",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "ตอนนี้ดาวน์โหลดลิงก์รูปภาพของ TikTok ได้แล้ว: เป็นวิดีโอจากรูปภาพพร้อมเสียง หรือเฉพาะเสียง",
-  "A clearer Following list": "รายการกำลังติดตามที่ชัดเจนขึ้น",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "แต่ละช่องที่คุณติดตามจะแสดงรูปภาพ รูปแบบ คุณภาพ และจำนวนวิดีโอที่ดาวน์โหลดแล้ว รายการที่ยาวจะแสดงสามรายการแรก พร้อมปุ่มสำหรับดูรายการที่เหลือ",
-  "Following on other sites": "การติดตามบนเว็บไซต์อื่น",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "บัญชีบน TikTok, Twitch, SoundCloud และเว็บไซต์อื่นจะแสดงรูปภาพและชื่อ และเมื่อดาวน์โหลดวิดีโอล่าสุดของบัญชีเหล่านั้น ตอนนี้จะเลือกวิดีโอที่ใหม่ที่สุด",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "other": "ลิงก์จากเบราว์เซอร์ของคุณพร้อมแล้ว: {count} ลิงก์ กด \"เริ่มดาวน์โหลด\" เพื่อดาวน์โหลดทั้งหมด"
   },
-  "Help when YouTube blocks your network": "ความช่วยเหลือเมื่อ YouTube บล็อกเครือข่ายของคุณ",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "หากยังเกิดขึ้นอีก ให้เชื่อมต่อส่วนขยายเบราว์เซอร์ หรือนำเข้าคุกกี้ด้วยตัวช่วยคุกกี้",
   "Off. Browser links collect in the link box until you press Start.": "ปิด ลิงก์จากเบราว์เซอร์จะรวมอยู่ในช่องลิงก์จนกว่าคุณจะกด \"เริ่มดาวน์โหลด\"",
   "Or wait an hour or so, then retry.": "หรือรอประมาณหนึ่งชั่วโมง แล้วลองอีกครั้ง",
   "Turn off any VPN or proxy and retry.": "ปิด VPN หรือพร็อกซีที่ใช้อยู่ แล้วลองอีกครั้ง",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "เมื่อ YouTube ขอให้ยืนยันว่าคุณไม่ใช่บอต ตอนนี้แอปจะบอกว่าต้องทำอะไร แทนที่จะเปิดหน้าต่างที่ไม่มีอะไรให้คลิก",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "ตอนนี้ YouTube กำลังบล็อกการดาวน์โหลดจากเครือข่ายของคุณ ปิด VPN หรือพร็อกซีที่ใช้อยู่ หรือรอสักพัก แล้วลองอีกครั้ง หากยังเกิดขึ้นอีก ให้เชื่อมต่อส่วนขยายเบราว์เซอร์หรือนำเข้าคุกกี้",
   "YouTube is blocking your network for now.": "ตอนนี้ YouTube กำลังบล็อกเครือข่ายของคุณ",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "บางครั้ง YouTube จะหยุดการดาวน์โหลดจากเครือข่ายหนึ่ง ซึ่งมักเป็น VPN เครือข่ายที่ใช้ร่วมกัน หรือหลังจากดาวน์โหลดติดต่อกันหลายครั้ง ไม่มีการตรวจสอบที่ต้องทำในหน้าต่าง",
@@ -1305,5 +1298,11 @@
   "Your VPN or proxy got in the way": "VPN หรือพร็อกซีของคุณขวางอยู่",
   "Help": "ช่วยเหลือ",
   "More help": "ความช่วยเหลือเพิ่มเติม",
-  "Wait about an hour. Trying over and over does not help.": "รอประมาณหนึ่งชั่วโมง การลองซ้ำ ๆ ไม่ช่วยอะไร"
+  "Wait about an hour. Trying over and over does not help.": "รอประมาณหนึ่งชั่วโมง การลองซ้ำ ๆ ไม่ช่วยอะไร",
+  "A cleaner window": "หน้าต่างที่สะอาดตาขึ้น",
+  "Clear help when a download fails": "ช่วยเหลือชัดเจนเมื่อดาวน์โหลดล้มเหลว",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "แถบบนเล็กๆ แถบเดียว ไม่มีเมนูเกินจำเป็น ถ้าอยากได้แถบชื่อเรื่องของ Windows กลับมา เปิดได้ใน “การตั้งค่า”",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "วางลิงก์โพสต์ Reddit แล้ววิดีโอจะดาวน์โหลดให้เลย ไม่ต้องมีบัญชี Reddit",
+  "Reddit links without signing in": "ลิงก์ Reddit โดยไม่ต้องลงชื่อเข้าใช้",
+  "The app says what went wrong in plain words, with one button for the next step.": "แอปจะบอกด้วยคำง่ายๆ ว่าเกิดอะไรขึ้น พร้อมปุ่มเดียวสำหรับขั้นตอนถัดไป"
 }

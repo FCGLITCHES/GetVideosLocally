@@ -3,17 +3,10 @@
   "extDescription": { "message": "Send videoer fra din browser til GetVideosLocally-appen med ét klik, og hold dine logins opdaterede." },
   "actionTitle": { "message": "Download med GetVideosLocally" },
   "menuDownloadPage": { "message": "Download denne side med GetVideosLocally" },
-  "downloadVideo": { "message": "Download video" },
-  "downloadAudio": { "message": "Kun lyd" },
   "notAPage": { "message": "Åbn en side med en video for at downloade den." },
-  "sent": { "message": "Sendt til GetVideosLocally." },
   "openedApp": { "message": "Åbner GetVideosLocally med dette link…" },
   "blocked": { "message": "Denne hjemmeside er blokeret i appen." },
   "failed": { "message": "Kunne ikke nå GetVideosLocally. Sørg for, at appen er installeret og åben." },
-  "syncLabel": {
-    "message": "Hold mit login på $SITE$ opdateret i appen",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Til private videoer, videoer kun for medlemmer eller med aldersgrænse. Kun cookies fra $SITE$ sendes, og kun til appen på denne computer.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Venter på, at du bekræfter i GetVideosLocally-vinduet…" },
   "connect": { "message": "Forbind" },
-  "thisPage": { "message": "Denne side" },
   "sending": { "message": "Sender…" },
-  "connectedShort": { "message": "Forbundet" },
-  "connectingShort": { "message": "Forbinder" },
-  "notConnectedShort": { "message": "Ikke forbundet" },
-  "appClosedShort": { "message": "Appen er lukket" },
-  "setupKicker": { "message": "Et sidste trin" },
   "setupConnectTitle": { "message": "Forbind til appen" },
-  "setupConnectText": { "message": "Så går de videoer, du vælger her, direkte til GetVideosLocally." },
   "setupStartTitle": { "message": "Lad os komme i gang" },
   "setupStartText": { "message": "Det tager omkring et minut. GetVideosLocally skal være installeret på denne computer." },
   "setupButton": { "message": "Sæt udvidelsen op" },
   "showSteps": { "message": "Vis mig trinnene" },
   "closedTitle": { "message": "GetVideosLocally er lukket" },
-  "closedText": { "message": "Åbn appen for at sende videoer, eller tryk på Download, så åbner den med videoen klar." },
   "openApp": { "message": "Åbn appen" },
   "getApp": { "message": "Har du ikke appen endnu? Hent den gratis" },
-  "rightClickTip": { "message": "Tip: Højreklik på et videolink, og vælg Download med GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Tillad adgang til $SITE$, når din browser spørger, så udvidelsen kan læse dit login.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Forbundet! Du er klar." },
   "tryAgain": { "message": "Prøv igen" },
   "stepUseTitle": { "message": "Download fra enhver side" },
-  "stepUseClick": { "message": "På en side med en video skal du klikke på GetVideosLocally-knappen og vælge Download video eller Kun lyd." },
+  "stepUseClick": { "message": "Klik på GetVideosLocally-knappen på en side med en video. Den viser den video, den fandt. Tryk på »Download«." },
   "stepUseRightClick": { "message": "Eller højreklik på et videolink, og vælg Download med GetVideosLocally." },
-  "stepUseSignIn": { "message": "Til private videoer eller videoer kun for medlemmer skal du slå »Hold mit login opdateret« til i samme menu. Slut med cookiefiler." },
+  "stepUseSignIn": { "message": "Til private videoer eller videoer kun for medlemmer skal du slå »Forbliv logget ind« til i samme menu. Slut med cookiefiler." },
   "quality": { "message": "Kvalitet" },
   "qualityAuto": { "message": "Auto" },
-  "qualityAutoHint": { "message": "Bruger den kvalitet, der er valgt i appen." },
   "queued": { "message": "Gemt. Den starter, når GetVideosLocally åbnes." },
   "queueWaiting": {
     "message": "Venter på appen: $COUNT$",
@@ -83,5 +66,20 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Download videoen på denne side" },
-  "commandAudio": { "message": "Download lyden fra denne side" }
+  "commandAudio": { "message": "Download lyden fra denne side" },
+  "download": { "message": "Download" },
+  "fileType": { "message": "Filtype" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Lyd" },
+  "qualityBest": { "message": "Bedst" },
+  "smartLabel": { "message": "Smart download" },
+  "noVideo": { "message": "Ingen video på siden" },
+  "tryAnyway": { "message": "Prøv alligevel" },
+  "staySignedIn": { "message": "Forbliv logget ind" },
+  "moreInfo": { "message": "Mere info" },
+  "smartHint": {
+    "message": "Til: Ét klik downloader som $CHOICE$. Fra: Du vælger hver gang.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Sendt" }
 }

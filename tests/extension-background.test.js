@@ -721,8 +721,8 @@ test("the setup page only opens links to the app in its frame", () => {
 test("the popup shows the extension's own version", () => {
   const popup = fs.readFileSync(path.join(EXTENSION, "popup.js"), "utf8");
   const page = fs.readFileSync(path.join(EXTENSION, "popup.html"), "utf8");
-  assert.match(page, /id="version"/);
-  assert.match(popup, /\$\("version"\)\.textContent = `v\$\{chrome\.runtime\.getManifest\(\)\.version\}`/);
+  assert.match(page, /id="download"/);
+  assert.match(popup, /\$\("download"\)\.title = .*`v\$\{chrome\.runtime\.getManifest\(\)\.version\}`/);
 });
 
 // An app that keeps sites on a shared hosting address apart (3.3.3 and later).
@@ -795,4 +795,104 @@ test("a shared address turned off before the update stays off for its sites, unt
   assert.deepEqual(worker.cookiePosts.map((post) => post.cookies.map((cookie) => cookie.value)), [["mine"]]);
   assert.deepEqual(await worker.send({ type: "send", url: "https://other.github.io/video", kind: "video" }), { ok: true, sent: true });
   assert.equal(worker.cookiePosts.length, 1);
+});
+
+// An app from 3.4 on: it says how Smart download is set and takes changes to it.
+function smartApp(choices = { smart: true, format: "mp4", quality: "1080" }) {
+  const changes = [];
+  const app = (request) => {
+    if (request.path === "/extension/choices") {
+      changes.push(request.body);
+      Object.assign(choices, request.body);
+      return { data: { ok: true, choices: { ...choices } } };
+    }
+    if (request.path !== "/extension/hello") return { data: { ok: true } };
+    const answer = hello(request, { features: ["quality", "choices"] });
+    if (answer.data.connected) answer.data.choices = { ...choices };
+    return answer;
+  };
+  return { app, changes };
+}
+
+test("the popup hears how Smart download is set and can switch it", async () => {
+  const { app, changes } = smartApp();
+  const worker = startWorker({ storage: { key: KEY, port: 9875 }, app });
+  assert.deepEqual((await worker.send({ type: "status" })).choices, { smart: true, format: "mp4", quality: "1080" });
+  assert.deepEqual(await worker.send({ type: "set-smart", smart: false }), { ok: true, choices: { smart: false, format: "mp4", quality: "1080" } });
+  assert.deepEqual(changes, [{ smart: false }]);
+  assert.equal(worker.saved().choices.smart, false);
+});
+
+test("a file type picked in the popup goes with that link; a right-click leaves it to the app", async () => {
+  const worker = startWorker({ storage: { key: KEY, port: 9875 }, app: smartApp().app });
+  await worker.send({ type: "send", url: PAGE, kind: "video", pick: { format: "mkv", quality: "1440" } });
+  await worker.send({ type: "send", url: PAGE, kind: "video", pick: { format: "mp3", quality: "320" } });
+  await worker.send({ type: "send", url: PAGE, kind: "video", pick: { format: "exe", quality: "1" } });
+  worker.rightClick("https://clips.example/watch/2");
+  await until(() => worker.posts.length === 4);
+  assert.deepEqual(worker.posts, [
+    { url: PAGE, kind: "video", format: "mkv", quality: "1440" },
+    { url: PAGE, kind: "audio", format: "mp3", quality: "320" },
+    { url: PAGE, kind: "video" },
+    { url: "https://clips.example/watch/2", kind: "video" },
+  ]);
+});
+
+test("a picked file type waits with its link while the app is closed", async () => {
+  const { app } = smartApp();
+  let closed = true;
+  const worker = startWorker({
+    storage: { key: KEY, port: 9875, features: ["quality", "choices"] },
+    app: (request) => { if (closed) throw new Error("closed"); return app(request); },
+  });
+  await worker.send({ type: "send", url: PAGE, kind: "video", pick: { format: "webm", quality: "highest" } });
+  closed = false;
+  worker.alarm("flush");
+  await until(() => worker.posts.length === 1);
+  assert.deepEqual(worker.posts, [{ url: PAGE, kind: "video", format: "webm", quality: "highest" }]);
+});
+
+test("a quality picked before 1.3 moves to the app once", async () => {
+  const { app, changes } = smartApp({ smart: true, format: "mp4", quality: "highest" });
+  const worker = startWorker({ storage: { key: KEY, port: 9875, quality: "720" }, app });
+  assert.equal((await worker.send({ type: "status" })).choices.quality, "720");
+  await worker.send({ type: "status" });
+  assert.deepEqual(changes, [{ quality: "720" }]);
+});
+
+// Runs page-video.js against a small pretend page.
+function lookAt(address, { title = "", metas = {}, video = null, ld = null } = {}) {
+  const location = new URL(address);
+  const element = video && {
+    getBoundingClientRect: () => ({ left: 0, top: 0, right: 640, bottom: 360 }), offsetWidth: 640, offsetHeight: 360, readyState: 0, ...video,
+  };
+  const document = {
+    title, readyState: "complete",
+    querySelector: (selector) => {
+      const name = /meta\[property="([^"]+)"/.exec(selector)?.[1];
+      return name && metas[name] ? { content: metas[name] } : null;
+    },
+    querySelectorAll: (selector) => (selector === "video" && element ? [element] : selector.startsWith("script") && ld ? [{ textContent: JSON.stringify(ld) }] : []),
+  };
+  const source = fs.readFileSync(path.join(EXTENSION, "page-video.js"), "utf8");
+  return { ...vm.runInNewContext(source, { document, location, URL, innerWidth: 1280, innerHeight: 800 }) };
+}
+
+test("the video on a page is found with its title, picture and length", () => {
+  // YouTube changes page without new tags, so only the address counts there.
+  assert.deepEqual(lookAt("https://www.youtube.com/watch?v=aqz-KE-bpKQ", {
+    title: "(3) Big Buck Bunny - YouTube", video: { duration: 634.6 }, metas: { "og:image": "https://i.ytimg.com/vi/old/hq.jpg" },
+  }), { found: true, loaded: true, title: "Big Buck Bunny", picture: "https://i.ytimg.com/vi/aqz-KE-bpKQ/mqdefault.jpg", duration: 635 });
+  assert.equal(lookAt("https://www.youtube.com/", { video: {} }).found, false);
+
+  const talk = lookAt("https://talks.example/talk/1", { title: "Talk | Talks", ld: { "@graph": [{ "@type": "VideoObject", name: "A talk", thumbnailUrl: ["/t.jpg"], duration: "PT1H2M3S" }] } });
+  assert.deepEqual([talk.title, talk.picture, talk.duration], ["A talk", "https://talks.example/t.jpg", 3723]);
+
+  // Tags left behind by the page before this one are not this video's.
+  const moved = lookAt("https://clips.example/v/2", { title: "Second", video: { duration: 5 }, metas: { "og:url": "https://clips.example/v/1", "og:title": "First", "og:image": "https://clips.example/1.jpg" } });
+  assert.deepEqual([moved.title, moved.picture], ["Second", ""]);
+
+  // A feed's address names no video, and an article has none.
+  assert.equal(lookAt("https://social.example/home", { video: {} }).found, false);
+  assert.equal(lookAt("https://news.example/story", { title: "Story", metas: { "og:type": "article", "og:image": "https://news.example/1.jpg" } }).found, false);
 });

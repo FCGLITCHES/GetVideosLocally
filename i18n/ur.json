@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "ایکسٹینشن فولڈر تیار نہیں ہو سکا: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "نہیں کھلا؟ ایڈریس بار میں {page} پیسٹ کریں۔ یہ پہلے ہی کاپی ہو چکا ہے۔",
   "Download straight from your browser": "سیدھے اپنے براؤزر سے ڈاؤن لوڈ کریں",
-  "Download video": "ویڈیو ڈاؤن لوڈ کریں",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "نمایاں کردہ <b>browser-extension</b> فولڈر کو ایکسٹینشنز کے صفحے پر گھسیٹیں۔ یا <b>پیک نہ کردہ لوڈ کریں</b> پر کلک کریں اور اس کا مقام پیسٹ کریں، جو پہلے ہی کاپی ہو چکا ہے۔",
   "Folder location copied: {folder}": "فولڈر کا مقام کاپی ہو گیا: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "تازہ کوکیز امپورٹ کریں تاکہ سائن اِن والے ڈاؤن لوڈز چلتے رہیں۔ ابھی کرنے کے لیے یہاں کلک کریں۔",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "ایکسٹینشن کے ورژن 1.1 میں آپ کوالٹی چن سکتے ہیں اور اس کے بٹن پر ڈاؤن لوڈ کی پیش رفت نظر آتی ہے۔ آپ کا براؤزر اسے خود اپ ڈیٹ کرتا ہے۔",
   "TikTok photo posts": "TikTok فوٹو پوسٹس",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok فوٹو لنکس اب ڈاؤن لوڈ ہوتے ہیں: آواز کے ساتھ تصاویر کی ویڈیو کے طور پر، یا صرف آواز۔",
-  "A clearer Following list": "فالو کیے گئے چینلز کی زیادہ واضح فہرست",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "آپ کا فالو کیا ہوا ہر چینل اپنی تصویر، فارمیٹ، کوالٹی اور ڈاؤن لوڈ کی گئی ویڈیوز کی تعداد دکھاتا ہے۔ لمبی فہرست پہلے تین دکھاتی ہے اور باقی کے لیے ایک بٹن ہوتا ہے۔",
-  "Following on other sites": "دوسری سائٹس پر فالو کرنا",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok، Twitch، SoundCloud اور دوسری سائٹس کے اکاؤنٹس اپنی تصویر اور نام دکھاتے ہیں، اور ان کی تازہ ترین ویڈیوز ڈاؤن لوڈ کرتے وقت اب سب سے نئی ویڈیوز ہی منتخب ہوتی ہیں۔",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "آپ کے براؤزر سے آئے لنکس تیار: {count}۔ سب ڈاؤن لوڈ کرنے کے لیے \"ڈاؤن لوڈ شروع کریں\" دبائیں۔",
     "other": "آپ کے براؤزر سے آئے لنکس تیار: {count}۔ سب ڈاؤن لوڈ کرنے کے لیے \"ڈاؤن لوڈ شروع کریں\" دبائیں۔"
   },
-  "Help when YouTube blocks your network": "جب YouTube آپ کا نیٹ ورک روک دے تو مدد",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "اگر ایسا ہوتا رہے تو براؤزر ایکسٹینشن کنیکٹ کریں یا کوکیز ہیلپر سے کوکیز امپورٹ کریں۔",
   "Off. Browser links collect in the link box until you press Start.": "بند۔ \"ڈاؤن لوڈ شروع کریں\" دبانے تک براؤزر کے لنکس لنک باکس میں جمع ہوتے رہتے ہیں۔",
   "Or wait an hour or so, then retry.": "یا تقریباً ایک گھنٹہ انتظار کریں، پھر دوبارہ کوشش کریں۔",
   "Turn off any VPN or proxy and retry.": "کوئی بھی VPN یا پراکسی بند کریں اور دوبارہ کوشش کریں۔",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "جب YouTube آپ سے تصدیق مانگتا ہے کہ آپ بوٹ نہیں ہیں، تو ایپ اب بتاتی ہے کہ کیا کرنا ہے، ایسی ونڈو کھولنے کے بجائے جس میں کلک کرنے کو کچھ نہیں۔",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube فی الحال آپ کے نیٹ ورک سے ڈاؤن لوڈز روک رہا ہے۔ کوئی بھی VPN یا پراکسی بند کریں، یا تھوڑی دیر انتظار کریں، پھر دوبارہ کوشش کریں۔ اگر ایسا ہوتا رہے تو براؤزر ایکسٹینشن کنیکٹ کریں یا کوکیز امپورٹ کریں۔",
   "YouTube is blocking your network for now.": "YouTube فی الحال آپ کا نیٹ ورک روک رہا ہے۔",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube کبھی کبھی کسی نیٹ ورک سے ڈاؤن لوڈز روک دیتا ہے، اکثر VPN، مشترکہ نیٹ ورک یا لگاتار کئی ڈاؤن لوڈز کے بعد۔ کسی ونڈو میں مکمل کرنے کے لیے کوئی جانچ نہیں ہے۔",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "آپ کا VPN یا پراکسی رکاوٹ بن گیا",
   "Help": "مدد",
   "More help": "مزید مدد",
-  "Wait about an hour. Trying over and over does not help.": "تقریباً ایک گھنٹہ انتظار کریں۔ بار بار کوشش کرنے سے فائدہ نہیں ہوتا۔"
+  "Wait about an hour. Trying over and over does not help.": "تقریباً ایک گھنٹہ انتظار کریں۔ بار بار کوشش کرنے سے فائدہ نہیں ہوتا۔",
+  "A cleaner window": "زیادہ صاف ستھری ونڈو",
+  "Clear help when a download fails": "ڈاؤن لوڈ ناکام ہو تو واضح مدد",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "اوپر ایک چھوٹی سی بار، کوئی اضافی مینو نہیں۔ Windows ٹائٹل بار “ترتیبات” سے واپس لائی جا سکتی ہے۔",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Reddit پوسٹ کا لنک پیسٹ کریں اور اس کی ویڈیو ڈاؤن لوڈ ہو جائے گی، Reddit اکاؤنٹ کے بغیر۔",
+  "Reddit links without signing in": "سائن اِن کیے بغیر Reddit لنکس",
+  "The app says what went wrong in plain words, with one button for the next step.": "ایپ آسان الفاظ میں بتاتی ہے کہ کیا مسئلہ ہوا، اور اگلے قدم کے لیے ایک بٹن دیتی ہے۔"
 }

@@ -3,17 +3,10 @@
   "extDescription": { "message": "Skicka videor från webbläsaren till GetVideosLocally-appen med ett klick och håll dina inloggningar uppdaterade." },
   "actionTitle": { "message": "Ladda ner med GetVideosLocally" },
   "menuDownloadPage": { "message": "Ladda ner den här sidan med GetVideosLocally" },
-  "downloadVideo": { "message": "Ladda ner video" },
-  "downloadAudio": { "message": "Bara ljud" },
   "notAPage": { "message": "Öppna en sida med en video för att ladda ner den." },
-  "sent": { "message": "Skickat till GetVideosLocally." },
   "openedApp": { "message": "Öppnar GetVideosLocally med den här länken…" },
   "blocked": { "message": "Den här webbplatsen är blockerad i appen." },
   "failed": { "message": "Det gick inte att nå GetVideosLocally. Kontrollera att appen är installerad och öppen." },
-  "syncLabel": {
-    "message": "Håll min inloggning på $SITE$ uppdaterad i appen",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "För privata videor, videor bara för medlemmar eller med åldersgräns. Bara cookies från $SITE$ skickas, och bara till appen på den här datorn.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Väntar på att du bekräftar i GetVideosLocally-fönstret…" },
   "connect": { "message": "Anslut" },
-  "thisPage": { "message": "Den här sidan" },
   "sending": { "message": "Skickar…" },
-  "connectedShort": { "message": "Ansluten" },
-  "connectingShort": { "message": "Ansluter" },
-  "notConnectedShort": { "message": "Inte ansluten" },
-  "appClosedShort": { "message": "Appen är stängd" },
-  "setupKicker": { "message": "Ett sista steg" },
   "setupConnectTitle": { "message": "Anslut till appen" },
-  "setupConnectText": { "message": "Sedan går videorna du väljer här direkt till GetVideosLocally." },
   "setupStartTitle": { "message": "Nu sätter vi igång" },
   "setupStartText": { "message": "Det tar ungefär en minut. GetVideosLocally måste vara installerat på den här datorn." },
   "setupButton": { "message": "Konfigurera tillägget" },
   "showSteps": { "message": "Visa stegen" },
   "closedTitle": { "message": "GetVideosLocally är stängt" },
-  "closedText": { "message": "Öppna appen för att skicka videor, eller tryck på Ladda ner så öppnas den med videon redo." },
   "openApp": { "message": "Öppna appen" },
   "getApp": { "message": "Har du inte appen än? Hämta den gratis" },
-  "rightClickTip": { "message": "Tips: högerklicka på en videolänk och välj Ladda ner med GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Tillåt åtkomst till $SITE$ när webbläsaren frågar, så att tillägget kan läsa inloggningen.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Anslutet! Allt är klart." },
   "tryAgain": { "message": "Försök igen" },
   "stepUseTitle": { "message": "Ladda ner från vilken sida som helst" },
-  "stepUseClick": { "message": "På en sida med en video klickar du på GetVideosLocally-knappen och väljer Ladda ner video eller Bara ljud." },
+  "stepUseClick": { "message": "Klicka på GetVideosLocally-knappen på en sida med en video. Den visar videon den hittade. Tryck på Ladda ner." },
   "stepUseRightClick": { "message": "Eller högerklicka på en videolänk och välj Ladda ner med GetVideosLocally." },
-  "stepUseSignIn": { "message": "För privata videor eller videor bara för medlemmar slår du på ”Håll min inloggning uppdaterad” i samma meny. Inga fler cookie-filer." },
+  "stepUseSignIn": { "message": "För privata videor eller videor bara för medlemmar slår du på ”Förbli inloggad” i samma meny. Inga fler cookie-filer." },
   "quality": { "message": "Kvalitet" },
   "qualityAuto": { "message": "Auto" },
-  "qualityAutoHint": { "message": "Använder kvaliteten som är vald i appen." },
   "queued": { "message": "Sparat. Den startar när GetVideosLocally öppnas." },
   "queueWaiting": {
     "message": "Väntar på appen: $COUNT$",
@@ -83,5 +66,20 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Ladda ner videon på den här sidan" },
-  "commandAudio": { "message": "Ladda ner ljudet från den här sidan" }
+  "commandAudio": { "message": "Ladda ner ljudet från den här sidan" },
+  "download": { "message": "Ladda ner" },
+  "fileType": { "message": "Filtyp" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Ljud" },
+  "qualityBest": { "message": "Bäst" },
+  "smartLabel": { "message": "Smart nedladdning" },
+  "noVideo": { "message": "Ingen video på sidan" },
+  "tryAnyway": { "message": "Försök ändå" },
+  "staySignedIn": { "message": "Förbli inloggad" },
+  "moreInfo": { "message": "Mer info" },
+  "smartHint": {
+    "message": "På: ett klick laddar ner som $CHOICE$. Av: du väljer varje gång.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Skickat" }
 }

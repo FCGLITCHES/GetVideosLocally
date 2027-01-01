@@ -1,7 +1,7 @@
 Send hvilken som helst video fra nettleseren til GetVideosLocally, den gratis videonedlasteren for datamaskinen, med ett klikk.
 
-• Ett klikk: trykk på GetVideosLocally-knappen på en side med en video, og velg Last ned video eller Bare lyd. Appen starter nedlastingen med formatet og kvaliteten du pleier å bruke.
-• Velg kvalitet: Auto, 4K, 1080p, 720p eller 480p, rett i popup-vinduet. Valget ditt huskes.
+• Se den først: trykk på GetVideosLocally-knappen på en side med en video. Den viser videoen den fant, med bilde, tittel og lengde. Trykk på Last ned.
+• Ett klikk eller ditt eget valg: når Smart nedlasting er på, bruker appen formatet og kvaliteten du pleier å bruke. Slå det av for å velge filtype og kvalitet selv.
 • Høyreklikk: velg «Last ned med GetVideosLocally» på en hvilken som helst videolenke eller videospiller.
 • Snarvei: trykk på Alt+Shift+D for å laste ned videoen på siden du er på. Du kan endre tastene i nettleserens innstillinger.
 • Se fremdriften: mens appen laster ned, viser knappen til utvidelsen prosenten.

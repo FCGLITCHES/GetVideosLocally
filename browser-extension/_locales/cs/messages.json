@@ -3,17 +3,10 @@
   "extDescription": { "message": "Posílejte videa z prohlížeče do aplikace GetVideosLocally jedním kliknutím a udržujte svá přihlášení aktuální." },
   "actionTitle": { "message": "Stáhnout pomocí GetVideosLocally" },
   "menuDownloadPage": { "message": "Stáhnout tuto stránku pomocí GetVideosLocally" },
-  "downloadVideo": { "message": "Stáhnout video" },
-  "downloadAudio": { "message": "Jen zvuk" },
   "notAPage": { "message": "Otevřete stránku s videem, které chcete stáhnout." },
-  "sent": { "message": "Odesláno do GetVideosLocally." },
   "openedApp": { "message": "Otevírání GetVideosLocally s tímto odkazem…" },
   "blocked": { "message": "Tento web je v aplikaci zablokovaný." },
   "failed": { "message": "GetVideosLocally není dostupná. Zkontrolujte, že je aplikace nainstalovaná a otevřená." },
-  "syncLabel": {
-    "message": "Udržovat mé přihlášení k $SITE$ v aplikaci aktuální",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Pro soukromá videa, videa jen pro členy nebo s věkovým omezením. Odesílají se jen soubory cookie z $SITE$, a to jen do aplikace v tomto počítači.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Čeká se, až potvrdíte v okně GetVideosLocally…" },
   "connect": { "message": "Připojit" },
-  "thisPage": { "message": "Tato stránka" },
   "sending": { "message": "Odesílání…" },
-  "connectedShort": { "message": "Připojeno" },
-  "connectingShort": { "message": "Připojování" },
-  "notConnectedShort": { "message": "Nepřipojeno" },
-  "appClosedShort": { "message": "Aplikace zavřená" },
-  "setupKicker": { "message": "Poslední krok" },
   "setupConnectTitle": { "message": "Připojte se k aplikaci" },
-  "setupConnectText": { "message": "Pak budou videa, která tu vyberete, mířit rovnou do GetVideosLocally." },
   "setupStartTitle": { "message": "Pojďme to nastavit" },
   "setupStartText": { "message": "Zabere to asi minutu. GetVideosLocally musí být nainstalovaná v tomto počítači." },
   "setupButton": { "message": "Nastavit rozšíření" },
   "showSteps": { "message": "Ukázat postup" },
   "closedTitle": { "message": "GetVideosLocally je zavřená" },
-  "closedText": { "message": "Otevřete ji, abyste mohli posílat videa, nebo stiskněte Stáhnout a otevře se s připraveným videem." },
   "openApp": { "message": "Otevřít aplikaci" },
   "getApp": { "message": "Ještě nemáte aplikaci? Stáhněte si ji zdarma" },
-  "rightClickTip": { "message": "Tip: klikněte pravým tlačítkem na odkaz na video a zvolte Stáhnout pomocí GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Až se prohlížeč zeptá, povolte přístup k $SITE$, aby rozšíření mohlo načíst přihlášení.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Připojeno! Vše je hotovo." },
   "tryAgain": { "message": "Zkusit znovu" },
   "stepUseTitle": { "message": "Stahujte z jakékoli stránky" },
-  "stepUseClick": { "message": "Na stránce s videem klikněte na tlačítko GetVideosLocally a zvolte Stáhnout video nebo Jen zvuk." },
+  "stepUseClick": { "message": "Na stránce s videem klikněte na tlačítko GetVideosLocally. Ukáže nalezené video. Stiskněte „Stáhnout“." },
   "stepUseRightClick": { "message": "Nebo klikněte pravým tlačítkem na odkaz na video a zvolte Stáhnout pomocí GetVideosLocally." },
-  "stepUseSignIn": { "message": "U soukromých videí nebo videí jen pro členy zapněte ve stejné nabídce „Udržovat mé přihlášení aktuální“. Už žádné exportování souborů cookie." },
+  "stepUseSignIn": { "message": "U soukromých videí nebo videí jen pro členy zapněte ve stejné nabídce „Zůstat přihlášeni“. Už žádné soubory cookie." },
   "quality": { "message": "Kvalita" },
   "qualityAuto": { "message": "Automaticky" },
-  "qualityAutoHint": { "message": "Použije kvalitu nastavenou v aplikaci." },
   "queued": { "message": "Uloženo. Spustí se, až se GetVideosLocally otevře." },
   "queueWaiting": {
     "message": "Čeká na aplikaci: $COUNT$",
@@ -83,5 +66,20 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Stáhnout video z této stránky" },
-  "commandAudio": { "message": "Stáhnout zvuk z této stránky" }
+  "commandAudio": { "message": "Stáhnout zvuk z této stránky" },
+  "download": { "message": "Stáhnout" },
+  "fileType": { "message": "Typ souboru" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Zvuk" },
+  "qualityBest": { "message": "Nejlepší" },
+  "smartLabel": { "message": "Chytré stahování" },
+  "noVideo": { "message": "Na stránce není video" },
+  "tryAnyway": { "message": "Přesto zkusit" },
+  "staySignedIn": { "message": "Zůstat přihlášeni" },
+  "moreInfo": { "message": "Více" },
+  "smartHint": {
+    "message": "Zapnuto: jedno kliknutí stáhne $CHOICE$. Vypnuto: pokaždé si vyberete.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Odesláno" }
 }

@@ -1059,7 +1059,6 @@
   "Could not prepare the extension folder: {error}": "拡張機能フォルダーを準備できませんでした：{error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "開きませんでしたか？アドレスバーに{page}を貼り付けてください。コピー済みです。",
   "Download straight from your browser": "ブラウザーから直接ダウンロード",
-  "Download video": "動画をダウンロード",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "ハイライトされた<b>browser-extension</b>フォルダーを拡張機能ページにドラッグします。または<b>パッケージ化されていない拡張機能を読み込む</b>をクリックし、コピー済みの場所を貼り付けます。",
   "Folder location copied: {folder}": "フォルダーの場所をコピーしました：{folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "サインインが必要なダウンロードを続けるには、新しいCookieをインポートしてください。今すぐ行うにはここをクリック。",
@@ -1198,19 +1197,13 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "拡張機能のバージョン 1.1 では画質を選べるようになり、ボタンにダウンロードの進み具合が表示されます。ブラウザーが自動で更新します。",
   "TikTok photo posts": "TikTok の写真投稿",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok の写真リンクをダウンロードできるようになりました。写真と音声を合わせた動画として、または音声だけで保存できます。",
-  "A clearer Following list": "フォロー中リストが見やすくなりました",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "フォロー中の各チャンネルに、画像、形式、画質、ダウンロードした動画の数が表示されます。リストが長い場合は最初の3件を表示し、残りはボタンで開けます。",
-  "Following on other sites": "ほかのサイトのフォロー",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud などのアカウントにも画像と名前が表示され、最新の動画をダウンロードするときに正しく新しいものが選ばれるようになりました。",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "other": "ブラウザーからのリンクの準備ができました: {count} 件。「ダウンロードを開始」を押すとすべてダウンロードします。"
   },
-  "Help when YouTube blocks your network": "YouTube にネットワークをブロックされたときのヘルプ",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "それでも続く場合は、ブラウザー拡張機能を接続するか、Cookieヘルパーで Cookie をインポートしてください。",
   "Off. Browser links collect in the link box until you press Start.": "オフ。ブラウザーからのリンクは「ダウンロードを開始」を押すまでリンク欄にたまります。",
   "Or wait an hour or so, then retry.": "または 1 時間ほど待ってから、もう一度お試しください。",
   "Turn off any VPN or proxy and retry.": "VPN やプロキシをオフにして、もう一度お試しください。",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube からボットでないことの確認を求められたとき、クリックするものが何もないウィンドウを開く代わりに、何をすればよいかをアプリが案内するようになりました。",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube が現在あなたのネットワークからのダウンロードをブロックしています。VPN やプロキシをオフにするか、しばらく待ってから、もう一度お試しください。それでも続く場合は、ブラウザー拡張機能を接続するか、Cookie をインポートしてください。",
   "YouTube is blocking your network for now.": "YouTube が現在あなたのネットワークをブロックしています。",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube は、VPN や共有ネットワーク、または続けて多くのダウンロードをした後などに、そのネットワークからのダウンロードを止めることがあります。ウィンドウで完了する確認はありません。",
@@ -1305,5 +1298,11 @@
   "Your VPN or proxy got in the way": "VPNかプロキシがじゃまをしています",
   "Help": "ヘルプ",
   "More help": "ヘルプをもっと見る",
-  "Wait about an hour. Trying over and over does not help.": "1時間ほど待ちます。何度も試しても、よくなりません。"
+  "Wait about an hour. Trying over and over does not help.": "1時間ほど待ちます。何度も試しても、よくなりません。",
+  "A cleaner window": "すっきりしたウィンドウ",
+  "Clear help when a download fails": "ダウンロードに失敗しても、わかりやすくサポート",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "上のバーは1本だけでコンパクト。余分なメニューはありません。Windowsのタイトルバーは「設定」で元に戻せます。",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Redditの投稿を貼り付けると、動画をダウンロードできます。Redditのアカウントは不要です。",
+  "Reddit links without signing in": "サインインせずにRedditのリンクを使える",
+  "The app says what went wrong in plain words, with one button for the next step.": "何が起きたかをアプリがやさしい言葉で伝え、次にやることのボタンを1つ表示します。"
 }

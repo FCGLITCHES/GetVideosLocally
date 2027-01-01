@@ -38,7 +38,7 @@ const {
   summarizeCookieHealth,
 } = require("./backend/services/diagnostics-report");
 const { getCookiesFilePath, isValidCookiesText } = require("./backend/utils/cookie-storage");
-const { createExtensionRouter, listPairings: listExtensionPairings } = require("./backend/routes/extension-routes");
+const { cleanBrowserChoices, createExtensionRouter, listPairings: listExtensionPairings } = require("./backend/routes/extension-routes");
 const { createDownloadProgress } = require("./backend/services/download-progress");
 const tiktokPhoto = require("./backend/services/tiktok-photo");
 const { postAddress } = require("./backend/services/post-address");
@@ -1582,6 +1582,13 @@ const env = loadEnv(process.env);
   const serverToken = generateToken();
   const authMiddleware = createAuthMiddleware(serverToken);
   const wss = new WebSocket.Server({ noServer: true, maxPayload: 1024 * 1024 });
+  // The newest open app window: links from the browser start there.
+  const newestClientId = () => [...downloadState.clients.entries()]
+    .filter(([, socket]) => socket.readyState === WebSocket.OPEN)
+    .map(([id]) => id)
+    .pop();
+  // Smart download as the window last reported it, for the extension's popup.
+  let browserChoices = null;
 
   // ==================== MIDDLEWARE ====================
   // The browser extension's routes check their own origin and key, so they
@@ -1601,10 +1608,7 @@ const env = loadEnv(process.env);
       // A link already queued or downloading is not started a second time;
       // the window points at the existing download instead.
       deliverLink: (link) => {
-        const clientId = [...downloadState.clients.entries()]
-          .filter(([, socket]) => socket.readyState === WebSocket.OPEN)
-          .map(([id]) => id)
-          .pop();
+        const clientId = newestClientId();
         if (!clientId) return false;
         const existing =
           findMatchingDownload(activeProcesses, link.url, link.kind) ||
@@ -1616,6 +1620,19 @@ const env = loadEnv(process.env);
           ...(existing ? { duplicateOf: existing.itemId } : {}),
         });
         return existing ? "duplicate" : "started";
+      },
+      getBrowserChoices: () => browserChoices,
+      changeBrowserChoices: (change) => {
+        const clientId = newestClientId();
+        if (!clientId || !browserChoices) return false;
+        wsHub.sendMessageToClient(clientId, { type: "browser_choices", ...change });
+        const isVideo = ["mp4", "mkv", "mov", "webm"].includes(browserChoices.format);
+        browserChoices = {
+          ...browserChoices,
+          ...(change.smart === undefined ? {} : { smart: change.smart }),
+          ...(change.quality && isVideo ? { quality: change.quality } : {}),
+        };
+        return browserChoices;
       },
       // Lets the sign-in steps in the window tick themselves off and retry.
       onSignInSaved: (saved) => wsHub.broadcast({ type: "sign_in_saved", ...saved }),
@@ -1645,6 +1662,12 @@ const env = loadEnv(process.env);
   // ==================== AUTH & RATE LIMITING ====================
   app.use(authMiddleware);
 
+  app.post("/api/browser-choices", (req, res) => {
+    const choices = cleanBrowserChoices(req.body);
+    if (!choices) return res.status(400).json({ error: "Unknown choices." });
+    browserChoices = choices;
+    return res.json({ ok: true });
+  });
   app.use("/shutdown", strictLimiter);
   app.use("/update-tools", standardLimiter);
   app.use("/force-update-tools", standardLimiter);

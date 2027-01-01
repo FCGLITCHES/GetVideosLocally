@@ -1185,7 +1185,6 @@
   "Could not prepare the extension folder: {error}": "Impossible de préparer le dossier de l’extension : {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Rien ne s’est ouvert ? Collez {page} dans la barre d’adresse. C’est déjà copié.",
   "Download straight from your browser": "Téléchargez directement depuis votre navigateur",
-  "Download video": "Télécharger la vidéo",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Faites glisser le dossier <b>browser-extension</b> en surbrillance sur la page des extensions. Ou cliquez sur <b>Charger l’extension non empaquetée</b> et collez son emplacement, déjà copié.",
   "Folder location copied: {folder}": "Emplacement du dossier copié : {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Importez des cookies récents pour que les téléchargements avec connexion continuent de fonctionner. Cliquez ici pour le faire maintenant.",
@@ -1340,21 +1339,15 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "La version 1.1 de l’extension permet de choisir la qualité et affiche la progression des téléchargements sur son bouton. Votre navigateur la met à jour tout seul.",
   "TikTok photo posts": "Publications photo TikTok",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Les liens de photos TikTok se téléchargent désormais : en vidéo des photos avec leur son, ou le son seul.",
-  "A clearer Following list": "Une liste des suivis plus claire",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Chaque chaîne suivie affiche son image, son format, sa qualité et le nombre de vidéos téléchargées. Une longue liste affiche les trois premières, avec un bouton pour le reste.",
-  "Following on other sites": "Suivre sur d’autres sites",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Les comptes TikTok, Twitch, SoundCloud et d’autres sites affichent leur image et leur nom, et le téléchargement de leurs dernières vidéos choisit désormais les plus récentes.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Liens de votre navigateur prêts : {count}. Appuyez sur « Démarrer le téléchargement » pour tous les télécharger.",
     "many": "Liens de votre navigateur prêts : {count}. Appuyez sur « Démarrer le téléchargement » pour tous les télécharger.",
     "other": "Liens de votre navigateur prêts : {count}. Appuyez sur « Démarrer le téléchargement » pour tous les télécharger."
   },
-  "Help when YouTube blocks your network": "De l’aide quand YouTube bloque votre réseau",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Si cela continue, connectez l’extension de navigateur ou importez des cookies avec l’assistant de cookies.",
   "Off. Browser links collect in the link box until you press Start.": "Désactivé. Les liens du navigateur s’ajoutent dans la zone des liens jusqu’à ce que vous appuyiez sur « Démarrer le téléchargement ».",
   "Or wait an hour or so, then retry.": "Ou attendez environ une heure, puis réessayez.",
   "Turn off any VPN or proxy and retry.": "Désactivez tout VPN ou proxy et réessayez.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Quand YouTube vous demande de confirmer que vous n’êtes pas un robot, l’app vous dit maintenant quoi faire, au lieu d’ouvrir une fenêtre où il n’y a rien à cliquer.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube bloque pour l’instant les téléchargements depuis votre réseau. Désactivez tout VPN ou proxy, ou attendez un moment, puis réessayez. Si cela continue, connectez l’extension de navigateur ou importez des cookies.",
   "YouTube is blocking your network for now.": "YouTube bloque votre réseau pour l’instant.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube arrête parfois les téléchargements depuis un réseau, souvent un VPN, un réseau partagé ou après de nombreux téléchargements d’affilée. Il n’y a aucune vérification à faire dans une fenêtre.",
@@ -1449,5 +1442,11 @@
   "Your VPN or proxy got in the way": "Votre VPN ou proxy a bloqué le téléchargement",
   "Help": "Aide",
   "More help": "Plus d’aide",
-  "Wait about an hour. Trying over and over does not help.": "Attendez environ une heure. Réessayer sans arrêt n’aide pas."
+  "Wait about an hour. Trying over and over does not help.": "Attendez environ une heure. Réessayer sans arrêt n’aide pas.",
+  "A cleaner window": "Une fenêtre plus simple",
+  "Clear help when a download fails": "Une aide claire quand un téléchargement échoue",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Une seule barre compacte en haut, sans menu en plus. Vous pouvez remettre la barre de titre de Windows dans Paramètres.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Collez une publication Reddit et sa vidéo se télécharge, sans compte Reddit.",
+  "Reddit links without signing in": "Liens Reddit sans se connecter",
+  "The app says what went wrong in plain words, with one button for the next step.": "L’application vous dit avec des mots simples ce qui n’a pas marché, avec un seul bouton pour la suite."
 }

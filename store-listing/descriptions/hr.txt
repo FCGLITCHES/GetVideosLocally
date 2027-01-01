@@ -1,7 +1,7 @@
 Pošaljite bilo koji videozapis iz preglednika u GetVideosLocally, besplatni preuzimatelj videozapisa za računalo, jednim klikom.
 
-• Jedan klik: pritisnite gumb GetVideosLocally na stranici s videozapisom i odaberite Preuzmi videozapis ili Samo zvuk. Aplikacija pokreće preuzimanje u vašem uobičajenom formatu i kvaliteti.
-• Odaberite kvalitetu: Automatski, 4K, 1080p, 720p ili 480p, izravno u izborniku proširenja. Vaš se odabir pamti.
+• Prvo pogledajte: pritisnite gumb GetVideosLocally na stranici s videozapisom. Prikazat će pronađeni videozapis s njegovom slikom, naslovom i trajanjem. Pritisnite Preuzmi.
+• Jedan klik ili vaš izbor: kad je Pametno preuzimanje uključeno, aplikacija koristi vaš uobičajeni format i kvalitetu. Isključite ga ako želite sami birati vrstu datoteke i kvalitetu.
 • Desni klik: odaberite „Preuzmi pomoću GetVideosLocally“ na bilo kojoj poveznici na videozapis ili na video playeru.
 • Prečac: pritisnite Alt+Shift+D da biste preuzeli videozapis sa stranice na kojoj se nalazite. Tipke možete promijeniti u postavkama preglednika.
 • Pratite napredak: dok aplikacija preuzima, gumb proširenja prikazuje postotak.

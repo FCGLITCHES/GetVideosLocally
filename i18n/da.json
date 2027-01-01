@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "Kunne ikke klargøre udvidelsesmappen: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Åbnede den ikke? Indsæt {page} i adresselinjen. Den er allerede kopieret.",
   "Download straight from your browser": "Download direkte fra din browser",
-  "Download video": "Download video",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Træk den fremhævede mappe <b>browser-extension</b> over på udvidelsessiden. Eller klik på <b>Indlæs upakket</b>, og indsæt mappens placering, som allerede er kopieret.",
   "Folder location copied: {folder}": "Mappens placering er kopieret: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Importér nye cookies, så downloads med login bliver ved med at virke. Klik her for at gøre det nu.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Version 1.1 af udvidelsen lader dig vælge kvaliteten og viser på sin knap, hvor langt downloads er. Din browser opdaterer den selv.",
   "TikTok photo posts": "TikTok-fotoopslag",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-fotolinks kan nu downloades: som en video af billederne med deres lyd eller som lyden alene.",
-  "A clearer Following list": "En tydeligere liste over kanaler, du følger",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Hver kanal, du følger, viser sit billede, format, kvalitet og hvor mange videoer den har downloadet. En lang liste viser de første tre med en knap til resten.",
-  "Following on other sites": "Følg på andre websteder",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Konti på TikTok, Twitch, SoundCloud og andre websteder viser deres billede og navn, og når deres seneste videoer downloades, vælges nu de nyeste.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Links fra din browser klar til download: {count}. Tryk på »Begynd at downloade« for at downloade dem alle.",
     "other": "Links fra din browser klar til download: {count}. Tryk på »Begynd at downloade« for at downloade dem alle."
   },
-  "Help when YouTube blocks your network": "Hjælp, når YouTube blokerer dit netværk",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Hvis det bliver ved, så forbind browserudvidelsen, eller importér cookies med cookiehjælperen.",
   "Off. Browser links collect in the link box until you press Start.": "Fra. Links fra browseren samles i linkfeltet, til du trykker på »Begynd at downloade«.",
   "Or wait an hour or so, then retry.": "Eller vent en times tid, og prøv igen.",
   "Turn off any VPN or proxy and retry.": "Slå VPN eller proxy fra, og prøv igen.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Når YouTube beder dig bekræfte, at du ikke er en robot, fortæller appen nu, hvad du skal gøre, i stedet for at åbne et vindue uden noget at klikke på.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube blokerer lige nu downloads fra dit netværk. Slå VPN eller proxy fra, eller vent lidt, og prøv igen. Hvis det bliver ved, så forbind browserudvidelsen, eller importér cookies.",
   "YouTube is blocking your network for now.": "YouTube blokerer dit netværk lige nu.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube stopper nogle gange downloads fra et netværk, ofte en VPN, et delt netværk eller efter mange downloads i træk. Der er ingen kontrol at gennemføre i et vindue.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "Din VPN eller proxy kom i vejen",
   "Help": "Hjælp",
   "More help": "Mere hjælp",
-  "Wait about an hour. Trying over and over does not help.": "Vent cirka en time. Det hjælper ikke at prøve igen og igen."
+  "Wait about an hour. Trying over and over does not help.": "Vent cirka en time. Det hjælper ikke at prøve igen og igen.",
+  "A cleaner window": "Et enklere vindue",
+  "Clear help when a download fails": "Klar hjælp, når en download mislykkes",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Én lille bjælke øverst og ingen ekstra menu. Du kan få Windows-titellinjen tilbage under »Indstillinger«.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Indsæt et link til et Reddit-opslag, så downloades videoen, helt uden Reddit-konto.",
+  "Reddit links without signing in": "Reddit-links uden at logge ind",
+  "The app says what went wrong in plain words, with one button for the next step.": "Appen fortæller med enkle ord, hvad der gik galt, og giver dig én knap til næste trin."
 }

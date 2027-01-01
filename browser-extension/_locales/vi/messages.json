@@ -3,17 +3,10 @@
   "extDescription": { "message": "Gửi video từ trình duyệt đến ứng dụng GetVideosLocally chỉ với một cú nhấp và giữ đăng nhập của bạn luôn mới." },
   "actionTitle": { "message": "Tải xuống bằng GetVideosLocally" },
   "menuDownloadPage": { "message": "Tải xuống trang này bằng GetVideosLocally" },
-  "downloadVideo": { "message": "Tải xuống video" },
-  "downloadAudio": { "message": "Chỉ âm thanh" },
   "notAPage": { "message": "Mở một trang có video để tải xuống." },
-  "sent": { "message": "Đã gửi đến GetVideosLocally." },
   "openedApp": { "message": "Đang mở GetVideosLocally với liên kết này…" },
   "blocked": { "message": "Trang web này bị chặn trong ứng dụng." },
   "failed": { "message": "Không kết nối được với GetVideosLocally. Hãy đảm bảo ứng dụng đã được cài đặt và đang mở." },
-  "syncLabel": {
-    "message": "Giữ đăng nhập $SITE$ của tôi luôn mới trong ứng dụng",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Dành cho video riêng tư, chỉ dành cho thành viên hoặc giới hạn độ tuổi. Chỉ cookie của $SITE$ được gửi, và chỉ gửi đến ứng dụng trên máy tính này.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Đang chờ bạn xác nhận trong cửa sổ GetVideosLocally…" },
   "connect": { "message": "Kết nối" },
-  "thisPage": { "message": "Trang này" },
   "sending": { "message": "Đang gửi…" },
-  "connectedShort": { "message": "Đã kết nối" },
-  "connectingShort": { "message": "Đang kết nối" },
-  "notConnectedShort": { "message": "Chưa kết nối" },
-  "appClosedShort": { "message": "Ứng dụng đã đóng" },
-  "setupKicker": { "message": "Còn một bước cuối" },
   "setupConnectTitle": { "message": "Kết nối với ứng dụng" },
-  "setupConnectText": { "message": "Sau đó, video bạn chọn ở đây sẽ được gửi thẳng đến GetVideosLocally." },
   "setupStartTitle": { "message": "Hãy bắt đầu thiết lập" },
   "setupStartText": { "message": "Chỉ mất khoảng một phút. Máy tính này cần cài đặt GetVideosLocally." },
   "setupButton": { "message": "Thiết lập tiện ích" },
   "showSteps": { "message": "Xem các bước" },
   "closedTitle": { "message": "GetVideosLocally đang đóng" },
-  "closedText": { "message": "Mở ứng dụng để gửi video, hoặc nhấn Tải xuống và ứng dụng sẽ mở với video sẵn sàng." },
   "openApp": { "message": "Mở ứng dụng" },
   "getApp": { "message": "Chưa có ứng dụng? Tải miễn phí" },
-  "rightClickTip": { "message": "Mẹo: nhấp chuột phải vào liên kết video bất kỳ rồi chọn Tải xuống bằng GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Cho phép truy cập $SITE$ khi trình duyệt hỏi để tiện ích có thể đọc thông tin đăng nhập.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Đã kết nối! Mọi thứ đã sẵn sàng." },
   "tryAgain": { "message": "Thử lại" },
   "stepUseTitle": { "message": "Tải xuống từ mọi trang" },
-  "stepUseClick": { "message": "Trên trang có video, nhấp vào nút GetVideosLocally rồi chọn Tải xuống video hoặc Chỉ âm thanh." },
+  "stepUseClick": { "message": "Trên trang có video, nhấp vào nút GetVideosLocally. Bạn sẽ thấy video tìm được. Nhấn “Tải xuống”." },
   "stepUseRightClick": { "message": "Hoặc nhấp chuột phải vào liên kết video rồi chọn Tải xuống bằng GetVideosLocally." },
-  "stepUseSignIn": { "message": "Với video riêng tư hoặc chỉ dành cho thành viên, hãy bật “Giữ đăng nhập của tôi luôn mới” trong cùng menu đó. Không cần tệp cookie nữa." },
+  "stepUseSignIn": { "message": "Với video riêng tư hoặc chỉ dành cho thành viên, hãy bật “Duy trì đăng nhập” trong cùng menu đó. Không cần tệp cookie nữa." },
   "quality": { "message": "Chất lượng" },
   "qualityAuto": { "message": "Tự động" },
-  "qualityAutoHint": { "message": "Dùng chất lượng đã đặt trong ứng dụng." },
   "queued": { "message": "Đã lưu. Sẽ bắt đầu khi GetVideosLocally mở." },
   "queueWaiting": {
     "message": "Đang chờ ứng dụng: $COUNT$",
@@ -83,5 +66,20 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Tải video trên trang này" },
-  "commandAudio": { "message": "Tải âm thanh của trang này" }
+  "commandAudio": { "message": "Tải âm thanh của trang này" },
+  "download": { "message": "Tải xuống" },
+  "fileType": { "message": "Loại tệp" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Âm thanh" },
+  "qualityBest": { "message": "Tốt nhất" },
+  "smartLabel": { "message": "Tải xuống thông minh" },
+  "noVideo": { "message": "Trang này không có video" },
+  "tryAnyway": { "message": "Vẫn thử" },
+  "staySignedIn": { "message": "Duy trì đăng nhập" },
+  "moreInfo": { "message": "Thêm thông tin" },
+  "smartHint": {
+    "message": "Bật: một cú nhấp là tải xuống dạng $CHOICE$. Tắt: bạn tự chọn mỗi lần.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Đã gửi" }
 }
