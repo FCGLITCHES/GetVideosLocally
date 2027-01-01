@@ -1269,7 +1269,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "지금 있는 지역에서는 사이트가 보여 주지 않아서 앱으로도 받을 수 없습니다.",
   "The store opens. Press the blue button there, then say yes.": "스토어가 열립니다. 파란색 버튼을 누른 다음, 물어보면 동의하세요.",
   "There is no video on that page": "그 페이지에는 동영상이 없습니다",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "짧은 시간에 다운로드를 많이 했습니다. 10분 기다린 다음 다시 시도하세요.",
   "This live video has just ended": "이 라이브 동영상은 방금 끝났습니다",
   "This live video has not started yet": "이 라이브 동영상은 아직 시작되지 않았습니다",
   "This video does not come in that quality": "이 동영상에는 그 화질이 없습니다",
@@ -1295,5 +1294,8 @@
   "Your antivirus stopped the download": "백신 프로그램이 다운로드를 막았습니다",
   "Your disk is full": "디스크가 가득 찼습니다",
   "Your saved sign-in stopped working": "저장된 로그인이 더 이상 작동하지 않습니다",
-  "Your VPN or proxy got in the way": "VPN이나 프록시가 다운로드를 방해했습니다"
+  "Your VPN or proxy got in the way": "VPN이나 프록시가 다운로드를 방해했습니다",
+  "Help": "도움말",
+  "More help": "도움말 더 보기",
+  "Wait about an hour. Trying over and over does not help.": "한 시간쯤 기다리세요. 계속 다시 시도해도 도움이 되지 않습니다."
 }

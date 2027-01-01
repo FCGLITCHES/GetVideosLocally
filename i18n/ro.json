@@ -1413,7 +1413,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Site-ul nu îl arată în locul în care vă aflați, așa că nici aplicația nu îl poate lua.",
   "The store opens. Press the blue button there, then say yes.": "Se deschide magazinul. Apăsați acolo butonul albastru, apoi acceptați.",
   "There is no video on that page": "Nu există niciun videoclip pe acea pagină",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Au fost multe descărcări într-un timp scurt. Așteptați 10 minute, apoi încercați din nou.",
   "This live video has just ended": "Această transmisiune live tocmai s-a încheiat",
   "This live video has not started yet": "Această transmisiune live nu a început încă",
   "This video does not come in that quality": "Acest videoclip nu există la acea calitate",
@@ -1439,5 +1438,8 @@
   "Your antivirus stopped the download": "Antivirusul a oprit descărcarea",
   "Your disk is full": "Discul dvs. este plin",
   "Your saved sign-in stopped working": "Autentificarea salvată nu mai funcționează",
-  "Your VPN or proxy got in the way": "VPN-ul sau proxy-ul a încurcat descărcarea"
+  "Your VPN or proxy got in the way": "VPN-ul sau proxy-ul a încurcat descărcarea",
+  "Help": "Ajutor",
+  "More help": "Mai mult ajutor",
+  "Wait about an hour. Trying over and over does not help.": "Așteptați cam o oră. Nu ajută să încercați de multe ori la rând."
 }

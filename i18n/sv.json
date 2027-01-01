@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Webbplatsen visar den inte där du är, så appen kan inte heller hämta den.",
   "The store opens. Press the blue button there, then say yes.": "Butiken öppnas. Klicka på den blå knappen där och svara sedan ja.",
   "There is no video on that page": "Det finns ingen video på den sidan",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Det var många nedladdningar på kort tid. Vänta 10 minuter och försök igen.",
   "This live video has just ended": "Den här livesändningen har precis slutat",
   "This live video has not started yet": "Den här livesändningen har inte börjat än",
   "This video does not come in that quality": "Den här videon finns inte i den kvaliteten",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "Ditt antivirusprogram stoppade nedladdningen",
   "Your disk is full": "Din disk är full",
   "Your saved sign-in stopped working": "Din sparade inloggning har slutat fungera",
-  "Your VPN or proxy got in the way": "Din VPN eller proxy var i vägen"
+  "Your VPN or proxy got in the way": "Din VPN eller proxy var i vägen",
+  "Help": "Hjälp",
+  "More help": "Mer hjälp",
+  "Wait about an hour. Trying over and over does not help.": "Vänta ungefär en timme. Det hjälper inte att försöka om och om igen."
 }

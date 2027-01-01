@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Hindi ito ipinapakita ng site sa lugar mo, kaya hindi rin ito makuha ng app.",
   "The store opens. Press the blue button there, then say yes.": "Bubukas ang store. Pindutin ang asul na button doon, tapos pumayag.",
   "There is no video on that page": "Walang video sa page na iyon",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Maraming na-download sa maikling oras. Maghintay ng 10 minuto, tapos subukan ulit.",
   "This live video has just ended": "Katatapos lang ng live video na ito",
   "This live video has not started yet": "Hindi pa nagsisimula ang live video na ito",
   "This video does not come in that quality": "Walang ganyang kalidad ang video na ito",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "Pinigil ng antivirus mo ang download",
   "Your disk is full": "Puno na ang disk mo",
   "Your saved sign-in stopped working": "Hindi na gumagana ang naka-save mong pag-sign in",
-  "Your VPN or proxy got in the way": "Nakaharang ang VPN o proxy mo"
+  "Your VPN or proxy got in the way": "Nakaharang ang VPN o proxy mo",
+  "Help": "Tulong",
+  "More help": "Higit pang tulong",
+  "Wait about an hour. Trying over and over does not help.": "Maghintay nang mga isang oras. Hindi nakakatulong ang paulit-ulit na pagsubok."
 }

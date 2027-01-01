@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Сайтът не го показва там, където се намирате, затова и приложението не може да го вземе.",
   "The store opens. Press the blue button there, then say yes.": "Ще се отвори магазинът. Натиснете синия бутон там и после потвърдете.",
   "There is no video on that page": "На тази страница няма видео",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Имаше много изтегляния за кратко време. Изчакайте 10 минути и опитайте отново.",
   "This live video has just ended": "Това излъчване на живо току-що свърши",
   "This live video has not started yet": "Това излъчване на живо още не е започнало",
   "This video does not come in that quality": "Това видео го няма в това качество",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "Антивирусната ви програма спря изтеглянето",
   "Your disk is full": "Дискът ви е пълен",
   "Your saved sign-in stopped working": "Запазеният ви вход вече не работи",
-  "Your VPN or proxy got in the way": "Вашият VPN или прокси попречи"
+  "Your VPN or proxy got in the way": "Вашият VPN или прокси попречи",
+  "Help": "Помощ",
+  "More help": "Още помощ",
+  "Wait about an hour. Trying over and over does not help.": "Изчакайте около час. Няма полза да опитвате отново и отново."
 }

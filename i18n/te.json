@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "మీరు ఉన్న చోట సైట్ దీన్ని చూపించదు, కాబట్టి యాప్ కూడా దీన్ని పొందలేదు.",
   "The store opens. Press the blue button there, then say yes.": "స్టోర్ తెరుచుకుంటుంది. అక్కడ నీలం రంగు బటన్‌ను నొక్కి, ఆపై సరే అనండి.",
   "There is no video on that page": "ఆ పేజీలో వీడియో లేదు",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "తక్కువ సమయంలో చాలా డౌన్‌లోడ్‌లు జరిగాయి. 10 నిమిషాలు ఆగి, మళ్లీ ప్రయత్నించండి.",
   "This live video has just ended": "ఈ లైవ్ వీడియో ఇప్పుడే ముగిసింది",
   "This live video has not started yet": "ఈ లైవ్ వీడియో ఇంకా మొదలవలేదు",
   "This video does not come in that quality": "ఈ వీడియో ఆ నాణ్యతలో లేదు",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "మీ యాంటీవైరస్ డౌన్‌లోడ్‌ను ఆపేసింది",
   "Your disk is full": "మీ డిస్క్ నిండిపోయింది",
   "Your saved sign-in stopped working": "మీరు సేవ్ చేసిన సైన్-ఇన్ ఇప్పుడు పని చేయడం లేదు",
-  "Your VPN or proxy got in the way": "మీ VPN లేదా ప్రాక్సీ అడ్డుపడింది"
+  "Your VPN or proxy got in the way": "మీ VPN లేదా ప్రాక్సీ అడ్డుపడింది",
+  "Help": "సహాయం",
+  "More help": "మరింత సహాయం",
+  "Wait about an hour. Trying over and over does not help.": "ఒక గంట సేపు ఆగండి. పదే పదే ప్రయత్నించడం వల్ల ఉపయోగం లేదు."
 }

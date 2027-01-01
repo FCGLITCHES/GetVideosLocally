@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Sivusto ei näytä sitä siellä, missä olet, joten sovelluskaan ei saa sitä.",
   "The store opens. Press the blue button there, then say yes.": "Kauppa avautuu. Paina siellä sinistä painiketta ja hyväksy sitten.",
   "There is no video on that page": "Tällä sivulla ei ole videota",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Latauksia oli paljon lyhyessä ajassa. Odota 10 minuuttia ja yritä sitten uudelleen.",
   "This live video has just ended": "Tämä livevideo päättyi juuri",
   "This live video has not started yet": "Tämä livevideo ei ole vielä alkanut",
   "This video does not come in that quality": "Tätä videota ei ole tässä laadussa",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "Virustorjuntasi pysäytti latauksen",
   "Your disk is full": "Levysi on täynnä",
   "Your saved sign-in stopped working": "Tallennettu kirjautumisesi ei enää toimi",
-  "Your VPN or proxy got in the way": "VPN-yhteytesi tai välityspalvelimesi tuli tielle"
+  "Your VPN or proxy got in the way": "VPN-yhteytesi tai välityspalvelimesi tuli tielle",
+  "Help": "Ohje",
+  "More help": "Lisää ohjeita",
+  "Wait about an hour. Trying over and over does not help.": "Odota noin tunti. Yhä uudelleen yrittäminen ei auta."
 }

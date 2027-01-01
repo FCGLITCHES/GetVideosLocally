@@ -1413,7 +1413,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "El sitio no lo muestra donde estás, así que la app tampoco puede conseguirlo.",
   "The store opens. Press the blue button there, then say yes.": "Se abre la tienda. Pulsa ahí el botón azul y luego acepta.",
   "There is no video on that page": "No hay ningún video en esa página",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Hubo muchas descargas en poco tiempo. Espera 10 minutos e inténtalo de nuevo.",
   "This live video has just ended": "Este video en vivo acaba de terminar",
   "This live video has not started yet": "Este video en vivo todavía no empieza",
   "This video does not come in that quality": "Este video no está disponible en esa calidad",
@@ -1439,5 +1438,8 @@
   "Your antivirus stopped the download": "Tu antivirus detuvo la descarga",
   "Your disk is full": "Tu disco está lleno",
   "Your saved sign-in stopped working": "Tu sesión guardada dejó de funcionar",
-  "Your VPN or proxy got in the way": "Tu VPN o proxy no dejó pasar la descarga"
+  "Your VPN or proxy got in the way": "Tu VPN o proxy no dejó pasar la descarga",
+  "Help": "Ayuda",
+  "More help": "Más ayuda",
+  "Wait about an hour. Trying over and over does not help.": "Espera más o menos una hora. Intentarlo una y otra vez no ayuda."
 }

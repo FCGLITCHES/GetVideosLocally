@@ -397,6 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const failureHelpSteps = document.getElementById('failureHelpSteps');
     const failureHelpActions = document.getElementById('failureHelpActions');
     const failureHelpPrimaryBtn = document.getElementById('failureHelpPrimaryBtn');
+    const failureHelpLink = document.getElementById('failureHelpLink');
     const dismissFailureHelpBtn = document.getElementById('dismissFailureHelpBtn');
     const youtubeDownloadLinksArea = document.getElementById('downloadLinksArea');
     const emptyDownloadState = document.getElementById('emptyDownloadState');
@@ -1815,7 +1816,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         // Nothing to open when the failure came without its page.
         const usable = url || !['open_page', 'verify', 'sign_in'].includes(help.action);
-        return { ...help, steps: [], action: usable ? actions[help.action] : actions.retry, actionLabel: usable ? help.actionLabel : t('Try again') };
+        return { ...help, helpUrl: window.failureHelp.helpUrl(help.id, t.lang), steps: [], action: usable ? actions[help.action] : actions.retry, actionLabel: usable ? help.actionLabel : t('Try again') };
     }
 
     // Retries every failed download with the same cause. A link that failed
@@ -1907,6 +1908,11 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             failureHelpActionHandler = null;
             setElementHiddenState(failureHelpActions, true);
+        }
+
+        if (failureHelpLink) {
+            failureHelpLink.hidden = !config.helpUrl;
+            if (config.helpUrl) failureHelpLink.href = config.helpUrl;
         }
 
         setElementHiddenState(failureHelpPanel, false);
@@ -5486,6 +5492,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderFailurePopupText();
         failurePopupFix = help.action;
         failurePopupFixBtn.textContent = help.actionLabel;
+        document.getElementById('failurePopupHelpLink').href = help.helpUrl;
         hideAppUpdateCard();
         renderFailurePopupUpdate();
         failurePopupElement.hidden = false;

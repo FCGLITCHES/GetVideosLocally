@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "De site laat deze video niet zien waar jij bent, dus de app kan hem ook niet ophalen.",
   "The store opens. Press the blue button there, then say yes.": "De winkel gaat open. Klik daar op de blauwe knop en zeg dan ja.",
   "There is no video on that page": "Er staat geen video op die pagina",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Er waren veel downloads in korte tijd. Wacht 10 minuten en probeer het opnieuw.",
   "This live video has just ended": "Deze livevideo is net afgelopen",
   "This live video has not started yet": "Deze livevideo is nog niet begonnen",
   "This video does not come in that quality": "Deze video is er niet in die kwaliteit",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "Je antivirusprogramma heeft de download gestopt",
   "Your disk is full": "Je schijf is vol",
   "Your saved sign-in stopped working": "Je opgeslagen aanmelding werkt niet meer",
-  "Your VPN or proxy got in the way": "Je VPN of proxy zat in de weg"
+  "Your VPN or proxy got in the way": "Je VPN of proxy zat in de weg",
+  "Help": "Hulp",
+  "More help": "Meer hulp",
+  "Wait about an hour. Trying over and over does not help.": "Wacht ongeveer een uur. Steeds opnieuw proberen helpt niet."
 }
