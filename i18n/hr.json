@@ -1413,7 +1413,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Web-mjesto ga ne prikazuje ondje gdje se nalazite pa ga ni aplikacija ne može preuzeti.",
   "The store opens. Press the blue button there, then say yes.": "Otvara se trgovina. Ondje pritisnite plavi gumb pa potvrdite.",
   "There is no video on that page": "Na toj stranici nema videozapisa",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Bilo je puno preuzimanja u kratkom vremenu. Pričekajte 10 minuta pa pokušajte ponovno.",
   "This live video has just ended": "Ovaj prijenos uživo upravo je završio",
   "This live video has not started yet": "Ovaj prijenos uživo još nije počeo",
   "This video does not come in that quality": "Ovaj videozapis ne postoji u toj kvaliteti",
@@ -1439,5 +1438,8 @@
   "Your antivirus stopped the download": "Vaš je antivirus zaustavio preuzimanje",
   "Your disk is full": "Vaš je disk pun",
   "Your saved sign-in stopped working": "Vaša spremljena prijava više ne radi",
-  "Your VPN or proxy got in the way": "Smetao je vaš VPN ili proxy"
+  "Your VPN or proxy got in the way": "Smetao je vaš VPN ili proxy",
+  "Help": "Pomoć",
+  "More help": "Više pomoći",
+  "Wait about an hour. Trying over and over does not help.": "Pričekajte otprilike sat vremena. Stalno pokušavanje ne pomaže."
 }

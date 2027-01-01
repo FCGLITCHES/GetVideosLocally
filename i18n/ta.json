@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "நீங்கள் இருக்கும் இடத்தில் தளம் இதைக் காட்டுவதில்லை, அதனால் செயலியாலும் இதைப் பெற முடியாது.",
   "The store opens. Press the blue button there, then say yes.": "ஸ்டோர் திறக்கும். அங்கே உள்ள நீல நிறப் பொத்தானை அழுத்தி, பிறகு சம்மதம் தெரிவிக்கவும்.",
   "There is no video on that page": "அந்தப் பக்கத்தில் வீடியோ இல்லை",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "குறுகிய நேரத்தில் நிறைய பதிவிறக்கங்கள் நடந்தன. 10 நிமிடங்கள் காத்திருந்து, மீண்டும் முயலவும்.",
   "This live video has just ended": "இந்த நேரலை வீடியோ இப்போதுதான் முடிந்தது",
   "This live video has not started yet": "இந்த நேரலை வீடியோ இன்னும் தொடங்கவில்லை",
   "This video does not come in that quality": "இந்த வீடியோ அந்தத் தரத்தில் கிடைக்காது",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "உங்கள் வைரஸ் தடுப்பு மென்பொருள் பதிவிறக்கத்தை நிறுத்தியது",
   "Your disk is full": "உங்கள் வட்டு நிரம்பிவிட்டது",
   "Your saved sign-in stopped working": "நீங்கள் சேமித்த உள்நுழைவு இப்போது வேலை செய்யவில்லை",
-  "Your VPN or proxy got in the way": "உங்கள் VPN அல்லது ப்ராக்ஸி தடையாக இருந்தது"
+  "Your VPN or proxy got in the way": "உங்கள் VPN அல்லது ப்ராக்ஸி தடையாக இருந்தது",
+  "Help": "உதவி",
+  "More help": "மேலும் உதவி",
+  "Wait about an hour. Trying over and over does not help.": "சுமார் ஒரு மணிநேரம் காத்திருங்கள். திரும்பத் திரும்ப முயல்வது உதவாது."
 }

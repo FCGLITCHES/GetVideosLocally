@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "तुम्ही जिथे आहात तिथे साइट हा व्हिडिओ दाखवत नाही, म्हणून अॅपलाही तो मिळत नाही.",
   "The store opens. Press the blue button there, then say yes.": "स्टोअर उघडेल. तिथले निळे बटण दाबा, मग \"हो\" म्हणा.",
   "There is no video on that page": "त्या पेजवर व्हिडिओ नाही",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "थोड्याच वेळात खूप डाउनलोड झाले. 10 मिनिटे थांबा, मग पुन्हा प्रयत्न करा.",
   "This live video has just ended": "हा लाइव्ह व्हिडिओ नुकताच संपला",
   "This live video has not started yet": "हा लाइव्ह व्हिडिओ अजून सुरू झालेला नाही",
   "This video does not come in that quality": "हा व्हिडिओ त्या गुणवत्तेत मिळत नाही",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "तुमच्या अँटीव्हायरसने डाउनलोड थांबवले",
   "Your disk is full": "तुमची डिस्क भरली आहे",
   "Your saved sign-in stopped working": "तुमचे जतन केलेले साइन-इन आता चालत नाही",
-  "Your VPN or proxy got in the way": "तुमच्या VPN किंवा प्रॉक्सीमुळे अडथळा आला"
+  "Your VPN or proxy got in the way": "तुमच्या VPN किंवा प्रॉक्सीमुळे अडथळा आला",
+  "Help": "मदत",
+  "More help": "आणखी मदत",
+  "Wait about an hour. Trying over and over does not help.": "सुमारे एक तास थांबा. पुन्हा पुन्हा प्रयत्न केल्याने फायदा होत नाही."
 }

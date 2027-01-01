@@ -1269,7 +1269,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "เว็บไซต์ไม่แสดงวิดีโอนี้ในที่ที่คุณอยู่ แอปจึงดึงมาไม่ได้เช่นกัน",
   "The store opens. Press the blue button there, then say yes.": "ร้านค้าจะเปิดขึ้นมา กดปุ่มสีน้ำเงินที่นั่น แล้วกดตกลง",
   "There is no video on that page": "ไม่มีวิดีโอในหน้านั้น",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "มีการดาวน์โหลดจำนวนมากในเวลาสั้น ๆ รอ 10 นาที แล้วลองอีกครั้ง",
   "This live video has just ended": "วิดีโอสดนี้เพิ่งจบไป",
   "This live video has not started yet": "วิดีโอสดนี้ยังไม่เริ่ม",
   "This video does not come in that quality": "วิดีโอนี้ไม่มีคุณภาพแบบนั้น",
@@ -1295,5 +1294,8 @@
   "Your antivirus stopped the download": "โปรแกรมป้องกันไวรัสของคุณหยุดการดาวน์โหลด",
   "Your disk is full": "ดิสก์ของคุณเต็ม",
   "Your saved sign-in stopped working": "การลงชื่อเข้าใช้ที่บันทึกไว้ใช้ไม่ได้แล้ว",
-  "Your VPN or proxy got in the way": "VPN หรือพร็อกซีของคุณขวางอยู่"
+  "Your VPN or proxy got in the way": "VPN หรือพร็อกซีของคุณขวางอยู่",
+  "Help": "ช่วยเหลือ",
+  "More help": "ความช่วยเหลือเพิ่มเติม",
+  "Wait about an hour. Trying over and over does not help.": "รอประมาณหนึ่งชั่วโมง การลองซ้ำ ๆ ไม่ช่วยอะไร"
 }

@@ -1269,7 +1269,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "该网站在你所在的地区不提供这个视频，所以应用也无法获取。",
   "The store opens. Press the blue button there, then say yes.": "商店会打开。点那里的蓝色按钮，然后点同意。",
   "There is no video on that page": "那个页面上没有视频",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "短时间内下载太多了。请等 10 分钟，然后重试。",
   "This live video has just ended": "这场直播刚刚结束",
   "This live video has not started yet": "这场直播还没有开始",
   "This video does not come in that quality": "这个视频没有这种画质",
@@ -1295,5 +1294,8 @@
   "Your antivirus stopped the download": "杀毒软件阻止了这次下载",
   "Your disk is full": "你的磁盘已满",
   "Your saved sign-in stopped working": "你保存的登录已失效",
-  "Your VPN or proxy got in the way": "你的 VPN 或代理造成了阻碍"
+  "Your VPN or proxy got in the way": "你的 VPN 或代理造成了阻碍",
+  "Help": "帮助",
+  "More help": "更多帮助",
+  "Wait about an hour. Trying over and over does not help.": "等大约一个小时。反复尝试没有用。"
 }

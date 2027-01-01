@@ -1450,7 +1450,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Сайт не показує це відео там, де ви зараз, тому й застосунок не може його отримати.",
   "The store opens. Press the blue button there, then say yes.": "Відкриється магазин. Натисніть там синю кнопку й погодьтеся.",
   "There is no video on that page": "На цій сторінці немає відео",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "За короткий час було багато завантажень. Зачекайте 10 хвилин і спробуйте ще раз.",
   "This live video has just ended": "Ця трансляція щойно закінчилася",
   "This live video has not started yet": "Ця трансляція ще не почалася",
   "This video does not come in that quality": "Це відео недоступне в такій якості",
@@ -1476,5 +1475,8 @@
   "Your antivirus stopped the download": "Ваш антивірус зупинив завантаження",
   "Your disk is full": "Ваш диск заповнений",
   "Your saved sign-in stopped working": "Ваш збережений вхід більше не діє",
-  "Your VPN or proxy got in the way": "Завадив ваш VPN або проксі"
+  "Your VPN or proxy got in the way": "Завадив ваш VPN або проксі",
+  "Help": "Довідка",
+  "More help": "Більше довідки",
+  "Wait about an hour. Trying over and over does not help.": "Зачекайте приблизно годину. Пробувати знову й знову не допоможе."
 }

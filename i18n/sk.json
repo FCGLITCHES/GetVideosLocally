@@ -1450,7 +1450,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Web toto video na mieste, kde ste, neukazuje, preto ho nedokáže získať ani aplikácia.",
   "The store opens. Press the blue button there, then say yes.": "Otvorí sa obchod. Kliknite tam na modré tlačidlo a potom súhlaste.",
   "There is no video on that page": "Na tejto stránke nie je žiadne video",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Za krátky čas bolo veľa sťahovaní. Počkajte 10 minút a skúste to znova.",
   "This live video has just ended": "Toto živé vysielanie sa práve skončilo",
   "This live video has not started yet": "Toto živé vysielanie sa ešte nezačalo",
   "This video does not come in that quality": "Toto video nie je v tejto kvalite",
@@ -1476,5 +1475,8 @@
   "Your antivirus stopped the download": "Váš antivírus zastavil sťahovanie",
   "Your disk is full": "Váš disk je plný",
   "Your saved sign-in stopped working": "Vaše uložené prihlásenie prestalo fungovať",
-  "Your VPN or proxy got in the way": "Prekážala vaša VPN alebo proxy"
+  "Your VPN or proxy got in the way": "Prekážala vaša VPN alebo proxy",
+  "Help": "Pomoc",
+  "More help": "Ďalšia pomoc",
+  "Wait about an hour. Trying over and over does not help.": "Počkajte asi hodinu. Skúšať to stále dookola nepomáha."
 }

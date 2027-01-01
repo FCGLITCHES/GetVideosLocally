@@ -5620,7 +5620,9 @@ const env = loadEnv(process.env);
       process.send({ type: "server_ready", port: PORT, serverToken });
     }
 
-    if (!process.versions.electron && !process.env.ELECTRON_RUN_AS_NODE) {
+    // Only for someone who starts the server by hand. The app and the test
+    // scripts start it as a child process and open their own window.
+    if (!process.send && !process.versions.electron && !process.env.ELECTRON_RUN_AS_NODE) {
       await open(`http://127.0.0.1:${PORT}`);
     }
 

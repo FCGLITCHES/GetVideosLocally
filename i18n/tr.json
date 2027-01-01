@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Site bunu bulunduğunuz yerde göstermiyor, bu yüzden uygulama da alamıyor.",
   "The store opens. Press the blue button there, then say yes.": "Mağaza açılır. Oradaki mavi düğmeye basın, ardından onaylayın.",
   "There is no video on that page": "Bu sayfada video yok",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Kısa sürede çok fazla indirme yapıldı. 10 dakika bekleyin, ardından yeniden deneyin.",
   "This live video has just ended": "Bu canlı yayın az önce bitti",
   "This live video has not started yet": "Bu canlı yayın henüz başlamadı",
   "This video does not come in that quality": "Bu video o kalitede yok",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "Virüsten koruma programınız indirmeyi durdurdu",
   "Your disk is full": "Diskiniz dolu",
   "Your saved sign-in stopped working": "Kayıtlı oturumunuz artık çalışmıyor",
-  "Your VPN or proxy got in the way": "VPN'iniz veya proxy'niz engel oldu"
+  "Your VPN or proxy got in the way": "VPN'iniz veya proxy'niz engel oldu",
+  "Help": "Yardım",
+  "More help": "Daha fazla yardım",
+  "Wait about an hour. Trying over and over does not help.": "Yaklaşık bir saat bekleyin. Tekrar tekrar denemek işe yaramaz."
 }

@@ -1269,7 +1269,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Trang web không cho xem video này ở nơi bạn đang ở, nên ứng dụng cũng không lấy được.",
   "The store opens. Press the blue button there, then say yes.": "Cửa hàng sẽ mở ra. Hãy nhấn nút màu xanh dương ở đó, rồi đồng ý.",
   "There is no video on that page": "Không có video nào trên trang đó",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Có quá nhiều lượt tải xuống trong thời gian ngắn. Hãy đợi 10 phút, rồi thử lại.",
   "This live video has just ended": "Video trực tiếp này vừa kết thúc",
   "This live video has not started yet": "Video trực tiếp này chưa bắt đầu",
   "This video does not come in that quality": "Video này không có chất lượng đó",
@@ -1295,5 +1294,8 @@
   "Your antivirus stopped the download": "Phần mềm diệt virus của bạn đã chặn lượt tải xuống",
   "Your disk is full": "Ổ đĩa của bạn đã đầy",
   "Your saved sign-in stopped working": "Đăng nhập đã lưu của bạn không còn hoạt động",
-  "Your VPN or proxy got in the way": "VPN hoặc proxy của bạn đã gây cản trở"
+  "Your VPN or proxy got in the way": "VPN hoặc proxy của bạn đã gây cản trở",
+  "Help": "Trợ giúp",
+  "More help": "Trợ giúp thêm",
+  "Wait about an hour. Trying over and over does not help.": "Đợi khoảng một giờ. Thử đi thử lại cũng không giúp được gì."
 }

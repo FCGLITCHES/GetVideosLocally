@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Nettstedet viser den ikke der du er, så appen får heller ikke tak i den.",
   "The store opens. Press the blue button there, then say yes.": "Butikken åpnes. Trykk på den blå knappen der, og svar ja.",
   "There is no video on that page": "Det er ingen video på den siden",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Det var mange nedlastinger på kort tid. Vent i 10 minutter, og prøv igjen.",
   "This live video has just ended": "Denne direktesendingen er nettopp ferdig",
   "This live video has not started yet": "Denne direktesendingen har ikke startet ennå",
   "This video does not come in that quality": "Denne videoen finnes ikke i den kvaliteten",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "Antivirusprogrammet stoppet nedlastingen",
   "Your disk is full": "Disken din er full",
   "Your saved sign-in stopped working": "Den lagrede påloggingen din virker ikke lenger",
-  "Your VPN or proxy got in the way": "VPN eller proxy kom i veien"
+  "Your VPN or proxy got in the way": "VPN eller proxy kom i veien",
+  "Help": "Hjelp",
+  "More help": "Mer hjelp",
+  "Wait about an hour. Trying over and over does not help.": "Vent i omtrent en time. Det hjelper ikke å prøve om og om igjen."
 }

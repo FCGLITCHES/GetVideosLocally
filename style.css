@@ -5254,6 +5254,10 @@ button {
     display: inline;
 }
 
+a.action-btn {
+    text-decoration: none;
+}
+
 .action-btn.primary {
     background: var(--btn-primary);
     color: white;
@@ -10017,6 +10021,7 @@ button.history-action-btn[class]:active:not(:disabled),
     animation: app-update-card-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+.failure-help-actions [hidden],
 .failure-popup [hidden],
 .failure-popup[hidden] {
     display: none;

@@ -1524,7 +1524,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "الموقع لا يعرضه في المكان الذي أنت فيه، لذلك لا يستطيع التطبيق جلبه أيضًا.",
   "The store opens. Press the blue button there, then say yes.": "سيُفتح المتجر. اضغط على الزر الأزرق هناك، ثم وافق.",
   "There is no video on that page": "لا يوجد فيديو في هذه الصفحة",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "جرت تنزيلات كثيرة في وقت قصير. انتظر 10 دقائق، ثم حاول مرة أخرى.",
   "This live video has just ended": "انتهى هذا البث المباشر للتو",
   "This live video has not started yet": "لم يبدأ هذا البث المباشر بعد",
   "This video does not come in that quality": "هذا الفيديو غير متوفر بهذه الجودة",
@@ -1550,5 +1549,8 @@
   "Your antivirus stopped the download": "أوقف برنامج مكافحة الفيروسات التنزيل",
   "Your disk is full": "القرص ممتلئ",
   "Your saved sign-in stopped working": "لم يعد تسجيل دخولك المحفوظ يعمل",
-  "Your VPN or proxy got in the way": "عطّل VPN أو الخادم الوكيل التنزيل"
+  "Your VPN or proxy got in the way": "عطّل VPN أو الخادم الوكيل التنزيل",
+  "Help": "المساعدة",
+  "More help": "مزيد من المساعدة",
+  "Wait about an hour. Trying over and over does not help.": "انتظر نحو ساعة. تكرار المحاولة مرة بعد مرة لا يفيد."
 }

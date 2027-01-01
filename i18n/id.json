@@ -1269,7 +1269,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Situs ini tidak menampilkannya di tempat Anda, jadi aplikasi juga tidak bisa mengambilnya.",
   "The store opens. Press the blue button there, then say yes.": "Toko akan terbuka. Tekan tombol biru di sana, lalu setujui.",
   "There is no video on that page": "Tidak ada video di halaman itu",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Ada banyak unduhan dalam waktu singkat. Tunggu 10 menit, lalu coba lagi.",
   "This live video has just ended": "Video live ini baru saja berakhir",
   "This live video has not started yet": "Video live ini belum dimulai",
   "This video does not come in that quality": "Video ini tidak tersedia dalam kualitas itu",
@@ -1295,5 +1294,8 @@
   "Your antivirus stopped the download": "Antivirus Anda menghentikan unduhan",
   "Your disk is full": "Disk Anda penuh",
   "Your saved sign-in stopped working": "Login yang tersimpan tidak berfungsi lagi",
-  "Your VPN or proxy got in the way": "VPN atau proxy Anda menghalangi unduhan"
+  "Your VPN or proxy got in the way": "VPN atau proxy Anda menghalangi unduhan",
+  "Help": "Bantuan",
+  "More help": "Bantuan lainnya",
+  "Wait about an hour. Trying over and over does not help.": "Tunggu sekitar satu jam. Mencoba terus-menerus tidak membantu."
 }

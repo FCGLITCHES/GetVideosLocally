@@ -1269,7 +1269,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "お住まいの地域ではサイトに表示されないため、アプリでも取得できません。",
   "The store opens. Press the blue button there, then say yes.": "ストアが開きます。青いボタンを押して、確認が出たら許可してください。",
   "There is no video on that page": "そのページには動画がありません",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "短い時間にたくさんダウンロードしました。10分待ってから、もう一度お試しください。",
   "This live video has just ended": "このライブ動画は終わったばかりです",
   "This live video has not started yet": "このライブ動画はまだ始まっていません",
   "This video does not come in that quality": "この動画には、その画質がありません",
@@ -1295,5 +1294,8 @@
   "Your antivirus stopped the download": "ウイルス対策ソフトがダウンロードを止めました",
   "Your disk is full": "ディスクがいっぱいです",
   "Your saved sign-in stopped working": "保存したサインインが使えなくなりました",
-  "Your VPN or proxy got in the way": "VPNかプロキシがじゃまをしています"
+  "Your VPN or proxy got in the way": "VPNかプロキシがじゃまをしています",
+  "Help": "ヘルプ",
+  "More help": "ヘルプをもっと見る",
+  "Wait about an hour. Trying over and over does not help.": "1時間ほど待ちます。何度も試しても、よくなりません。"
 }

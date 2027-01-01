@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Ο ιστότοπος δεν το δείχνει εκεί που βρίσκεστε, οπότε ούτε η εφαρμογή μπορεί να το πάρει.",
   "The store opens. Press the blue button there, then say yes.": "Θα ανοίξει το κατάστημα. Πατήστε εκεί το μπλε κουμπί και μετά πείτε ναι.",
   "There is no video on that page": "Δεν υπάρχει βίντεο σε αυτή τη σελίδα",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Έγιναν πολλές λήψεις σε λίγη ώρα. Περιμένετε 10 λεπτά και δοκιμάστε ξανά.",
   "This live video has just ended": "Αυτή η ζωντανή μετάδοση μόλις τελείωσε",
   "This live video has not started yet": "Αυτή η ζωντανή μετάδοση δεν έχει ξεκινήσει ακόμη",
   "This video does not come in that quality": "Αυτό το βίντεο δεν υπάρχει σε αυτή την ποιότητα",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "Το antivirus σας σταμάτησε τη λήψη",
   "Your disk is full": "Ο δίσκος σας είναι γεμάτος",
   "Your saved sign-in stopped working": "Η αποθηκευμένη σύνδεσή σας δεν ισχύει πια",
-  "Your VPN or proxy got in the way": "Το VPN ή ο proxy σας εμπόδισε τη λήψη"
+  "Your VPN or proxy got in the way": "Το VPN ή ο proxy σας εμπόδισε τη λήψη",
+  "Help": "Βοήθεια",
+  "More help": "Περισσότερη βοήθεια",
+  "Wait about an hour. Trying over and over does not help.": "Περιμένετε περίπου μία ώρα. Δεν βοηθά να δοκιμάζετε ξανά και ξανά."
 }

@@ -85,7 +85,7 @@
             age: { title: t('This video is for adults only'), description: t('{site} only shows it to a signed-in account that is old enough.', { site: name }), ...show },
             members: { title: t('This video is for members only'), description: t('Are you a member? Sign in with that account and we will get the video for you.'), ...show },
             private: { title: t('This video is private'), description: t('Only people the owner chose can watch it. If you are one of them, sign in with that account.'), ...show },
-            slow_down: { title: t('{site} needs a short break', { site: name }), description: t('There were a lot of downloads in a short time. Wait 10 minutes, then try again.'), ...retry },
+            slow_down: { title: t('{site} needs a short break', { site: name }), description: t('Wait about an hour. Trying over and over does not help.'), ...retry },
             country: { title: t('This video is blocked in your country'), description: t('The site does not show it where you are, so the app cannot get it either.'), ...open },
             locked: { title: t('This video is locked'), description: t('Sites like Netflix and Spotify lock what they play, so no app can save it.'), ...paste },
             wrong_page: { title: t('That link is not a video page'), description: t('Open the video itself, copy the link at the top of your browser, and paste it here.'), ...paste },
@@ -108,7 +108,14 @@
         return { id: group, signIn: SIGN_IN_GROUPS.has(group), ...texts[group] };
     }
 
-    const api = { CAUSE_GROUPS, SIGN_IN_GROUPS, causeGroup, describe };
+    // The full answer on our website. Its entries carry these group names, so a
+    // new group needs an entry there too (src/content/help.js in the site).
+    function helpUrl(group, lang = 'en') {
+        const page = `https://getvideoslocally.com/help?lang=${encodeURIComponent(lang)}`;
+        return group ? `${page}#${group.replace(/_/g, '-')}` : page;
+    }
+
+    const api = { CAUSE_GROUPS, SIGN_IN_GROUPS, causeGroup, describe, helpUrl };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.failureHelp = api;
 })(typeof window === 'undefined' ? globalThis : window);

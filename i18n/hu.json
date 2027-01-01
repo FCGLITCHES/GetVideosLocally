@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "A webhely nem mutatja meg ott, ahol Ön van, ezért az alkalmazás sem tudja letölteni.",
   "The store opens. Press the blue button there, then say yes.": "Megnyílik az áruház. Nyomja meg ott a kék gombot, majd fogadja el.",
   "There is no video on that page": "Ezen az oldalon nincs videó",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Rövid idő alatt sok letöltés volt. Várjon 10 percet, majd próbálja újra.",
   "This live video has just ended": "Ez az élő videó most ért véget",
   "This live video has not started yet": "Ez az élő videó még nem kezdődött el",
   "This video does not come in that quality": "Ez a videó nem érhető el ebben a minőségben",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "A vírusirtó leállította a letöltést",
   "Your disk is full": "Megtelt a lemez",
   "Your saved sign-in stopped working": "A mentett bejelentkezése már nem működik",
-  "Your VPN or proxy got in the way": "Közbeszólt a VPN vagy a proxy"
+  "Your VPN or proxy got in the way": "Közbeszólt a VPN vagy a proxy",
+  "Help": "Súgó",
+  "More help": "További segítség",
+  "Wait about an hour. Trying over and over does not help.": "Várjon körülbelül egy órát. Az állandó próbálkozás nem segít."
 }

@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Tovuti haiionyeshi mahali ulipo, kwa hiyo programu pia haiwezi kuipata.",
   "The store opens. Press the blue button there, then say yes.": "Duka litafunguka. Bofya kitufe cha bluu hapo, kisha ukubali.",
   "There is no video on that page": "Hakuna video kwenye ukurasa huo",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Kulikuwa na vipakuliwa vingi kwa muda mfupi. Subiri dakika 10, kisha ujaribu tena.",
   "This live video has just ended": "Video hii ya moja kwa moja imeisha sasa hivi",
   "This live video has not started yet": "Video hii ya moja kwa moja bado haijaanza",
   "This video does not come in that quality": "Video hii haipatikani kwa ubora huo",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "Programu yako ya kuzuia virusi imesimamisha upakuaji",
   "Your disk is full": "Diski yako imejaa",
   "Your saved sign-in stopped working": "Kuingia kwako kulikohifadhiwa hakufanyi kazi tena",
-  "Your VPN or proxy got in the way": "VPN au proksi yako imezuia upakuaji"
+  "Your VPN or proxy got in the way": "VPN au proksi yako imezuia upakuaji",
+  "Help": "Msaada",
+  "More help": "Msaada zaidi",
+  "Wait about an hour. Trying over and over does not help.": "Subiri kama saa moja. Kujaribu tena na tena hakusaidii."
 }

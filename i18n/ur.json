@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "جہاں آپ ہیں وہاں سائٹ اسے نہیں دکھاتی، اس لیے ایپ بھی اسے حاصل نہیں کر سکتی۔",
   "The store opens. Press the blue button there, then say yes.": "اسٹور کھل جائے گا۔ وہاں نیلا بٹن دبائیں، پھر ہاں کر دیں۔",
   "There is no video on that page": "اس صفحے پر کوئی ویڈیو نہیں ہے",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "تھوڑے وقت میں بہت سے ڈاؤن لوڈز ہوئے۔ 10 منٹ انتظار کریں، پھر دوبارہ کوشش کریں۔",
   "This live video has just ended": "یہ لائیو ویڈیو ابھی ابھی ختم ہوئی ہے",
   "This live video has not started yet": "یہ لائیو ویڈیو ابھی شروع نہیں ہوئی",
   "This video does not come in that quality": "یہ ویڈیو اس معیار میں نہیں ملتی",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "آپ کے اینٹی وائرس نے ڈاؤن لوڈ روک دیا",
   "Your disk is full": "آپ کی ڈسک بھر گئی ہے",
   "Your saved sign-in stopped working": "آپ کا محفوظ کیا ہوا سائن اِن اب کام نہیں کر رہا",
-  "Your VPN or proxy got in the way": "آپ کا VPN یا پراکسی رکاوٹ بن گیا"
+  "Your VPN or proxy got in the way": "آپ کا VPN یا پراکسی رکاوٹ بن گیا",
+  "Help": "مدد",
+  "More help": "مزید مدد",
+  "Wait about an hour. Trying over and over does not help.": "تقریباً ایک گھنٹہ انتظار کریں۔ بار بار کوشش کرنے سے فائدہ نہیں ہوتا۔"
 }

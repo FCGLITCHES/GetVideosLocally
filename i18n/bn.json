@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "আপনি যেখানে আছেন সেখানে সাইটটি এটি দেখায় না, তাই অ্যাপও এটি আনতে পারে না।",
   "The store opens. Press the blue button there, then say yes.": "স্টোর খুলবে। সেখানে নীল বোতামে চাপুন, তারপর সম্মতি দিন।",
   "There is no video on that page": "ওই পেজে কোনো ভিডিও নেই",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "অল্প সময়ে অনেক ডাউনলোড হয়েছে। ১০ মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
   "This live video has just ended": "এই লাইভ ভিডিওটি এইমাত্র শেষ হয়েছে",
   "This live video has not started yet": "এই লাইভ ভিডিওটি এখনও শুরু হয়নি",
   "This video does not come in that quality": "এই ভিডিওটি ওই মানে পাওয়া যায় না",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "আপনার অ্যান্টিভাইরাস ডাউনলোডটি থামিয়ে দিয়েছে",
   "Your disk is full": "আপনার ডিস্ক ভরে গেছে",
   "Your saved sign-in stopped working": "আপনার সেভ করা সাইন-ইন আর কাজ করছে না",
-  "Your VPN or proxy got in the way": "আপনার VPN বা প্রক্সি বাধা দিয়েছে"
+  "Your VPN or proxy got in the way": "আপনার VPN বা প্রক্সি বাধা দিয়েছে",
+  "Help": "সাহায্য",
+  "More help": "আরও সাহায্য",
+  "Wait about an hour. Trying over and over does not help.": "প্রায় এক ঘণ্টা অপেক্ষা করুন। বারবার চেষ্টা করলে লাভ হয় না।"
 }

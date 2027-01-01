@@ -1337,7 +1337,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "Tapak itu tidak menunjukkannya di tempat anda, jadi apl ini juga tidak dapat mengambilnya.",
   "The store opens. Press the blue button there, then say yes.": "Kedai akan dibuka. Tekan butang biru di sana, kemudian setuju.",
   "There is no video on that page": "Tiada video di halaman itu",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "Terlalu banyak muat turun dalam masa yang singkat. Tunggu 10 minit, kemudian cuba lagi.",
   "This live video has just ended": "Video langsung ini baru sahaja tamat",
   "This live video has not started yet": "Video langsung ini belum bermula",
   "This video does not come in that quality": "Video ini tiada dalam kualiti itu",
@@ -1363,5 +1362,8 @@
   "Your antivirus stopped the download": "Antivirus anda menghentikan muat turun",
   "Your disk is full": "Cakera anda penuh",
   "Your saved sign-in stopped working": "Log masuk anda yang disimpan tidak berfungsi lagi",
-  "Your VPN or proxy got in the way": "VPN atau proksi anda menghalang"
+  "Your VPN or proxy got in the way": "VPN atau proksi anda menghalang",
+  "Help": "Bantuan",
+  "More help": "Bantuan lanjut",
+  "Wait about an hour. Trying over and over does not help.": "Tunggu kira-kira sejam. Mencuba berulang kali tidak membantu."
 }

@@ -1376,7 +1376,6 @@
   "The site does not show it where you are, so the app cannot get it either.": "سایت آن را در جایی که هستید نشان نمی‌دهد، پس برنامه هم نمی‌تواند آن را بگیرد.",
   "The store opens. Press the blue button there, then say yes.": "فروشگاه باز می‌شود. آنجا دکمهٔ آبی را بزنید و بعد تأیید کنید.",
   "There is no video on that page": "در این صفحه ویدیویی نیست",
-  "There were a lot of downloads in a short time. Wait 10 minutes, then try again.": "در زمان کوتاهی دانلودهای زیادی انجام شد. ۱۰ دقیقه صبر کنید، بعد دوباره امتحان کنید.",
   "This live video has just ended": "این پخش زنده همین الان تمام شد",
   "This live video has not started yet": "این پخش زنده هنوز شروع نشده است",
   "This video does not come in that quality": "این ویدیو با این کیفیت وجود ندارد",
@@ -1402,5 +1401,8 @@
   "Your antivirus stopped the download": "آنتی‌ویروس شما جلوی دانلود را گرفت",
   "Your disk is full": "دیسک شما پر است",
   "Your saved sign-in stopped working": "ورود ذخیره‌شدهٔ شما دیگر کار نمی‌کند",
-  "Your VPN or proxy got in the way": "VPN یا پروکسی شما جلوی کار را گرفت"
+  "Your VPN or proxy got in the way": "VPN یا پروکسی شما جلوی کار را گرفت",
+  "Help": "راهنما",
+  "More help": "راهنمایی بیشتر",
+  "Wait about an hour. Trying over and over does not help.": "حدود یک ساعت صبر کنید. پشت سر هم امتحان کردن کمکی نمی‌کند."
 }
