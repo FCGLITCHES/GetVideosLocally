@@ -227,13 +227,17 @@ test("a scheduled download waits while the app may be restarting, and keeps its 
 
   schedule("held");
   assert.equal(answerDownloadsInFlight(), 0);
-  t.mock.timers.tick(5000);
+  // Even when the shutdown request fails and the app ends the backend by force.
+  const shutdown = read("electron-main.js").split("function shutdownBackendServer()")[1];
+  const forcedMs = Number(shutdown.match(/exitingProcess\.kill\(\);\s*\}, (\d+)\);/)[1]);
+  const probeMs = 3000;
+  t.mock.timers.tick(forcedMs + probeMs);
   await settle();
   assert.deepEqual(started, []);
   assert.ok(scheduledDownloads.has("held"), "a restart now still finds the schedule");
 
   // No restart came, so it starts by itself.
-  t.mock.timers.tick(5001);
+  t.mock.timers.tick(30000);
   t.mock.timers.tick(1);
   await settle();
   assert.deepEqual(started, ["held"]);

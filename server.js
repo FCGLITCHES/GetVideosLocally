@@ -1206,7 +1206,8 @@ const env = loadEnv(process.env);
   // After the app hears "nothing is running" it may restart at once. Scheduled
   // downloads wait out that moment with their schedule still saved, so the
   // restarted app runs them; if no restart follows, they start a little later.
-  const RESTART_HOLD_MS = 10000;
+  // Longer than the app waits before it ends this process by force (12 seconds).
+  const RESTART_HOLD_MS = 30000;
   let scheduledStartsHeldUntil = 0;
   function answerDownloadsInFlight() {
     if (downloadWorkInFlight === 0) scheduledStartsHeldUntil = Date.now() + RESTART_HOLD_MS;
