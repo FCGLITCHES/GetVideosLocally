@@ -143,6 +143,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
   openBrowserExtensionsPage: (browserId) => ipcRenderer.invoke("open-browser-extensions-page", browserId),
   revealExtensionFolder: () => ipcRenderer.invoke("reveal-extension-folder"),
   openExtensionStore: (browserId) => ipcRenderer.invoke("open-extension-store", browserId),
+  openPageInBrowser: (browserId, url) => ipcRenderer.invoke("open-page-in-browser", browserId, url),
   openExtensionGuide: () => ipcRenderer.invoke("open-extension-guide"),
   onOpenExtensionGuide: (callback) => ipcRenderer.on("open-extension-guide", () => callback()),
   // Close confirmation UI

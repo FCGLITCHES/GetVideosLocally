@@ -111,7 +111,7 @@ const { getCookiesFilePath, isValidCookiesText } = require('./backend/utils/cook
 const { browserUserAgent, cookieMatchesHosts, createCookieReset, mergeCookiesText, normalizeVerificationUrl } =require('./backend/utils/verification-cookies');
 const { mergeCookieImport, removeCookieSite, summarizeCookieSites, withoutSignedOutSessions } = require('./backend/utils/cookie-jar');
 const { addPairing, isValidKey: isValidExtensionKey, listPairings, removePairing } = require('./backend/routes/extension-routes');
-const { STORE_URL: EXTENSION_STORE_URL, detectBrowsers, openExtensionsPage, prepareExtensionFolder } = require('./backend/utils/extension-install');
+const { STORE_URL: EXTENSION_STORE_URL, defaultBrowserFirst, detectBrowsers, openExtensionsPage, prepareExtensionFolder } = require('./backend/utils/extension-install');
 const { contentFilter_isBlockedUrl } = require('./backend/shared/content-filter');
 const { matchLanguage, matchFirstLanguage } = require('./public/i18n/languages.js');
 const { tr, fillUiText } = require('./backend/utils/ui-message');
@@ -1155,8 +1155,17 @@ function installedExtensionDir() {
 
 let detectedBrowsers = null;
 function getDetectedBrowsers() {
-  if (!detectedBrowsers) detectedBrowsers = detectBrowsers();
+  if (!detectedBrowsers) detectedBrowsers = defaultBrowserFirst(detectBrowsers(), app.getApplicationNameForProtocol('https://'));
   return detectedBrowsers;
+}
+
+// Without an address: the extension's store page for that browser.
+async function openInBrowser(browserId, url) {
+  const browser = getDetectedBrowsers().find((entry) => entry.id === browserId);
+  const address = url || browser?.store || EXTENSION_STORE_URL;
+  if (browser && await openExtensionsPage(browser, address)) return { success: true };
+  await shell.openExternal(address);
+  return { success: true };
 }
 
 ipcMain.handle('extension-install-info', (event) => {
@@ -1172,17 +1181,20 @@ ipcMain.handle('extension-install-info', (event) => {
 // The store page, in the browser the person picked (or their default one).
 ipcMain.handle('open-extension-store', async (event, browserId) => {
   assertTrustedIpcSender(event);
-  if (!EXTENSION_STORE_URL) return { success: false };
-  const browser = getDetectedBrowsers().find((entry) => entry.id === browserId);
-  if (browser && await openExtensionsPage(browser, EXTENSION_STORE_URL)) return { success: true };
-  await shell.openExternal(EXTENSION_STORE_URL);
-  return { success: true };
+  return openInBrowser(browserId, null);
+});
+
+// A video page, in the browser that has the extension, so the person signs in there.
+ipcMain.handle('open-page-in-browser', async (event, browserId, pageUrl) => {
+  assertTrustedIpcSender(event);
+  const url = normalizeVerificationUrl(pageUrl);
+  return url ? openInBrowser(browserId, url) : { success: false };
 });
 
 ipcMain.handle('open-browser-extensions-page', async (event, browserId) => {
   assertTrustedIpcSender(event);
   const browser = getDetectedBrowsers().find((entry) => entry.id === browserId);
-  if (!browser) return { success: false };
+  if (!browser?.page) return { success: false };
   clipboard.writeText(browser.page);
   return { success: await openExtensionsPage(browser), page: browser.page };
 });

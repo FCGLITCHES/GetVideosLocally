@@ -658,6 +658,32 @@ document.addEventListener('DOMContentLoaded', () => {
             : '';
     }
 
+    // Under the link box: what is wrong with a link that cannot work, or the
+    // sign-in steps when the site asked for one last time.
+    const linkHint = document.getElementById('linkHint');
+    const linkHintBtn = document.getElementById('linkHintBtn');
+
+    function linkProblemText(problem) {
+        if (problem.id === 'locked') return t('{site} locks its videos, so no app can save them. Try a link from another site.', { site: problem.site });
+        if (problem.id === 'list') return t('That is a page with many videos. Open the one you want, then copy its link.');
+        return t('Part of that link is missing. Copy the whole link from the top of your browser.');
+    }
+
+    function updateLinkHint() {
+        if (!linkHint || !youtubeUrlInput) return;
+        const url = youtubeUrlInput.value.trim();
+        const problem = window.linkCheck.checkLink(url);
+        const site = !problem && /^https?:\/\/\S+$/i.test(url) ? siteNameOf(url) : '';
+        const signInFirst = Boolean(site) && site === localStorage.getItem(SIGN_IN_ASKED_KEY);
+        linkHint.hidden = !problem && !signInFirst;
+        linkHint.classList.toggle('is-problem', Boolean(problem));
+        linkHintBtn.hidden = !signInFirst;
+        linkHint.querySelector('span').textContent = problem ? linkProblemText(problem)
+            : signInFirst ? t('{site} asked for a sign-in last time.', { site }) : '';
+    }
+
+    linkHintBtn?.addEventListener('click', () => void openSignInFix({ url: youtubeUrlInput.value.trim(), group: 'bot_check' }));
+
     function setUrlFieldText(text) {
         youtubeUrlInput.value = normalizeUrlFieldText(text);
         // The input event runs playlist detection and the batch hint.
@@ -956,7 +982,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // The extension sends links here and, for sites the person turns on,
     // keeps their sign-in cookies current (backend/routes/extension-routes.js).
     // It ships inside the app: the guide below copies it to a folder and walks
-    // through loading it, since it is not in the browser stores yet.
+    // through loading it when a store is blocked.
     const EXTENSION_INTRO_SEEN_KEY = 'gvl.extensionIntroSeen';
     const BROWSER_ICONS = { chrome: 'fa-chrome', edge: 'fa-edge', brave: 'fa-brave', opera: 'fa-opera', vivaldi: 'fa-globe', firefox: 'fa-firefox-browser' };
     const extensionStatusDesc = document.getElementById('extensionStatusDesc');
@@ -1004,7 +1030,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderExtensionBrowserPicker() {
         const picker = document.getElementById('extensionBrowserPicker');
-        const browsers = extensionInstallInfo?.browsers || [];
+        const browsers = (extensionInstallInfo?.browsers || []).filter((browser) => extensionGuideMode === 'store' || browser.page);
+        if (!browsers.includes(extensionGuideBrowser)) extensionGuideBrowser = browsers[0] || null;
         document.getElementById('extensionNoBrowser').hidden = browsers.length > 0 || extensionGuideMode === 'store';
         document.getElementById('extensionOpenPageBtn').disabled = browsers.length === 0;
         picker.hidden = browsers.length < 2;
@@ -1026,9 +1053,11 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('extensionOpenPageLabel').textContent = name
             ? t('Open {browser} extensions', { browser: name })
             : t('Open extensions page');
-        // Edge installs from the Chrome Web Store after a prompt; when that
-        // fails, the manual route still works.
-        document.getElementById('extensionEdgeHint').hidden = extensionGuideMode !== 'store' || extensionGuideBrowser?.id !== 'edge';
+        document.getElementById('extensionStoreLabel').textContent = name ? t('Add it to {browser}', { browser: name }) : t('Add it to my browser');
+        document.querySelector('#extensionStoreBtn i').className = `fab ${browserIconClass(extensionGuideBrowser?.id)}`;
+        // Firefox only installs from its store.
+        if (extensionGuideBrowser?.id === 'firefox') document.getElementById('extensionSwitchModeBtn').hidden = true;
+        else document.getElementById('extensionSwitchModeBtn').hidden = !extensionInstallInfo?.storeUrl;
     }
 
     function showExtensionGuideView(view) {
@@ -1056,7 +1085,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('extensionManualSteps').hidden = extensionGuideMode !== 'manual';
         const switcher = document.getElementById('extensionSwitchModeBtn');
         switcher.hidden = !storeUrl;
-        switcher.textContent = extensionGuideMode === 'store' ? t('Install it manually instead') : t('Use the Chrome Web Store instead');
+        switcher.textContent = extensionGuideMode === 'store' ? t('Install it manually instead') : t('Use the store instead');
         setExtensionGuideStep(1);
         renderExtensionBrowserPicker();
     }
@@ -1085,16 +1114,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    async function loadExtensionInstallInfo() {
+        if (extensionInstallInfo || !window.electronAPI?.getExtensionInstallInfo) return;
+        try {
+            extensionInstallInfo = await window.electronAPI.getExtensionInstallInfo();
+        } catch (_) {
+            extensionInstallInfo = { browsers: [] };
+        }
+    }
+
     async function openExtensionGuide({ intro = false } = {}) {
         if (!extensionGuideModal) return;
         localStorage.setItem(EXTENSION_INTRO_SEEN_KEY, 'true');
-        if (!extensionInstallInfo && window.electronAPI?.getExtensionInstallInfo) {
-            try {
-                extensionInstallInfo = await window.electronAPI.getExtensionInstallInfo();
-            } catch (_) {
-                extensionInstallInfo = { browsers: [] };
-            }
-        }
+        await loadExtensionInstallInfo();
         extensionGuideBrowser = extensionGuideBrowser || extensionInstallInfo?.browsers?.[0] || null;
         document.getElementById('extensionPageHint').hidden = true;
         document.getElementById('extensionFolderHint').hidden = true;
@@ -1128,10 +1160,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('extensionSwitchModeBtn')?.addEventListener('click', () => {
         setExtensionGuideMode(extensionGuideMode === 'store' ? 'manual' : 'store');
         document.getElementById(firstExtensionStepButton())?.focus();
-    });
-    document.getElementById('extensionEdgeManualBtn')?.addEventListener('click', () => {
-        setExtensionGuideMode('manual');
-        document.getElementById('extensionOpenPageBtn')?.focus();
     });
     document.getElementById('extensionStoreBtn')?.addEventListener('click', async () => {
         await window.electronAPI.openExtensionStore(extensionGuideBrowser?.id || '');
@@ -1180,8 +1208,152 @@ document.addEventListener('DOMContentLoaded', () => {
     window.electronAPI?.onExtensionPairingsChanged?.(async (detail) => {
         await refreshExtensionStatus();
         showExtensionConnected(detail?.browser);
+        renderSignInFix();
         showStatus(t('Browser extension connected.'), 'youtube', 'success');
     });
+
+    // --- "Show me how to fix it": a site wants a sign-in ---
+    // Three steps, each with its one button. The window ticks them off by
+    // itself: the extension connecting, the page opening, and the sign-in
+    // arriving (sign_in_saved), which also retries what failed.
+    const SIGN_IN_ASKED_KEY = 'gvl.signInAsked';
+    const SIGNED_IN = new Set(['valid', 'expiring', 'session', 'saved']);
+    const signInFixModal = document.getElementById('signInFixModal');
+    let signInFix = null;
+
+    async function openSignInFix({ url, group }) {
+        if (!signInFixModal || !url) return openCookiesHelperFlow();
+        await Promise.all([loadExtensionInstallInfo(), refreshExtensionStatus()]);
+        signInFix = { url, group, site: siteNameOf(url), browser: null, opened: false, done: false, notSignedIn: false };
+        renderSignInFix();
+        if (signInFixModal.style.display !== 'flex') openModalWithFocus(signInFixModal, signInFixModal.querySelector('.ext-step.is-current button'));
+    }
+
+    function signInFixBrowsers() {
+        const browsers = extensionInstallInfo?.browsers || [];
+        const connected = extensionPairings.map((pairing) => String(pairing.browser).toLowerCase());
+        const paired = browsers.filter((browser) => connected.includes(browser.id));
+        return paired.length ? paired : browsers;
+    }
+
+    function renderSignInFix() {
+        if (!signInFix) return;
+        const { site, group, done } = signInFix;
+        const connected = extensionPairings.length > 0;
+        const browsers = signInFixBrowsers();
+        if (!browsers.includes(signInFix.browser)) signInFix.browser = browsers[0] || null;
+        const browser = signInFix.browser?.name || t('your browser');
+        const step = done ? 4 : !connected ? 1 : !signInFix.opened ? 2 : 3;
+        const set = (id, text) => { document.getElementById(id).textContent = text; };
+        set('signInFixTitle', t("Let's get {site} working", { site }));
+        set('signInFixAddLabel', t('Add it to {browser}', { browser }));
+        document.querySelector('#signInFixAddBtn i').className = `fab ${browserIconClass(signInFix.browser?.id)}`;
+        set('signInFixOpenTitle', t('Open the video and sign in to {site}', { site }));
+        set('signInFixOpenText', t('Already signed in? Good, just open it.'));
+        set('signInFixOpenLabel', t('Open the video in {browser}', { browser }));
+        set('signInFixWaitText', signInFix.notSignedIn
+            ? t('You are not signed in to {site} yet. Sign in there, then press our button again.', { site })
+            : t('Waiting for you. This window finishes by itself.'));
+        signInFixModal.querySelectorAll('.ext-step').forEach((element) => {
+            const number = Number(element.dataset.step);
+            element.classList.toggle('is-done', number < step);
+            element.classList.toggle('is-current', number === step);
+        });
+        const picker = document.getElementById('signInFixBrowsers');
+        picker.hidden = connected || browsers.length < 2;
+        picker.innerHTML = browsers.map((entry) => `
+            <button type="button" class="ext-browser-chip" role="radio" data-browser="${escapeHtml(entry.id)}" aria-checked="${entry === signInFix.browser}">
+                <i class="fab ${browserIconClass(entry.id)}" aria-hidden="true"></i><bdi>${escapeHtml(entry.name)}</bdi>
+            </button>`).join('');
+        picker.querySelectorAll('button').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                signInFix.browser = browsers.find((entry) => entry.id === chip.dataset.browser);
+                renderSignInFix();
+            });
+        });
+        document.getElementById('signInFixDone').hidden = !done;
+        document.getElementById('signInFixOther').hidden = done;
+        document.getElementById('signInFixVpn').hidden = group !== 'bot_check';
+    }
+
+    function closeSignInFix() {
+        if (signInFixModal?.style.display === 'flex') closeModalWithFocusRestore(signInFixModal);
+        signInFix = null;
+    }
+
+    // A sign-in arrived from the browser. Only the open window retries, and
+    // once, so a video that stays refused is not asked for again and again.
+    async function finishSignInFix({ url, status }) {
+        void refreshCookieHealth();
+        if (siteNameOf(url) === localStorage.getItem(SIGN_IN_ASKED_KEY) && SIGNED_IN.has(status)) localStorage.removeItem(SIGN_IN_ASKED_KEY);
+        if (!signInFix || signInFix.done || !sameSite(url, signInFix.url)) return;
+        signInFix.opened = true;
+        signInFix.notSignedIn = !SIGNED_IN.has(status);
+        signInFix.done = !signInFix.notSignedIn;
+        renderSignInFix();
+        updateLinkHint();
+        if (!signInFix.done) return;
+        document.getElementById('signInFixDoneBtn').focus();
+        const { group } = signInFix;
+        const waiting = [...downloadItemsState].filter(([, state]) => state.status === 'error' && state.retryable
+            && window.failureHelp.SIGN_IN_GROUPS.has(state.failureKind) && sameSite(url, state.videoUrl));
+        for (const [itemId] of waiting) await handleRetryDownload(itemId);
+        if (waiting.length) hideFailureHelp();
+        else if (group) scheduleYoutubePreview({ immediate: true, forceRefresh: true });
+    }
+
+    // site: an address of the whole site (https://example.com); url: any page on it.
+    function sameSite(site, url) {
+        if (siteNameOf(site) === siteNameOf(url)) return true;
+        try {
+            return new URL(url).hostname.endsWith(`.${new URL(site).hostname}`);
+        } catch (_) {
+            return false;
+        }
+    }
+
+    // True while the window is open for this very problem, so the same popup
+    // does not open behind it.
+    function signInFixShowsFailure(help, url) {
+        return Boolean(signInFix && !signInFix.done && help.signIn && siteNameOf(url) === signInFix.site);
+    }
+
+    // The link box offers the steps before the next download from a site that
+    // just asked for a sign-in (updateLinkHint).
+    function rememberSignInFailure(help, url) {
+        if (help.id === 'bot_check' && url) localStorage.setItem(SIGN_IN_ASKED_KEY, siteNameOf(url));
+    }
+
+    // The button in the browser also sends the video itself. When that video is
+    // the one that failed, its retry is enough.
+    function linkAnswersSignInFix(url) {
+        return Boolean(signInFix && window.linkCheck.sameVideo(url, signInFix.url)
+            && (signInFix.done || [...downloadItemsState.values()].some((state) => state.status === 'error' && window.linkCheck.sameVideo(state.videoUrl, url))));
+    }
+
+    document.getElementById('signInFixAddBtn')?.addEventListener('click', () => {
+        void window.electronAPI.openExtensionStore(signInFix?.browser?.id || '');
+        document.getElementById('signInFixAddWaiting').hidden = false;
+    });
+    document.getElementById('signInFixOpenBtn')?.addEventListener('click', () => {
+        if (!signInFix) return;
+        void window.electronAPI.openPageInBrowser(signInFix.browser?.id || '', signInFix.url);
+        signInFix.opened = true;
+        renderSignInFix();
+    });
+    document.getElementById('signInFixRetryBtn')?.addEventListener('click', () => {
+        const kind = signInFix?.group;
+        closeSignInFix();
+        void retryFailedDownloads(kind, null);
+    });
+    document.getElementById('signInFixCookiesBtn')?.addEventListener('click', () => {
+        closeSignInFix();
+        void openCookiesHelperFlow();
+    });
+    document.getElementById('signInFixDoneBtn')?.addEventListener('click', closeSignInFix);
+    document.getElementById('closeSignInFixBtn')?.addEventListener('click', closeSignInFix);
+    // The checks in scripts/ open it like a failed download does.
+    window.gvlOpenSignInFix = openSignInFix;
 
     // --- Connect prompt: the extension asks to connect ---
     function answerExtensionConnect(accepted) {
@@ -1217,6 +1389,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (extensionConnectModal?.style.display === 'flex') {
             event.stopImmediatePropagation();
             answerExtensionConnect(false);
+        } else if (signInFixModal?.style.display === 'flex') {
+            event.stopImmediatePropagation();
+            closeSignInFix();
         } else if (extensionGuideModal?.style.display === 'flex') {
             event.stopImmediatePropagation();
             closeExtensionGuide();
@@ -1274,6 +1449,8 @@ document.addEventListener('DOMContentLoaded', () => {
             notifyBrowserLink(t('Not a video'), t('That page lists many videos. Right-click the video you want instead.'));
             return;
         }
+
+        if (link.autoStart && linkAnswersSignInFix(url)) return;
 
         // The same video is already queued or downloading: point at it
         // instead of starting a second copy that would fight over its files.
@@ -1507,8 +1684,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Shows the failed page in its own window so the user can pass the site's
     // check. The main process saves that window's session when it closes.
-    async function openVerificationFlow() {
-        const pageUrl = failureHelpUrl || extractDownloadUrls(youtubeUrlInput?.value || '')[0] || '';
+    async function openVerificationFlow(url = '') {
+        const pageUrl = url || failureHelpUrl || extractDownloadUrls(youtubeUrlInput?.value || '')[0] || '';
         if (!pageUrl || !window.electronAPI?.openVerificationWindow) {
             return openCookiesHelperFlow();
         }
@@ -1526,7 +1703,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         refreshCookieHealth();
         const waiting = [...downloadItemsState]
-            .filter(([, state]) => state.status === 'error' && state.retryable && state.failureKind === 'bot_check')
+            .filter(([, state]) => state.status === 'error' && state.retryable && state.failureKind === 'site_check')
             .map(([itemId]) => itemId);
         let retried = 0;
         for (const itemId of waiting) {
@@ -1612,161 +1789,76 @@ document.addEventListener('DOMContentLoaded', () => {
         setElementHiddenState(failureHelpActions, true);
     }
 
-    function buildFailureHelpConfig(errorMessage) {
-        // Unit tests load this function on its own, without the i18n runtime.
-        const tr = typeof t === 'function' ? t : (text, vars) => String(text).replace(/\{(\w+)\}/g, (match, name) => (vars && name in vars ? String(vars[name]) : match));
-        // Match the English error text; the panel content is what gets translated.
-        const normalizedMessage = String(errorMessage || '').toLowerCase();
+    // The site's name, as people say it.
+    function siteNameOf(url) {
+        if (/^https?:\/\/(?:www\.)?youtu\.be\//i.test(url || '')) return 'YouTube';
+        return url ? window.subscriptionLinks.followSiteName({ url }) : '';
+    }
 
-        const configs = [
-            {
-                // YouTube's "Sign in to confirm you're not a bot" without a
-                // sign-in: its page has no check, so no verification window.
-                id: 'youtube_blocked',
-                pattern: /youtube is blocking downloads from your network/i,
-                title: tr('YouTube is blocking your network for now.'),
-                description: tr('YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.'),
-                steps: [
-                    tr('Turn off any VPN or proxy and retry.'),
-                    tr('Or wait an hour or so, then retry.'),
-                    tr('If it keeps happening, connect the browser extension or import cookies with the cookies helper.')
-                ],
-                actionLabel: tr('Import Cookies'),
-                action: () => openCookiesHelperFlow()
-            },
-            {
-                id: 'cookies_rejected',
-                pattern: /(saved cookie session was rejected|imported cookies appear to be expired|provided youtube account cookies are no longer valid|authentication failed despite cookies)/i,
-                title: tr('Your saved cookie session was rejected.'),
-                description: tr('The cookie file was found and used, but the site still requested sign-in. The session may have expired, changed in your browser, or failed a site security check.'),
-                steps: [
-                    tr('Export a new session from an account that can play the video.'),
-                    tr('For YouTube, follow the private-window export steps in the cookies helper, then close that window.'),
-                    tr('Import the new file and retry. Saving a file checks its format, not whether the site accepts it.')
-                ],
-                actionLabel: tr('Import Fresh Cookies'),
-                action: () => openCookiesHelperFlow()
-            },
-            {
-                id: 'bot_check',
-                pattern: /(not a bot|not a robot|captcha|anti-bot challenge)/i,
-                title: tr('The site wants to check you are a person.'),
-                description: tr('The source answered with its own verification step instead of the video. You complete it yourself in a separate window; the app does not solve or skip it.'),
-                steps: [
-                    tr('Open the verification window and complete the check, or sign in if the site asks.'),
-                    tr('Close the window when the page shows the video normally.'),
-                    tr('The app keeps that session and retries the download.')
-                ],
-                actionLabel: tr('Open Verification Window'),
-                action: () => openVerificationFlow()
-            },
-            {
-                id: 'private_video',
-                pattern: /(private|members-only|subscriber-only|login required|sign in to confirm|age-restricted)/i,
-                title: tr('This video likely needs account access.'),
-                description: tr('The source is rejecting anonymous access for this item.'),
-                steps: [
-                    tr('Make sure the account you use can actually view the video in the browser.'),
-                    tr('Import fresh browser cookies if the site requires sign-in, age checks, or membership.'),
-                    tr('Retry after importing cookies so yt-dlp can reuse that session.')
-                ],
-                actionLabel: tr('Import Cookies'),
-                action: () => openCookiesHelperFlow()
-            },
-            {
-                id: 'geo_block',
-                pattern: /(not available in your country|not available in your region|geo|region-locked|region blocked)/i,
-                title: tr('This looks region-blocked.'),
-                description: tr('The site appears to be restricting playback in your current country or region.'),
-                steps: [
-                    tr('Verify that the video opens normally in your browser from the same machine.'),
-                    tr('Use cookies from an account that is allowed to watch the video in that region.'),
-                    tr('Retry only after the source itself is accessible; the app cannot bypass geo restrictions.')
-                ]
-            },
-            {
-                id: 'rate_limit',
-                pattern: /(429|too many requests|rate limit|rate-limit|rate limited|try again later)/i,
-                title: tr('The source is rate-limiting requests.'),
-                description: tr('You have likely hit a temporary request limit from the site.'),
-                steps: [
-                    tr('Wait a bit before retrying, especially after several quick attempts.'),
-                    tr('Avoid re-fetching the same URL repeatedly in a short burst.'),
-                    tr('If the source works better when logged in, import cookies before trying again.')
-                ],
-                actionLabel: tr('Import Cookies'),
-                action: () => openCookiesHelperFlow()
-            },
-            {
-                id: 'stream_protection',
-                pattern: /(stream protection|media stream was refused|unable to download video data: http error 403)/i,
-                title: tr('YouTube refused the media stream.'),
-                description: tr('Your cookies were accepted, but YouTube blocked the video data itself. Re-importing cookies will not fix this.'),
-                steps: [
-                    tr('Update yt-dlp in Settings; YouTube changes its stream protection often.'),
-                    tr('Wait a few minutes and retry the download.'),
-                    tr('Pick an MP4 or MKV container so the app can fall back to the HLS stream.')
-                ],
-                actionLabel: tr('Update Tools'),
-                action: () => {
-                    openSettingsWithSection(setupHealthSection);
-                    setSetupHealthSectionVisibility(true);
-                    const updateToolsBtn = document.getElementById('updateToolsBtn');
-                    updateToolsBtn?.click();
-                }
-            },
-            {
-                id: 'cookies_required',
-                pattern: /(cookie|cookies|authentication required|forbidden|http error 403|403 forbidden)/i,
-                title: tr('This download likely needs cookies.'),
-                description: tr('The source is probably asking for a logged-in browser session.'),
-                steps: [
-                    tr('Open the cookies helper and import fresh cookies from the browser that can play the video.'),
-                    tr('Use cookies from the exact site account that has access to this media.'),
-                    tr('Retry after importing to let yt-dlp authenticate with that session.')
-                ],
-                actionLabel: tr('Import Cookies'),
-                action: () => openCookiesHelperFlow()
-            },
-            {
-                id: 'site_unsupported',
-                pattern: /(unsupported url|unsupported site|no suitable extractor|unsupported webpage|extractorerror)/i,
-                title: tr('This site or URL format may not be supported yet.'),
-                description: tr('yt-dlp may not recognize this page, or support may be outdated.'),
-                steps: [
-                    tr('Double-check that the URL opens to a playable video page in your browser.'),
-                    tr('Update yt-dlp and try again in case support was added recently.'),
-                    tr('If it still fails, generate diagnostics so you can report the exact extractor error.')
-                ],
-                actionLabel: tr('Update Tools'),
-                action: () => {
-                    openSettingsWithSection(setupHealthSection);
-                    setSetupHealthSectionVisibility(true);
-                    const updateToolsBtn = document.getElementById('updateToolsBtn');
-                    updateToolsBtn?.click();
-                }
-            }
-        ];
-
-        const matchedConfig = configs.find((config) => config.pattern.test(normalizedMessage));
-        if (matchedConfig) {
-            return matchedConfig;
-        }
-
-        return {
-            id: 'generic',
-            title: tr('This looks like a common extractor or setup failure.'),
-            description: tr('The source returned an error, but the wording does not map to a single known category.'),
-            steps: [
-                tr('Retry once in case the source returned a temporary response.'),
-                tr('Run the setup health check to confirm yt-dlp, FFmpeg, cookies, and folder access look healthy.'),
-                tr('If it keeps failing, report it with diagnostics attached so the exact error can be reviewed.')
-            ],
-            actionLabel: tr('Report this problem'),
-            action: () => {
-                openReportProblem({ message: `${tr('A download failed with: {error}', { error: String(errorMessage).slice(0, 500) })}\n\n` });
-            }
+    // The words come from public/failure-help.js; this adds what the button does.
+    function buildFailureHelpConfig(errorMessage, { cause = '', url = '', itemId = null } = {}) {
+        const help = window.failureHelp.describe(cause, errorMessage, { site: siteNameOf(url), t });
+        const actions = {
+            sign_in: () => openSignInFix({ url, group: help.id }),
+            verify: () => openVerificationFlow(url),
+            retry: () => retryFailedDownloads(help.id, itemId),
+            open_page: () => window.electronAPI?.openPageInBrowser?.('', url),
+            new_link: () => askForNewLink(),
+            choose_folder: () => chooseFolderAndRetry(help.id, itemId),
+            update_tools: () => updateToolsAndRetry(help.id, itemId),
+            choose_quality: () => chooseAnotherQuality(url)
         };
+        // Nothing to open when the failure came without its page.
+        const usable = url || !['open_page', 'verify', 'sign_in'].includes(help.action);
+        return { ...help, steps: [], action: usable ? actions[help.action] : actions.retry, actionLabel: usable ? help.actionLabel : t('Try again') };
+    }
+
+    // Retries every failed download with the same cause. A link that failed
+    // before it was a download (reading its details) is read again.
+    async function retryFailedDownloads(kind, itemId, options = {}) {
+        const waiting = [...downloadItemsState]
+            .filter(([id, state]) => state.status === 'error' && state.retryable && (id === itemId || state.failureKind === kind))
+            .map(([id]) => id);
+        let retried = 0;
+        for (const id of waiting) {
+            if (await handleRetryDownload(id, options)) retried += 1;
+        }
+        if (!waiting.length) scheduleYoutubePreview({ immediate: true, showErrors: true, forceRefresh: true });
+        if (retried) hideFailureHelp();
+        return retried;
+    }
+
+    function askForNewLink() {
+        window.electronAPI?.showMainWindow?.();
+        youtubeUrlInput.focus();
+        youtubeUrlInput.select();
+        youtubeUrlInput.scrollIntoView({ block: 'center' });
+    }
+
+    async function chooseFolderAndRetry(kind, itemId) {
+        const folder = await window.electronAPI?.openFolderDialog?.();
+        if (!folder) return;
+        userSettings.downloadFolder = folder;
+        localStorage.setItem('downloadFolder', folder);
+        saveUserSettingsToStorage();
+        if (downloadFolderInput) downloadFolderInput.value = folder;
+        await retryFailedDownloads(kind, itemId, { downloadFolder: folder });
+    }
+
+    async function updateToolsAndRetry(kind, itemId) {
+        showStatus(t('Updating the download tools...'), 'youtube', 'info');
+        try {
+            await window.updateTools();
+        } catch (error) {
+            console.warn('Could not update the download tools:', error);
+        }
+        await retryFailedDownloads(kind, itemId);
+    }
+
+    function chooseAnotherQuality(url) {
+        if (url && !youtubeUrlInput.value.trim()) setUrlFieldText(url);
+        qualitySelect.scrollIntoView({ block: 'center' });
+        (qualitySelect.parentElement.querySelector('button') || qualitySelect).focus();
     }
 
     // 'failure' after a failed download, 'cookies' for the login expiry warning.
@@ -1776,10 +1868,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Counts every time the panel shows something new.
     let failureHelpRevision = 0;
 
-    function showFailureHelp(errorMessage, pageUrl = '') {
+    function showFailureHelp(errorMessage, { url = '', ...details } = {}) {
         if (!failureHelpPanel || !errorMessage) return;
-        failureHelpUrl = pageUrl || '';
-        renderHelpPanel(buildFailureHelpConfig(errorMessage), t('Why did this fail?'), 'failure');
+        failureHelpUrl = url || '';
+        renderHelpPanel(buildFailureHelpConfig(errorMessage, { url, ...details }), t('Why did this fail?'), 'failure');
     }
 
     function renderHelpPanel(config, eyebrow, kind) {
@@ -2196,7 +2288,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Message Handling ---
     function handleWebSocketMessage(data) {
-        const { type, message, itemId, downloadUrl, filename, title, actualSize, percent, rawSpeed, speedBytesPerSec, source = activeDownloader, isPlaylistItem, playlistIndex, playlistId, playlistTitle, thumbnail, fullPath, downloadFolder, format, quality, videoUrl } = data;
+        const { type, message, itemId, downloadUrl, filename, title, actualSize, percent, rawSpeed, speedBytesPerSec, source = activeDownloader, isPlaylistItem, playlistIndex, playlistId, playlistTitle, thumbnail, fullPath, downloadFolder, format, quality, videoUrl, cause } = data;
         if (itemId && (dismissedDownloadItems.has(itemId))) return;
         const currentItemState = downloadItemsState.get(itemId);
         // `message` stays English for the checks below; `shownMessage` is what the user reads.
@@ -2204,6 +2296,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (type === 'external_link') {
             void handleExternalLink(data);
+            return;
+        }
+        if (type === 'sign_in_saved') {
+            void finishSignInFix(data);
             return;
         }
 
@@ -2345,12 +2441,12 @@ document.addEventListener('DOMContentLoaded', () => {
             case 'error':
                 if (!itemId) {
                     showStatus(shownMessage || t('Download request failed.'), 'youtube', 'error');
-                    showFailureHelp(message);
-                    if (data.expected !== true) openFailurePopup(message);
+                    showFailureHelp(message, { cause, url: videoUrl });
+                    if (data.expected !== true) openFailurePopup(message, { cause, url: videoUrl });
                     break;
                 }
                 createDownloadItemStructure(itemId, title || t('Download failed'), source, isPlaylistItem);
-                updateDownloadItemError(itemId, message, source, { displayMessage: shownMessage, videoUrl });
+                updateDownloadItemError(itemId, message, source, { displayMessage: shownMessage, videoUrl, cause });
                 break;
             case 'cancel_confirm':
                 dismissedDownloadItems.add(itemId);
@@ -2905,17 +3001,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // errorMessage is the server's English text (matched against known causes);
     // displayMessage is its translation when the server sent a message key.
-    function updateDownloadItemError(itemId, errorMessage, source, { restored = false, displayMessage = '', videoUrl = '' } = {}) {
+    function updateDownloadItemError(itemId, errorMessage, source, { restored = false, displayMessage = '', videoUrl = '', cause = '' } = {}) {
         const itemDiv = document.getElementById(`item-${itemId}`);
         const itemState = downloadItemsState.get(itemId);
         if (itemDiv) {
-            const help = buildFailureHelpConfig(errorMessage);
+            const help = buildFailureHelpConfig(errorMessage, { cause, url: videoUrl, itemId });
             if (itemState) {
                 itemState.failureKind = help.id;
                 itemState.videoUrl = videoUrl || itemState.videoUrl || '';
             }
-            const summary = help.id === 'generic' ? t('Download failed. Retry or view the error details.') : help.title;
-            updateDownloadItemStatus(itemId, summary, source, 'error');
+            updateDownloadItemStatus(itemId, help.title, source, 'error');
             let details = itemDiv.querySelector('.item-error-details');
             if (!details) {
                 details = document.createElement('details');
@@ -2937,8 +3032,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         updateDownloadStats();
         // A failure restored from a past session must not hide the login warning.
-        if (!(restored && failureHelpKind === 'cookies')) showFailureHelp(errorMessage, videoUrl);
-        if (!restored) openFailurePopup(errorMessage, { itemId, displayMessage });
+        if (!(restored && failureHelpKind === 'cookies')) showFailureHelp(errorMessage, { url: videoUrl, cause, itemId });
+        if (!restored) openFailurePopup(errorMessage, { itemId, cause, url: videoUrl });
     }
 
     function disableCancelButton(itemId, source) {
@@ -3009,7 +3104,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    async function handleRetryDownload(itemId) {
+    async function handleRetryDownload(itemId, { downloadFolder = '' } = {}) {
         const state = downloadItemsState.get(itemId);
         if (!state || state.retrying) return false;
         if (!ws || ws.readyState !== WebSocket.OPEN) {
@@ -3025,7 +3120,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ clientId })
+                body: JSON.stringify({ clientId, ...(downloadFolder ? { downloadFolder } : {}) })
             });
             if (!response.ok) {
                 const data = await response.json().catch(() => ({}));
@@ -3146,7 +3241,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 if (!response.ok) {
                     const errorData = await response.json().catch(() => ({ error: t('Failed to parse error response') }));
-                    throw Object.assign(new Error(errorData.error || `HTTP error ${response.status}`), { displayMessage: serverError(errorData, t('HTTP error {status}', { status: response.status })) });
+                    throw Object.assign(new Error(errorData.error || `HTTP error ${response.status}`), { cause: errorData.cause, displayMessage: serverError(errorData, t('HTTP error {status}', { status: response.status })) });
                 }
                 const videoInfo = await response.json();
                 setCachedPreviewInfo(normalizedUrl, videoInfo);
@@ -3158,8 +3253,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (statusDiv) {
                         showStatus(t('Error fetching info: {error}', { error: error.displayMessage || error.message }), source, 'error');
                     }
-                    showFailureHelp(error.message);
-                    openFailurePopup(error.message, { displayMessage: error.displayMessage });
+                    showFailureHelp(error.message, { cause: error.cause, url: normalizedUrl });
+                    openFailurePopup(error.message, { cause: error.cause, url: normalizedUrl });
                 }
                 return null;
             } finally {
@@ -3413,7 +3508,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 (data.items || []).forEach((failed) => {
                     if (dismissedDownloadItems.has(failed.itemId)) return;
                     createDownloadItemStructure(failed.itemId, failed.title || t('Failed download'), failed.source || 'youtube', false);
-                    updateDownloadItemError(failed.itemId, failed.message || 'Download failed', failed.source || 'youtube', { restored: true, displayMessage: serverText(failed, serverError(failed, t('Download failed'))), videoUrl: failed.videoUrl });
+                    updateDownloadItemError(failed.itemId, failed.message || 'Download failed', failed.source || 'youtube', { restored: true, displayMessage: serverText(failed, serverError(failed, t('Download failed'))), videoUrl: failed.videoUrl, cause: failed.cause });
                     if (failed.thumbnail) updateDownloadItemThumbnail(failed.itemId, failed.thumbnail);
                     if (failed.format) updateDownloadItemFormat(failed.itemId, failed.format);
                     if (failed.quality) updateDownloadItemQuality(failed.itemId, failed.quality);
@@ -3583,7 +3678,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (confirmCheckbox && confirmCheckbox.checked) acceptRightsConfirmation();
             }
 
-            const fieldText = youtubeUrlInput.value.trim();
+            const fieldText = window.linkCheck.tidyLink(youtubeUrlInput.value);
+            const linkProblem = window.linkCheck.checkLink(fieldText);
+            if (linkProblem) {
+                updateLinkHint();
+                showStatus(linkProblemText(linkProblem), 'youtube', 'error');
+                askForNewLink();
+                return;
+            }
             const fieldUrls = extractDownloadUrls(fieldText);
             // The same link entered twice is still one link.
             const url = hasSeveralLinks(fieldText) && fieldUrls.length === 1 ? fieldUrls[0] : fieldText;
@@ -4106,6 +4208,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!youtubeUrlInput || !playlistOptionsDiv) return;
         const url = youtubeUrlInput.value.trim();
         updateBatchLinksHint();
+        updateLinkHint();
         // Check for common playlist indicators (yt-dlp will handle actual detection).
         // Several links at once have no playlist options: each link decides for itself.
         const isPlaylist = !getBatchUrls().length && isLikelyPlaylistUrl(url);
@@ -4127,6 +4230,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // keeps them apart instead of gluing them into one unusable address.
         youtubeUrlInput.addEventListener('paste', (event) => {
             const pasted = event.clipboardData?.getData('text') || '';
+            // Copied text around one link, or a link without its https://.
+            const tidy = window.linkCheck.tidyLink(pasted);
+            if (!youtubeUrlInput.value.trim() && tidy !== pasted.trim()) {
+                event.preventDefault();
+                setUrlFieldText(tidy);
+                return;
+            }
             if (!extractDownloadUrls(pasted).length) return;
             const merged = mergePastedLinks(youtubeUrlInput.value, pasted, youtubeUrlInput.selectionStart, youtubeUrlInput.selectionEnd);
             if (merged === null) return;
@@ -5331,27 +5441,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const failurePopupUpdate = document.getElementById('failurePopupUpdate');
     const failurePopupUpdateBtn = document.getElementById('failurePopupUpdateBtn');
     const failurePopupFixBtn = document.getElementById('failurePopupFixBtn');
-    const failurePopupDiagnosticsBtn = document.getElementById('failurePopupDiagnosticsBtn');
-    const failurePopupStatus = document.getElementById('failurePopupStatus');
     // A failure looks for a new version when the last look was this long ago.
     const FAILURE_UPDATE_CHECK_MS = 10 * 60 * 1000;
     let failurePopupFix = null;
     let failurePopupError = '';
     let failurePopupHelp = null;
-    let failurePopupGenericText = '';
 
     // The title and the line under it, for the cause and the count shown now.
     function renderFailurePopupText() {
         const help = failurePopupHelp;
         if (!help) return;
-        const generic = help.id === 'generic';
         const several = failurePopup.count > 1;
         failurePopupTitle.textContent = several
             ? t.plural(failurePopup.count, '{count} download failed', '{count} downloads failed')
-            : (generic ? t('Download failed') : help.title);
-        failurePopupDesc.textContent = generic
-            ? failurePopupGenericText
-            : (several ? help.title : help.description);
+            : help.title;
+        failurePopupDesc.textContent = several ? help.title : help.description;
     }
 
     // A failed download was retried or removed, so it no longer counts.
@@ -5360,29 +5464,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (failurePopup.open) renderFailurePopupText();
     }
 
-    function setFailurePopupStatus(text) {
-        if (!failurePopupStatus) return;
-        failurePopupStatus.textContent = text;
-        failurePopupStatus.hidden = !text;
-    }
-
-    // errorMessage is the server's English text; displayMessage its translation.
-    function openFailurePopup(errorMessage, { itemId = null, displayMessage = '' } = {}) {
+    // errorMessage is the server's English text.
+    function openFailurePopup(errorMessage, { itemId = null, cause = '', url = '' } = {}) {
         if (!failurePopupElement || !errorMessage) return;
-        const help = buildFailureHelpConfig(errorMessage);
+        const help = buildFailureHelpConfig(errorMessage, { cause, url, itemId });
+        if (signInFixShowsFailure(help, url)) return;
         if (!failurePopup.note(help.id, itemId)) return;
-        const generic = help.id === 'generic';
+        rememberSignInFailure(help, url);
         failurePopupError = String(errorMessage);
         failurePopupHelp = help;
-        failurePopupGenericText = generic
-            ? String(displayMessage || serverError({ error: errorMessage }, t('Download failed'))).slice(0, 240)
-            : '';
         renderFailurePopupText();
-        // The generic action is "Report this problem", which has its own button here.
-        failurePopupFix = generic ? null : help.action || null;
-        failurePopupFixBtn.hidden = !failurePopupFix;
-        failurePopupFixBtn.textContent = failurePopupFix ? help.actionLabel : '';
-        setFailurePopupStatus('');
+        failurePopupFix = help.action;
+        failurePopupFixBtn.textContent = help.actionLabel;
         hideAppUpdateCard();
         renderFailurePopupUpdate();
         failurePopupElement.hidden = false;
@@ -5410,23 +5503,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     failurePopupUpdateBtn?.addEventListener('click', () => void installAppUpdate());
     failurePopupFixBtn?.addEventListener('click', () => {
+        // Not "dismissed": if the fix does not help, the popup may come back.
         const fix = failurePopupFix;
-        closeFailurePopup({ dismissed: true });
+        closeFailurePopup();
         fix?.();
-    });
-    failurePopupDiagnosticsBtn?.addEventListener('click', async () => {
-        const label = failurePopupDiagnosticsBtn.innerHTML;
-        failurePopupDiagnosticsBtn.disabled = true;
-        failurePopupDiagnosticsBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${escapeHtml(t('Generating...'))}`;
-        try {
-            await downloadDiagnosticsFile();
-            setFailurePopupStatus(t('Diagnostics bundle downloaded successfully!'));
-        } catch (error) {
-            setFailurePopupStatus(error.message);
-        } finally {
-            failurePopupDiagnosticsBtn.disabled = false;
-            failurePopupDiagnosticsBtn.innerHTML = label;
-        }
     });
     document.getElementById('failurePopupReportBtn')?.addEventListener('click', () => {
         const message = `${t('A download failed with: {error}', { error: failurePopupError.slice(0, 500) })}\n\n`;
@@ -5867,7 +5947,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Paste button logic
     if (pasteYoutubeUrlBtn && youtubeUrlInput) {
         pasteYoutubeUrlBtn.onclick = () => navigator.clipboard.readText().then(clipboardText => {
-            setUrlFieldText(clipboardText);
+            setUrlFieldText(window.linkCheck.tidyLink(clipboardText));
             scheduleYoutubePreview({ immediate: true, showErrors: true });
         });
     }

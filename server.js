@@ -1107,6 +1107,7 @@ const env = loadEnv(process.env);
       attempt: failedJob.attempt || 0,
       siteKey: failedJob.siteKey || getSiteKeyFromUrl(failedJob.videoUrl),
       videoUrl: failedJob.videoUrl,
+      cause: failedJob.cause,
       format: failedJob.format,
       quality: failedJob.quality,
       thumbnail: failedJob.thumbnail || null,
@@ -1150,7 +1151,8 @@ const env = loadEnv(process.env);
       .map(([itemId, failedJob]) => buildRetrySummary(itemId, failedJob));
   }
 
-  async function queueFailedDownloadRetry(clientId, itemId) {
+  // downloadFolder: a folder chosen since, for a download the old one failed.
+  async function queueFailedDownloadRetry(clientId, itemId, { downloadFolder } = {}) {
     const failedJob = failedDownloads.get(itemId);
     if (!failedJob || String(failedJob.clientId) !== String(clientId)) {
       throw new Error(tr("Failed download not found."));
@@ -1164,6 +1166,7 @@ const env = loadEnv(process.env);
       concurrency: failedJob.concurrency || 1,
       singleConcurrency: failedJob.singleConcurrency || 1,
       ...failedJob.settings,
+      ...(downloadFolder ? { downloadFolder } : {}),
       playlistAction: "single",
     });
     if (!newItemId) {
@@ -1576,6 +1579,8 @@ const env = loadEnv(process.env);
         });
         return existing ? "duplicate" : "started";
       },
+      // Lets the sign-in steps in the window tick themselves off and retry.
+      onSignInSaved: (saved) => wsHub.broadcast({ type: "sign_in_saved", ...saved }),
     }),
   );
   app.use(createLocalRequestGuard(PORT));
@@ -2151,6 +2156,7 @@ const env = loadEnv(process.env);
             itemId: playlistMetaId,
             // Lets the help panel open this playlist for a site check.
             videoUrl,
+            cause: describeFailure(error).detail,
             source,
           });
           void recordFailedDownload(error, {
@@ -3191,7 +3197,8 @@ const env = loadEnv(process.env);
         // Always embed metadata and thumbnail for audio formats
         audioArgs.push("--embed-metadata");
         audioArgs.push("--add-metadata"); // Comprehensive tagging for Windows Explorer
-        audioArgs.push("--embed-thumbnail"); // Embed thumbnail into audio file (MP3, M4A support this)
+        // yt-dlp stops with an error when the file type cannot hold a picture (WAV).
+        if (format !== "wav") audioArgs.push("--embed-thumbnail");
         audioArgs.push(
           ...buildSponsorBlockArgs({ settings, videoUrl, baseArgs: audioArgs }),
         );
@@ -3622,6 +3629,7 @@ const env = loadEnv(process.env);
           title: currentVideoTitle,
           thumbnail: itemProcInfo.thumbnail || itemData.thumbnail || null,
           ...classificationFields(classification, { message: errorMsg }),
+          cause: describeFailure(error).detail,
           failedAt: new Date().toISOString(),
           attempt: retryAttempt,
           siteKey,
@@ -3637,6 +3645,7 @@ const env = loadEnv(process.env);
             classification,
             uiMessage("Failed: {error}", { error: error.message }),
           ),
+          cause: describeFailure(error).detail,
           itemId,
           source,
           videoUrl,
@@ -4283,6 +4292,8 @@ const env = loadEnv(process.env);
         classification,
         error.message ? { message: error.message } : { message: tr("Resume failed") },
       );
+      // Picks the help shown for it (public/failure-help.js).
+      messageFields.cause = describeFailure(error).detail;
       await storeFailedDownload(itemId, {
         ...itemData, clientId, title: currentVideoTitle,
         thumbnail: itemProcInfo.thumbnail || itemData.thumbnail || null,
