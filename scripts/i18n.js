@@ -24,6 +24,7 @@ const JS_FILES = [
     'public/download-dismissals.js',
     'public/content-filter-client.js',
     'public/subscription-links.js',
+    'public/failure-help.js',
     ...listJs('backend')
 ];
 const ATTRIBUTES = ['placeholder', 'title', 'aria-label', 'alt', 'label', 'data-tooltip'];

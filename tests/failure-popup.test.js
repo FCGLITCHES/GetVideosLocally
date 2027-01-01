@@ -72,7 +72,7 @@ test("the page has the popup, its buttons and the script it needs", () => {
   const html = read("index.html");
   assert.ok(html.indexOf("/public/failure-popup.js") > -1);
   assert.ok(html.indexOf("/public/failure-popup.js") < html.indexOf('src="script.js"'));
-  for (const id of ["failurePopup", "failurePopupUpdateBtn", "failurePopupFixBtn", "failurePopupDiagnosticsBtn", "failurePopupReportBtn"]) {
+  for (const id of ["failurePopup", "failurePopupUpdateBtn", "failurePopupFixBtn", "failurePopupReportBtn"]) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
   assert.match(read("script.js"), /if \(!restored\) openFailurePopup\(/, "downloads that failed before a restart stay quiet");

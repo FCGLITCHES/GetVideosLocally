@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { detectBrowsers, expandWindowsPath, prepareExtensionFolder } = require("../backend/utils/extension-install");
+const { defaultBrowserFirst, detectBrowsers, expandWindowsPath, prepareExtensionFolder } = require("../backend/utils/extension-install");
 
 function tempDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), "gvl-ext-install-"));
@@ -23,6 +23,24 @@ test("finds installed Chromium browsers on Windows, most common first", () => {
   assert.deepEqual(found.map((browser) => browser.id), ["chrome", "edge"]);
   assert.equal(found[0].page, "chrome://extensions/");
   assert.equal(found[1].executable, "C:\\X\\Microsoft\\Edge\\Application\\msedge.exe");
+});
+
+test("each browser gets its own store, and Firefox has no folder install", () => {
+  const found = detectBrowsers({ platform: "linux", env: {}, which: (command) => `/usr/bin/${command}` });
+  const store = (id) => found.find((browser) => browser.id === id).store;
+  assert.match(store("chrome"), /chromewebstore\.google\.com/);
+  assert.equal(store("brave"), store("chrome"));
+  assert.match(store("edge"), /microsoftedge\.microsoft\.com/);
+  assert.match(store("firefox"), /addons\.mozilla\.org/);
+  assert.equal(found.find((browser) => browser.id === "firefox").page, null);
+});
+
+test("the person's own browser is offered first", () => {
+  const found = [{ id: "chrome", name: "Chrome" }, { id: "edge", name: "Edge" }, { id: "firefox", name: "Firefox" }];
+  const order = (name) => defaultBrowserFirst(found, name).map((browser) => browser.id).join(" ");
+  assert.equal(order("Firefox"), "firefox chrome edge");
+  assert.equal(order("Microsoft Edge"), "edge chrome firefox");
+  assert.equal(order(""), "chrome edge firefox");
 });
 
 test("finds browsers on Linux through PATH", () => {

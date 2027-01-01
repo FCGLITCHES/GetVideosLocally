@@ -144,6 +144,7 @@ function createExtensionRouter({
   deliverLink,
   getProgress = () => ({ active: 0, queued: 0, percent: 0 }),
   isBlockedUrl = () => false,
+  onSignInSaved = () => {},
   limiter = (_req, _res, next) => next(),
   logger = console,
 }) {
@@ -242,6 +243,7 @@ function createExtensionRouter({
       fs.renameSync(tempPath, cookiesPath);
       const summary = summarizeCookieSites(text).find((entry) => entry.id === site.id);
       logger.info?.(`[Extension] Updated the saved ${site.label} sign-in from the browser.`);
+      onSignInSaved({ url: new URL(url).origin, status: summary?.status || "saved" });
       return res.json({ ok: true, site: site.label, status: summary?.status || "saved" });
     } catch (error) {
       logger.warn?.(`[Extension] Could not save cookies: ${error.message}`);
