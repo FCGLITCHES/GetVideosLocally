@@ -29,6 +29,12 @@
             const button = document.getElementById(id);
             if (button) button.addEventListener('click', () => api.windowControl(action));
         }
+        // Dialogs open under the top bar; its height follows the text size.
+        const bar = document.querySelector('.header');
+        if (!bar) return;
+        const measure = () => root.style.setProperty('--titlebar-height', `${bar.getBoundingClientRect().height}px`);
+        measure();
+        new ResizeObserver(measure).observe(bar, { box: 'border-box' });
     }
 
     // The content scrolls in its own box here (#appScroll, see style.css), not the

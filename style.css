@@ -20,6 +20,8 @@
 
 /* Complete theme definitions */
 :root {
+    /* The height dialogs can use: the window, less the compact top bar. */
+    --dialog-space: 100dvh;
     --footer-visible-height: 88px;
     /* Light Theme (Default) - Ruby Red + Champagne */
     --bg-color: #fdfdfd;
@@ -2492,7 +2494,7 @@ body.modal-open {
     max-width: calc(100vw - 2rem);
     box-shadow: var(--shadow-2xl);
     position: relative;
-    max-height: calc(100dvh - 2rem);
+    max-height: calc(var(--dialog-space) - 2rem);
     overflow-x: hidden;
     overflow-y: auto;
     box-sizing: border-box;
@@ -4831,7 +4833,7 @@ button {
 .modal-content {
     max-width: 700px;
     width: 98vw;
-    max-height: 95dvh;
+    max-height: calc(0.95 * var(--dialog-space));
     overflow-y: auto;
     padding: 1rem;
     display: flex;
@@ -5767,7 +5769,7 @@ body {
     background: var(--card-bg);
     max-width: min(640px, calc(100vw - 2rem));
     width: min(95vw, 640px);
-    max-height: calc(100dvh - 2rem);
+    max-height: calc(var(--dialog-space) - 2rem);
     border-radius: 20px;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
     display: flex;
@@ -6401,7 +6403,7 @@ body {
 /* ===== RESPONSIVE STYLES ===== */
 @media (max-width: 768px) {
     .onboarding-modal-content {
-        max-height: 100dvh;
+        max-height: var(--dialog-space);
         max-width: 100vw;
         width: 100%;
         border-radius: 0;
@@ -6460,8 +6462,8 @@ body {
     }
 
     .onboarding-modal-content {
-        height: 100dvh;
-        max-height: 100dvh;
+        height: var(--dialog-space);
+        max-height: var(--dialog-space);
         border-radius: 0;
     }
 
@@ -6499,7 +6501,7 @@ body {
 .update-modal-content {
     width: min(94vw, 620px);
     max-width: min(620px, calc(100vw - 2rem));
-    max-height: min(640px, calc(100dvh - 2rem));
+    max-height: min(640px, calc(var(--dialog-space) - 2rem));
 }
 
 #updateContent {
@@ -6560,7 +6562,7 @@ body {
     #updateModal .update-modal-content {
         width: 100%;
         height: auto;
-        max-height: calc(100dvh - 1rem);
+        max-height: calc(var(--dialog-space) - 1rem);
         border-radius: 16px;
     }
 
@@ -6583,8 +6585,8 @@ body {
 #onboardingModal .onboarding-modal-content {
     width: min(1080px, calc(100vw - 2rem));
     max-width: 1080px;
-    height: min(720px, calc(100dvh - 2rem));
-    max-height: calc(100dvh - 2rem);
+    height: min(720px, calc(var(--dialog-space) - 2rem));
+    max-height: calc(var(--dialog-space) - 2rem);
     color: var(--setup-ink);
     background: #fff;
     border: 1px solid rgba(237, 23, 54, 0.55);
@@ -7162,7 +7164,7 @@ body {
 @media (max-width: 850px) {
     #onboardingModal .onboarding-modal-content {
         width: min(720px, calc(100vw - 1.5rem));
-        height: min(760px, calc(100dvh - 1.5rem));
+        height: min(760px, calc(var(--dialog-space) - 1.5rem));
     }
 
     .setup-main {
@@ -7187,8 +7189,8 @@ body {
 
     #onboardingModal .onboarding-modal-content {
         width: 100%;
-        height: 100dvh;
-        max-height: 100dvh;
+        height: var(--dialog-space);
+        max-height: var(--dialog-space);
         border-inline-end: 0;
         border-bottom: 0;
         border-inline-start: 0;
@@ -8479,8 +8481,8 @@ button.history-action-btn[class]:active:not(:disabled),
     flex-direction: column;
     width: min(54rem, calc(100vw - 2rem));
     max-width: calc(100vw - 2rem);
-    height: min(40rem, calc(100dvh - 2rem));
-    max-height: calc(100dvh - 2rem);
+    height: min(40rem, calc(var(--dialog-space) - 2rem));
+    max-height: calc(var(--dialog-space) - 2rem);
     margin: auto;
     padding: 0;
     overflow: hidden;
@@ -8912,8 +8914,8 @@ button.history-action-btn[class]:active:not(:disabled),
 
 @media (max-width: 720px) {
     #settingsModal .settings-modal {
-        height: calc(100dvh - 1rem);
-        max-height: calc(100dvh - 1rem);
+        height: calc(var(--dialog-space) - 1rem);
+        max-height: calc(var(--dialog-space) - 1rem);
     }
 
     #settingsModal .settings-shell {
@@ -10657,8 +10659,27 @@ html.compact-titlebar .footer {
 
 /* A drag region takes every click inside it, even under a dialog. So everything
    clickable in the header, and every layer that can cover it, opts out. */
-html.compact-titlebar :is(.header .logo, .header .logo-text, .header-buttons > *, .header button, .header select, .modal, .onboarding-modal, .failure-popup, .app-update-card) {
+html.compact-titlebar :is(.header .logo, .header .logo-text, .header-buttons > *, .header button, .header select, .failure-popup, .app-update-card) {
     -webkit-app-region: no-drag;
+}
+
+/* Dialogs open under the top bar, as they would under a Windows title bar: the
+   window can still be moved, minimized and closed while one is open, also during
+   the first setup. window-chrome.js keeps the bar's height up to date. */
+html.compact-titlebar {
+    --dialog-space: calc(100dvh - var(--titlebar-height, 5rem));
+}
+
+html.compact-titlebar :is(.modal, .onboarding-modal) {
+    top: var(--titlebar-height, 5rem);
+    bottom: auto;
+    height: var(--dialog-space);
+}
+
+/* The theme menu and the gear wait until the dialog is closed. */
+html.compact-titlebar body:has(:is(.modal, .onboarding-modal):is([style*="display: flex"], [style*="display: block"], :not(.is-hidden-initial, [hidden], [style*="display: none"]))) .header-buttons {
+    opacity: 0.5;
+    pointer-events: none;
 }
 
 /* In a narrow window the window buttons take room the name needs: it gets smaller rather than cut off. */

@@ -116,9 +116,17 @@ test("the top bar is the drag handle, and nothing clickable or layered over it d
   assert.match(css, /html\.compact-titlebar \.header \{[^}]*-webkit-app-region: drag;/);
   const noDrag = css.match(/html\.compact-titlebar :is\(([^)]*)\) \{\s*-webkit-app-region: no-drag;/);
   assert.ok(noDrag, "a no-drag rule exists");
-  for (const selector of [".header .logo", ".header .logo-text", ".header-buttons > *", ".header button", ".header select", ".modal", ".onboarding-modal", ".failure-popup", ".app-update-card"]) {
+  for (const selector of [".header .logo", ".header .logo-text", ".header-buttons > *", ".header button", ".header select", ".failure-popup", ".app-update-card"]) {
     assert.ok(noDrag[1].includes(selector), `${selector} does not drag the window`);
   }
+});
+
+test("a dialog leaves the top bar free, so the window can still be moved and closed", () => {
+  const css = read("style.css");
+  assert.match(css, /html\.compact-titlebar :is\(\.modal, \.onboarding-modal\) \{\s*top: var\(--titlebar-height/);
+  // A dialog sized against the whole window would hide its last rows behind the edge.
+  const dialogs = css.slice(css.indexOf(".modal {"), css.indexOf(".app-update-card {"));
+  assert.doesNotMatch(dialogs, /\b\d+dvh/);
 });
 
 test("the window buttons are in the header, hidden unless the compact top bar is on", () => {
