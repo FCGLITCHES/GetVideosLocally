@@ -181,7 +181,7 @@ function unpack(response) {
 }
 
 // Reads one page. -> { html } | { redirect } | {}
-function readPage(parsed, { get, lookup, timeoutMs }) {
+function readPage(parsed, { get, lookup, timeoutMs, type = /html/i }) {
   return new Promise((resolve) => {
     let settled = false;
     const finish = (value) => {
@@ -209,7 +209,7 @@ function readPage(parsed, { get, lookup, timeoutMs }) {
           request.destroy();
           return undefined;
         }
-        if (status !== 200 || !/html/i.test(String(response.headers["content-type"] || ""))) {
+        if (status !== 200 || !type.test(String(response.headers["content-type"] || ""))) {
           finish({});
           request.destroy();
           return undefined;
@@ -304,4 +304,4 @@ async function pictureOfPage(pageUrl, { get = https.get, lookup = publicLookup, 
   }
 }
 
-module.exports = { findPagePicture, pictureFromHtml, isPublicAddress, publicLookup, checkPageUrl };
+module.exports = { findPagePicture, pictureFromHtml, isPublicAddress, publicLookup, checkPageUrl, decodeEntities, readPage };

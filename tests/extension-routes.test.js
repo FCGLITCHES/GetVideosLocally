@@ -40,6 +40,7 @@ async function startApp(t, options = {}) {
       return options.deliverResult || "started";
     },
     ...(options.getProgress ? { getProgress: options.getProgress } : {}),
+    ...(options.onSignInSaved ? { onSignInSaved: options.onSignInSaved } : {}),
     isBlockedUrl: (url) => url.includes("blocked.example"),
     logger: { info() {}, warn() {} },
   }));
@@ -192,7 +193,8 @@ test("a link that is already downloading is answered as a duplicate, not refused
 });
 
 test("sign-in cookies replace only the page's own site and never another one", async (t) => {
-  const { request, userDataPath, cookiesPath } = await startApp(t);
+  const saved = [];
+  const { request, userDataPath, cookiesPath } = await startApp(t, { onSignInSaved: (entry) => saved.push(entry) });
   addPairing(userDataPath, KEY, "Edge");
   fs.mkdirSync(path.dirname(cookiesPath), { recursive: true });
   fs.writeFileSync(cookiesPath, "# Netscape HTTP Cookie File\n.youtube.com\tTRUE\t/\tTRUE\t0\tSID\tkeep\n.reddit.com\tTRUE\t/\tTRUE\t0\treddit_session\told\n");
@@ -208,6 +210,8 @@ test("sign-in cookies replace only the page's own site and never another one", a
   assert.equal(result.body.site, "Reddit");
   const rows = parseCookieRows(fs.readFileSync(cookiesPath, "utf8")).map((row) => row.line.split("\t").slice(5).join("="));
   assert.deepEqual(rows.sort(), ["SID=keep", "reddit_session=new"]);
+  assert.equal(saved.length, 1, "the window hears about it");
+  assert.equal(saved[0].url, "https://reddit.com");
 });
 
 test("pairings store only a hash and can be removed", (t) => {

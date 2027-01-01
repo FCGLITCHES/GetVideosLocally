@@ -1075,6 +1075,28 @@ body[data-ui-density="compact"] .settings-actions {
     line-height: 1.4;
 }
 
+.link-hint {
+    margin: -0.35rem 0 0.75rem;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.link-hint[hidden],
+.link-hint [hidden] {
+    display: none;
+}
+
+.link-hint i {
+    color: var(--primary-color);
+}
+
+.link-hint.is-problem {
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+}
+
 .form-group.with-paste-btn {
     position: relative;
     width: 100%;
@@ -5230,6 +5252,10 @@ button {
 
 .action-btn span {
     display: inline;
+}
+
+a.action-btn {
+    text-decoration: none;
 }
 
 .action-btn.primary {
@@ -9995,6 +10021,7 @@ button.history-action-btn[class]:active:not(:disabled),
     animation: app-update-card-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+.failure-help-actions [hidden],
 .failure-popup [hidden],
 .failure-popup[hidden] {
     display: none;
@@ -10024,8 +10051,7 @@ button.history-action-btn[class]:active:not(:disabled),
 }
 
 .failure-popup-desc,
-.failure-popup-update-desc,
-.failure-popup-status {
+.failure-popup-update-desc {
     margin: 0.25rem 0 0;
     color: var(--text-muted);
     font-size: 0.85rem;
@@ -10061,14 +10087,93 @@ button.history-action-btn[class]:active:not(:disabled),
     margin-top: 0.8rem;
 }
 
-.failure-popup-status {
-    margin-top: 0.6rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .failure-popup {
         animation: none;
     }
+}
+
+.failure-popup-actions .ext-later {
+    justify-self: center;
+}
+
+/* Sign-in steps: only the step being done shows its details. */
+.sign-in-fix .ext-step:not(.is-current) .ext-step-body > :not(strong) {
+    display: none;
+}
+
+.sign-in-fix .ext-step:not(.is-current) {
+    align-items: center;
+}
+
+.sign-in-fix .ext-step:not(.is-current) .ext-step-body strong {
+    margin-top: 0;
+}
+
+.sign-in-fix .ext-browser-picker {
+    margin: 0.65rem 0 0;
+}
+
+.sign-in-fix .ext-browser-picker[hidden],
+.sign-in-fix-done[hidden],
+.sign-in-fix-other[hidden],
+.sign-in-fix-other [hidden] {
+    display: none;
+}
+
+/* The top right corner of a browser, with the button to press. */
+.sign-in-fix-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 0.65rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: var(--text-muted);
+}
+
+.sign-in-fix-bar span {
+    flex: 1;
+    height: 1.1rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-color) 10%, transparent);
+}
+
+.sign-in-fix-bar img {
+    border-radius: 6px;
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.sign-in-fix-done {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: center;
+    margin-top: 1.1rem;
+}
+
+.sign-in-fix-done p {
+    margin: 0;
+    color: var(--success-color);
+    font-weight: 800;
+}
+
+.sign-in-fix-done .action-btn {
+    margin: 0;
+}
+
+.sign-in-fix-other {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.sign-in-fix-other p {
+    margin: 0;
 }
 
 /* =========================================================================

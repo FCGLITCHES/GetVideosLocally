@@ -1,21 +1,22 @@
 "use strict";
 
-// Installs the browser extension that ships inside the app. It is not in the
-// browser stores yet, so the app copies it to a folder the browser can load
-// ("Load unpacked"), finds the person's browsers, and opens their extensions page.
+// Finds the person's browsers and opens the right store page for each one. The
+// extension also ships inside the app: when a store is blocked, the app copies
+// it to a folder the browser can load ("Load unpacked").
 
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { spawn } = require("child_process");
 
-// The extension's Chrome Web Store id, once it is listed. Edge, Brave, Opera
-// and Vivaldi install from the same store. Empty: only the manual install.
-const CHROME_WEB_STORE_ID = "ejmadajhmlldookddolefjgeodpgniif";
-const STORE_URL = CHROME_WEB_STORE_ID ? `https://chromewebstore.google.com/detail/${CHROME_WEB_STORE_ID}` : null;
+// Brave, Opera and Vivaldi install from the Chrome Web Store.
+const STORE_URL = "https://chromewebstore.google.com/detail/ejmadajhmlldookddolefjgeodpgniif";
+const EDGE_STORE_URL = "https://microsoftedge.microsoft.com/addons/detail/getvideoslocally/eeehhapdlmfeihhlflcnhhmpfanoekao";
+const FIREFOX_STORE_URL = "https://addons.mozilla.org/firefox/addon/getvideoslocally/";
 
-// Chromium browsers only: Firefox will not keep an unsigned extension.
 // `page` is the extensions page each browser accepts on its command line.
+// Firefox has none: it will not keep an unsigned extension, so it only
+// installs from its store.
 const BROWSERS = [
   {
     id: "chrome",
@@ -29,6 +30,7 @@ const BROWSERS = [
     id: "edge",
     name: "Edge",
     page: "edge://extensions/",
+    store: EDGE_STORE_URL,
     win: ["%PROGRAMFILES(X86)%\\Microsoft\\Edge\\Application\\msedge.exe", "%PROGRAMFILES%\\Microsoft\\Edge\\Application\\msedge.exe", "%LOCALAPPDATA%\\Microsoft\\Edge\\Application\\msedge.exe"],
     mac: "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
     linux: ["microsoft-edge", "microsoft-edge-stable"],
@@ -56,6 +58,14 @@ const BROWSERS = [
     win: ["%LOCALAPPDATA%\\Vivaldi\\Application\\vivaldi.exe", "%PROGRAMFILES%\\Vivaldi\\Application\\vivaldi.exe"],
     mac: "/Applications/Vivaldi.app/Contents/MacOS/Vivaldi",
     linux: ["vivaldi", "vivaldi-stable"],
+  },
+  {
+    id: "firefox",
+    name: "Firefox",
+    store: FIREFOX_STORE_URL,
+    win: ["%PROGRAMFILES%\\Mozilla Firefox\\firefox.exe", "%PROGRAMFILES(X86)%\\Mozilla Firefox\\firefox.exe", "%LOCALAPPDATA%\\Mozilla Firefox\\firefox.exe"],
+    mac: "/Applications/Firefox.app/Contents/MacOS/firefox",
+    linux: ["firefox"],
   },
 ];
 
@@ -101,12 +111,20 @@ function detectBrowsers({ platform = process.platform, env = process.env, fileEx
     } else {
       executable = browser.linux.map((command) => which(command, env)).find(Boolean) || null;
     }
-    if (executable) found.push({ id: browser.id, name: browser.name, page: browser.page, executable });
+    if (executable) found.push({ id: browser.id, name: browser.name, page: browser.page || null, store: browser.store || STORE_URL, executable });
   }
   return found;
 }
 
-// Opens the browser's extensions page (or the store page) in that browser.
+// The person's own default browser comes first. `name` is what the system calls
+// it, such as "Google Chrome" or "Firefox".
+function defaultBrowserFirst(browsers, name) {
+  const wanted = String(name || "").toLowerCase();
+  const first = wanted && browsers.find((browser) => wanted.includes(browser.name.toLowerCase()));
+  return first ? [first, ...browsers.filter((browser) => browser !== first)] : browsers;
+}
+
+// Opens the browser's extensions page (or the given address) in that browser.
 // Browsers refuse their own pages from web links, but accept them as a
 // start-up argument.
 function openExtensionsPage(browser, url = browser.page) {
@@ -192,4 +210,4 @@ function prepareExtensionFolder(source, target) {
   return target;
 }
 
-module.exports = { BROWSERS, STORE_URL, detectBrowsers, expandWindowsPath, openExtensionsPage, prepareExtensionFolder, readVersion };
+module.exports = { BROWSERS, STORE_URL, defaultBrowserFirst, detectBrowsers, expandWindowsPath, openExtensionsPage, prepareExtensionFolder, readVersion };

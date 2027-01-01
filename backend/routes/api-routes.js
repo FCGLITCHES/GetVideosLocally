@@ -3,6 +3,7 @@
 const os = require("os");
 const path = require("path");
 const { Resend } = require("resend");
+const { describeFailure } = require("../services/failure-detail");
 const { assertMediaUrl } = require("../utils/media-url");
 const { tr, errorFields } = require("../utils/ui-message");
 
@@ -183,7 +184,7 @@ function registerApiRoutes(
       logger.error(`Error in /video-info for ${videoUrl}:`, error);
       res
         .status(500)
-        .json(errorFields(error, tr("Failed to fetch video info.")));
+        .json({ ...errorFields(error, tr("Failed to fetch video info.")), cause: describeFailure(error).detail });
     }
   });
 
@@ -319,13 +320,14 @@ function registerApiRoutes(
 
   app.post("/failed-downloads/:itemId/retry", async (req, res) => {
     const { itemId } = req.params;
-    const { clientId } = req.body || {};
+    const { clientId, downloadFolder } = req.body || {};
     if (!clientId || !itemId) {
       return res.status(400).json({ error: "clientId and itemId are required" });
     }
 
     try {
-      const result = await retryFailedDownload(String(clientId), String(itemId));
+      const result = await retryFailedDownload(String(clientId), String(itemId),
+        typeof downloadFolder === "string" && downloadFolder ? { downloadFolder } : {});
       res.json(result);
     } catch (error) {
       logger.error("Error retrying failed download:", error);

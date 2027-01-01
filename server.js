@@ -42,6 +42,7 @@ const { createExtensionRouter, listPairings: listExtensionPairings } = require("
 const { createDownloadProgress } = require("./backend/services/download-progress");
 const tiktokPhoto = require("./backend/services/tiktok-photo");
 const { postAddress } = require("./backend/services/post-address");
+const { createRedditPosts } = require("./backend/services/reddit-post");
 // Ports the browser extension tries, in order. Keep in step with
 // browser-extension/background.js.
 const EXTENSION_PORTS = Array.from({ length: 10 }, (_, index) => 9875 + index);
@@ -918,6 +919,7 @@ const env = loadEnv(process.env);
   const scheduledDownloadTimers = new Map();
   const siteRetryState = new Map();
   const cookieBurstValidationCache = new Map();
+  const redditPosts = createRedditPosts({ logger });
   const siteRequestGuard = createSiteRequestGuard({
     logger: logger,
   });
@@ -1105,6 +1107,7 @@ const env = loadEnv(process.env);
       attempt: failedJob.attempt || 0,
       siteKey: failedJob.siteKey || getSiteKeyFromUrl(failedJob.videoUrl),
       videoUrl: failedJob.videoUrl,
+      cause: failedJob.cause,
       format: failedJob.format,
       quality: failedJob.quality,
       thumbnail: failedJob.thumbnail || null,
@@ -1148,7 +1151,8 @@ const env = loadEnv(process.env);
       .map(([itemId, failedJob]) => buildRetrySummary(itemId, failedJob));
   }
 
-  async function queueFailedDownloadRetry(clientId, itemId) {
+  // downloadFolder: a folder chosen since, for a download the old one failed.
+  async function queueFailedDownloadRetry(clientId, itemId, { downloadFolder } = {}) {
     const failedJob = failedDownloads.get(itemId);
     if (!failedJob || String(failedJob.clientId) !== String(clientId)) {
       throw new Error(tr("Failed download not found."));
@@ -1162,6 +1166,7 @@ const env = loadEnv(process.env);
       concurrency: failedJob.concurrency || 1,
       singleConcurrency: failedJob.singleConcurrency || 1,
       ...failedJob.settings,
+      ...(downloadFolder ? { downloadFolder } : {}),
       playlistAction: "single",
     });
     if (!newItemId) {
@@ -1593,6 +1598,8 @@ const env = loadEnv(process.env);
         });
         return existing ? "duplicate" : "started";
       },
+      // Lets the sign-in steps in the window tick themselves off and retry.
+      onSignInSaved: (saved) => wsHub.broadcast({ type: "sign_in_saved", ...saved }),
     }),
   );
   app.use(createLocalRequestGuard(PORT));
@@ -1838,7 +1845,8 @@ const env = loadEnv(process.env);
     } = requestData;
     // A TikTok "/photo/" link is read under its "/video/" form, and a LinkedIn
     // feed link under the address of the post it shows.
-    const videoUrl = postAddress(requestedUrl);
+    // A Reddit post that only points to another site is read there.
+    const videoUrl = await redditPosts.followLink(postAddress(requestedUrl));
     // Set when the link came from the browser extension; the card shows its icon.
     const fromBrowser =
       typeof settings.fromBrowser === "string" ? settings.fromBrowser.slice(0, 40) : "";
@@ -2171,6 +2179,7 @@ const env = loadEnv(process.env);
             itemId: playlistMetaId,
             // Lets the help panel open this playlist for a site check.
             videoUrl,
+            cause: describeFailure(error).detail,
             source,
           });
           void recordFailedDownload(error, {
@@ -3215,7 +3224,8 @@ const env = loadEnv(process.env);
         // Always embed metadata and thumbnail for audio formats
         audioArgs.push("--embed-metadata");
         audioArgs.push("--add-metadata"); // Comprehensive tagging for Windows Explorer
-        audioArgs.push("--embed-thumbnail"); // Embed thumbnail into audio file (MP3, M4A support this)
+        // yt-dlp stops with an error when the file type cannot hold a picture (WAV).
+        if (format !== "wav") audioArgs.push("--embed-thumbnail");
         audioArgs.push(
           ...buildSponsorBlockArgs({ settings, videoUrl, baseArgs: audioArgs }),
         );
@@ -3646,6 +3656,7 @@ const env = loadEnv(process.env);
           title: currentVideoTitle,
           thumbnail: itemProcInfo.thumbnail || itemData.thumbnail || null,
           ...classificationFields(classification, { message: errorMsg }),
+          cause: describeFailure(error).detail,
           failedAt: new Date().toISOString(),
           attempt: retryAttempt,
           siteKey,
@@ -3661,6 +3672,7 @@ const env = loadEnv(process.env);
             classification,
             uiMessage("Failed: {error}", { error: error.message }),
           ),
+          cause: describeFailure(error).detail,
           itemId,
           source,
           videoUrl,
@@ -4307,6 +4319,8 @@ const env = loadEnv(process.env);
         classification,
         error.message ? { message: error.message } : { message: tr("Resume failed") },
       );
+      // Picks the help shown for it (public/failure-help.js).
+      messageFields.cause = describeFailure(error).detail;
       await storeFailedDownload(itemId, {
         ...itemData, clientId, title: currentVideoTitle,
         thumbnail: itemProcInfo.thumbnail || itemData.thumbnail || null,
@@ -4344,6 +4358,8 @@ const env = loadEnv(process.env);
       baseArgs.includes("--print-json") ||
       baseArgs.includes("--print");
     const maxAttempts = siteKey === "youtube" ? (isInfoOnly ? 2 : 3) : 1;
+    // A Reddit post is read by its video's own address, which needs no sign-in.
+    baseArgs = await redditPosts.forYtDlp(baseArgs);
 
     let attempt = 0;
     let lastError = null;
@@ -5632,7 +5648,9 @@ const env = loadEnv(process.env);
       process.send({ type: "server_ready", port: PORT, serverToken });
     }
 
-    if (!process.versions.electron && !process.env.ELECTRON_RUN_AS_NODE) {
+    // Only for someone who starts the server by hand. The app and the test
+    // scripts start it as a child process and open their own window.
+    if (!process.send && !process.versions.electron && !process.env.ELECTRON_RUN_AS_NODE) {
       await open(`http://127.0.0.1:${PORT}`);
     }
 
