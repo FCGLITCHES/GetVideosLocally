@@ -986,6 +986,7 @@ ipcMain.handle('window-chrome:restart', async (event) => {
   const backendWork = await backendWorkInFlight();
   if (backendWork === null) return { restarting: false, reason: 'unknown' };
   // Read after the wait: a download may have started while the backend answered.
+  // A scheduled one cannot: after answering zero, the backend holds those back.
   if (backendWork > 0 || activeDownloadCount > 0) return { restarting: false, reason: 'downloads' };
   flushRendererStorage();
   app.relaunch();

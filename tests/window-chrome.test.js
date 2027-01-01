@@ -184,9 +184,11 @@ test("a restart is refused while downloads run or a request is still being prepa
   assert.match(server, /downloadWorkInFlight \+= 1;\s*try \{\s*return await work\(\);\s*\} finally \{\s*downloadWorkInFlight -= 1;/);
   assert.match(server, /return whileInFlight\(\(\) => runDownloadRequest\(clientId, requestData\)\);/);
   const scheduled = server.slice(server.indexOf("function scheduleDownloadExecution"), server.indexOf("function queueScheduledTimer"));
-  assert.ok(scheduled.indexOf("whileInFlight(") < scheduled.indexOf("scheduledDownloads.delete(scheduleId)"));
+  const counted = scheduled.indexOf("whileInFlight(");
+  assert.ok(counted >= 0, "a scheduled job is counted");
+  assert.ok(scheduled.indexOf("scheduledDownloads.delete(scheduleId)") > counted, "and counted before its schedule is removed");
   assert.match(server, /whileInFlight\(\(\) => singleVideoProcessingLimit\(async \(\) => \{/);
-  assert.match(server, /getDownloadRequestsInFlight: \(\) => downloadWorkInFlight,/);
+  assert.match(server, /getDownloadRequestsInFlight: answerDownloadsInFlight,/);
   const routes = new Map();
   const app = new Proxy({}, { get: (_, method) => (route, handler) => routes.set(`${method} ${route}`, handler) });
   let inFlight = 2;
@@ -202,6 +204,46 @@ test("a restart is refused while downloads run or a request is still being prepa
   assert.deepEqual(ask(), { count: 2 });
   inFlight = 0;
   assert.deepEqual(ask(), { count: 0 });
+});
+
+test("a scheduled download waits while the app may be restarting, and keeps its schedule", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: 1000000 });
+  const server = read("server.js");
+  const source = server.slice(server.indexOf("let downloadWorkInFlight = 0;"), server.indexOf("async function createScheduledDownload"));
+  const started = [];
+  const scheduledDownloads = new Map();
+  const { answerDownloadsInFlight, queueScheduledTimer } = new Function(
+    "scheduledDownloads", "scheduledDownloadTimers", "saveScheduledJobs", "handleDownloadRequest", "logger", "tr",
+    `${source}\nreturn { answerDownloadsInFlight, queueScheduledTimer };`,
+  )(scheduledDownloads, new Map(), async () => {}, (clientId, job) => {
+    started.push(job.url);
+    return new Promise(() => {});
+  }, { error() {} }, String);
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+  const schedule = (id) => {
+    scheduledDownloads.set(id, { clientId: "a", url: id, settings: {} });
+    queueScheduledTimer(id, new Date(Date.now() + 1000).toISOString());
+  };
+
+  schedule("held");
+  assert.equal(answerDownloadsInFlight(), 0);
+  t.mock.timers.tick(5000);
+  await settle();
+  assert.deepEqual(started, []);
+  assert.ok(scheduledDownloads.has("held"), "a restart now still finds the schedule");
+
+  // No restart came, so it starts by itself.
+  t.mock.timers.tick(5001);
+  t.mock.timers.tick(1);
+  await settle();
+  assert.deepEqual(started, ["held"]);
+
+  // While something runs the app refuses to restart, so nothing is held back.
+  assert.equal(answerDownloadsInFlight(), 1);
+  schedule("free");
+  t.mock.timers.tick(1000);
+  await settle();
+  assert.deepEqual(started, ["held", "free"]);
 });
 
 test("only the Save button saves the Settings form, and a failed save is shown", () => {

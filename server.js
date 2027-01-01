@@ -1203,6 +1203,16 @@ const env = loadEnv(process.env);
     }
   }
 
+  // After the app hears "nothing is running" it may restart at once. Scheduled
+  // downloads wait out that moment with their schedule still saved, so the
+  // restarted app runs them; if no restart follows, they start a little later.
+  const RESTART_HOLD_MS = 10000;
+  let scheduledStartsHeldUntil = 0;
+  function answerDownloadsInFlight() {
+    if (downloadWorkInFlight === 0) scheduledStartsHeldUntil = Date.now() + RESTART_HOLD_MS;
+    return downloadWorkInFlight;
+  }
+
   function scheduleDownloadExecution(scheduleId) {
     const scheduledJob = scheduledDownloads.get(scheduleId);
     if (!scheduledJob) {
@@ -1242,6 +1252,14 @@ const env = loadEnv(process.env);
     }
 
     const timer = setTimeout(() => {
+      const heldMs = scheduledStartsHeldUntil - Date.now();
+      if (heldMs > 0) {
+        scheduledDownloadTimers.set(
+          scheduleId,
+          setTimeout(() => queueScheduledTimer(scheduleId, scheduledFor), heldMs),
+        );
+        return;
+      }
       if (scheduledTimeMs > Date.now()) {
         queueScheduledTimer(scheduleId, scheduledFor);
         return;
@@ -5564,7 +5582,7 @@ const env = loadEnv(process.env);
     retryAllFailedDownloads,
     dismissDownloadItem,
     previewPlaylist,
-    getDownloadRequestsInFlight: () => downloadWorkInFlight,
+    getDownloadRequestsInFlight: answerDownloadsInFlight,
     collectDiagnostics: (options) => collectDiagnostics(diagnosticsContext, options),
     getCookieHealth: async () => {
       const now = Date.now();

@@ -156,7 +156,7 @@ test("an old WebSocket closing does not disconnect its replacement", async () =>
 test("long-range schedules re-arm a capped timer instead of running immediately", () => {
   const timers = new Map(); let delay; let callback; let executed = false;
   const queue = serverFunction("queueScheduledTimer", {
-    Date, Number, Math, scheduledDownloadTimers: timers, clearTimeout() {},
+    Date, Number, Math, scheduledDownloadTimers: timers, scheduledStartsHeldUntil: 0, clearTimeout() {},
     setTimeout(fn, ms) { callback = fn; delay = ms; return {}; },
     scheduleDownloadExecution: async () => { executed = true; }, logger: silent,
   });
