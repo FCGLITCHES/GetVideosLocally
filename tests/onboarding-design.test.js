@@ -29,7 +29,7 @@ test("onboarding actions remain compact and responsive", () => {
   assert.match(stylesheet, /\.setup-btn\s*\{[^}]*height:\s*38px;/s);
   assert.match(
     stylesheet,
-    /#onboardingModal \.onboarding-modal-content\s*\{[^}]*calc\(100dvh - 2rem\)/s,
+    /#onboardingModal \.onboarding-modal-content\s*\{[^}]*calc\(var\(--dialog-space\) - 2rem\)/s,
   );
   assert.match(stylesheet, /@media \(max-width: 620px\)/);
   assert.match(stylesheet, /font-family:\s*'Manrope'/);
