@@ -81,5 +81,7 @@
     "message": "Uključeno: jedan klik preuzima kao $CHOICE$. Isključeno: birate svaki put.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Poslano" }
+  "sentShort": { "message": "Poslano" },
+  "viewList": { "message": "Popis" },
+  "viewPictures": { "message": "Slike" }
 }

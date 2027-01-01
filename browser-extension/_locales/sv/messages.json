@@ -81,5 +81,7 @@
     "message": "På: ett klick laddar ner som $CHOICE$. Av: du väljer varje gång.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Skickat" }
+  "sentShort": { "message": "Skickat" },
+  "viewList": { "message": "Lista" },
+  "viewPictures": { "message": "Bilder" }
 }

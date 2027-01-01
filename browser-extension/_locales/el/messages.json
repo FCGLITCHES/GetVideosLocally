@@ -81,5 +81,7 @@
     "message": "Ενεργό: με ένα κλικ γίνεται λήψη ως $CHOICE$. Ανενεργό: επιλέγετε κάθε φορά.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Στάλθηκε" }
+  "sentShort": { "message": "Στάλθηκε" },
+  "viewList": { "message": "Λίστα" },
+  "viewPictures": { "message": "Εικόνες" }
 }

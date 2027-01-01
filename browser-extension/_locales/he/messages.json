@@ -81,5 +81,7 @@
     "message": "פועל: לחיצה אחת מורידה בתור $CHOICE$. כבוי: בוחרים בכל פעם.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "נשלח" }
+  "sentShort": { "message": "נשלח" },
+  "viewList": { "message": "רשימה" },
+  "viewPictures": { "message": "תמונות" }
 }

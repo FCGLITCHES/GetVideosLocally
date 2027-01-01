@@ -81,5 +81,7 @@
     "message": "Naka-on: isang click, download agad bilang $CHOICE$. Naka-off: ikaw ang pipili sa bawat download.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Naipadala" }
+  "sentShort": { "message": "Naipadala" },
+  "viewList": { "message": "Listahan" },
+  "viewPictures": { "message": "Mga larawan" }
 }

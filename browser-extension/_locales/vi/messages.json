@@ -81,5 +81,7 @@
     "message": "Bật: một cú nhấp là tải xuống dạng $CHOICE$. Tắt: bạn tự chọn mỗi lần.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Đã gửi" }
+  "sentShort": { "message": "Đã gửi" },
+  "viewList": { "message": "Danh sách" },
+  "viewPictures": { "message": "Hình ảnh" }
 }

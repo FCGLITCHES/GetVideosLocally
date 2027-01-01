@@ -81,5 +81,7 @@
     "message": "Be: egy kattintás, és már töltődik is ($CHOICE$). Ki: minden alkalommal Ön választ.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Elküldve" }
+  "sentShort": { "message": "Elküldve" },
+  "viewList": { "message": "Lista" },
+  "viewPictures": { "message": "Képek" }
 }

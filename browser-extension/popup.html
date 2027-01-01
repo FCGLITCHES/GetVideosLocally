@@ -17,11 +17,20 @@
 
     <section class="page">
       <div id="card" class="card" data-state="looking">
+        <div id="views" class="views" hidden>
+          <span id="count"></span>
+          <button id="viewList" type="button" data-i18n-label="viewList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1"/></svg></button>
+          <button id="viewPictures" type="button" data-i18n-label="viewPictures"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="10" rx="2"/><path d="M4.5 19h3M10.5 19h3M16.5 19h3"/></svg></button>
+        </div>
         <div class="picture">
           <img id="picture" alt="" referrerpolicy="no-referrer" hidden>
           <svg class="picture-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
           <span id="duration" class="duration" hidden></span>
+          <!-- For the mouse. The videos below do the same from the keyboard. -->
+          <button id="previous" class="step is-previous" type="button" tabindex="-1" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+          <button id="next" class="step is-next" type="button" tabindex="-1" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
         </div>
+        <div id="videos" class="videos" hidden></div>
         <p id="videoTitle" class="video-title"></p>
       </div>
       <div id="choices" class="choices" hidden>

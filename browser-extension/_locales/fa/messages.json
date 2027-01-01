@@ -81,5 +81,7 @@
     "message": "روشن: با یک کلیک به‌صورت $CHOICE$ دانلود می‌شود. خاموش: هر بار خودتان انتخاب می‌کنید.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "فرستاده شد" }
+  "sentShort": { "message": "فرستاده شد" },
+  "viewList": { "message": "فهرست" },
+  "viewPictures": { "message": "تصویرها" }
 }

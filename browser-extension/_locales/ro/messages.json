@@ -81,5 +81,7 @@
     "message": "Activat: un clic descarcă în $CHOICE$. Dezactivat: alegeți de fiecare dată.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Trimis" }
+  "sentShort": { "message": "Trimis" },
+  "viewList": { "message": "Listă" },
+  "viewPictures": { "message": "Imagini" }
 }

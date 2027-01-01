@@ -81,5 +81,7 @@
     "message": "On: one click downloads as $CHOICE$. Off: you choose each time.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Sent" }
+  "sentShort": { "message": "Sent" },
+  "viewList": { "message": "List" },
+  "viewPictures": { "message": "Pictures" }
 }

@@ -81,5 +81,7 @@
     "message": "オン：1クリックで$CHOICE$でダウンロード。オフ：毎回自分で選ぶ。",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "送信しました" }
+  "sentShort": { "message": "送信しました" },
+  "viewList": { "message": "リスト" },
+  "viewPictures": { "message": "画像" }
 }

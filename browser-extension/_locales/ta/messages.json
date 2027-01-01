@@ -81,5 +81,7 @@
     "message": "ஆன்: ஒரே கிளிக்கில் $CHOICE$ ஆகப் பதிவிறங்கும். ஆஃப்: ஒவ்வொரு முறையும் நீங்களே தேர்வுசெய்யலாம்.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "அனுப்பப்பட்டது" }
+  "sentShort": { "message": "அனுப்பப்பட்டது" },
+  "viewList": { "message": "பட்டியல்" },
+  "viewPictures": { "message": "படங்கள்" }
 }

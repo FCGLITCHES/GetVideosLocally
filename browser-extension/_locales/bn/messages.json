@@ -81,5 +81,7 @@
     "message": "চালু: এক ক্লিকে $CHOICE$ হিসেবে ডাউনলোড। বন্ধ: প্রতিবার আপনি বেছে নেবেন।",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "পাঠানো হয়েছে" }
+  "sentShort": { "message": "পাঠানো হয়েছে" },
+  "viewList": { "message": "তালিকা" },
+  "viewPictures": { "message": "ছবি" }
 }

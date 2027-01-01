@@ -81,5 +81,7 @@
     "message": "เปิด: คลิกเดียวดาวน์โหลดเป็น $CHOICE$ ปิด: คุณเลือกเองทุกครั้ง",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "ส่งแล้ว" }
+  "sentShort": { "message": "ส่งแล้ว" },
+  "viewList": { "message": "รายการ" },
+  "viewPictures": { "message": "รูปภาพ" }
 }

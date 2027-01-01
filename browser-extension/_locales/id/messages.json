@@ -81,5 +81,7 @@
     "message": "Aktif: sekali klik langsung mengunduh sebagai $CHOICE$. Nonaktif: Anda memilih setiap kali.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Terkirim" }
+  "sentShort": { "message": "Terkirim" },
+  "viewList": { "message": "Daftar" },
+  "viewPictures": { "message": "Gambar" }
 }

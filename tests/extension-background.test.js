@@ -861,7 +861,7 @@ test("a quality picked before 1.3 moves to the app once", async () => {
 });
 
 // Runs page-video.js against a small pretend page.
-function lookAt(address, { title = "", metas = {}, video = null, ld = null } = {}) {
+function lookAt(address, { title = "", metas = {}, video = null, ld = null, links = [], posts = [], frames = [] } = {}) {
   const location = new URL(address);
   const element = video && {
     getBoundingClientRect: () => ({ left: 0, top: 0, right: 640, bottom: 360 }), offsetWidth: 640, offsetHeight: 360, readyState: 0, ...video,
@@ -872,7 +872,13 @@ function lookAt(address, { title = "", metas = {}, video = null, ld = null } = {
       const name = /meta\[property="([^"]+)"/.exec(selector)?.[1];
       return name && metas[name] ? { content: metas[name] } : null;
     },
-    querySelectorAll: (selector) => (selector === "video" && element ? [element] : selector.startsWith("script") && ld ? [{ textContent: JSON.stringify(ld) }] : []),
+    querySelectorAll: (selector) => {
+      if (selector === "video") return element ? [element] : [];
+      if (selector === "a[href]") return links;
+      if (selector === "iframe") return frames;
+      if (selector.startsWith("article")) return posts;
+      return selector.startsWith("script") && ld ? [{ textContent: JSON.stringify(ld) }] : [];
+    },
   };
   const source = fs.readFileSync(path.join(EXTENSION, "page-video.js"), "utf8");
   return { ...vm.runInNewContext(source, { document, location, URL, innerWidth: 1280, innerHeight: 800 }) };
@@ -892,7 +898,58 @@ test("the video on a page is found with its title, picture and length", () => {
   const moved = lookAt("https://clips.example/v/2", { title: "Second", video: { duration: 5 }, metas: { "og:url": "https://clips.example/v/1", "og:title": "First", "og:image": "https://clips.example/1.jpg" } });
   assert.deepEqual([moved.title, moved.picture], ["Second", ""]);
 
+  // Plain "YouTube" is the page before the title of the video is there.
+  assert.equal(lookAt("https://www.youtube.com/watch?v=aqz-KE-bpKQ", { title: "YouTube" }).title, "");
+
   // A feed's address names no video, and an article has none.
   assert.equal(lookAt("https://social.example/home", { video: {} }).found, false);
   assert.equal(lookAt("https://news.example/story", { title: "Story", metas: { "og:type": "article", "og:image": "https://news.example/1.jpg" } }).found, false);
+});
+
+test("a page with several videos answers with a list, each with its own address", () => {
+  const box = (top) => ({ getBoundingClientRect: () => ({ left: 0, top, right: 320, bottom: top + 180 }), offsetWidth: 320, offsetHeight: 180 });
+  const link = (href, { top = 0, image = "", time = "", title = "", wide = true } = {}) => ({
+    ...box(top), ...(wide ? {} : { offsetHeight: 20 }), href, title, textContent: time || title, children: [], closest: () => null, getAttribute: () => null,
+    querySelector: (selector) => (/img/.test(selector) && image ? { src: image, alt: "" } : null),
+    querySelectorAll: (selector) => (selector === "img" && image ? [{ src: image, offsetWidth: 320 }] : []),
+  });
+
+  // A channel: a picture link and a title link per video, and links that are no video.
+  const channel = lookAt("https://www.youtube.com/@someone/videos", { links: [
+    link("https://www.youtube.com/watch?v=aqz-KE-bpKQ&list=abc", { image: "https://i.ytimg.com/a.jpg", time: "10:35", top: -900 }),
+    link("https://www.youtube.com/watch?v=aqz-KE-bpKQ", { title: "Big Buck Bunny", wide: false }),
+    link("https://www.youtube.com/watch?v=eRsGyueVLvQ", { image: "https://i.ytimg.com/b.jpg", time: "14:48", title: "Sintel", top: 100 }),
+    link("https://www.youtube.com/@someone/about", { image: "https://i.ytimg.com/c.jpg", title: "About" }),
+  ] });
+  assert.deepEqual(JSON.parse(JSON.stringify(channel)), { found: true, loaded: true, at: 1, videos: [
+    { url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", title: "Big Buck Bunny", picture: "https://i.ytimg.com/vi/aqz-KE-bpKQ/mqdefault.jpg", duration: 635 },
+    { url: "https://www.youtube.com/watch?v=eRsGyueVLvQ", title: "Sintel", picture: "https://i.ytimg.com/vi/eRsGyueVLvQ/mqdefault.jpg", duration: 888 },
+  ] });
+
+  // An article with players from other sites in it. One alone is the page's own video.
+  const frame = (src, title) => ({ ...box(0), offsetHeight: 200, src, title, dataset: {} });
+  const article = lookAt("https://news.example/best", { title: "Best", frames: [frame("https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0", "One"), frame("https://player.vimeo.com/video/1084537?h=1", "Two")] });
+  assert.deepEqual([...article.videos].map((video) => video.url), ["https://www.youtube.com/watch?v=aqz-KE-bpKQ", "https://vimeo.com/1084537"]);
+  assert.equal(lookAt("https://news.example/one", { title: "One", frames: [frame("https://www.youtube.com/embed/aqz-KE-bpKQ", "One")] }).videos, undefined);
+
+  // A feed: only the posts that hold a video, each with the post's address.
+  const post = (href, holds) => ({
+    ...box(0), getAttribute: () => null,
+    querySelector: (selector) => (/shreddit-player|^video$/.test(selector) ? (holds ? { getAttribute: () => "https://pics.example/p.jpg", poster: "", duration: 12 } : null)
+      : selector === "a[href] time" ? { closest: () => ({ href }) } : /lang/.test(selector) ? { textContent: `Post ${href.slice(-1)}` } : null),
+    querySelectorAll: () => [],
+  });
+  const feed = lookAt("https://social.example/home", { posts: [post("https://social.example/p/1", true), post("https://social.example/p/2", false), post("https://social.example/p/3", true)] });
+  assert.deepEqual([...feed.videos].map((video) => [video.url, video.title, video.duration]), [["https://social.example/p/1", "Post 1", 12], ["https://social.example/p/3", "Post 3", 12]]);
+});
+
+test("an older quality pick becomes the popup's own when the app asks each time or saves sound", async () => {
+  for (const choices of [{ smart: false, format: "mp4", quality: "highest" }, { smart: true, format: "mp3", quality: "highest" }]) {
+    const { app, changes } = smartApp(choices);
+    const worker = startWorker({ storage: { key: KEY, port: 9875, quality: "720" }, app });
+    await worker.send({ type: "status" });
+    const status = await worker.send({ type: "status" });
+    assert.deepEqual(changes, []);
+    assert.deepEqual({ ...status.picked }, { format: "mp4", quality: "720" });
+  }
 });

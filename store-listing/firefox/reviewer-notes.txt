@@ -1,10 +1,11 @@
-GetVideosLocally is a companion to the free, open-source GetVideosLocally desktop app for Windows (MIT, https://github.com/FCGLITCHES/GetVideosLocally). The add-on only talks to that app on 127.0.0.1 (ports 9875-9884). It has no server.
+GetVideosLocally is a companion to the free, open-source GetVideosLocally desktop app for Windows (MIT, https://github.com/FCGLITCHES/GetVideosLocally). The add-on only sends data to that app on 127.0.0.1 (ports 9875-9884). It has no server.
 
 HOW TO TEST (Windows)
-1. Install the app: https://github.com/FCGLITCHES/GetVideosLocally/releases/latest (GetVideosLocally-Setup-3.3.3.exe; free, no account). Open it once.
+1. Install the app: https://github.com/FCGLITCHES/GetVideosLocally/releases/latest (GetVideosLocally.Setup .exe file; free, no account). Open it once.
 2. Install the add-on. Its setup page opens. Click "Connect to GetVideosLocally", allow Firefox to open the getvideoslocally link, then click Connect in the app's window. The setup page shows "Connected".
 3. Open a page with a video, for example https://vimeo.com/1084537 . Click the add-on's toolbar button. The popup shows the video's picture and title. Press "Download". The download starts in the app. At this first download Firefox asks for access to all websites and to authentication information; with either answer the download goes ahead.
 4. Right-click a video link, or press Alt+Shift+D, for the same without the popup.
+5. With app 3.4 or newer the popup also has the Smart download switch. Turned off, it offers the file type and quality. On a page with several videos, a strip of pictures lets the user pick one.
 Without the app installed, the popup shows "Let's get you set up" with a link to the app, and nothing is sent anywhere.
 
 SOURCE CODE
@@ -14,7 +15,7 @@ PERMISSIONS
 - Host permission http://127.0.0.1/*: the only place the add-on sends data, the app on the same computer.
 - cookies with optional host permissions (https://*/*, http://*/*): asked at run time, from a user click. When allowed, the add-on reads the cookies of the site the user downloads from and posts them to the app on 127.0.0.1, so the app can download that user's private or members-only videos. They go nowhere else.
 - activeTab: reads the address of the current tab when the toolbar button is clicked.
-- scripting (with activeTab, no host access): when the user opens the popup, one packaged file (page-video.js) runs once in the current tab to read the title, picture and length of the video there, so the popup can show it. Nothing is changed on the page and none of it is sent anywhere.
+- scripting (with activeTab, no host access): when the user opens the popup, one packaged file (page-video.js) reads the title, picture address and length of the video or videos in the current tab, so the popup can show them. It looks a few times during the first seconds, because pages fill in late, and never while the popup is closed. Nothing is changed on the page. The popup loads the picture from the address the page itself uses; nothing read here is sent anywhere.
 - contextMenus, storage, alarms: the right-click item; the pairing key, settings and links waiting for the app; timers to retry while the app is closed and to show progress.
 
 DATA (data_collection_permissions)

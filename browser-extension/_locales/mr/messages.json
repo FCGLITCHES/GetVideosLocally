@@ -81,5 +81,7 @@
     "message": "चालू: एका क्लिकमध्ये $CHOICE$ म्हणून डाउनलोड होते. बंद: प्रत्येक वेळी तुम्ही निवडता.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "पाठवले" }
+  "sentShort": { "message": "पाठवले" },
+  "viewList": { "message": "यादी" },
+  "viewPictures": { "message": "चित्रे" }
 }

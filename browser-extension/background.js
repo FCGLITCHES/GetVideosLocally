@@ -133,10 +133,17 @@ async function findApp(keyOverride) {
     let choices = features.includes("choices") ? cleanChoices(data.choices) : null;
     // Before 1.3 a quality picked here went with every video. That is now the
     // app's own setting, so the pick moves there once and keeps working.
+    // It has no place there while the app asks each time or saves sound only:
+    // then it becomes the pick in the popup's menus.
     if (choices && !state.qualityMoved && cleanQuality(state.quality)) {
-      const moved = await changeChoices({ port, key }, { quality: state.quality }).catch(() => null);
-      if (moved) {
-        choices = moved;
+      if (choices.smart && VIDEO_TYPES.includes(choices.format)) {
+        const moved = await changeChoices({ port, key }, { quality: state.quality }).catch(() => null);
+        if (moved) {
+          choices = moved;
+          changes.qualityMoved = true;
+        }
+      } else {
+        if (!cleanPick(state.picked)) changes.picked = cleanPick({ format: "mp4", quality: state.quality });
         changes.qualityMoved = true;
       }
     }
@@ -534,8 +541,11 @@ async function sendLink(url, askedKind, picked) {
 // answers with numbers only. Stops when nothing is downloading any more.
 const PROGRESS_ALARM = "progress";
 let watching = null;
+let quietRounds = 0;
 
 function watchProgress(knownApp) {
+  // Someone asks again: a download was just sent, so wait for it from now on.
+  quietRounds = 0;
   if (watching) return watching;
   let started = false;
   watching = (async () => {
@@ -545,7 +555,6 @@ function watchProgress(knownApp) {
     await chrome.storage.local.set({ watching: true });
     chrome.alarms.create(PROGRESS_ALARM, { periodInMinutes: 0.5 });
     let seen = false;
-    let quiet = 0;
     // A day of rounds at most; a download that long is followed in the app.
     for (let round = 0; round < 43200; round += 1) {
       await sleep(2000);
@@ -566,11 +575,11 @@ function watchProgress(knownApp) {
       const queued = Number(data?.queued) || 0;
       if (!active && !queued) {
         // A new download takes a moment to show up; a finished one is gone.
-        quiet += 1;
-        if (quiet >= (seen ? 2 : 5)) break;
+        quietRounds += 1;
+        if (quietRounds >= (seen ? 2 : 5)) break;
         continue;
       }
-      quiet = 0;
+      quietRounds = 0;
       seen = true;
       const percent = Math.min(100, Math.max(0, Math.floor(Number(data.percent) || 0)));
       progressBadge = active ? `${percent}%` : "…";

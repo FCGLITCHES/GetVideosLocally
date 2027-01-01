@@ -81,5 +81,7 @@
     "message": "Включено: едно щракване изтегля като $CHOICE$. Изключено: избирате всеки път.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Изпратено" }
+  "sentShort": { "message": "Изпратено" },
+  "viewList": { "message": "Списък" },
+  "viewPictures": { "message": "Картини" }
 }

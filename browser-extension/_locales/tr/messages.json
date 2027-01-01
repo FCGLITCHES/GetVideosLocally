@@ -81,5 +81,7 @@
     "message": "Açık: tek tıkla $CHOICE$ olarak indirir. Kapalı: her seferinde siz seçersiniz.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Gönderildi" }
+  "sentShort": { "message": "Gönderildi" },
+  "viewList": { "message": "Liste" },
+  "viewPictures": { "message": "Resimler" }
 }

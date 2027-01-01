@@ -81,5 +81,7 @@
     "message": "Zap.: jedno kliknutie stiahne ako $CHOICE$. Vyp.: vyberáte zakaždým.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Odoslané" }
+  "sentShort": { "message": "Odoslané" },
+  "viewList": { "message": "Zoznam" },
+  "viewPictures": { "message": "Obrázky" }
 }

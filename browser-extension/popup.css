@@ -12,7 +12,7 @@
   --ok: #4ade80;
 }
 body { width: 360px; }
-main { display: grid; gap: 22px; padding: 20px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 20px; }
 
 /* Shown until the browser is connected to the app. */
 .setup { display: grid; gap: 0.6rem; }
@@ -28,7 +28,8 @@ main { display: grid; gap: 22px; padding: 20px; }
 .setup.is-line button { width: auto; min-height: 2rem; margin: 0; padding: 0.25rem 0.75rem; font-size: 0.82rem; }
 
 /* The video on this page: its picture and title. */
-.page { display: grid; gap: 18px; }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.card { min-width: 0; }
 .picture {
   position: relative;
   display: grid;
@@ -39,14 +40,64 @@ main { display: grid; gap: 22px; padding: 20px; }
   background: var(--surface);
 }
 .picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* A dark picture still shows where it ends. */
+.picture::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); pointer-events: none; }
 .picture-icon { width: 2.2rem; height: 2.2rem; fill: #5c5c5c; }
 .picture img:not([hidden]) + .picture-icon { display: none; }
 .duration { position: absolute; inset-block-end: 8px; inset-inline-end: 8px; padding: 1px 6px; border-radius: 6px; background: rgba(0, 0, 0, 0.82); font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; direction: ltr; }
+
+/* Several videos on the page. Above them: which one is picked, and the two
+   ways to look at them. */
+.views { display: flex; gap: 4px; align-items: center; margin-bottom: 12px; }
+#count { margin-inline-end: auto; color: var(--muted); font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; direction: ltr; }
+.views button { width: 2.1rem; min-height: 2.1rem; height: 2.1rem; padding: 0; border: 0; border-radius: 8px; background: none; color: #7a7a7a; }
+.views button:hover { color: var(--text); }
+.views button[aria-pressed="true"] { background: #222222; color: var(--text); }
+.views svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.videos button { min-height: 0; padding: 0; border: 0; background: none; }
+.videos img { object-fit: cover; background: var(--surface); }
+.videos button:has(img[hidden]) { --empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%238a8a8a' d='M8 5.5v13l10.5-6.5z'/%3E%3C/svg%3E"); }
+
+/* As a list: one row per video, one click picks it. */
+.card[data-view="list"] .picture, .card[data-view="list"] .video-title { display: none; }
+.card[data-view="list"] .videos { display: grid; gap: 4px; max-height: 294px; margin-inline: -8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #444444 transparent; }
+.card[data-view="list"] .videos button { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 12px; align-items: center; justify-content: stretch; width: 100%; min-height: 62px; padding: 8px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; line-height: 1.35; text-align: start; }
+.card[data-view="list"] .videos button:hover { background: #141414; }
+.card[data-view="list"] .videos button[aria-pressed="true"] { background: #222222; box-shadow: inset 0 0 0 1.5px #ffffff; }
+.card[data-view="list"] .videos button:focus-visible { outline-offset: -3px; }
+.card[data-view="list"] .videos img { width: 80px; height: 45px; border-radius: 8px; }
+.card[data-view="list"] .videos button:has(img[hidden])::before { content: ""; width: 80px; height: 45px; border-radius: 8px; background: #2b2b2b var(--empty) center / 20px no-repeat; }
+.card[data-view="list"] .videos span { display: -webkit-box; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.card[data-view="list"] .videos time { color: var(--muted); font-size: 0.78rem; font-weight: 500; font-variant-numeric: tabular-nums; direction: ltr; }
+
+/* Browsers cut a popup off at 600 pixels, and the last row in view is a half
+   one on purpose: it shows that there are more. */
+.page:has(.choices:not([hidden])) .card[data-view="list"] .videos { max-height: 228px; }
+
+/* As pictures: step through them, or pick one in the strip. */
+.card[data-view="pictures"] .picture { aspect-ratio: 2; }
+.card[data-view="pictures"] .video-title { -webkit-line-clamp: 1; }
+.step { position: absolute; top: 50%; width: 2.2rem; min-height: 2.2rem; height: 2.2rem; padding: 0; border: 0; border-radius: 999px; background: rgba(0, 0, 0, 0.72); transform: translateY(-50%); }
+.step:hover:not(:disabled) { background: #000000; }
+.step:disabled { display: none; }
+.step svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: #ffffff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.step.is-previous { inset-inline-start: 10px; }
+.step.is-next { inset-inline-end: 10px; }
+[dir="rtl"] .step svg { transform: scaleX(-1); }
+.card[data-view="pictures"] .videos { display: flex; gap: 10px; margin: 12px -20px 0; padding: 3px 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; }
+.card[data-view="pictures"] .videos button { flex: none; width: 84px; height: 48px; overflow: hidden; border-radius: 9px; background: var(--surface) var(--empty, none) center / 20px no-repeat; opacity: 0.55; scroll-snap-align: center; transition: opacity 0.15s; }
+.card[data-view="pictures"] .videos button:hover { opacity: 0.85; }
+.card[data-view="pictures"] .videos button[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px #ffffff; }
+.card[data-view="pictures"] .videos img { width: 100%; height: 100%; }
+/* The title stays for screen readers. */
+.card[data-view="pictures"] .videos span, .card[data-view="pictures"] .videos time { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
 .video-title { display: -webkit-box; margin: 14px 0 0; overflow: hidden; font-size: 1rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .video-title:empty { min-height: 1.4em; }
 
 /* No video here: one line in place of the picture. */
 .card[data-state="none"] .picture, .card[data-state="no-page"] .picture { display: none; }
+.choices:has(#quality[hidden]) { grid-template-columns: 1fr; }
 .card[data-state="none"] .video-title, .card[data-state="no-page"] .video-title { margin: 12px 0; color: var(--muted); font-size: 0.95rem; text-align: center; }
 
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

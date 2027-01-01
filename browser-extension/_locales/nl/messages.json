@@ -81,5 +81,7 @@
     "message": "Aan: één klik downloadt als $CHOICE$. Uit: je kiest elke keer zelf.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Verstuurd" }
+  "sentShort": { "message": "Verstuurd" },
+  "viewList": { "message": "Lijst" },
+  "viewPictures": { "message": "Afbeeldingen" }
 }

@@ -81,5 +81,7 @@
     "message": "Ativado: um clique baixa em $CHOICE$. Desativado: você escolhe a cada vez.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Enviado" }
+  "sentShort": { "message": "Enviado" },
+  "viewList": { "message": "Lista" },
+  "viewPictures": { "message": "Imagens" }
 }

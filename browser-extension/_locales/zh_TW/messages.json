@@ -81,5 +81,7 @@
     "message": "開啟：按一下即下載為 $CHOICE$。關閉：每次由你選擇。",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "已傳送" }
+  "sentShort": { "message": "已傳送" },
+  "viewList": { "message": "清單" },
+  "viewPictures": { "message": "圖片" }
 }

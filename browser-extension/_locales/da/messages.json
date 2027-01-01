@@ -81,5 +81,7 @@
     "message": "Til: Ét klik downloader som $CHOICE$. Fra: Du vælger hver gang.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Sendt" }
+  "sentShort": { "message": "Sendt" },
+  "viewList": { "message": "Liste" },
+  "viewPictures": { "message": "Billeder" }
 }

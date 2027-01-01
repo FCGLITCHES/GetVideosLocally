@@ -81,5 +81,7 @@
     "message": "ఆన్: ఒకే క్లిక్‌తో $CHOICE$గా డౌన్‌లోడ్ అవుతుంది. ఆఫ్: ప్రతిసారీ మీరే ఎంచుకుంటారు.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "పంపబడింది" }
+  "sentShort": { "message": "పంపబడింది" },
+  "viewList": { "message": "జాబితా" },
+  "viewPictures": { "message": "చిత్రాలు" }
 }

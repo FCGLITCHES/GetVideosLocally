@@ -81,5 +81,7 @@
     "message": "Hidup: satu klik memuat turun sebagai $CHOICE$. Mati: anda pilih setiap kali.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Dihantar" }
+  "sentShort": { "message": "Dihantar" },
+  "viewList": { "message": "Senarai" },
+  "viewPictures": { "message": "Gambar" }
 }

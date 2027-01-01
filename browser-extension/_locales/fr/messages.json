@@ -81,5 +81,7 @@
     "message": "Activé : un clic télécharge en $CHOICE$. Désactivé : vous choisissez à chaque fois.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Envoyé" }
+  "sentShort": { "message": "Envoyé" },
+  "viewList": { "message": "Liste" },
+  "viewPictures": { "message": "Images" }
 }

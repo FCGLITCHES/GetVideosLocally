@@ -81,5 +81,7 @@
     "message": "An: Ein Klick lädt als $CHOICE$ herunter. Aus: Sie wählen jedes Mal selbst.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Gesendet" }
+  "sentShort": { "message": "Gesendet" },
+  "viewList": { "message": "Liste" },
+  "viewPictures": { "message": "Bilder" }
 }

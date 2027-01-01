@@ -81,5 +81,7 @@
     "message": "Päällä: yksi napsautus lataa muodossa $CHOICE$. Pois: valitset joka kerta.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Lähetetty" }
+  "sentShort": { "message": "Lähetetty" },
+  "viewList": { "message": "Luettelo" },
+  "viewPictures": { "message": "Kuvat" }
 }

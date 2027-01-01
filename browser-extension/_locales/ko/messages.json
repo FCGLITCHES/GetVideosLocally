@@ -81,5 +81,7 @@
     "message": "켜짐: 클릭 한 번으로 $CHOICE$ 다운로드. 꺼짐: 매번 직접 선택.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "보냄" }
+  "sentShort": { "message": "보냄" },
+  "viewList": { "message": "목록" },
+  "viewPictures": { "message": "사진" }
 }

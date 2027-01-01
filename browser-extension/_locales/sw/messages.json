@@ -81,5 +81,7 @@
     "message": "Ikiwashwa: mbofyo mmoja hupakua kama $CHOICE$. Ikizimwa: unachagua kila mara.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Imetumwa" }
+  "sentShort": { "message": "Imetumwa" },
+  "viewList": { "message": "Orodha" },
+  "viewPictures": { "message": "Picha" }
 }

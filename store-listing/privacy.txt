@@ -4,7 +4,7 @@ The GetVideosLocally browser extension talks only to the GetVideosLocally app on
 
 When you click its button or menu, it sends the address of that page or link to the app, which downloads it.
 
-When you open it on a page, it reads the title, picture and length of the video there once, to show them to you. These are not sent to us or anyone else. The picture loads from the website itself.
+When you open it on a page, it reads the title, picture and length of the videos there, to show them to you. These are not sent to us or anyone else. The picture loads from the address the page itself uses for it.
 
 If you turn on "Stay signed in" for a site, your browser first asks you to allow access to that site. The extension then reads that site's cookies and sends them to the app, which saves them on your computer and uses them only for your downloads from that site. Turning it off stops this and gives the permission back.
 

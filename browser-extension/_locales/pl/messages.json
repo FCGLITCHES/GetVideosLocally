@@ -81,5 +81,7 @@
     "message": "Wł.: jedno kliknięcie pobiera jako $CHOICE$. Wył.: wybierasz za każdym razem.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Wysłano" }
+  "sentShort": { "message": "Wysłano" },
+  "viewList": { "message": "Lista" },
+  "viewPictures": { "message": "Obrazy" }
 }

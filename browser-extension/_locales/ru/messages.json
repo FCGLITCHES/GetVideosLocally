@@ -81,5 +81,7 @@
     "message": "Вкл.: один клик загружает в $CHOICE$. Выкл.: вы выбираете каждый раз.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Отправлено" }
+  "sentShort": { "message": "Отправлено" },
+  "viewList": { "message": "Список" },
+  "viewPictures": { "message": "Картинки" }
 }

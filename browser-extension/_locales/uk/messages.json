@@ -81,5 +81,7 @@
     "message": "Увімкнено: одне клацання завантажує як $CHOICE$. Вимкнено: ви вибираєте щоразу.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Надіслано" }
+  "sentShort": { "message": "Надіслано" },
+  "viewList": { "message": "Список" },
+  "viewPictures": { "message": "Зображення" }
 }

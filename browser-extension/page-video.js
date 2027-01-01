@@ -1,7 +1,8 @@
 "use strict";
 
 // Runs in the page when the popup opens, and only then. Looks for the video on
-// it and answers with what the popup shows: a title, a picture and a length.
+// it and answers with what the popup shows: a title, a picture and a length. A
+// page with several (a feed, a channel, an article) answers with a list.
 // Nothing is kept or sent anywhere; the answer goes to the popup.
 (() => {
   const loaded = document.readyState === "complete";
@@ -118,23 +119,120 @@
   };
   const pageTitle = text(document.title).replace(/^\(\d+\+?\)\s*/, "");
 
+  // ---------- Several videos on one page ----------
+
+  const MOST = 30;
+  const clockSeconds = (value) => {
+    const time = text(value).match(/^(?:(\d{1,2}):)?(\d{1,2}):(\d{2})$/);
+    return time ? (Number(time[1]) || 0) * 3600 + Number(time[2]) * 60 + Number(time[3]) : 0;
+  };
+  const pictureIn = (element) => {
+    const image = [...element.querySelectorAll("img")].find((one) => one.offsetWidth >= 90) || element.querySelector("img");
+    return webUrl(element.querySelector("video")?.poster) || webUrl(image?.currentSrc || image?.src);
+  };
+  // One address per video: where it starts and which list it came from do not matter.
+  const videoAddress = (value) => {
+    const address = webUrl(value);
+    if (!address) return "";
+    const url = new URL(address);
+    url.hash = "";
+    const id = url.searchParams.get("v");
+    if (id) url.search = `?v=${encodeURIComponent(id)}`;
+    return url.href;
+  };
+
+  // Links with a thumbnail that lead to a video: they carry a length, or their
+  // address says so.
+  const linkedVideos = () => {
+    const groups = new Map();
+    for (const link of document.querySelectorAll("a[href]")) {
+      const url = videoAddress(link.href);
+      if (!url || url === videoAddress(location.href) || !link.offsetWidth) continue;
+      if (!groups.has(url)) groups.set(url, []);
+      groups.get(url).push(link);
+    }
+    const list = [];
+    for (const [url, links] of groups) {
+      const cover = links.find((link) => link.offsetWidth >= 90 && link.offsetHeight >= 50 && (link.querySelector("img, video, picture") || youtubeId(url)));
+      if (!cover) continue;
+      const { pathname, search } = new URL(url);
+      const named = /\/(watch|videos?|shorts|reels?|clips?|embed)(\/|$)/i.test(pathname) && (/\/(watch|videos?|shorts|reels?|clips?|embed)\/[^/]/i.test(pathname) || search);
+      const parts = links.flatMap((link) => [...link.querySelectorAll("*")].filter((one) => !one.children.length).concat(link));
+      const duration = parts.map((one) => clockSeconds(one.textContent)).find(Boolean) || 0;
+      if (!named && !duration) continue;
+      const wordy = (value) => {
+        const line = text(value);
+        return line.length > 2 && !clockSeconds(line) ? line : "";
+      };
+      const title = links.map((link) => wordy(link.title) || wordy(link.querySelector("h1, h2, h3, h4")?.textContent) || (link.closest("h1, h2, h3, h4") && wordy(link.textContent))).find(Boolean)
+        || links.filter((link) => link !== cover).map((link) => wordy(link.textContent)).find(Boolean)
+        || wordy(cover.querySelector("img")?.alt) || wordy(cover.getAttribute("aria-label")) || wordy(cover.textContent);
+      const id = youtubeId(url);
+      list.push({ url, title: title.slice(0, 200), picture: id ? youtubePicture(id) : pictureIn(cover), duration, element: cover });
+    }
+    return list;
+  };
+
+  // Posts in a feed that hold a video. The time of a post links to the post.
+  const postedVideos = () => {
+    const list = [];
+    for (const post of document.querySelectorAll("article, shreddit-post, [role='article']")) {
+      const holder = post.querySelector("shreddit-player, shreddit-player-2, video");
+      if (!holder || !post.offsetWidth) continue;
+      const url = videoAddress(post.getAttribute("permalink") || post.querySelector("a[href] time")?.closest("a")?.href);
+      if (!url) continue;
+      const title = text(post.getAttribute("post-title")) || text(post.querySelector("h1, h2, h3, [lang]")?.textContent) || pageTitle;
+      list.push({ url, title: title.slice(0, 200), picture: webUrl(holder.getAttribute("poster")) || pictureIn(post), duration: seconds(holder.duration), element: post });
+    }
+    return list;
+  };
+
+  // Players from other sites placed in this page, each with its own address.
+  const placedVideos = () => {
+    const list = [];
+    for (const frame of document.querySelectorAll("iframe")) {
+      const source = webUrl(frame.src || frame.dataset.src);
+      if (!source || frame.offsetWidth * frame.offsetHeight <= 120 * 90) continue;
+      const id = youtubeId(source);
+      const vimeo = source.match(/player\.vimeo\.com\/video\/(\d+)/)?.[1];
+      const dailymotion = source.match(/dailymotion\.com\/embed\/video\/(\w+)/)?.[1];
+      const url = id ? `https://www.youtube.com/watch?v=${id}` : vimeo ? `https://vimeo.com/${vimeo}` : dailymotion ? `https://www.dailymotion.com/video/${dailymotion}` : "";
+      if (url) list.push({ url, title: text(frame.title).slice(0, 200) || pageTitle, picture: id ? youtubePicture(id) : "", duration: 0, element: frame });
+    }
+    return list;
+  };
+
+  // The answer for a page whose own address is not one video.
+  const several = (...finders) => {
+    const list = [];
+    for (const find of finders) {
+      for (const video of find()) if (list.length < MOST && !list.some((other) => other.url === video.url)) list.push(video);
+    }
+    if (!list.length) return null;
+    // Starts at the one being looked at.
+    let at = list.findIndex((video) => video.url === videoAddress(location.href));
+    if (at < 0) at = list.reduce((best, video, index) => (inView(video.element) > inView(list[best].element) * 1.05 ? index : best), 0);
+    return { found: true, loaded, at, videos: list.map(({ element, ...video }) => video) };
+  };
+
   // YouTube: everything follows from the address, which is always current.
   const onYouTube = /(^|\.)youtube\.com$/.test(location.hostname);
   if (onYouTube) {
     const id = youtubeId(location.href);
-    if (!id) return { found: false, loaded };
+    if (!id) return several(linkedVideos) || { found: false, loaded };
     const advert = document.querySelector(".ad-showing");
     return {
       found: true,
       loaded,
-      title: pageTitle.replace(/\s+-\s+YouTube( Music)?$/, ""),
+      // Plain "YouTube" is the page before the video's own title is there.
+      title: pageTitle.replace(/(^|\s+-\s+)YouTube( Music)?$/, ""),
       picture: youtubePicture(id),
       duration: advert ? 0 : seconds(player?.duration),
     };
   }
 
   // A home page or a feed plays videos too, but its address names none of them.
-  if (/^\/((home|feed|foryou|following|explore)\/?)?$/.test(location.pathname) && !location.search) return { found: false, loaded };
+  if (/^\/((home|feed|foryou|following|explore)\/?)?$/.test(location.pathname) && !location.search) return several(postedVideos, linkedVideos, placedVideos) || { found: false, loaded };
 
   const type = fresh ? meta("og:type") : "";
   const saysVideo = /^(video|music\.song)/i.test(type) || Boolean(fresh && (meta("og:video", "og:video:url", "og:video:secure_url") || /^player$/i.test(meta("twitter:card"))));
@@ -144,6 +242,11 @@
   const frameId = frame ? youtubeId(frame.src || frame.dataset.src) : "";
 
   const item = fresh ? described : null;
+  // A page that does not call itself one video may hold several.
+  if (!item && !saysVideo) {
+    const list = several(postedVideos, placedVideos, ...(player || wrapped || frame ? [] : [linkedVideos]));
+    if (list?.videos.length > 1) return list;
+  }
   if (!player && !wrapped && !frame && !item && !saysVideo) return { found: false, loaded };
   const picture = webUrl(firstPicture(item?.thumbnailUrl || item?.image) || "") ||
     (fresh ? webUrl(meta("og:image:secure_url", "og:image", "twitter:image")) : "");

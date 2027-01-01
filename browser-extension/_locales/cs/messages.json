@@ -81,5 +81,7 @@
     "message": "Zapnuto: jedno kliknutí stáhne $CHOICE$. Vypnuto: pokaždé si vyberete.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "Odesláno" }
+  "sentShort": { "message": "Odesláno" },
+  "viewList": { "message": "Seznam" },
+  "viewPictures": { "message": "Obrázky" }
 }

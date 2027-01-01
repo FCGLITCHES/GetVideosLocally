@@ -81,5 +81,7 @@
     "message": "مفعّل: نقرة واحدة للتنزيل بصيغة $CHOICE$. متوقف: تختار في كل مرة.",
     "placeholders": { "choice": { "content": "$1" } }
   },
-  "sentShort": { "message": "تم الإرسال" }
+  "sentShort": { "message": "تم الإرسال" },
+  "viewList": { "message": "قائمة" },
+  "viewPictures": { "message": "صور" }
 }
