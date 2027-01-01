@@ -398,6 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const failureHelpActions = document.getElementById('failureHelpActions');
     const failureHelpPrimaryBtn = document.getElementById('failureHelpPrimaryBtn');
     const failureHelpLink = document.getElementById('failureHelpLink');
+    document.getElementById('aboutHelpLink').href = window.failureHelp.helpUrl('', t.lang);
     const dismissFailureHelpBtn = document.getElementById('dismissFailureHelpBtn');
     const youtubeDownloadLinksArea = document.getElementById('downloadLinksArea');
     const emptyDownloadState = document.getElementById('emptyDownloadState');

@@ -111,7 +111,8 @@
     // The full answer on our website. Its entries carry these group names, so a
     // new group needs an entry there too (src/content/help.js in the site).
     function helpUrl(group, lang = 'en') {
-        return `https://getvideoslocally.com/help?lang=${encodeURIComponent(lang)}#${group.replace(/_/g, '-')}`;
+        const page = `https://getvideoslocally.com/help?lang=${encodeURIComponent(lang)}`;
+        return group ? `${page}#${group.replace(/_/g, '-')}` : page;
     }
 
     const api = { CAUSE_GROUPS, SIGN_IN_GROUPS, causeGroup, describe, helpUrl };

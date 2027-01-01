@@ -26,6 +26,7 @@ test("every kind of failure has a title, a line and a button that does something
 
 test("More help opens the same answer on the website, in the app's language", () => {
   assert.equal(helpUrl("bot_check", "pt-BR"), "https://getvideoslocally.com/help?lang=pt-BR#bot-check");
+  assert.equal(helpUrl("", "ar"), "https://getvideoslocally.com/help?lang=ar");
   // The website has one entry per group. A new group here needs one there first (src/content/help.js).
   const answered = "bot_check site_check sign_in sign_in_expired age members private slow_down country locked wrong_page bad_link no_video gone not_live_yet live_over disk_full folder file_open antivirus update_tools quality connection proxy site_down".split(" ");
   assert.deepEqual(Object.keys(CAUSE_GROUPS).sort(), answered.sort());
