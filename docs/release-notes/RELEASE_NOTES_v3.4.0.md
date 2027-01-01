@@ -4,7 +4,8 @@
 - **A cleaner window.** One compact top bar with everything in it, and no extra menu. Prefer the old one? Turn on "Use the Windows title bar" in Settings.
 - **Reddit links without signing in.** Paste a Reddit post and its video downloads, with no Reddit account.
 - **Wrong links are caught early.** If you paste a home page or half a link, the app tells you before it starts.
-- **Behind the scenes.** The app is ready for version 1.3 of the browser extension, which shows the video before you download it.
+- **See the video before you download it.** The browser extension now shows the video's picture, length and quality choices. It is live for Chrome, Firefox and the other browsers that use those stores; the Edge version follows once Microsoft has checked it.
+- **A new logo.** The same shape and colours, drawn fresh.
 
 ## Which file should I download?
 

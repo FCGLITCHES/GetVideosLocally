@@ -106,7 +106,7 @@ function registerApiRoutes(
                                 <td align="center" style="padding: 40px 20px;">
                                     <div style="max-width: 500px; width: 100%; background: transparent;">
                                         <div style="text-align: center; margin-bottom: 40px;">
-                                            <img src="https://raw.githubusercontent.com/FCGLITCHES/simple-yt-downloader/main/assets/Logo%201.png" alt="GetVideosLocally" style="width: 64px; height: auto; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+                                            <img src="https://raw.githubusercontent.com/FCGLITCHES/GetVideosLocally/main/assets/Logo%201.png" alt="GetVideosLocally" style="width: 64px; height: auto; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
                                             <h1 style="margin: 20px 0 5px; font-size: 20px; font-weight: 600; letter-spacing: -0.5px;">Support Request</h1>
                                             <p style="margin: 0; color: #64748b; font-size: 14px;">Incoming message from user</p>
                                         </div>
