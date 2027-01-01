@@ -27,6 +27,7 @@ function registerApiRoutes(
     retryAllFailedDownloads,
     dismissDownloadItem,
     previewPlaylist,
+    getDownloadRequestsInFlight = () => 0,
     collectDiagnostics = null,
     getCookieHealth = null,
     sendProblemReport = null,
@@ -351,6 +352,12 @@ function registerApiRoutes(
         .status(500)
         .json(errorFields(error, tr("Failed to retry failed downloads.")));
     }
+  });
+
+  // The desktop app asks this before it restarts itself: a request that is still
+  // being prepared (a playlist being read) would be lost.
+  app.get("/download-requests/in-flight", (req, res) => {
+    res.json({ count: Number(getDownloadRequestsInFlight()) || 0 });
   });
 
   app.post("/shutdown", (req, res) => {

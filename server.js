@@ -1188,25 +1188,55 @@ const env = loadEnv(process.env);
     return { success: true, count: retriedItemIds.length, retriedItemIds };
   }
 
-  async function scheduleDownloadExecution(scheduleId) {
+  // Work the backend has accepted and not finished: a request being prepared (a
+  // playlist that is being read has no download card yet), a scheduled job on
+  // its way into the queue, a download that is queued or running. The desktop
+  // app asks for this number before it restarts itself, because the window's
+  // own count learns about each of these a moment later, or not at all.
+  let downloadWorkInFlight = 0;
+  async function whileInFlight(work) {
+    downloadWorkInFlight += 1;
+    try {
+      return await work();
+    } finally {
+      downloadWorkInFlight -= 1;
+    }
+  }
+
+  // After the app hears "nothing is running" it may restart at once. Scheduled
+  // downloads wait out that moment with their schedule still saved, so the
+  // restarted app runs them; if no restart follows, they start a little later.
+  // Longer than the app waits before it ends this process by force (12 seconds).
+  const RESTART_HOLD_MS = 30000;
+  let scheduledStartsHeldUntil = 0;
+  function answerDownloadsInFlight() {
+    if (downloadWorkInFlight === 0) scheduledStartsHeldUntil = Date.now() + RESTART_HOLD_MS;
+    return downloadWorkInFlight;
+  }
+
+  function scheduleDownloadExecution(scheduleId) {
     const scheduledJob = scheduledDownloads.get(scheduleId);
     if (!scheduledJob) {
-      return;
+      return Promise.resolve();
     }
 
-    scheduledDownloads.delete(scheduleId);
-    await saveScheduledJobs();
-    scheduledDownloadTimers.delete(scheduleId);
-    await handleDownloadRequest(scheduledJob.clientId, {
-      url: scheduledJob.url,
-      format: scheduledJob.format,
-      quality: scheduledJob.quality,
-      source: scheduledJob.source,
-      playlistAction: scheduledJob.playlistAction,
-      concurrency: scheduledJob.concurrency,
-      singleConcurrency: scheduledJob.singleConcurrency,
-      selectedPlaylistItems: scheduledJob.selectedPlaylistItems,
-      ...scheduledJob.settings,
+    // Counted before the schedule is removed: from here until the job is in
+    // the queue it exists nowhere else.
+    return whileInFlight(async () => {
+      scheduledDownloads.delete(scheduleId);
+      await saveScheduledJobs();
+      scheduledDownloadTimers.delete(scheduleId);
+      await handleDownloadRequest(scheduledJob.clientId, {
+        url: scheduledJob.url,
+        format: scheduledJob.format,
+        quality: scheduledJob.quality,
+        source: scheduledJob.source,
+        playlistAction: scheduledJob.playlistAction,
+        concurrency: scheduledJob.concurrency,
+        singleConcurrency: scheduledJob.singleConcurrency,
+        selectedPlaylistItems: scheduledJob.selectedPlaylistItems,
+        ...scheduledJob.settings,
+      });
     });
   }
 
@@ -1223,6 +1253,14 @@ const env = loadEnv(process.env);
     }
 
     const timer = setTimeout(() => {
+      const heldMs = scheduledStartsHeldUntil - Date.now();
+      if (heldMs > 0) {
+        scheduledDownloadTimers.set(
+          scheduleId,
+          setTimeout(() => queueScheduledTimer(scheduleId, scheduledFor), heldMs),
+        );
+        return;
+      }
       if (scheduledTimeMs > Date.now()) {
         queueScheduledTimer(scheduleId, scheduledFor);
         return;
@@ -1808,7 +1846,11 @@ const env = loadEnv(process.env);
   }
 
   // ==================== DOWNLOAD REQUEST HANDLING ====================
-  async function handleDownloadRequest(clientId, requestData) {
+  function handleDownloadRequest(clientId, requestData) {
+    return whileInFlight(() => runDownloadRequest(clientId, requestData));
+  }
+
+  async function runDownloadRequest(clientId, requestData) {
     const {
       url: requestedUrl,
       format,
@@ -2280,7 +2322,9 @@ const env = loadEnv(process.env);
       }
       metadataService.configureConcurrency(singleRequestContext.concurrency);
 
-      singleVideoProcessingLimit(async () => {
+      // Not awaited: the request is answered as soon as the download is queued.
+      // It stays counted until the download itself is over.
+      whileInFlight(() => singleVideoProcessingLimit(async () => {
         if (downloadQueue.get(itemId) !== itemData) return;
         if (!downloadQueue.has(itemId) || downloadQueue.get(itemId)?.cancelled) {
           sendMessageToClient(clientId, {
@@ -2294,6 +2338,8 @@ const env = loadEnv(process.env);
         }
         // Use unified video processor for all supported sites
         await processVideo(clientId, itemId, itemData);
+      })).catch((error) => {
+        logger.error(`[${itemId}] Download task failed:`, error);
       });
       return itemId;
     }
@@ -5537,6 +5583,7 @@ const env = loadEnv(process.env);
     retryAllFailedDownloads,
     dismissDownloadItem,
     previewPlaylist,
+    getDownloadRequestsInFlight: answerDownloadsInFlight,
     collectDiagnostics: (options) => collectDiagnostics(diagnosticsContext, options),
     getCookieHealth: async () => {
       const now = Date.now();

@@ -4415,6 +4415,7 @@ document.addEventListener('DOMContentLoaded', () => {
             themePreset: 'light',
             keepPcAwake: true,
             uiScale: 1.0, // Add UI scale default
+            nativeTitleBar: false, // Windows: the standard title bar and menu instead of the compact top bar
             autoUpdateTools: true, // Enable auto-updates by default
             autoCheckUpdates: true, // Look for new app versions on launch and every few hours
             betaUpdates: false, // Opt-in: also offer beta versions (GitHub pre-releases)
@@ -4489,6 +4490,9 @@ document.addEventListener('DOMContentLoaded', () => {
             themePreset: themePresetSelect ? themePresetSelect.value : 'light',
             keepPcAwake: keepPcAwakeCheckbox ? keepPcAwakeCheckbox.checked : true,
             uiScale: document.getElementById('uiScale') ? parseFloat(document.getElementById('uiScale').value) || 1.0 : 1.0,
+            nativeTitleBar: document.getElementById('nativeTitleBar')
+                ? document.getElementById('nativeTitleBar').checked
+                : userSettings.nativeTitleBar === true,
             autoUpdateTools: autoUpdateToolsCheckbox ? autoUpdateToolsCheckbox.checked : true,
             autoCheckUpdates: document.getElementById('autoCheckUpdates')
                 ? document.getElementById('autoCheckUpdates').checked
@@ -4591,7 +4595,52 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         console.log("Settings saved:", userSettings);
         applyLanguageChange(previousLanguage);
+        void syncWindowChrome({ announce: true });
     }
+
+    // ----- Window frame (Windows): the compact top bar, or the standard title bar and menu -----
+    // The frame is chosen when the window is built, so a change waits for a restart.
+    function showWindowChromeRestart(needed) {
+        const row = document.getElementById('restartForTitleBarRow');
+        const text = document.getElementById('restartForTitleBarText');
+        if (text) text.textContent = t('Restart the app to change the title bar.');
+        if (row) row.hidden = needed !== true;
+    }
+
+    // Tells the desktop app which frame the next window gets. `announce` is for a
+    // change the user has just saved in Settings.
+    async function syncWindowChrome({ announce = false } = {}) {
+        const api = window.electronAPI;
+        if (!api?.getWindowChrome || !api?.setNativeTitleBar) return;
+        try {
+            const state = await api.getWindowChrome();
+            const row = document.getElementById('nativeTitleBarRow');
+            if (row) row.hidden = state?.supported !== true;
+            if (state?.supported !== true) return;
+            const result = await api.setNativeTitleBar(userSettings.nativeTitleBar === true);
+            const restartNeeded = result?.restartNeeded === true;
+            showWindowChromeRestart(restartNeeded);
+            if (announce && restartNeeded) showNotification(t('Restart the app to change the title bar.'), 'warning');
+        } catch (error) {
+            console.warn('Could not save the title bar choice:', error);
+            if (announce) showNotification(t('Could not save this change.'), 'error');
+        }
+    }
+
+    document.getElementById('restartForTitleBarBtn')?.addEventListener('click', async () => {
+        try {
+            const result = await window.electronAPI?.restartApp?.();
+            if (result && result.restarting !== true) {
+                const text = document.getElementById('restartForTitleBarText');
+                // 'unknown': the app could not tell whether anything is running, so it stays open.
+                if (text) text.textContent = result.reason === 'unknown'
+                    ? t('That did not work. Please try again.')
+                    : t('Downloads are still running. Restart the app once they finish.');
+            }
+        } catch (error) {
+            console.warn('Could not restart the app:', error);
+        }
+    });
 
     // Fill Settings → Language: "Match my device (…)" first, then every shipped
     // language in its own name, plus its name in the current UI language.
@@ -4709,6 +4758,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (autoUpdateToolsCheckbox) autoUpdateToolsCheckbox.checked = userSettings.autoUpdateTools !== false; // Default to true
         const autoCheckUpdatesCheckbox = document.getElementById('autoCheckUpdates');
         if (autoCheckUpdatesCheckbox) autoCheckUpdatesCheckbox.checked = userSettings.autoCheckUpdates !== false;
+        const nativeTitleBarCheckbox = document.getElementById('nativeTitleBar');
+        if (nativeTitleBarCheckbox) nativeTitleBarCheckbox.checked = userSettings.nativeTitleBar === true;
+        void syncWindowChrome();
         const betaUpdatesCheckbox = document.getElementById('betaUpdates');
         if (betaUpdatesCheckbox) betaUpdatesCheckbox.checked = userSettings.betaUpdates === true;
         showBrowserDownloadChoices();
@@ -5888,6 +5940,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Initializations ---
     applyTheme(userSettings.themePreset || 'light');
     applyUIScale(userSettings.uiScale || 1.0); // Add this line
+    // Settings restored from a backup may hold a different title bar choice than the desktop app saved.
+    void syncWindowChrome();
 
     if (document.getElementById('youtubeDownloader')) {
         showTab(activeDownloader);
@@ -6239,7 +6293,8 @@ document.addEventListener('DOMContentLoaded', () => {
             userSettings.themePreset = theme;
             saveUserSettingsToStorage();
             applyTheme(theme);
-            saveSettings();
+            // No saveSettings() here: it reads the whole Settings form, so it would
+            // also save changes the user made there and then closed without saving.
         });
     }
 
@@ -7941,9 +7996,15 @@ function initScrollToTop() {
     const scrollToTopBtn = document.getElementById('scrollToTopBtn');
     if (!scrollToTopBtn) return;
 
+    // With the compact top bar the content scrolls in its own box, not the page.
+    const scrollBox = document.documentElement.classList.contains('compact-titlebar')
+        ? document.getElementById('appScroll')
+        : null;
+    const scrollTarget = scrollBox || window;
+
     // Show/hide button based on scroll position
     function toggleScrollButton() {
-        if (window.pageYOffset > 300) {
+        if ((scrollBox ? scrollBox.scrollTop : window.pageYOffset) > 300) {
             scrollToTopBtn.classList.add('show');
         } else {
             scrollToTopBtn.classList.remove('show');
@@ -7952,14 +8013,14 @@ function initScrollToTop() {
 
     // Scroll to top when button is clicked
     scrollToTopBtn.addEventListener('click', () => {
-        window.scrollTo({
+        scrollTarget.scrollTo({
             top: 0,
             behavior: 'smooth'
         });
     });
 
     // Listen for scroll events
-    window.addEventListener('scroll', toggleScrollButton);
+    scrollTarget.addEventListener('scroll', toggleScrollButton);
 
     // Initial check
     toggleScrollButton();

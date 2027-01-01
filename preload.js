@@ -158,4 +158,15 @@ contextBridge.exposeInMainWorld("electronAPI", {
   // Tell the main process the resolved UI language (e.g. "de") so the tray
   // menu and native dialogs follow it.
   setUiLanguage: (code) => ipcRenderer.send("ui-language:set", String(code || "")),
+  // Window frame: the compact top bar with the app's own window buttons in it,
+  // or the standard Windows title bar. `compactTitleBar` is known before the
+  // page draws, so the buttons never pop in late.
+  compactTitleBar: process.argv.includes("--gvl-compact-titlebar"),
+  getWindowChrome: () => ipcRenderer.invoke("window-chrome:state"),
+  setNativeTitleBar: (value) => ipcRenderer.invoke("window-chrome:set-native", value === true),
+  // action: "minimize", "toggle-maximize" or "close".
+  windowControl: (action) => ipcRenderer.send("window-chrome:control", String(action || "")),
+  onWindowMaximized: (callback) =>
+    ipcRenderer.on("window-chrome:maximized", (_event, maximized) => callback(maximized === true)),
+  restartApp: () => ipcRenderer.invoke("window-chrome:restart"),
 });

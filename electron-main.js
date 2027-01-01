@@ -295,6 +295,25 @@ function saveWindowState(win) {
   }
 }
 
+// The main window's frame: the app's own top bar with its own window buttons
+// (Windows), or the standard title bar. See backend/services/window-chrome.js.
+const {
+  COMPACT_TITLE_BAR_ARG,
+  appMenuNeeded,
+  compactTitleBarSupported,
+  readNativeTitleBar,
+  runWindowControl,
+  titleBarWindowOptions,
+  writeNativeTitleBar,
+} = require('./backend/services/window-chrome');
+// No File / Edit / View / Window menu bar. Set before the app is ready, so
+// Electron never builds its default menu.
+if (!appMenuNeeded()) Menu.setApplicationMenu(null);
+const windowChromePath = path.join(app.getPath('userData'), 'window-chrome.json');
+let nativeTitleBarSaved = readNativeTitleBar(windowChromePath);
+// Fixed for this run: a window's frame cannot change once it exists.
+const compactTitleBarActive = compactTitleBarSupported() && !nativeTitleBarSaved;
+
 // Add server readiness check
 function waitForServer(port, maxAttempts = 100) {
   return new Promise((resolve, reject) => {
@@ -583,7 +602,32 @@ async function createWindow() {
       winOptions.y = lastState.y;
     }
 
+    Object.assign(winOptions, titleBarWindowOptions({ nativeTitleBar: nativeTitleBarSaved }));
+    // Tells the page, before it draws, that it has to show its own window buttons.
+    if (compactTitleBarActive) winOptions.webPreferences.additionalArguments = [COMPACT_TITLE_BAR_ARG];
+
     mainWindow = new BrowserWindow(winOptions);
+    const createdWindow = mainWindow;
+    // The page swaps its Maximize button for Restore, and back.
+    const reportMaximized = () => {
+      if (createdWindow.isDestroyed() || createdWindow.webContents.isDestroyed()) return;
+      createdWindow.webContents.send(
+        'window-chrome:maximized',
+        createdWindow.isMaximized() || createdWindow.isFullScreen(),
+      );
+    };
+    for (const name of ['maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen']) {
+      createdWindow.on(name, reportMaximized);
+    }
+    // The menu used to carry this shortcut. Developer tools exist in source runs only.
+    if (!app.isPackaged) {
+      createdWindow.webContents.on('before-input-event', (_event, input) => {
+        const key = String(input.key || '').toLowerCase();
+        if (input.type === 'keyDown' && (key === 'f12' || (input.control && input.shift && key === 'i'))) {
+          createdWindow.webContents.toggleDevTools();
+        }
+      });
+    }
     secureWindowNavigation(mainWindow);
 
     // Wait for server to be truly ready before loading
@@ -877,6 +921,78 @@ ipcMain.on('ui-language:set', (event, code) => {
   setCurrentLanguage(match);
   console.log(`[i18n] Native UI language: ${match}`);
   updateTrayMenu();
+});
+// ===== Window frame =====
+ipcMain.handle('window-chrome:state', (event) => {
+  assertTrustedIpcSender(event);
+  return {
+    supported: compactTitleBarSupported(),
+    compact: compactTitleBarActive,
+    nativeTitleBar: nativeTitleBarSaved,
+    maximized: !!mainWindow && !mainWindow.isDestroyed()
+      && (mainWindow.isMaximized() || mainWindow.isFullScreen()),
+  };
+});
+// Settings saves the choice here too, so it is known before the next window is built.
+ipcMain.handle('window-chrome:set-native', (event, value) => {
+  assertTrustedIpcSender(event);
+  const next = value === true;
+  if (next !== nativeTitleBarSaved) {
+    writeNativeTitleBar(windowChromePath, next);
+    nativeTitleBarSaved = next;
+  }
+  const wantsCompact = compactTitleBarSupported() && !nativeTitleBarSaved;
+  return { restartNeeded: wantsCompact !== compactTitleBarActive };
+});
+// The app's own minimize, maximize and close buttons. Close goes through the
+// window's normal close path, so running downloads are still asked about.
+ipcMain.on('window-chrome:control', (event, action) => {
+  try { assertTrustedIpcSender(event); } catch (_) { return; }
+  if (!mainWindow || mainWindow.isDestroyed() || event.sender !== mainWindow.webContents) return;
+  runWindowControl(mainWindow, String(action || ''));
+});
+// Work the backend has accepted and not finished (a playlist being read, a job
+// on its way into the queue, a running download). The window's own count learns
+// about these late or not at all. Resolves to null when a running backend does
+// not answer: that is not the same as "nothing to do".
+function backendWorkInFlight() {
+  if (!serverProcess || !serverPort) return Promise.resolve(0);
+  return new Promise((resolve) => {
+    const request = require('http').get({
+      hostname: '127.0.0.1', port: serverPort, path: '/download-requests/in-flight',
+      headers: { 'X-Server-Token': serverToken || '' }, timeout: 3000,
+    }, (response) => {
+      let body = '';
+      response.setEncoding('utf8');
+      response.on('data', (chunk) => { if (body.length < 1000) body += chunk; });
+      response.on('error', () => resolve(null));
+      response.on('end', () => {
+        if (response.statusCode !== 200) return resolve(null);
+        try {
+          const count = Number(JSON.parse(body).count);
+          resolve(Number.isFinite(count) ? count : null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    });
+    request.on('error', () => resolve(null));
+    request.on('timeout', () => request.destroy());
+  });
+}
+// "Restart now" in Settings, after the title bar choice changed.
+ipcMain.handle('window-chrome:restart', async (event) => {
+  assertTrustedIpcSender(event);
+  const backendWork = await backendWorkInFlight();
+  if (backendWork === null) return { restarting: false, reason: 'unknown' };
+  // Read after the wait: a download may have started while the backend answered.
+  // A scheduled one cannot: after answering zero, the backend holds those back.
+  if (backendWork > 0 || activeDownloadCount > 0) return { restarting: false, reason: 'downloads' };
+  flushRendererStorage();
+  app.relaunch();
+  isQuitting = true;
+  app.quit();
+  return { restarting: true };
 });
 ipcMain.handle('settings-backup:write', async (event, snapshot) => {
   assertTrustedIpcSender(event);

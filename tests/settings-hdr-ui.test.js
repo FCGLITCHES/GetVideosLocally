@@ -75,7 +75,7 @@ test("compact_whats_new_keeps_close_actions_visible", () => {
   );
   assert.match(
     stylesheet,
-    /\.update-modal-content\s*\{[^}]*max-height:\s*min\(640px, calc\(100dvh - 2rem\)\)/s,
+    /\.update-modal-content\s*\{[^}]*max-height:\s*min\(640px, calc\(var\(--dialog-space\) - 2rem\)\)/s,
   );
   assert.match(
     stylesheet,
