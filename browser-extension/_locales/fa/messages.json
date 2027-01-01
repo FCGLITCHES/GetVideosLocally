@@ -3,17 +3,10 @@
   "extDescription": { "message": "ویدیوها را با یک کلیک از مرورگر به برنامهٔ GetVideosLocally بفرستید و ورودهایتان را به‌روز نگه دارید." },
   "actionTitle": { "message": "دانلود با GetVideosLocally" },
   "menuDownloadPage": { "message": "دانلود این صفحه با GetVideosLocally" },
-  "downloadVideo": { "message": "دانلود ویدیو" },
-  "downloadAudio": { "message": "فقط صدا" },
   "notAPage": { "message": "برای دانلود، صفحه‌ای را باز کنید که ویدیو دارد." },
-  "sent": { "message": "به GetVideosLocally فرستاده شد." },
   "openedApp": { "message": "در حال باز کردن GetVideosLocally با این پیوند…" },
   "blocked": { "message": "این سایت در برنامه مسدود است." },
   "failed": { "message": "دسترسی به GetVideosLocally ممکن نشد. مطمئن شوید برنامه نصب و باز است." },
-  "syncLabel": {
-    "message": "ورود من به $SITE$ در برنامه به‌روز بماند",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "برای ویدیوهای خصوصی، مخصوص اعضا یا دارای محدودیت سنی. فقط کوکی‌های $SITE$ فرستاده می‌شوند، آن هم فقط به برنامهٔ روی همین رایانه.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "منتظر تأیید شما در پنجرهٔ GetVideosLocally…" },
   "connect": { "message": "اتصال" },
-  "thisPage": { "message": "این صفحه" },
   "sending": { "message": "در حال ارسال…" },
-  "connectedShort": { "message": "متصل" },
-  "connectingShort": { "message": "در حال اتصال" },
-  "notConnectedShort": { "message": "متصل نیست" },
-  "appClosedShort": { "message": "برنامه بسته است" },
-  "setupKicker": { "message": "یک قدم آخر" },
   "setupConnectTitle": { "message": "اتصال به برنامه" },
-  "setupConnectText": { "message": "بعد از آن، ویدیوهایی که اینجا انتخاب می‌کنید مستقیم به GetVideosLocally می‌روند." },
   "setupStartTitle": { "message": "بیایید راه‌اندازی کنیم" },
   "setupStartText": { "message": "حدود یک دقیقه طول می‌کشد. GetVideosLocally باید روی این رایانه نصب باشد." },
   "setupButton": { "message": "راه‌اندازی افزونه" },
   "showSteps": { "message": "مراحل را نشانم بده" },
   "closedTitle": { "message": "GetVideosLocally بسته است" },
-  "closedText": { "message": "آن را باز کنید تا ویدیو بفرستید، یا «دانلود» را بزنید تا با ویدیوی آماده باز شود." },
   "openApp": { "message": "باز کردن برنامه" },
   "getApp": { "message": "هنوز برنامه را ندارید؟ رایگان دریافتش کنید" },
-  "rightClickTip": { "message": "نکته: روی هر پیوند ویدیو راست‌کلیک کنید و «دانلود با GetVideosLocally» را انتخاب کنید." },
   "syncNeedsPermission": {
     "message": "وقتی مرورگرتان پرسید، اجازهٔ دسترسی به $SITE$ را بدهید تا افزونه بتواند ورود آن را بخواند.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "متصل شد! همه‌چیز آماده است." },
   "tryAgain": { "message": "دوباره امتحان کنید" },
   "stepUseTitle": { "message": "دانلود از هر صفحه" },
-  "stepUseClick": { "message": "در صفحه‌ای که ویدیو دارد، روی دکمهٔ GetVideosLocally کلیک کنید و «دانلود ویدیو» یا «فقط صدا» را انتخاب کنید." },
+  "stepUseClick": { "message": "در صفحه‌ای که ویدیو دارد، روی دکمهٔ GetVideosLocally کلیک کنید. ویدیویی را که پیدا کرده نشان می‌دهد. «دانلود» را بزنید." },
   "stepUseRightClick": { "message": "یا روی پیوند ویدیو راست‌کلیک کنید و «دانلود با GetVideosLocally» را انتخاب کنید." },
-  "stepUseSignIn": { "message": "برای ویدیوهای خصوصی یا مخصوص اعضا، «ورود من به‌روز بماند» را در همان منو روشن کنید. دیگر خبری از فایل کوکی نیست." },
+  "stepUseSignIn": { "message": "برای ویدیوهای خصوصی یا مخصوص اعضا، «وارد حساب بمانید» را در همان منو روشن کنید. دیگر خبری از فایل کوکی نیست." },
   "quality": { "message": "کیفیت" },
   "qualityAuto": { "message": "خودکار" },
-  "qualityAutoHint": { "message": "از کیفیت تنظیم‌شده در برنامه استفاده می‌کند." },
   "queued": { "message": "ذخیره شد. با باز شدن GetVideosLocally شروع می‌شود." },
   "queueWaiting": {
     "message": "در انتظار برنامه: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "دانلود ویدیوی این صفحه" },
-  "commandAudio": { "message": "دانلود صدای این صفحه" }
+  "commandAudio": { "message": "دانلود صدای این صفحه" },
+  "download": { "message": "دانلود" },
+  "fileType": { "message": "نوع فایل" },
+  "typeVideo": { "message": "ویدیو" },
+  "typeAudio": { "message": "صدا" },
+  "qualityBest": { "message": "بهترین" },
+  "smartLabel": { "message": "دانلود هوشمند" },
+  "noVideo": { "message": "ویدیویی در این صفحه نیست" },
+  "tryAnyway": { "message": "باز هم امتحان کن" },
+  "staySignedIn": { "message": "وارد حساب بمانید" },
+  "moreInfo": { "message": "بیشتر" },
+  "smartHint": {
+    "message": "روشن: با یک کلیک به‌صورت $CHOICE$ دانلود می‌شود. خاموش: هر بار خودتان انتخاب می‌کنید.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "فرستاده شد" },
+  "viewList": { "message": "فهرست" },
+  "viewPictures": { "message": "تصویرها" }
 }

@@ -1059,7 +1059,6 @@
   "Could not prepare the extension folder: {error}": "无法准备扩展程序文件夹：{error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "没有打开？请将 {page} 粘贴到地址栏中。地址已复制。",
   "Download straight from your browser": "直接从浏览器下载",
-  "Download video": "下载视频",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "将高亮显示的 <b>browser-extension</b> 文件夹拖到扩展程序页面上。或者点击<b>加载已解压的扩展程序</b>，然后粘贴它的位置（已复制）。",
   "Folder location copied: {folder}": "文件夹位置已复制：{folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "导入新的 Cookie，让需要登录的下载继续正常进行。点击这里立即导入。",
@@ -1198,19 +1197,13 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "扩展程序 1.1 版可以选择画质，并在其按钮上显示下载进度。浏览器会自动更新它。",
   "TikTok photo posts": "TikTok 图文帖子",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "现在可以下载 TikTok 图片链接：保存为带声音的图片视频，或只保存声音。",
-  "A clearer Following list": "更清晰的关注列表",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "你关注的每个频道都会显示头像、格式、画质和已下载的视频数量。列表较长时只显示前三个，其余的可通过按钮展开。",
-  "Following on other sites": "关注其他网站",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok、Twitch、SoundCloud 等网站的账号现在会显示头像和名称，下载其最新视频时也会正确选取最新的视频。",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "other": "来自浏览器的链接已就绪：{count} 个。按“开始下载”即可全部下载。"
   },
-  "Help when YouTube blocks your network": "YouTube 屏蔽你的网络时的帮助",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "如果仍然出现，请连接浏览器扩展程序，或用 Cookie 助手导入 Cookie。",
   "Off. Browser links collect in the link box until you press Start.": "已关闭。浏览器发来的链接会汇集到链接框中，直到你按“开始下载”。",
   "Or wait an hour or so, then retry.": "或者等一小时左右再重试。",
   "Turn off any VPN or proxy and retry.": "关闭正在使用的 VPN 或代理，然后重试。",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "当 YouTube 要求你确认自己不是机器人时，应用现在会告诉你该怎么做，而不是打开一个没有任何可点内容的窗口。",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube 暂时屏蔽了来自你网络的下载。请关闭正在使用的 VPN 或代理，或稍等一会儿再重试。如果仍然出现，请连接浏览器扩展程序或导入 Cookie。",
   "YouTube is blocking your network for now.": "YouTube 暂时屏蔽了你的网络。",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube 有时会停止来自某个网络的下载，常见于 VPN、共享网络或连续大量下载之后。窗口中没有需要完成的验证。",
@@ -1305,5 +1298,11 @@
   "Your VPN or proxy got in the way": "你的 VPN 或代理造成了阻碍",
   "Help": "帮助",
   "More help": "更多帮助",
-  "Wait about an hour. Trying over and over does not help.": "等大约一个小时。反复尝试没有用。"
+  "Wait about an hour. Trying over and over does not help.": "等大约一个小时。反复尝试没有用。",
+  "A cleaner window": "更清爽的窗口",
+  "Clear help when a download fails": "下载失败时，帮助一看就懂",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "顶部只有一条小巧的栏，没有多余的菜单。想要 Windows 标题栏，可以在“设置”中恢复。",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "粘贴 Reddit 帖子链接，就能下载里面的视频，不需要 Reddit 账号。",
+  "Reddit links without signing in": "无需登录即可使用 Reddit 链接",
+  "The app says what went wrong in plain words, with one button for the next step.": "应用会用简单的话告诉你哪里出了问题，并给你一个按钮进行下一步。"
 }

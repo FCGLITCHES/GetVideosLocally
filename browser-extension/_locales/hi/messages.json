@@ -3,17 +3,10 @@
   "extDescription": { "message": "एक क्लिक में अपने ब्राउज़र से GetVideosLocally ऐप पर वीडियो भेजें, और अपने साइन-इन अप-टू-डेट रखें।" },
   "actionTitle": { "message": "GetVideosLocally से डाउनलोड करें" },
   "menuDownloadPage": { "message": "GetVideosLocally से यह पेज डाउनलोड करें" },
-  "downloadVideo": { "message": "वीडियो डाउनलोड करें" },
-  "downloadAudio": { "message": "सिर्फ़ ऑडियो" },
   "notAPage": { "message": "डाउनलोड करने के लिए वीडियो वाला पेज खोलें।" },
-  "sent": { "message": "GetVideosLocally पर भेजा गया।" },
   "openedApp": { "message": "इस लिंक के साथ GetVideosLocally खुल रहा है…" },
   "blocked": { "message": "यह साइट ऐप में ब्लॉक है।" },
   "failed": { "message": "GetVideosLocally तक नहीं पहुँच सके। पक्का करें कि ऐप इंस्टॉल है और खुला है।" },
-  "syncLabel": {
-    "message": "ऐप में मेरा $SITE$ साइन-इन अप-टू-डेट रखें",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "प्राइवेट, सिर्फ़ सदस्यों वाले या उम्र-प्रतिबंधित वीडियो के लिए। सिर्फ़ $SITE$ की कुकीज़ भेजी जाती हैं, और सिर्फ़ इसी कंप्यूटर के ऐप को।",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "GetVideosLocally विंडो में आपकी पुष्टि का इंतज़ार है…" },
   "connect": { "message": "कनेक्ट करें" },
-  "thisPage": { "message": "यह पेज" },
   "sending": { "message": "भेजा जा रहा है…" },
-  "connectedShort": { "message": "कनेक्टेड" },
-  "connectingShort": { "message": "कनेक्ट हो रहा है" },
-  "notConnectedShort": { "message": "कनेक्टेड नहीं" },
-  "appClosedShort": { "message": "ऐप बंद है" },
-  "setupKicker": { "message": "बस एक आखिरी कदम" },
   "setupConnectTitle": { "message": "ऐप से कनेक्ट करें" },
-  "setupConnectText": { "message": "फिर यहाँ चुने गए वीडियो सीधे GetVideosLocally में जाएँगे।" },
   "setupStartTitle": { "message": "चलिए, सेट अप करते हैं" },
   "setupStartText": { "message": "इसमें लगभग एक मिनट लगता है। इस कंप्यूटर पर GetVideosLocally इंस्टॉल होना चाहिए।" },
   "setupButton": { "message": "एक्सटेंशन सेट अप करें" },
   "showSteps": { "message": "स्टेप दिखाएँ" },
   "closedTitle": { "message": "GetVideosLocally बंद है" },
-  "closedText": { "message": "वीडियो भेजने के लिए इसे खोलें, या डाउनलोड दबाएँ और यह वीडियो तैयार रखकर खुलेगा।" },
   "openApp": { "message": "ऐप खोलें" },
   "getApp": { "message": "अभी तक ऐप नहीं है? मुफ़्त में पाएँ" },
-  "rightClickTip": { "message": "टिप: किसी भी वीडियो लिंक पर राइट-क्लिक करें और GetVideosLocally से डाउनलोड करें चुनें।" },
   "syncNeedsPermission": {
     "message": "जब ब्राउज़र पूछे, तो $SITE$ का एक्सेस दें, ताकि एक्सटेंशन उसका साइन-इन पढ़ सके।",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "कनेक्ट हो गया! सब तैयार है।" },
   "tryAgain": { "message": "फिर कोशिश करें" },
   "stepUseTitle": { "message": "किसी भी पेज से डाउनलोड करें" },
-  "stepUseClick": { "message": "वीडियो वाले पेज पर GetVideosLocally बटन पर क्लिक करें और वीडियो डाउनलोड करें या सिर्फ़ ऑडियो चुनें।" },
+  "stepUseClick": { "message": "वीडियो वाले पेज पर GetVideosLocally बटन पर क्लिक करें। वह मिला हुआ वीडियो दिखाता है। “डाउनलोड” दबाएं।" },
   "stepUseRightClick": { "message": "या किसी वीडियो लिंक पर राइट-क्लिक करें और GetVideosLocally से डाउनलोड करें चुनें।" },
-  "stepUseSignIn": { "message": "प्राइवेट या सिर्फ़ सदस्यों वाले वीडियो के लिए, उसी मेन्यू में \"मेरा साइन-इन अप-टू-डेट रखें\" चालू करें। कुकी फ़ाइलों की ज़रूरत नहीं।" },
+  "stepUseSignIn": { "message": "प्राइवेट या सिर्फ़ सदस्यों वाले वीडियो के लिए, उसी मेन्यू में “साइन-इन रहें” चालू करें। अब कुकी फ़ाइलों की ज़रूरत नहीं।" },
   "quality": { "message": "क्वालिटी" },
   "qualityAuto": { "message": "ऑटो" },
-  "qualityAutoHint": { "message": "ऐप में सेट की गई क्वालिटी इस्तेमाल करता है।" },
   "queued": { "message": "सेव हो गया। GetVideosLocally खुलने पर शुरू होगा।" },
   "queueWaiting": {
     "message": "ऐप का इंतज़ार: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "इस पेज का वीडियो डाउनलोड करें" },
-  "commandAudio": { "message": "इस पेज का ऑडियो डाउनलोड करें" }
+  "commandAudio": { "message": "इस पेज का ऑडियो डाउनलोड करें" },
+  "download": { "message": "डाउनलोड" },
+  "fileType": { "message": "फ़ाइल टाइप" },
+  "typeVideo": { "message": "वीडियो" },
+  "typeAudio": { "message": "ऑडियो" },
+  "qualityBest": { "message": "सर्वश्रेष्ठ" },
+  "smartLabel": { "message": "स्मार्ट डाउनलोड" },
+  "noVideo": { "message": "इस पेज पर कोई वीडियो नहीं" },
+  "tryAnyway": { "message": "फिर भी आज़माएं" },
+  "staySignedIn": { "message": "साइन-इन रहें" },
+  "moreInfo": { "message": "और जानकारी" },
+  "smartHint": {
+    "message": "चालू: एक क्लिक में $CHOICE$ में डाउनलोड। बंद: हर बार आप चुनें।",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "भेज दिया" },
+  "viewList": { "message": "सूची" },
+  "viewPictures": { "message": "तस्वीरें" }
 }

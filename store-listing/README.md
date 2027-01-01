@@ -23,19 +23,13 @@ Keep the names of video sites out of these texts and out of store pictures.
 
 ## As published
 
-These files are the text as it was sent to the stores on 19 December 2026
-with extension 1.2.0. Change a file here only together with its store page.
+These files are the text for extension 1.3.0, sent to the stores in January 2027. Change a file here only together with its store page.
 
 ## To correct at the next update
 
 A review of this folder against the extension's code found places where the
 text promises a little more than the extension does:
 
-- **Shared hosting addresses.** Fixed in extension 1.2.1 (issue #42): each
-  site under an address like `appspot.com` or `github.io` is now its own site.
-  A store that still has 1.2.0 treats them as one until 1.2.1 is published
-  there, so "only for sites you download from" is not exact on those
-  addresses until then.
 - **Links that wait for the app.** They wait only once the extension has been
   connected. Only the newest 50 are kept. If the app no longer recognises the
   browser, only the newest one is handed over, filled in rather than started.

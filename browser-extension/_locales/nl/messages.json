@@ -3,17 +3,10 @@
   "extDescription": { "message": "Stuur video’s met één klik vanuit je browser naar de GetVideosLocally-app en houd je aanmeldingen up-to-date." },
   "actionTitle": { "message": "Downloaden met GetVideosLocally" },
   "menuDownloadPage": { "message": "Deze pagina downloaden met GetVideosLocally" },
-  "downloadVideo": { "message": "Video downloaden" },
-  "downloadAudio": { "message": "Alleen audio" },
   "notAPage": { "message": "Open een pagina met een video om die te downloaden." },
-  "sent": { "message": "Verstuurd naar GetVideosLocally." },
   "openedApp": { "message": "GetVideosLocally wordt geopend met deze link…" },
   "blocked": { "message": "Deze site is geblokkeerd in de app." },
   "failed": { "message": "Kan GetVideosLocally niet bereiken. Controleer of de app is geïnstalleerd en geopend." },
-  "syncLabel": {
-    "message": "Mijn aanmelding bij $SITE$ up-to-date houden in de app",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Voor privévideo’s, video’s alleen voor leden of met leeftijdsgrens. Alleen cookies van $SITE$ worden verstuurd, en alleen naar de app op deze computer.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Wachten tot je bevestigt in het GetVideosLocally-venster…" },
   "connect": { "message": "Verbinden" },
-  "thisPage": { "message": "Deze pagina" },
   "sending": { "message": "Versturen…" },
-  "connectedShort": { "message": "Verbonden" },
-  "connectingShort": { "message": "Verbinden" },
-  "notConnectedShort": { "message": "Niet verbonden" },
-  "appClosedShort": { "message": "App gesloten" },
-  "setupKicker": { "message": "Nog één stap" },
   "setupConnectTitle": { "message": "Verbinden met de app" },
-  "setupConnectText": { "message": "Daarna gaan de video’s die je hier kiest direct naar GetVideosLocally." },
   "setupStartTitle": { "message": "Even instellen" },
   "setupStartText": { "message": "Het duurt ongeveer een minuut. GetVideosLocally moet op deze computer zijn geïnstalleerd." },
   "setupButton": { "message": "Extensie instellen" },
   "showSteps": { "message": "Toon de stappen" },
   "closedTitle": { "message": "GetVideosLocally is gesloten" },
-  "closedText": { "message": "Open de app om video’s te sturen, of druk op Downloaden en de app opent met de video klaar." },
   "openApp": { "message": "App openen" },
   "getApp": { "message": "Heb je de app nog niet? Download hem gratis" },
-  "rightClickTip": { "message": "Tip: klik met rechts op een videolink en kies Downloaden met GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Sta toegang tot $SITE$ toe als je browser erom vraagt, zodat de extensie de aanmelding kan lezen.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Verbonden! Je bent klaar." },
   "tryAgain": { "message": "Opnieuw proberen" },
   "stepUseTitle": { "message": "Download vanaf elke pagina" },
-  "stepUseClick": { "message": "Klik op een pagina met een video op de GetVideosLocally-knop en kies Video downloaden of Alleen audio." },
+  "stepUseClick": { "message": "Klik op een pagina met een video op de GetVideosLocally-knop. Je ziet de gevonden video. Druk op Downloaden." },
   "stepUseRightClick": { "message": "Of klik met rechts op een videolink en kies Downloaden met GetVideosLocally." },
-  "stepUseSignIn": { "message": "Zet voor privévideo’s of video’s alleen voor leden “Mijn aanmelding up-to-date houden” aan in hetzelfde menu. Geen cookiebestanden meer." },
+  "stepUseSignIn": { "message": "Zet voor privévideo’s of video’s alleen voor leden “Aangemeld blijven” aan in hetzelfde menu. Geen cookiebestanden meer." },
   "quality": { "message": "Kwaliteit" },
   "qualityAuto": { "message": "Auto" },
-  "qualityAutoHint": { "message": "Gebruikt de kwaliteit die in de app is ingesteld." },
   "queued": { "message": "Opgeslagen. Het begint zodra GetVideosLocally wordt geopend." },
   "queueWaiting": {
     "message": "Wacht op de app: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Video op deze pagina downloaden" },
-  "commandAudio": { "message": "Audio van deze pagina downloaden" }
+  "commandAudio": { "message": "Audio van deze pagina downloaden" },
+  "download": { "message": "Downloaden" },
+  "fileType": { "message": "Bestandstype" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Audio" },
+  "qualityBest": { "message": "Beste" },
+  "smartLabel": { "message": "Slim downloaden" },
+  "noVideo": { "message": "Geen video op deze pagina" },
+  "tryAnyway": { "message": "Toch proberen" },
+  "staySignedIn": { "message": "Aangemeld blijven" },
+  "moreInfo": { "message": "Meer info" },
+  "smartHint": {
+    "message": "Aan: één klik downloadt als $CHOICE$. Uit: je kiest elke keer zelf.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Verstuurd" },
+  "viewList": { "message": "Lijst" },
+  "viewPictures": { "message": "Afbeeldingen" }
 }

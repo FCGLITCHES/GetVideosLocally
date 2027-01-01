@@ -3,17 +3,10 @@
   "extDescription": { "message": "ブラウザーからワンクリックでGetVideosLocallyアプリに動画を送信し、サインインを最新の状態に保てます。" },
   "actionTitle": { "message": "GetVideosLocallyでダウンロード" },
   "menuDownloadPage": { "message": "このページをGetVideosLocallyでダウンロード" },
-  "downloadVideo": { "message": "動画をダウンロード" },
-  "downloadAudio": { "message": "音声のみ" },
   "notAPage": { "message": "ダウンロードするには、動画のあるページを開いてください。" },
-  "sent": { "message": "GetVideosLocallyに送信しました。" },
   "openedApp": { "message": "このリンクでGetVideosLocallyを開いています…" },
   "blocked": { "message": "このサイトはアプリでブロックされています。" },
   "failed": { "message": "GetVideosLocallyに接続できませんでした。アプリがインストールされ、開いていることを確認してください。" },
-  "syncLabel": {
-    "message": "アプリ内の$SITE$のサインインを最新に保つ",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "非公開、メンバー限定、年齢制限のある動画向けです。送信されるのは$SITE$のCookieだけで、送信先はこのパソコンのアプリだけです。",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "GetVideosLocallyのウィンドウでの確認を待っています…" },
   "connect": { "message": "接続" },
-  "thisPage": { "message": "このページ" },
   "sending": { "message": "送信中…" },
-  "connectedShort": { "message": "接続済み" },
-  "connectingShort": { "message": "接続中" },
-  "notConnectedShort": { "message": "未接続" },
-  "appClosedShort": { "message": "アプリ未起動" },
-  "setupKicker": { "message": "あと1ステップ" },
   "setupConnectTitle": { "message": "アプリに接続" },
-  "setupConnectText": { "message": "接続すると、ここで選んだ動画がGetVideosLocallyに直接送られます。" },
   "setupStartTitle": { "message": "セットアップしましょう" },
   "setupStartText": { "message": "約1分で完了します。このパソコンにGetVideosLocallyがインストールされている必要があります。" },
   "setupButton": { "message": "拡張機能をセットアップ" },
   "showSteps": { "message": "手順を見る" },
   "closedTitle": { "message": "GetVideosLocallyが閉じています" },
-  "closedText": { "message": "アプリを開いて動画を送信するか、「ダウンロード」を押すと動画を準備した状態でアプリが開きます。" },
   "openApp": { "message": "アプリを開く" },
   "getApp": { "message": "アプリをお持ちでない場合は、無料で入手" },
-  "rightClickTip": { "message": "ヒント：動画のリンクを右クリックして「GetVideosLocallyでダウンロード」を選びます。" },
   "syncNeedsPermission": {
     "message": "ブラウザーで確認が表示されたら$SITE$へのアクセスを許可してください。拡張機能がサインインを読み取れるようになります。",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "接続しました！準備完了です。" },
   "tryAgain": { "message": "もう一度試す" },
   "stepUseTitle": { "message": "どのページからでもダウンロード" },
-  "stepUseClick": { "message": "動画のあるページでGetVideosLocallyのボタンをクリックし、「動画をダウンロード」または「音声のみ」を選びます。" },
+  "stepUseClick": { "message": "動画のあるページでGetVideosLocallyのボタンをクリックします。見つかった動画が表示されるので、「ダウンロード」を押します。" },
   "stepUseRightClick": { "message": "または、動画のリンクを右クリックして「GetVideosLocallyでダウンロード」を選びます。" },
-  "stepUseSignIn": { "message": "非公開やメンバー限定の動画は、同じメニューで「サインインを最新に保つ」をオンにします。Cookieファイルはもう不要です。" },
+  "stepUseSignIn": { "message": "非公開やメンバー限定の動画は、同じメニューで「サインインを維持」をオンにします。Cookieファイルはもう不要です。" },
   "quality": { "message": "画質" },
   "qualityAuto": { "message": "自動" },
-  "qualityAutoHint": { "message": "アプリで設定した画質を使います。" },
   "queued": { "message": "保存しました。GetVideosLocally を開くと始まります。" },
   "queueWaiting": {
     "message": "アプリ待ち: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "このページの動画をダウンロード" },
-  "commandAudio": { "message": "このページの音声をダウンロード" }
+  "commandAudio": { "message": "このページの音声をダウンロード" },
+  "download": { "message": "ダウンロード" },
+  "fileType": { "message": "ファイル形式" },
+  "typeVideo": { "message": "動画" },
+  "typeAudio": { "message": "音声" },
+  "qualityBest": { "message": "最高" },
+  "smartLabel": { "message": "スマートダウンロード" },
+  "noVideo": { "message": "このページに動画はありません" },
+  "tryAnyway": { "message": "それでも試す" },
+  "staySignedIn": { "message": "サインインを維持" },
+  "moreInfo": { "message": "詳細" },
+  "smartHint": {
+    "message": "オン：1クリックで$CHOICE$でダウンロード。オフ：毎回自分で選ぶ。",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "送信しました" },
+  "viewList": { "message": "リスト" },
+  "viewPictures": { "message": "画像" }
 }

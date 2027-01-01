@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "Imeshindwa kuandaa folda ya kiendelezi: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Haikufunguka? Bandika {page} kwenye upau wa anwani. Tayari imenakiliwa.",
   "Download straight from your browser": "Pakua moja kwa moja kutoka kwenye kivinjari chako",
-  "Download video": "Pakua video",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Buruta folda ya <b>browser-extension</b> iliyoangaziwa hadi kwenye ukurasa wa viendelezi. Au bofya <b>Pakia kiendelezi kilichofunguliwa</b> kisha ubandike njia yake, ambayo tayari imenakiliwa.",
   "Folder location copied: {folder}": "Njia ya folda imenakiliwa: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Ingiza vidakuzi vipya ili upakuaji unaohitaji kuingia uendelee kufanya kazi. Bofya hapa kufanya hivyo sasa.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Toleo la 1.1 la kiendelezi linakuwezesha kuchagua ubora na linaonyesha maendeleo ya upakuaji kwenye kitufe chake. Kivinjari chako hukisasisha chenyewe.",
   "TikTok photo posts": "Machapisho ya picha ya TikTok",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Viungo vya picha vya TikTok sasa vinapakuliwa: kama video ya picha pamoja na sauti yake, au sauti pekee.",
-  "A clearer Following list": "Orodha ya Unazofuata iliyo wazi zaidi",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Kila chaneli unayofuata inaonyesha picha yake, muundo, ubora na idadi ya video ilizopakua. Orodha ndefu inaonyesha tatu za kwanza, pamoja na kitufe cha kuonyesha zilizobaki.",
-  "Following on other sites": "Kufuata kwenye tovuti nyingine",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Akaunti za TikTok, Twitch, SoundCloud na tovuti nyingine zinaonyesha picha na jina lake, na kupakua video zao za hivi karibuni sasa huchagua zilizo mpya zaidi.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Viungo kutoka kwenye kivinjari chako viko tayari: {count}. Bonyeza \"Anza Kupakua\" ili kuvipakua vyote.",
     "other": "Viungo kutoka kwenye kivinjari chako viko tayari: {count}. Bonyeza \"Anza Kupakua\" ili kuvipakua vyote."
   },
-  "Help when YouTube blocks your network": "Msaada YouTube inapozuia mtandao wako",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Ikiendelea kutokea, unganisha kiendelezi cha kivinjari au leta vidakuzi ukitumia kisaidizi cha vidakuzi.",
   "Off. Browser links collect in the link box until you press Start.": "Imezimwa. Viungo kutoka kwenye kivinjari vinakusanyika kwenye kisanduku cha viungo hadi ubonyeze \"Anza Kupakua\".",
   "Or wait an hour or so, then retry.": "Au subiri kama saa moja, kisha ujaribu tena.",
   "Turn off any VPN or proxy and retry.": "Zima VPN au proksi yoyote kisha ujaribu tena.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube inapokuomba uthibitishe kuwa wewe si roboti, sasa programu inakuambia la kufanya, badala ya kufungua dirisha lisilo na chochote cha kubofya.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube inazuia upakuaji kutoka kwenye mtandao wako kwa sasa. Zima VPN au proksi yoyote, au subiri kidogo, kisha ujaribu tena. Ikiendelea kutokea, unganisha kiendelezi cha kivinjari au leta vidakuzi.",
   "YouTube is blocking your network for now.": "YouTube inazuia mtandao wako kwa sasa.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "Wakati mwingine YouTube husimamisha upakuaji kutoka kwenye mtandao fulani, mara nyingi VPN, mtandao wa pamoja, au baada ya kupakua mara nyingi mfululizo. Hakuna ukaguzi wa kukamilisha kwenye dirisha.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "VPN au proksi yako imezuia upakuaji",
   "Help": "Msaada",
   "More help": "Msaada zaidi",
-  "Wait about an hour. Trying over and over does not help.": "Subiri kama saa moja. Kujaribu tena na tena hakusaidii."
+  "Wait about an hour. Trying over and over does not help.": "Subiri kama saa moja. Kujaribu tena na tena hakusaidii.",
+  "A cleaner window": "Dirisha nadhifu zaidi",
+  "Clear help when a download fails": "Msaada wazi upakuaji ukishindwa",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Upau mmoja mdogo juu, bila menyu ya ziada. Unaweza kurudisha upau wa kichwa wa Windows kwenye Mipangilio.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Bandika chapisho la Reddit na video yake itapakuliwa, bila akaunti ya Reddit.",
+  "Reddit links without signing in": "Viungo vya Reddit bila kuingia",
+  "The app says what went wrong in plain words, with one button for the next step.": "Programu hukuambia tatizo kwa maneno rahisi, na kitufe kimoja cha hatua inayofuata."
 }

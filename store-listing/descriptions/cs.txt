@@ -1,7 +1,7 @@
 Pošlete jakékoli video z prohlížeče do GetVideosLocally, bezplatného programu pro stahování videí do počítače, jedním kliknutím.
 
-• Jedno kliknutí: na stránce s videem stiskněte tlačítko GetVideosLocally a zvolte Stáhnout video nebo Jen zvuk. Aplikace spustí stahování ve vašem obvyklém formátu a kvalitě.
-• Vyberte kvalitu: Automaticky, 4K, 1080p, 720p nebo 480p, přímo ve vyskakovacím okně. Vaše volba se zapamatuje.
+• Nejdřív se podívejte: na stránce s videem stiskněte tlačítko GetVideosLocally. Ukáže nalezené video s obrázkem, názvem a délkou. Stiskněte „Stáhnout“.
+• Jedno kliknutí, nebo vlastní výběr: když je zapnuté „Chytré stahování“, aplikace použije váš obvyklý formát a kvalitu. Vypněte ho a typ souboru i kvalitu si vyberete sami.
 • Pravé tlačítko myši: na jakémkoli odkazu na video nebo přehrávači zvolte „Stáhnout pomocí GetVideosLocally“.
 • Zkratka: stisknutím Alt+Shift+D stáhnete video ze stránky, na které právě jste. Klávesy můžete změnit v nastavení prohlížeče.
 • Sledujte průběh: když aplikace stahuje, tlačítko rozšíření ukazuje procenta.

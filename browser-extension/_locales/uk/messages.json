@@ -3,17 +3,10 @@
   "extDescription": { "message": "Надсилайте відео з браузера в застосунок GetVideosLocally одним клацанням, а вхід на сайти завжди буде актуальним." },
   "actionTitle": { "message": "Завантажити через GetVideosLocally" },
   "menuDownloadPage": { "message": "Завантажити цю сторінку через GetVideosLocally" },
-  "downloadVideo": { "message": "Завантажити відео" },
-  "downloadAudio": { "message": "Лише аудіо" },
   "notAPage": { "message": "Відкрийте сторінку з відео, щоб завантажити його." },
-  "sent": { "message": "Надіслано в GetVideosLocally." },
   "openedApp": { "message": "Відкриваємо GetVideosLocally з цим посиланням…" },
   "blocked": { "message": "Цей сайт заблоковано в застосунку." },
   "failed": { "message": "Не вдалося зв’язатися з GetVideosLocally. Переконайтеся, що застосунок установлено й відкрито." },
-  "syncLabel": {
-    "message": "Підтримувати мій вхід у $SITE$ актуальним у застосунку",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Для приватних відео, відео лише для учасників або з віковими обмеженнями. Надсилаються лише cookies $SITE$ і лише в застосунок на цьому комп’ютері.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Очікуємо вашого підтвердження у вікні GetVideosLocally…" },
   "connect": { "message": "Підключити" },
-  "thisPage": { "message": "Ця сторінка" },
   "sending": { "message": "Надсилання…" },
-  "connectedShort": { "message": "Підключено" },
-  "connectingShort": { "message": "Підключення" },
-  "notConnectedShort": { "message": "Не підключено" },
-  "appClosedShort": { "message": "Застосунок закрито" },
-  "setupKicker": { "message": "Останній крок" },
   "setupConnectTitle": { "message": "Підключіться до застосунку" },
-  "setupConnectText": { "message": "Тоді вибрані тут відео потраплятимуть просто в GetVideosLocally." },
   "setupStartTitle": { "message": "Налаштуймо все" },
   "setupStartText": { "message": "Це займе близько хвилини. На цьому комп’ютері має бути встановлено GetVideosLocally." },
   "setupButton": { "message": "Налаштувати розширення" },
   "showSteps": { "message": "Показати кроки" },
   "closedTitle": { "message": "GetVideosLocally закрито" },
-  "closedText": { "message": "Відкрийте його, щоб надсилати відео, або натисніть «Завантажити», і він відкриється з готовим відео." },
   "openApp": { "message": "Відкрити застосунок" },
   "getApp": { "message": "Ще не маєте застосунку? Отримайте безкоштовно" },
-  "rightClickTip": { "message": "Порада: клацніть правою кнопкою будь-яке посилання на відео й виберіть «Завантажити через GetVideosLocally»." },
   "syncNeedsPermission": {
     "message": "Дозвольте доступ до $SITE$, коли браузер запитає, щоб розширення могло прочитати дані входу.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Підключено! Усе готово." },
   "tryAgain": { "message": "Спробувати ще раз" },
   "stepUseTitle": { "message": "Завантажуйте з будь-якої сторінки" },
-  "stepUseClick": { "message": "На сторінці з відео натисніть кнопку GetVideosLocally й виберіть «Завантажити відео» або «Лише аудіо»." },
+  "stepUseClick": { "message": "На сторінці з відео натисніть кнопку GetVideosLocally. Вона покаже знайдене відео. Натисніть «Завантажити»." },
   "stepUseRightClick": { "message": "Або клацніть правою кнопкою посилання на відео й виберіть «Завантажити через GetVideosLocally»." },
-  "stepUseSignIn": { "message": "Для приватних відео чи відео лише для учасників увімкніть «Підтримувати мій вхід актуальним» у тому самому меню. Більше жодних файлів cookies." },
+  "stepUseSignIn": { "message": "Для приватних відео чи відео лише для учасників увімкніть «Не виходити» у тому самому меню. Більше жодних файлів cookies." },
   "quality": { "message": "Якість" },
   "qualityAuto": { "message": "Авто" },
-  "qualityAutoHint": { "message": "Використовує якість, задану в програмі." },
   "queued": { "message": "Збережено. Завантаження почнеться, коли відкриється GetVideosLocally." },
   "queueWaiting": {
     "message": "Чекають на програму: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Завантажити відео з цієї сторінки" },
-  "commandAudio": { "message": "Завантажити звук із цієї сторінки" }
+  "commandAudio": { "message": "Завантажити звук із цієї сторінки" },
+  "download": { "message": "Завантажити" },
+  "fileType": { "message": "Тип файлу" },
+  "typeVideo": { "message": "Відео" },
+  "typeAudio": { "message": "Аудіо" },
+  "qualityBest": { "message": "Найкраще" },
+  "smartLabel": { "message": "Розумне завантаження" },
+  "noVideo": { "message": "Тут немає відео" },
+  "tryAnyway": { "message": "Усе одно спробувати" },
+  "staySignedIn": { "message": "Не виходити" },
+  "moreInfo": { "message": "Докладніше" },
+  "smartHint": {
+    "message": "Увімкнено: одне клацання завантажує як $CHOICE$. Вимкнено: ви вибираєте щоразу.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Надіслано" },
+  "viewList": { "message": "Список" },
+  "viewPictures": { "message": "Зображення" }
 }

@@ -1,7 +1,7 @@
 Hantar mana-mana video daripada pelayar anda ke GetVideosLocally, pemuat turun video desktop percuma, dengan satu klik.
 
-• Satu klik: tekan butang GetVideosLocally pada halaman video dan pilih Muat turun video atau Audio sahaja. Apl memulakan muat turun dengan format dan kualiti biasa anda.
-• Pilih kualiti: Auto, 4K, 1080p, 720p atau 480p, terus dalam tetingkap timbul. Pilihan anda akan diingati.
+• Lihat dahulu: tekan butang GetVideosLocally pada halaman yang ada video. Ia menunjukkan video yang ditemui, dengan gambar, tajuk dan tempohnya. Tekan Muat turun.
+• Satu klik atau pilihan anda: apabila Muat turun pintar dihidupkan, apl menggunakan format dan kualiti biasa anda. Matikannya untuk memilih sendiri jenis fail dan kualiti.
 • Klik kanan: pilih “Muat turun dengan GetVideosLocally” pada mana-mana pautan atau pemain video.
 • Pintasan: tekan Alt+Shift+D untuk memuat turun video pada halaman yang sedang anda buka. Anda boleh menukar kekunci dalam tetapan pelayar anda.
 • Lihat kemajuan: semasa apl memuat turun, butang sambungan menunjukkan peratusnya.

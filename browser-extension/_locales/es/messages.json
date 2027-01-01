@@ -3,17 +3,10 @@
   "extDescription": { "message": "Envía videos desde tu navegador a la app GetVideosLocally con un clic y mantén tus sesiones al día." },
   "actionTitle": { "message": "Descargar con GetVideosLocally" },
   "menuDownloadPage": { "message": "Descargar esta página con GetVideosLocally" },
-  "downloadVideo": { "message": "Descargar video" },
-  "downloadAudio": { "message": "Solo audio" },
   "notAPage": { "message": "Abre una página con un video para descargarlo." },
-  "sent": { "message": "Enviado a GetVideosLocally." },
   "openedApp": { "message": "Abriendo GetVideosLocally con este enlace…" },
   "blocked": { "message": "Este sitio está bloqueado en la app." },
   "failed": { "message": "No se pudo conectar con GetVideosLocally. Asegúrate de que la app esté instalada y abierta." },
-  "syncLabel": {
-    "message": "Mantener al día mi sesión de $SITE$ en la app",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Para videos privados, solo para miembros o con restricción de edad. Solo se envían las cookies de $SITE$, y solo a la app de esta computadora.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Esperando que confirmes en la ventana de GetVideosLocally…" },
   "connect": { "message": "Conectar" },
-  "thisPage": { "message": "Esta página" },
   "sending": { "message": "Enviando…" },
-  "connectedShort": { "message": "Conectado" },
-  "connectingShort": { "message": "Conectando" },
-  "notConnectedShort": { "message": "Sin conectar" },
-  "appClosedShort": { "message": "App cerrada" },
-  "setupKicker": { "message": "Un último paso" },
   "setupConnectTitle": { "message": "Conéctate a la app" },
-  "setupConnectText": { "message": "Así, los videos que elijas aquí irán directo a GetVideosLocally." },
   "setupStartTitle": { "message": "Vamos a configurarlo" },
   "setupStartText": { "message": "Tarda alrededor de un minuto. GetVideosLocally debe estar instalado en esta computadora." },
   "setupButton": { "message": "Configurar la extensión" },
   "showSteps": { "message": "Mostrarme los pasos" },
   "closedTitle": { "message": "GetVideosLocally está cerrado" },
-  "closedText": { "message": "Ábrelo para enviar videos, o pulsa Descargar y se abrirá con el video listo." },
   "openApp": { "message": "Abrir la app" },
   "getApp": { "message": "¿Aún no tienes la app? Consíguela gratis" },
-  "rightClickTip": { "message": "Consejo: haz clic derecho en un enlace de video y elige Descargar con GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Permite el acceso a $SITE$ cuando tu navegador lo pida, para que la extensión pueda leer su sesión.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "¡Conectado! Todo listo." },
   "tryAgain": { "message": "Volver a intentar" },
   "stepUseTitle": { "message": "Descarga desde cualquier página" },
-  "stepUseClick": { "message": "En una página con video, haz clic en el botón de GetVideosLocally y elige Descargar video o Solo audio." },
+  "stepUseClick": { "message": "En una página con video, haz clic en el botón de GetVideosLocally. Te muestra el video que encontró. Pulsa “Descargar”." },
   "stepUseRightClick": { "message": "O haz clic derecho en un enlace de video y elige Descargar con GetVideosLocally." },
-  "stepUseSignIn": { "message": "Para videos privados o solo para miembros, activa “Mantener al día mi sesión” en el mismo menú. Adiós a los archivos de cookies." },
+  "stepUseSignIn": { "message": "Para videos privados o solo para miembros, activa “Mantener la sesión” en el mismo menú. Adiós a los archivos de cookies." },
   "quality": { "message": "Calidad" },
   "qualityAuto": { "message": "Auto" },
-  "qualityAutoHint": { "message": "Usa la calidad elegida en la aplicación." },
   "queued": { "message": "Guardado. Empieza cuando se abra GetVideosLocally." },
   "queueWaiting": {
     "message": "Esperando a la aplicación: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Descargar el vídeo de esta página" },
-  "commandAudio": { "message": "Descargar el audio de esta página" }
+  "commandAudio": { "message": "Descargar el audio de esta página" },
+  "download": { "message": "Descargar" },
+  "fileType": { "message": "Tipo de archivo" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Audio" },
+  "qualityBest": { "message": "La mejor" },
+  "smartLabel": { "message": "Descarga inteligente" },
+  "noVideo": { "message": "No hay video en esta página" },
+  "tryAnyway": { "message": "Intentar igual" },
+  "staySignedIn": { "message": "Mantener la sesión" },
+  "moreInfo": { "message": "Más info" },
+  "smartHint": {
+    "message": "Activado: un clic descarga en $CHOICE$. Desactivado: eliges cada vez.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Enviado" },
+  "viewList": { "message": "Lista" },
+  "viewPictures": { "message": "Imágenes" }
 }

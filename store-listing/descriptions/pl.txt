@@ -1,7 +1,7 @@
 Wyślij dowolny film z przeglądarki do GetVideosLocally, darmowego programu do pobierania filmów na komputer, jednym kliknięciem.
 
-• Jedno kliknięcie: na stronie z filmem naciśnij przycisk GetVideosLocally i wybierz Pobierz film lub Tylko dźwięk. Aplikacja zacznie pobieranie w Twoim zwykłym formacie i jakości.
-• Wybierz jakość: Auto, 4K, 1080p, 720p lub 480p, od razu w okienku rozszerzenia. Twój wybór zostanie zapamiętany.
+• Najpierw zobacz: na stronie z filmem naciśnij przycisk GetVideosLocally. Pokaże znaleziony film z obrazkiem, tytułem i długością. Naciśnij Pobierz.
+• Jedno kliknięcie albo własny wybór: gdy Inteligentne pobieranie jest włączone, aplikacja używa Twojego zwykłego formatu i jakości. Wyłącz je, aby samodzielnie wybrać typ pliku i jakość.
 • Prawy przycisk myszy: wybierz „Pobierz za pomocą GetVideosLocally” na dowolnym linku do filmu lub odtwarzaczu.
 • Skrót: naciśnij Alt+Shift+D, aby pobrać film ze strony, na której jesteś. Klawisze możesz zmienić w ustawieniach przeglądarki.
 • Widzisz postęp: gdy aplikacja pobiera, przycisk rozszerzenia pokazuje procent.

@@ -3,17 +3,10 @@
   "extDescription": { "message": "Στείλτε βίντεο στην εφαρμογή GetVideosLocally με ένα κλικ και κρατήστε τις συνδέσεις σας ενημερωμένες." },
   "actionTitle": { "message": "Λήψη με το GetVideosLocally" },
   "menuDownloadPage": { "message": "Λήψη αυτής της σελίδας με το GetVideosLocally" },
-  "downloadVideo": { "message": "Λήψη βίντεο" },
-  "downloadAudio": { "message": "Μόνο ήχος" },
   "notAPage": { "message": "Ανοίξτε μια σελίδα με βίντεο για να το κατεβάσετε." },
-  "sent": { "message": "Στάλθηκε στο GetVideosLocally." },
   "openedApp": { "message": "Άνοιγμα του GetVideosLocally με αυτόν τον σύνδεσμο…" },
   "blocked": { "message": "Αυτός ο ιστότοπος είναι αποκλεισμένος στην εφαρμογή." },
   "failed": { "message": "Δεν ήταν δυνατή η επικοινωνία με το GetVideosLocally. Βεβαιωθείτε ότι η εφαρμογή είναι εγκατεστημένη και ανοιχτή." },
-  "syncLabel": {
-    "message": "Να μένει ενημερωμένη η σύνδεσή μου στο $SITE$ στην εφαρμογή",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Για ιδιωτικά βίντεο, βίντεο μόνο για μέλη ή με όριο ηλικίας. Στέλνονται μόνο τα cookies του $SITE$, και μόνο στην εφαρμογή σε αυτόν τον υπολογιστή.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Αναμονή για επιβεβαίωση στο παράθυρο του GetVideosLocally…" },
   "connect": { "message": "Σύνδεση" },
-  "thisPage": { "message": "Αυτή η σελίδα" },
   "sending": { "message": "Αποστολή…" },
-  "connectedShort": { "message": "Συνδεδεμένο" },
-  "connectingShort": { "message": "Σύνδεση" },
-  "notConnectedShort": { "message": "Χωρίς σύνδεση" },
-  "appClosedShort": { "message": "Εφαρμογή κλειστή" },
-  "setupKicker": { "message": "Ένα τελευταίο βήμα" },
   "setupConnectTitle": { "message": "Σύνδεση με την εφαρμογή" },
-  "setupConnectText": { "message": "Έτσι, τα βίντεο που επιλέγετε εδώ πηγαίνουν κατευθείαν στο GetVideosLocally." },
   "setupStartTitle": { "message": "Ας κάνουμε τη ρύθμιση" },
   "setupStartText": { "message": "Χρειάζεται περίπου ένα λεπτό. Το GetVideosLocally πρέπει να είναι εγκατεστημένο σε αυτόν τον υπολογιστή." },
   "setupButton": { "message": "Ρύθμιση της επέκτασης" },
   "showSteps": { "message": "Δείξτε μου τα βήματα" },
   "closedTitle": { "message": "Το GetVideosLocally είναι κλειστό" },
-  "closedText": { "message": "Ανοίξτε το για να στείλετε βίντεο ή πατήστε «Λήψη» και θα ανοίξει με το βίντεο έτοιμο." },
   "openApp": { "message": "Άνοιγμα εφαρμογής" },
   "getApp": { "message": "Δεν έχετε ακόμα την εφαρμογή; Αποκτήστε τη δωρεάν" },
-  "rightClickTip": { "message": "Συμβουλή: κάντε δεξί κλικ σε έναν σύνδεσμο βίντεο και επιλέξτε «Λήψη με το GetVideosLocally»." },
   "syncNeedsPermission": {
     "message": "Επιτρέψτε την πρόσβαση στο $SITE$ όταν σας ρωτήσει το πρόγραμμα περιήγησης, ώστε η επέκταση να διαβάσει τη σύνδεσή σας.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Συνδέθηκε! Όλα έτοιμα." },
   "tryAgain": { "message": "Δοκιμάστε ξανά" },
   "stepUseTitle": { "message": "Λήψη από οποιαδήποτε σελίδα" },
-  "stepUseClick": { "message": "Σε μια σελίδα με βίντεο, κάντε κλικ στο κουμπί του GetVideosLocally και επιλέξτε «Λήψη βίντεο» ή «Μόνο ήχος»." },
+  "stepUseClick": { "message": "Σε μια σελίδα με βίντεο, κάντε κλικ στο κουμπί του GetVideosLocally. Δείχνει το βίντεο που βρήκε. Πατήστε «Λήψη»." },
   "stepUseRightClick": { "message": "Ή κάντε δεξί κλικ σε έναν σύνδεσμο βίντεο και επιλέξτε «Λήψη με το GetVideosLocally»." },
-  "stepUseSignIn": { "message": "Για ιδιωτικά βίντεο ή βίντεο μόνο για μέλη, ενεργοποιήστε το «Να μένει ενημερωμένη η σύνδεσή μου» στο ίδιο μενού. Τέλος τα αρχεία cookies." },
+  "stepUseSignIn": { "message": "Για ιδιωτικά βίντεο ή βίντεο μόνο για μέλη, ενεργοποιήστε το «Παραμονή σε σύνδεση» στο ίδιο μενού. Τέλος τα αρχεία cookies." },
   "quality": { "message": "Ποιότητα" },
   "qualityAuto": { "message": "Αυτόματα" },
-  "qualityAutoHint": { "message": "Χρησιμοποιεί την ποιότητα που έχει οριστεί στην εφαρμογή." },
   "queued": { "message": "Αποθηκεύτηκε. Ξεκινά όταν ανοίξει το GetVideosLocally." },
   "queueWaiting": {
     "message": "Σε αναμονή για την εφαρμογή: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Λήψη του βίντεο αυτής της σελίδας" },
-  "commandAudio": { "message": "Λήψη του ήχου αυτής της σελίδας" }
+  "commandAudio": { "message": "Λήψη του ήχου αυτής της σελίδας" },
+  "download": { "message": "Λήψη" },
+  "fileType": { "message": "Τύπος αρχείου" },
+  "typeVideo": { "message": "Βίντεο" },
+  "typeAudio": { "message": "Ήχος" },
+  "qualityBest": { "message": "Η καλύτερη" },
+  "smartLabel": { "message": "Έξυπνη λήψη" },
+  "noVideo": { "message": "Κανένα βίντεο στη σελίδα" },
+  "tryAnyway": { "message": "Δοκιμή έτσι κι αλλιώς" },
+  "staySignedIn": { "message": "Παραμονή σε σύνδεση" },
+  "moreInfo": { "message": "Περισσότερα" },
+  "smartHint": {
+    "message": "Ενεργό: με ένα κλικ γίνεται λήψη ως $CHOICE$. Ανενεργό: επιλέγετε κάθε φορά.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Στάλθηκε" },
+  "viewList": { "message": "Λίστα" },
+  "viewPictures": { "message": "Εικόνες" }
 }

@@ -1,7 +1,7 @@
 Trimiteți orice videoclip din browser în GetVideosLocally, programul gratuit pentru descărcarea videoclipurilor pe computer, cu un singur clic.
 
-• Un singur clic: apăsați butonul GetVideosLocally pe o pagină cu un videoclip și alegeți Descărcați videoclipul sau Doar audio. Aplicația pornește descărcarea cu formatul și calitatea dvs. obișnuite.
-• Alegeți calitatea: Auto, 4K, 1080p, 720p sau 480p, direct în meniul extensiei. Alegerea dvs. este reținută.
+• Vedeți mai întâi: apăsați butonul GetVideosLocally pe o pagină cu un videoclip. Vă arată videoclipul găsit, cu imaginea, titlul și durata lui. Apăsați Descarcă.
+• Un singur clic sau alegerea dvs.: cu Descărcare inteligentă activată, aplicația folosește formatul și calitatea dvs. obișnuite. Dezactivați-o ca să alegeți chiar dvs. tipul de fișier și calitatea.
 • Clic dreapta: alegeți „Descărcați cu GetVideosLocally” pe orice link video sau player video.
 • Scurtătură: apăsați Alt+Shift+D pentru a descărca videoclipul de pe pagina pe care vă aflați. Puteți schimba tastele din setările browserului.
 • Vedeți progresul: cât timp aplicația descarcă, butonul extensiei arată procentul.

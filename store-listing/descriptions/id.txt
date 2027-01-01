@@ -1,7 +1,7 @@
 Kirim video apa pun dari browser ke GetVideosLocally, pengunduh video desktop gratis, dengan sekali klik.
 
-• Sekali klik: tekan tombol GetVideosLocally di halaman video lalu pilih Unduh video atau Audio saja. Aplikasi memulai unduhan dengan format dan kualitas yang biasa Anda pakai.
-• Pilih kualitas: Otomatis, 4K, 1080p, 720p, atau 480p, langsung di popup. Pilihan Anda akan diingat.
+• Lihat dulu: tekan tombol GetVideosLocally di halaman yang berisi video. Video yang ditemukan akan ditampilkan, lengkap dengan gambar, judul, dan durasinya. Tekan Unduh.
+• Sekali klik atau pilih sendiri: saat Unduhan pintar aktif, aplikasi memakai format dan kualitas yang biasa Anda pakai. Matikan untuk memilih sendiri jenis file dan kualitasnya.
 • Klik kanan: pilih "Unduh dengan GetVideosLocally" pada tautan atau pemutar video mana pun.
 • Pintasan: tekan Alt+Shift+D untuk mengunduh video di halaman yang sedang Anda buka. Anda bisa mengganti tombolnya di pengaturan browser.
 • Lihat kemajuan: selama aplikasi mengunduh, tombol ekstensi menampilkan persentasenya.

@@ -3,17 +3,10 @@
   "extDescription": { "message": "Tuma video kwenye programu ya GetVideosLocally kwa mbofyo mmoja, na uhakikishe kuingia kwako kunasasishwa." },
   "actionTitle": { "message": "Pakua kwa GetVideosLocally" },
   "menuDownloadPage": { "message": "Pakua ukurasa huu kwa GetVideosLocally" },
-  "downloadVideo": { "message": "Pakua video" },
-  "downloadAudio": { "message": "Sauti pekee" },
   "notAPage": { "message": "Fungua ukurasa wenye video ili kuipakua." },
-  "sent": { "message": "Imetumwa kwa GetVideosLocally." },
   "openedApp": { "message": "Inafungua GetVideosLocally kwa kiungo hiki…" },
   "blocked": { "message": "Tovuti hii imezuiwa kwenye programu." },
   "failed": { "message": "Imeshindwa kufikia GetVideosLocally. Hakikisha programu imesakinishwa na iko wazi." },
-  "syncLabel": {
-    "message": "Hakikisha kuingia kwangu kwenye $SITE$ kunasasishwa kwenye programu",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Kwa video za faragha, za wanachama pekee au zenye vikwazo vya umri. Vidakuzi vya $SITE$ pekee ndivyo hutumwa, na kwa programu iliyo kwenye kompyuta hii pekee.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Inasubiri uthibitishe kwenye dirisha la GetVideosLocally…" },
   "connect": { "message": "Unganisha" },
-  "thisPage": { "message": "Ukurasa huu" },
   "sending": { "message": "Inatuma…" },
-  "connectedShort": { "message": "Imeunganishwa" },
-  "connectingShort": { "message": "Inaunganisha" },
-  "notConnectedShort": { "message": "Haijaunganishwa" },
-  "appClosedShort": { "message": "Programu imefungwa" },
-  "setupKicker": { "message": "Hatua moja ya mwisho" },
   "setupConnectTitle": { "message": "Unganisha na programu" },
-  "setupConnectText": { "message": "Kisha video unazochagua hapa zitaenda moja kwa moja kwenye GetVideosLocally." },
   "setupStartTitle": { "message": "Tuanze kuweka mipangilio" },
   "setupStartText": { "message": "Inachukua takriban dakika moja. GetVideosLocally inahitaji kusakinishwa kwenye kompyuta hii." },
   "setupButton": { "message": "Weka mipangilio ya kiendelezi" },
   "showSteps": { "message": "Nionyeshe hatua" },
   "closedTitle": { "message": "GetVideosLocally imefungwa" },
-  "closedText": { "message": "Ifungue ili kutuma video, au bonyeza Pakua nayo itafunguka video ikiwa tayari." },
   "openApp": { "message": "Fungua programu" },
   "getApp": { "message": "Bado huna programu? Ipate bure" },
-  "rightClickTip": { "message": "Kidokezo: bofya kulia kiungo chochote cha video kisha uchague Pakua kwa GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Ruhusu ufikiaji wa $SITE$ kivinjari chako kinapouliza, ili kiendelezi kisome kuingia kwake.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Imeunganishwa! Uko tayari." },
   "tryAgain": { "message": "Jaribu tena" },
   "stepUseTitle": { "message": "Pakua kutoka ukurasa wowote" },
-  "stepUseClick": { "message": "Kwenye ukurasa wenye video, bofya kitufe cha GetVideosLocally kisha uchague Pakua video au Sauti pekee." },
+  "stepUseClick": { "message": "Kwenye ukurasa wenye video, bofya kitufe cha GetVideosLocally. Kitaonyesha video kilichopata. Bonyeza Pakua." },
   "stepUseRightClick": { "message": "Au bofya kulia kiungo cha video kisha uchague Pakua kwa GetVideosLocally." },
-  "stepUseSignIn": { "message": "Kwa video za faragha au za wanachama pekee, washa “Hakikisha kuingia kwangu kunasasishwa” kwenye menyu hiyo hiyo. Hakuna tena faili za vidakuzi." },
+  "stepUseSignIn": { "message": "Kwa video za faragha au za wanachama pekee, washa “Baki umeingia” kwenye menyu hiyo hiyo. Hakuna tena faili za vidakuzi." },
   "quality": { "message": "Ubora" },
   "qualityAuto": { "message": "Otomatiki" },
-  "qualityAutoHint": { "message": "Hutumia ubora uliowekwa kwenye programu." },
   "queued": { "message": "Imehifadhiwa. Itaanza GetVideosLocally ikifunguliwa." },
   "queueWaiting": {
     "message": "Zinasubiri programu: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Pakua video ya ukurasa huu" },
-  "commandAudio": { "message": "Pakua sauti ya ukurasa huu" }
+  "commandAudio": { "message": "Pakua sauti ya ukurasa huu" },
+  "download": { "message": "Pakua" },
+  "fileType": { "message": "Aina ya faili" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Sauti" },
+  "qualityBest": { "message": "Bora zaidi" },
+  "smartLabel": { "message": "Upakuaji mahiri" },
+  "noVideo": { "message": "Hakuna video hapa" },
+  "tryAnyway": { "message": "Jaribu tu" },
+  "staySignedIn": { "message": "Baki umeingia" },
+  "moreInfo": { "message": "Maelezo zaidi" },
+  "smartHint": {
+    "message": "Ikiwashwa: mbofyo mmoja hupakua kama $CHOICE$. Ikizimwa: unachagua kila mara.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Imetumwa" },
+  "viewList": { "message": "Orodha" },
+  "viewPictures": { "message": "Picha" }
 }

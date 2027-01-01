@@ -1,7 +1,7 @@
 Küldjön bármilyen videót a böngészőjéből egyetlen kattintással a GetVideosLocally alkalmazásba, az ingyenes asztali videóletöltőbe.
 
-• Egy kattintás: egy videót tartalmazó oldalon nyomja meg a GetVideosLocally gombot, és válassza a Videó letöltése vagy a Csak hang lehetőséget. Az alkalmazás a megszokott formátumban és minőségben indítja el a letöltést.
-• Válassza ki a minőséget: Automatikus, 4K, 1080p, 720p vagy 480p, közvetlenül a felugró ablakban. A bővítmény megjegyzi a választását.
+• Előbb nézze meg: egy videót tartalmazó oldalon nyomja meg a GetVideosLocally gombot. Megmutatja a talált videót a képével, címével és hosszával együtt. Nyomja meg a Letöltés gombot.
+• Egy kattintás vagy saját választás: ha az Intelligens letöltés be van kapcsolva, az alkalmazás a megszokott formátumot és minőséget használja. Kapcsolja ki, ha maga szeretné kiválasztani a fájltípust és a minőséget.
 • Jobb kattintás: bármely videóhivatkozáson vagy lejátszón válassza a „Letöltés a GetVideosLocally segítségével” lehetőséget.
 • Billentyűparancs: nyomja meg az Alt+Shift+D billentyűket az éppen megnyitott oldalon lévő videó letöltéséhez. A billentyűket a böngésző beállításaiban módosíthatja.
 • Kövesse az állapotot: amíg az alkalmazás letölt, a bővítmény gombja százalékban mutatja, hol tart.

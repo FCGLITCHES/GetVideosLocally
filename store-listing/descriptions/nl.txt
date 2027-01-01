@@ -1,7 +1,7 @@
 Stuur elke video met één klik vanuit je browser naar GetVideosLocally, de gratis videodownloader voor je computer.
 
-• Eén klik: druk op een videopagina op de GetVideosLocally-knop en kies Video downloaden of Alleen audio. De app start de download met je gebruikelijke formaat en kwaliteit.
-• Kies de kwaliteit: Auto, 4K, 1080p, 720p of 480p, direct in de pop-up. Je keuze wordt onthouden.
+• Eerst kijken: druk op een pagina met een video op de GetVideosLocally-knop. Je ziet de gevonden video, met afbeelding, titel en lengte. Druk op Downloaden.
+• Eén klik of zelf kiezen: staat Slim downloaden aan, dan gebruikt de app je gebruikelijke formaat en kwaliteit. Zet het uit om zelf het bestandstype en de kwaliteit te kiezen.
 • Rechtsklikken: kies “Downloaden met GetVideosLocally” op een videolink of videospeler.
 • Sneltoets: druk op Alt+Shift+D om de video te downloaden op de pagina waar je bent. Je kunt de toetsen wijzigen in de instellingen van je browser.
 • Zie de voortgang: terwijl de app downloadt, toont de knop van de extensie het percentage.

@@ -3,17 +3,10 @@
   "extDescription": { "message": "এক ক্লিকে আপনার ব্রাউজার থেকে GetVideosLocally অ্যাপে ভিডিও পাঠান, আর আপনার সাইন-ইন হালনাগাদ রাখুন।" },
   "actionTitle": { "message": "GetVideosLocally দিয়ে ডাউনলোড করুন" },
   "menuDownloadPage": { "message": "GetVideosLocally দিয়ে এই পেজটি ডাউনলোড করুন" },
-  "downloadVideo": { "message": "ভিডিও ডাউনলোড করুন" },
-  "downloadAudio": { "message": "শুধু অডিও" },
   "notAPage": { "message": "ডাউনলোড করতে ভিডিও আছে এমন একটি পেজ খুলুন।" },
-  "sent": { "message": "GetVideosLocally-এ পাঠানো হয়েছে।" },
   "openedApp": { "message": "এই লিংক দিয়ে GetVideosLocally খোলা হচ্ছে…" },
   "blocked": { "message": "এই সাইটটি অ্যাপে ব্লক করা আছে।" },
   "failed": { "message": "GetVideosLocally-এর সাথে যোগাযোগ করা যায়নি। অ্যাপটি ইনস্টল করা ও খোলা আছে কি না দেখে নিন।" },
-  "syncLabel": {
-    "message": "অ্যাপে আমার $SITE$ সাইন-ইন হালনাগাদ রাখুন",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "প্রাইভেট, শুধু সদস্যদের জন্য বা বয়স-সীমাবদ্ধ ভিডিওর জন্য। শুধু $SITE$-এর কুকি পাঠানো হয়, আর শুধু এই কম্পিউটারের অ্যাপে।",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "GetVideosLocally উইন্ডোতে আপনার নিশ্চিত করার অপেক্ষায়…" },
   "connect": { "message": "সংযুক্ত করুন" },
-  "thisPage": { "message": "এই পেজ" },
   "sending": { "message": "পাঠানো হচ্ছে…" },
-  "connectedShort": { "message": "সংযুক্ত" },
-  "connectingShort": { "message": "সংযুক্ত হচ্ছে" },
-  "notConnectedShort": { "message": "সংযুক্ত নয়" },
-  "appClosedShort": { "message": "অ্যাপ বন্ধ" },
-  "setupKicker": { "message": "শেষ একটি ধাপ" },
   "setupConnectTitle": { "message": "অ্যাপের সাথে সংযুক্ত করুন" },
-  "setupConnectText": { "message": "তাহলে এখানে বেছে নেওয়া ভিডিও সরাসরি GetVideosLocally-এ যাবে।" },
   "setupStartTitle": { "message": "চলুন সেট আপ করি" },
   "setupStartText": { "message": "প্রায় এক মিনিট লাগে। এই কম্পিউটারে GetVideosLocally ইনস্টল করা থাকতে হবে।" },
   "setupButton": { "message": "এক্সটেনশন সেট আপ করুন" },
   "showSteps": { "message": "ধাপগুলো দেখান" },
   "closedTitle": { "message": "GetVideosLocally বন্ধ আছে" },
-  "closedText": { "message": "ভিডিও পাঠাতে এটি খুলুন, অথবা ডাউনলোড চাপুন, ভিডিও প্রস্তুত অবস্থায় এটি খুলে যাবে।" },
   "openApp": { "message": "অ্যাপ খুলুন" },
   "getApp": { "message": "এখনো অ্যাপটি নেই? বিনামূল্যে নিন" },
-  "rightClickTip": { "message": "টিপ: যেকোনো ভিডিও লিংকে রাইট-ক্লিক করে “GetVideosLocally দিয়ে ডাউনলোড করুন” বেছে নিন।" },
   "syncNeedsPermission": {
     "message": "ব্রাউজার জিজ্ঞেস করলে $SITE$-এ অ্যাক্সেসের অনুমতি দিন, যাতে এক্সটেনশন এর সাইন-ইন পড়তে পারে।",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "সংযুক্ত হয়েছে! সব প্রস্তুত।" },
   "tryAgain": { "message": "আবার চেষ্টা করুন" },
   "stepUseTitle": { "message": "যেকোনো পেজ থেকে ডাউনলোড করুন" },
-  "stepUseClick": { "message": "ভিডিও আছে এমন পেজে GetVideosLocally বোতামে ক্লিক করে “ভিডিও ডাউনলোড করুন” বা “শুধু অডিও” বেছে নিন।" },
+  "stepUseClick": { "message": "ভিডিও আছে এমন পেজে GetVideosLocally বোতামে ক্লিক করুন। যে ভিডিও পাওয়া গেছে তা দেখাবে। “ডাউনলোড” চাপুন।" },
   "stepUseRightClick": { "message": "অথবা ভিডিও লিংকে রাইট-ক্লিক করে “GetVideosLocally দিয়ে ডাউনলোড করুন” বেছে নিন।" },
-  "stepUseSignIn": { "message": "প্রাইভেট বা শুধু সদস্যদের ভিডিওর জন্য একই মেনুতে “আমার সাইন-ইন হালনাগাদ রাখুন” চালু করুন। আর কুকি ফাইলের ঝামেলা নেই।" },
+  "stepUseSignIn": { "message": "প্রাইভেট বা শুধু সদস্যদের ভিডিওর জন্য একই মেনুতে “সাইন-ইন করে রাখুন” চালু করুন। আর কুকি ফাইলের ঝামেলা নেই।" },
   "quality": { "message": "মান" },
   "qualityAuto": { "message": "স্বয়ংক্রিয়" },
-  "qualityAutoHint": { "message": "অ্যাপে সেট করা মান ব্যবহার করে।" },
   "queued": { "message": "সংরক্ষিত। GetVideosLocally খুললে শুরু হবে।" },
   "queueWaiting": {
     "message": "অ্যাপের অপেক্ষায়: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "এই পৃষ্ঠার ভিডিও ডাউনলোড করুন" },
-  "commandAudio": { "message": "এই পৃষ্ঠার অডিও ডাউনলোড করুন" }
+  "commandAudio": { "message": "এই পৃষ্ঠার অডিও ডাউনলোড করুন" },
+  "download": { "message": "ডাউনলোড" },
+  "fileType": { "message": "ফাইলের ধরন" },
+  "typeVideo": { "message": "ভিডিও" },
+  "typeAudio": { "message": "অডিও" },
+  "qualityBest": { "message": "সেরা" },
+  "smartLabel": { "message": "স্মার্ট ডাউনলোড" },
+  "noVideo": { "message": "এই পেজে ভিডিও নেই" },
+  "tryAnyway": { "message": "তবু চেষ্টা করুন" },
+  "staySignedIn": { "message": "সাইন-ইন করে রাখুন" },
+  "moreInfo": { "message": "আরও তথ্য" },
+  "smartHint": {
+    "message": "চালু: এক ক্লিকে $CHOICE$ হিসেবে ডাউনলোড। বন্ধ: প্রতিবার আপনি বেছে নেবেন।",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "পাঠানো হয়েছে" },
+  "viewList": { "message": "তালিকা" },
+  "viewPictures": { "message": "ছবি" }
 }

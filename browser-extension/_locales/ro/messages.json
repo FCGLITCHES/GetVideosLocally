@@ -3,17 +3,10 @@
   "extDescription": { "message": "Trimiteți videoclipuri din browser în aplicația GetVideosLocally cu un singur clic și păstrați-vă autentificările la zi." },
   "actionTitle": { "message": "Descărcați cu GetVideosLocally" },
   "menuDownloadPage": { "message": "Descărcați această pagină cu GetVideosLocally" },
-  "downloadVideo": { "message": "Descărcați videoclipul" },
-  "downloadAudio": { "message": "Doar audio" },
   "notAPage": { "message": "Deschideți o pagină cu un videoclip pentru a-l descărca." },
-  "sent": { "message": "Trimis la GetVideosLocally." },
   "openedApp": { "message": "Se deschide GetVideosLocally cu acest link…" },
   "blocked": { "message": "Acest site este blocat în aplicație." },
   "failed": { "message": "GetVideosLocally nu poate fi accesat. Asigurați-vă că aplicația este instalată și deschisă." },
-  "syncLabel": {
-    "message": "Păstrează la zi în aplicație autentificarea mea pe $SITE$",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Pentru videoclipuri private, doar pentru membri sau cu restricție de vârstă. Se trimit doar cookie-urile de pe $SITE$ și doar către aplicația de pe acest computer.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Se așteaptă confirmarea dvs. în fereastra GetVideosLocally…" },
   "connect": { "message": "Conectați" },
-  "thisPage": { "message": "Această pagină" },
   "sending": { "message": "Se trimite…" },
-  "connectedShort": { "message": "Conectat" },
-  "connectingShort": { "message": "Se conectează" },
-  "notConnectedShort": { "message": "Neconectat" },
-  "appClosedShort": { "message": "Aplicație închisă" },
-  "setupKicker": { "message": "Un ultim pas" },
   "setupConnectTitle": { "message": "Conectați-vă la aplicație" },
-  "setupConnectText": { "message": "Apoi videoclipurile alese aici ajung direct în GetVideosLocally." },
   "setupStartTitle": { "message": "Să configurăm totul" },
   "setupStartText": { "message": "Durează cam un minut. GetVideosLocally trebuie să fie instalat pe acest computer." },
   "setupButton": { "message": "Configurați extensia" },
   "showSteps": { "message": "Arată-mi pașii" },
   "closedTitle": { "message": "GetVideosLocally este închis" },
-  "closedText": { "message": "Deschideți aplicația pentru a trimite videoclipuri sau apăsați Descărcați și se deschide cu videoclipul pregătit." },
   "openApp": { "message": "Deschideți aplicația" },
   "getApp": { "message": "Nu aveți încă aplicația? Obțineți-o gratuit" },
-  "rightClickTip": { "message": "Sfat: faceți clic dreapta pe un link video și alegeți Descărcați cu GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Permiteți accesul la $SITE$ când browserul vă întreabă, ca extensia să poată citi autentificarea.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Conectat! Totul e gata." },
   "tryAgain": { "message": "Încercați din nou" },
   "stepUseTitle": { "message": "Descărcați de pe orice pagină" },
-  "stepUseClick": { "message": "Pe o pagină cu un videoclip, faceți clic pe butonul GetVideosLocally și alegeți Descărcați videoclipul sau Doar audio." },
+  "stepUseClick": { "message": "Pe o pagină cu un videoclip, faceți clic pe butonul GetVideosLocally. Vă arată videoclipul găsit. Apăsați Descarcă." },
   "stepUseRightClick": { "message": "Sau faceți clic dreapta pe un link video și alegeți Descărcați cu GetVideosLocally." },
-  "stepUseSignIn": { "message": "Pentru videoclipuri private sau doar pentru membri, activați „Păstrează-mi autentificarea la zi” în același meniu. Gata cu fișierele de cookie-uri." },
+  "stepUseSignIn": { "message": "Pentru videoclipuri private sau doar pentru membri, activați „Păstrează autentificarea” în același meniu. Gata cu fișierele de cookie-uri." },
   "quality": { "message": "Calitate" },
   "qualityAuto": { "message": "Auto" },
-  "qualityAutoHint": { "message": "Folosește calitatea setată în aplicație." },
   "queued": { "message": "Salvat. Pornește când se deschide GetVideosLocally." },
   "queueWaiting": {
     "message": "Așteaptă aplicația: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Descarcă videoclipul de pe această pagină" },
-  "commandAudio": { "message": "Descarcă sunetul de pe această pagină" }
+  "commandAudio": { "message": "Descarcă sunetul de pe această pagină" },
+  "download": { "message": "Descarcă" },
+  "fileType": { "message": "Tip de fișier" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Audio" },
+  "qualityBest": { "message": "Cea mai bună" },
+  "smartLabel": { "message": "Descărcare inteligentă" },
+  "noVideo": { "message": "Niciun videoclip pe pagină" },
+  "tryAnyway": { "message": "Încercați oricum" },
+  "staySignedIn": { "message": "Păstrează autentificarea" },
+  "moreInfo": { "message": "Mai multe informații" },
+  "smartHint": {
+    "message": "Activat: un clic descarcă în $CHOICE$. Dezactivat: alegeți de fiecare dată.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Trimis" },
+  "viewList": { "message": "Listă" },
+  "viewPictures": { "message": "Imagini" }
 }

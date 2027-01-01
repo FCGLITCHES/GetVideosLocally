@@ -3,17 +3,10 @@
   "extDescription": { "message": "Send videos from your browser to the GetVideosLocally app in one click, and keep your sign-ins up to date." },
   "actionTitle": { "message": "Download with GetVideosLocally" },
   "menuDownloadPage": { "message": "Download this page with GetVideosLocally" },
-  "downloadVideo": { "message": "Download video" },
-  "downloadAudio": { "message": "Audio only" },
   "notAPage": { "message": "Open a page with a video to download it." },
-  "sent": { "message": "Sent to GetVideosLocally." },
   "openedApp": { "message": "Opening GetVideosLocally with this link…" },
   "blocked": { "message": "This site is blocked in the app." },
   "failed": { "message": "Could not reach GetVideosLocally. Make sure the app is installed and open." },
-  "syncLabel": {
-    "message": "Keep my $SITE$ sign-in up to date in the app",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "For private, members-only or age-restricted videos. Only $SITE$ cookies are sent, and only to the app on this computer.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Waiting for you to confirm in the GetVideosLocally window…" },
   "connect": { "message": "Connect" },
-  "thisPage": { "message": "This page" },
   "sending": { "message": "Sending…" },
-  "connectedShort": { "message": "Connected" },
-  "connectingShort": { "message": "Connecting" },
-  "notConnectedShort": { "message": "Not connected" },
-  "appClosedShort": { "message": "App closed" },
-  "setupKicker": { "message": "One last step" },
   "setupConnectTitle": { "message": "Connect to the app" },
-  "setupConnectText": { "message": "Then the videos you pick here go straight to GetVideosLocally." },
   "setupStartTitle": { "message": "Let’s get you set up" },
   "setupStartText": { "message": "It takes about a minute. GetVideosLocally needs to be installed on this computer." },
   "setupButton": { "message": "Set up the extension" },
   "showSteps": { "message": "Show me the steps" },
   "closedTitle": { "message": "GetVideosLocally is closed" },
-  "closedText": { "message": "Open it to send videos, or press Download and it opens with the video ready." },
   "openApp": { "message": "Open the app" },
   "getApp": { "message": "Don’t have the app yet? Get it free" },
-  "rightClickTip": { "message": "Tip: right-click any video link and choose Download with GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Allow access to $SITE$ when your browser asks, so the extension can read its sign-in.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Connected! You’re all set." },
   "tryAgain": { "message": "Try again" },
   "stepUseTitle": { "message": "Download from any page" },
-  "stepUseClick": { "message": "On a page with a video, click the GetVideosLocally button and choose Download video or Audio only." },
+  "stepUseClick": { "message": "On a page with a video, click the GetVideosLocally button. It shows the video it found. Press Download." },
   "stepUseRightClick": { "message": "Or right-click a video link and choose Download with GetVideosLocally." },
-  "stepUseSignIn": { "message": "For private or members-only videos, turn on “Keep my sign-in up to date” in the same menu. No more cookie files." },
+  "stepUseSignIn": { "message": "For private or members-only videos, turn on “Stay signed in” in the same menu. No more cookie files." },
   "quality": { "message": "Quality" },
   "qualityAuto": { "message": "Auto" },
-  "qualityAutoHint": { "message": "Uses the quality set in the app." },
   "queued": { "message": "Saved. It starts when GetVideosLocally opens." },
   "queueWaiting": {
     "message": "Waiting for the app: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Download the video on this page" },
-  "commandAudio": { "message": "Download the audio of this page" }
+  "commandAudio": { "message": "Download the audio of this page" },
+  "download": { "message": "Download" },
+  "fileType": { "message": "File type" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Audio" },
+  "qualityBest": { "message": "Best" },
+  "smartLabel": { "message": "Smart download" },
+  "noVideo": { "message": "No video on this page" },
+  "tryAnyway": { "message": "Try anyway" },
+  "staySignedIn": { "message": "Stay signed in" },
+  "moreInfo": { "message": "More info" },
+  "smartHint": {
+    "message": "On: one click downloads as $CHOICE$. Off: you choose each time.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Sent" },
+  "viewList": { "message": "List" },
+  "viewPictures": { "message": "Pictures" }
 }

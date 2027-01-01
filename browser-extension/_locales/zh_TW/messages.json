@@ -3,17 +3,10 @@
   "extDescription": { "message": "一鍵將瀏覽器中的影片傳送到 GetVideosLocally 應用程式，並讓你的登入保持最新。" },
   "actionTitle": { "message": "用 GetVideosLocally 下載" },
   "menuDownloadPage": { "message": "用 GetVideosLocally 下載這個頁面" },
-  "downloadVideo": { "message": "下載影片" },
-  "downloadAudio": { "message": "僅音訊" },
   "notAPage": { "message": "開啟有影片的頁面即可下載。" },
-  "sent": { "message": "已傳送到 GetVideosLocally。" },
   "openedApp": { "message": "正在用這個連結開啟 GetVideosLocally…" },
   "blocked": { "message": "這個網站已在應用程式中封鎖。" },
   "failed": { "message": "無法連線到 GetVideosLocally。請確認應用程式已安裝並已開啟。" },
-  "syncLabel": {
-    "message": "在應用程式中讓我的 $SITE$ 登入保持最新",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "適用於私人、僅限會員或有年齡限制的影片。只會傳送 $SITE$ 的 Cookie，而且只會傳送到這台電腦上的應用程式。",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "正在等待你在 GetVideosLocally 視窗中確認…" },
   "connect": { "message": "連線" },
-  "thisPage": { "message": "這個頁面" },
   "sending": { "message": "正在傳送…" },
-  "connectedShort": { "message": "已連線" },
-  "connectingShort": { "message": "正在連線" },
-  "notConnectedShort": { "message": "未連線" },
-  "appClosedShort": { "message": "應用程式已關閉" },
-  "setupKicker": { "message": "最後一步" },
   "setupConnectTitle": { "message": "連線到應用程式" },
-  "setupConnectText": { "message": "之後，你在這裡選擇的影片會直接傳送到 GetVideosLocally。" },
   "setupStartTitle": { "message": "開始設定吧" },
   "setupStartText": { "message": "大約需要一分鐘。這台電腦上必須已安裝 GetVideosLocally。" },
   "setupButton": { "message": "設定擴充功能" },
   "showSteps": { "message": "查看步驟" },
   "closedTitle": { "message": "GetVideosLocally 已關閉" },
-  "closedText": { "message": "開啟它即可傳送影片，或按「下載」，它會開啟並準備好影片。" },
   "openApp": { "message": "開啟應用程式" },
   "getApp": { "message": "還沒有應用程式？免費取得" },
-  "rightClickTip": { "message": "提示：在任何影片連結上按右鍵，然後選擇「用 GetVideosLocally 下載」。" },
   "syncNeedsPermission": {
     "message": "瀏覽器詢問時，請允許存取 $SITE$，讓擴充功能能讀取它的登入資訊。",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "已連線！一切就緒。" },
   "tryAgain": { "message": "再試一次" },
   "stepUseTitle": { "message": "在任何頁面下載" },
-  "stepUseClick": { "message": "在有影片的頁面上，按一下 GetVideosLocally 按鈕，然後選擇「下載影片」或「僅音訊」。" },
+  "stepUseClick": { "message": "在有影片的頁面上，按一下 GetVideosLocally 按鈕。它會顯示找到的影片。按一下「下載」。" },
   "stepUseRightClick": { "message": "或在影片連結上按右鍵，然後選擇「用 GetVideosLocally 下載」。" },
-  "stepUseSignIn": { "message": "若是私人或僅限會員的影片，請在同一個選單中開啟「讓我的登入保持最新」。不再需要 Cookie 檔案。" },
+  "stepUseSignIn": { "message": "若是私人或僅限會員的影片，請在同一個選單中開啟「保持登入」。不再需要 Cookie 檔案。" },
   "quality": { "message": "畫質" },
   "qualityAuto": { "message": "自動" },
-  "qualityAutoHint": { "message": "使用應用程式中設定的畫質。" },
   "queued": { "message": "已儲存。GetVideosLocally 開啟後開始下載。" },
   "queueWaiting": {
     "message": "等待應用程式：$COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "下載此頁面的影片" },
-  "commandAudio": { "message": "下載此頁面的音訊" }
+  "commandAudio": { "message": "下載此頁面的音訊" },
+  "download": { "message": "下載" },
+  "fileType": { "message": "檔案類型" },
+  "typeVideo": { "message": "影片" },
+  "typeAudio": { "message": "音訊" },
+  "qualityBest": { "message": "最佳" },
+  "smartLabel": { "message": "智慧下載" },
+  "noVideo": { "message": "這個頁面沒有影片" },
+  "tryAnyway": { "message": "仍要嘗試" },
+  "staySignedIn": { "message": "保持登入" },
+  "moreInfo": { "message": "更多資訊" },
+  "smartHint": {
+    "message": "開啟：按一下即下載為 $CHOICE$。關閉：每次由你選擇。",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "已傳送" },
+  "viewList": { "message": "清單" },
+  "viewPictures": { "message": "圖片" }
 }

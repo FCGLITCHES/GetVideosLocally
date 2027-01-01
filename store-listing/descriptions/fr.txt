@@ -1,7 +1,7 @@
 Envoyez n’importe quelle vidéo depuis votre navigateur vers GetVideosLocally, le téléchargeur de vidéos gratuit pour ordinateur, en un clic.
 
-• En un clic : appuyez sur le bouton GetVideosLocally sur une page avec une vidéo et choisissez Télécharger la vidéo ou Audio seul. L’application lance le téléchargement avec votre format et votre qualité habituels.
-• Choisissez la qualité : Auto, 4K, 1080p, 720p ou 480p, directement dans le menu de l’extension. Votre choix est mémorisé.
+• Voyez-la d’abord : appuyez sur le bouton GetVideosLocally sur une page avec une vidéo. Il affiche la vidéo trouvée, avec son image, son titre et sa durée. Appuyez sur Télécharger.
+• En un clic ou à votre choix : avec Téléchargement intelligent activé, l’application utilise votre format et votre qualité habituels. Désactivez-le pour choisir vous-même le type de fichier et la qualité.
 • Clic droit : choisissez « Télécharger avec GetVideosLocally » sur n’importe quel lien vidéo ou lecteur vidéo.
 • Raccourci : appuyez sur Alt+Shift+D pour télécharger la vidéo de la page où vous êtes. Vous pouvez changer les touches dans les paramètres de votre navigateur.
 • Suivez la progression : pendant que l’application télécharge, le bouton de l’extension affiche le pourcentage.

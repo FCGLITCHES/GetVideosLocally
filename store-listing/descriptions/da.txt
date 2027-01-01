@@ -1,7 +1,7 @@
 Send enhver video fra din browser til GetVideosLocally, den gratis videodownloader til computeren, med ét klik.
 
-• Ét klik: Tryk på GetVideosLocally-knappen på en side med en video, og vælg Download video eller Kun lyd. Appen starter downloaden med dit sædvanlige format og din sædvanlige kvalitet.
-• Vælg kvaliteten: Auto, 4K, 1080p, 720p eller 480p, direkte i pop op-vinduet. Dit valg bliver husket.
+• Se den først: Tryk på GetVideosLocally-knappen på en side med en video. Den viser den video, den fandt, med billede, titel og længde. Tryk på »Download«.
+• Ét klik eller dit eget valg: Når »Smart download« er slået til, bruger appen dit sædvanlige format og din sædvanlige kvalitet. Slå det fra for selv at vælge filtype og kvalitet.
 • Højreklik: Vælg »Download med GetVideosLocally« på et hvilket som helst videolink eller en videoafspiller.
 • Genvej: Tryk på Alt+Shift+D for at downloade videoen på den side, du er på. Du kan ændre tasterne i din browsers indstillinger.
 • Følg med: Mens appen downloader, viser udvidelsens knap procenttallet.

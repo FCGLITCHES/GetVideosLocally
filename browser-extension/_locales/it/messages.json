@@ -3,17 +3,10 @@
   "extDescription": { "message": "Invia video dal browser all’app GetVideosLocally con un clic e mantieni aggiornati i tuoi accessi." },
   "actionTitle": { "message": "Scarica con GetVideosLocally" },
   "menuDownloadPage": { "message": "Scarica questa pagina con GetVideosLocally" },
-  "downloadVideo": { "message": "Scarica video" },
-  "downloadAudio": { "message": "Solo audio" },
   "notAPage": { "message": "Apri una pagina con un video per scaricarlo." },
-  "sent": { "message": "Inviato a GetVideosLocally." },
   "openedApp": { "message": "Apertura di GetVideosLocally con questo link…" },
   "blocked": { "message": "Questo sito è bloccato nell’app." },
   "failed": { "message": "Impossibile raggiungere GetVideosLocally. Assicurati che l’app sia installata e aperta." },
-  "syncLabel": {
-    "message": "Mantieni aggiornato nell’app il mio accesso a $SITE$",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Per video privati, riservati ai membri o con limiti di età. Vengono inviati solo i cookie di $SITE$, e solo all’app su questo computer.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "In attesa della tua conferma nella finestra di GetVideosLocally…" },
   "connect": { "message": "Connetti" },
-  "thisPage": { "message": "Questa pagina" },
   "sending": { "message": "Invio…" },
-  "connectedShort": { "message": "Connesso" },
-  "connectingShort": { "message": "Connessione" },
-  "notConnectedShort": { "message": "Non connesso" },
-  "appClosedShort": { "message": "App chiusa" },
-  "setupKicker": { "message": "Un ultimo passaggio" },
   "setupConnectTitle": { "message": "Connetti all’app" },
-  "setupConnectText": { "message": "Così i video che scegli qui andranno direttamente a GetVideosLocally." },
   "setupStartTitle": { "message": "Configuriamo tutto" },
   "setupStartText": { "message": "Ci vuole circa un minuto. GetVideosLocally deve essere installato su questo computer." },
   "setupButton": { "message": "Configura l’estensione" },
   "showSteps": { "message": "Mostrami i passaggi" },
   "closedTitle": { "message": "GetVideosLocally è chiuso" },
-  "closedText": { "message": "Aprilo per inviare video, oppure premi Scarica e si aprirà con il video pronto." },
   "openApp": { "message": "Apri l’app" },
   "getApp": { "message": "Non hai ancora l’app? Scaricala gratis" },
-  "rightClickTip": { "message": "Suggerimento: fai clic destro su un link video e scegli Scarica con GetVideosLocally." },
   "syncNeedsPermission": {
     "message": "Consenti l’accesso a $SITE$ quando il browser lo chiede, così l’estensione può leggere il tuo accesso.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Connesso! È tutto pronto." },
   "tryAgain": { "message": "Riprova" },
   "stepUseTitle": { "message": "Scarica da qualsiasi pagina" },
-  "stepUseClick": { "message": "In una pagina con un video, fai clic sul pulsante GetVideosLocally e scegli Scarica video o Solo audio." },
+  "stepUseClick": { "message": "In una pagina con un video, fai clic sul pulsante GetVideosLocally. Ti mostra il video trovato. Premi Scarica." },
   "stepUseRightClick": { "message": "Oppure fai clic destro su un link video e scegli Scarica con GetVideosLocally." },
-  "stepUseSignIn": { "message": "Per video privati o riservati ai membri, attiva “Mantieni aggiornato il mio accesso” nello stesso menu. Basta file di cookie." },
+  "stepUseSignIn": { "message": "Per video privati o riservati ai membri, attiva “Mantieni l’accesso” nello stesso menu. Basta file di cookie." },
   "quality": { "message": "Qualità" },
   "qualityAuto": { "message": "Auto" },
-  "qualityAutoHint": { "message": "Usa la qualità impostata nell’app." },
   "queued": { "message": "Salvato. Parte quando si apre GetVideosLocally." },
   "queueWaiting": {
     "message": "In attesa dell’app: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Scarica il video di questa pagina" },
-  "commandAudio": { "message": "Scarica l’audio di questa pagina" }
+  "commandAudio": { "message": "Scarica l’audio di questa pagina" },
+  "download": { "message": "Scarica" },
+  "fileType": { "message": "Tipo di file" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Audio" },
+  "qualityBest": { "message": "Migliore" },
+  "smartLabel": { "message": "Download intelligente" },
+  "noVideo": { "message": "Nessun video in questa pagina" },
+  "tryAnyway": { "message": "Prova comunque" },
+  "staySignedIn": { "message": "Mantieni l’accesso" },
+  "moreInfo": { "message": "Altre info" },
+  "smartHint": {
+    "message": "Attivo: un clic scarica in $CHOICE$. Disattivato: scegli ogni volta.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Inviato" },
+  "viewList": { "message": "Elenco" },
+  "viewPictures": { "message": "Immagini" }
 }

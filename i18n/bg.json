@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "Папката на разширението не можа да се подготви: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Не се отвори? Поставете {page} в адресната лента. Адресът вече е копиран.",
   "Download straight from your browser": "Изтегляйте направо от браузъра",
-  "Download video": "Изтегляне на видеото",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Плъзнете маркираната папка <b>browser-extension</b> върху страницата с разширения. Или щракнете върху <b>Зареждане на разпакетирано</b> и поставете местоположението ѝ, което вече е копирано.",
   "Folder location copied: {folder}": "Местоположението на папката е копирано: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Импортирайте нови бисквитки, за да продължат да работят изтеглянията с вход. Щракнете тук, за да го направите сега.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Версия 1.1 на разширението ви позволява да изберете качеството и показва напредъка на изтеглянията върху бутона си. Браузърът го обновява сам.",
   "TikTok photo posts": "Публикации със снимки в TikTok",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Връзките към снимки в TikTok вече се изтеглят: като видео от снимките със звука им или само като звук.",
-  "A clearer Following list": "По-ясен списък със следвани канали",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Всеки следван канал показва своята снимка, формат, качество и колко видеа е изтеглил. Дългият списък показва първите три, с бутон за останалите.",
-  "Following on other sites": "Следване в други сайтове",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Акаунтите в TikTok, Twitch, SoundCloud и други сайтове показват своята снимка и име, а при изтегляне на последните им видеа вече се избират най-новите.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Връзки от браузъра, готови за изтегляне: {count}. Натиснете „Започване на изтеглянето“, за да ги изтеглите всички.",
     "other": "Връзки от браузъра, готови за изтегляне: {count}. Натиснете „Започване на изтеглянето“, за да ги изтеглите всички."
   },
-  "Help when YouTube blocks your network": "Помощ, когато YouTube блокира мрежата ви",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Ако продължава, свържете разширението за браузъра или импортирайте бисквитки с помощника за бисквитки.",
   "Off. Browser links collect in the link box until you press Start.": "Изключено. Връзките от браузъра се събират в полето за връзки, докато натиснете „Започване на изтеглянето“.",
   "Or wait an hour or so, then retry.": "Или изчакайте около час и опитайте отново.",
   "Turn off any VPN or proxy and retry.": "Изключете VPN или прокси и опитайте отново.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Когато YouTube ви помоли да потвърдите, че не сте бот, приложението вече казва какво да направите, вместо да отваря прозорец без нищо за натискане.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube засега блокира изтеглянията от вашата мрежа. Изключете VPN или прокси или изчакайте малко и опитайте отново. Ако продължава, свържете разширението за браузъра или импортирайте бисквитки.",
   "YouTube is blocking your network for now.": "YouTube засега блокира мрежата ви.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube понякога спира изтеглянията от дадена мрежа, често VPN, споделена мрежа или след много изтегляния подред. Няма проверка, която да завършите в прозорец.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "Вашият VPN или прокси попречи",
   "Help": "Помощ",
   "More help": "Още помощ",
-  "Wait about an hour. Trying over and over does not help.": "Изчакайте около час. Няма полза да опитвате отново и отново."
+  "Wait about an hour. Trying over and over does not help.": "Изчакайте около час. Няма полза да опитвате отново и отново.",
+  "A cleaner window": "По-изчистен прозорец",
+  "Clear help when a download fails": "Ясна помощ, когато изтегляне не успее",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Една малка лента горе и никакво излишно меню. От „Настройки“ можете да върнете заглавната лента на Windows.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Поставете връзка към публикация в Reddit и видеото от нея се изтегля, без профил в Reddit.",
+  "Reddit links without signing in": "Връзки от Reddit без влизане в профил",
+  "The app says what went wrong in plain words, with one button for the next step.": "Приложението казва с прости думи какво се е объркало и ви дава един бутон за следващата стъпка."
 }

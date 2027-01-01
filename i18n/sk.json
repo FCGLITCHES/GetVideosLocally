@@ -1217,7 +1217,6 @@
   "Could not prepare the extension folder: {error}": "Priečinok rozšírenia sa nepodarilo pripraviť: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Neotvorilo sa? Vložte {page} do panela s adresou. Adresa je už skopírovaná.",
   "Download straight from your browser": "Sťahujte priamo z prehliadača",
-  "Download video": "Stiahnuť video",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Presuňte zvýraznený priečinok <b>browser-extension</b> na stránku rozšírení. Alebo kliknite na <b>Načítať rozbalené</b> a vložte jeho umiestnenie, ktoré je už skopírované.",
   "Folder location copied: {folder}": "Umiestnenie priečinka je skopírované: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Importujte aktuálne súbory cookie, aby sťahovanie s prihlásením naďalej fungovalo. Kliknutím sem to urobíte hneď.",
@@ -1376,22 +1375,16 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Verzia 1.1 rozšírenia umožňuje vybrať kvalitu a na svojom tlačidle ukazuje priebeh sťahovania. Prehliadač ju aktualizuje sám.",
   "TikTok photo posts": "Fotopríspevky z TikToku",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Odkazy na fotky z TikToku sa teraz sťahujú: ako video z fotiek so zvukom alebo iba ako zvuk.",
-  "A clearer Following list": "Prehľadnejší zoznam sledovaných kanálov",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Každý sledovaný kanál ukazuje svoj obrázok, formát, kvalitu a počet stiahnutých videí. Dlhý zoznam ukáže prvé tri a tlačidlo pre zvyšok.",
-  "Following on other sites": "Sledovanie na ďalších weboch",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Účty na TikToku, Twitchi, SoundCloude a ďalších weboch ukazujú svoj obrázok a meno a pri sťahovaní najnovších videí sa teraz vyberajú naozaj tie najnovšie.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Odkazy z prehliadača pripravené na stiahnutie: {count}. Všetky stiahnete tlačidlom „Začať sťahovať“.",
     "few": "Odkazy z prehliadača pripravené na stiahnutie: {count}. Všetky stiahnete tlačidlom „Začať sťahovať“.",
     "many": "Odkazy z prehliadača pripravené na stiahnutie: {count}. Všetky stiahnete tlačidlom „Začať sťahovať“.",
     "other": "Odkazy z prehliadača pripravené na stiahnutie: {count}. Všetky stiahnete tlačidlom „Začať sťahovať“."
   },
-  "Help when YouTube blocks your network": "Pomoc, keď YouTube blokuje vašu sieť",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Ak sa to opakuje, pripojte rozšírenie prehliadača alebo importujte súbory cookie pomocou pomocníka pre súbory cookie.",
   "Off. Browser links collect in the link box until you press Start.": "Vypnuté. Odkazy z prehliadača sa zbierajú v poli pre odkazy, kým nestlačíte „Začať sťahovať“.",
   "Or wait an hour or so, then retry.": "Alebo asi hodinu počkajte a skúste to znova.",
   "Turn off any VPN or proxy and retry.": "Vypnite VPN alebo proxy a skúste to znova.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Keď vás YouTube požiada o potvrdenie, že nie ste robot, aplikácia teraz povie, čo robiť, namiesto toho, aby otvorila okno, v ktorom nie je na čo kliknúť.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube teraz blokuje sťahovanie z vašej siete. Vypnite VPN alebo proxy, alebo chvíľu počkajte, a skúste to znova. Ak sa to opakuje, pripojte rozšírenie prehliadača alebo importujte súbory cookie.",
   "YouTube is blocking your network for now.": "YouTube teraz blokuje vašu sieť.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube niekedy zastaví sťahovanie z určitej siete, často z VPN, zo zdieľanej siete alebo po mnohých sťahovaniach za sebou. V okne nie je žiadna kontrola na dokončenie.",
@@ -1486,5 +1479,11 @@
   "Your VPN or proxy got in the way": "Prekážala vaša VPN alebo proxy",
   "Help": "Pomoc",
   "More help": "Ďalšia pomoc",
-  "Wait about an hour. Trying over and over does not help.": "Počkajte asi hodinu. Skúšať to stále dookola nepomáha."
+  "Wait about an hour. Trying over and over does not help.": "Počkajte asi hodinu. Skúšať to stále dookola nepomáha.",
+  "A cleaner window": "Prehľadnejšie okno",
+  "Clear help when a download fails": "Jasná pomoc, keď sťahovanie zlyhá",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Jedna úzka lišta hore a žiadna ponuka navyše. Ak chcete späť záhlavie okna Windows, otvorte Nastavenia.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Vložte odkaz na príspevok z Reddit a video z neho sa stiahne, aj bez účtu Reddit.",
+  "Reddit links without signing in": "Odkazy z Reddit bez prihlasovania",
+  "The app says what went wrong in plain words, with one button for the next step.": "Aplikácia jednoducho povie, čo sa pokazilo, a ponúkne jedno tlačidlo na ďalší krok."
 }

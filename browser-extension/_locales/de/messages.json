@@ -3,17 +3,10 @@
   "extDescription": { "message": "Videos mit einem Klick aus dem Browser an die GetVideosLocally-App senden und Anmeldungen aktuell halten." },
   "actionTitle": { "message": "Mit GetVideosLocally herunterladen" },
   "menuDownloadPage": { "message": "Diese Seite mit GetVideosLocally herunterladen" },
-  "downloadVideo": { "message": "Video herunterladen" },
-  "downloadAudio": { "message": "Nur Audio" },
   "notAPage": { "message": "Öffnen Sie eine Seite mit einem Video, um es herunterzuladen." },
-  "sent": { "message": "An GetVideosLocally gesendet." },
   "openedApp": { "message": "GetVideosLocally wird mit diesem Link geöffnet…" },
   "blocked": { "message": "Diese Website ist in der App gesperrt." },
   "failed": { "message": "GetVideosLocally ist nicht erreichbar. Prüfen Sie, ob die App installiert und geöffnet ist." },
-  "syncLabel": {
-    "message": "Meine $SITE$-Anmeldung in der App aktuell halten",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "Für private, nur für Mitglieder freigegebene oder altersbeschränkte Videos. Es werden nur $SITE$-Cookies gesendet, und nur an die App auf diesem Computer.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "Warten auf Ihre Bestätigung im GetVideosLocally-Fenster…" },
   "connect": { "message": "Verbinden" },
-  "thisPage": { "message": "Diese Seite" },
   "sending": { "message": "Wird gesendet…" },
-  "connectedShort": { "message": "Verbunden" },
-  "connectingShort": { "message": "Wird verbunden" },
-  "notConnectedShort": { "message": "Nicht verbunden" },
-  "appClosedShort": { "message": "App geschlossen" },
-  "setupKicker": { "message": "Ein letzter Schritt" },
   "setupConnectTitle": { "message": "Mit der App verbinden" },
-  "setupConnectText": { "message": "Dann gehen die Videos, die Sie hier auswählen, direkt an GetVideosLocally." },
   "setupStartTitle": { "message": "Richten wir alles ein" },
   "setupStartText": { "message": "Das dauert etwa eine Minute. GetVideosLocally muss auf diesem Computer installiert sein." },
   "setupButton": { "message": "Erweiterung einrichten" },
   "showSteps": { "message": "Schritte anzeigen" },
   "closedTitle": { "message": "GetVideosLocally ist geschlossen" },
-  "closedText": { "message": "Öffnen Sie die App, um Videos zu senden, oder klicken Sie auf „Herunterladen“. Die App öffnet sich dann mit dem Video." },
   "openApp": { "message": "App öffnen" },
   "getApp": { "message": "Noch keine App? Jetzt kostenlos holen" },
-  "rightClickTip": { "message": "Tipp: Rechtsklick auf einen Videolink, dann „Mit GetVideosLocally herunterladen“ wählen." },
   "syncNeedsPermission": {
     "message": "Erlauben Sie den Zugriff auf $SITE$, wenn der Browser fragt, damit die Erweiterung die Anmeldung lesen kann.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "Verbunden! Alles bereit." },
   "tryAgain": { "message": "Erneut versuchen" },
   "stepUseTitle": { "message": "Von jeder Seite herunterladen" },
-  "stepUseClick": { "message": "Klicken Sie auf einer Seite mit Video auf die GetVideosLocally-Schaltfläche und wählen Sie „Video herunterladen“ oder „Nur Audio“." },
+  "stepUseClick": { "message": "Klicken Sie auf einer Seite mit Video auf die GetVideosLocally-Schaltfläche. Sie zeigt das gefundene Video. Klicken Sie auf „Herunterladen“." },
   "stepUseRightClick": { "message": "Oder klicken Sie mit der rechten Maustaste auf einen Videolink und wählen Sie „Mit GetVideosLocally herunterladen“." },
-  "stepUseSignIn": { "message": "Aktivieren Sie für private Videos oder Videos nur für Mitglieder im selben Menü „Meine Anmeldung aktuell halten“. Keine Cookie-Dateien mehr." },
+  "stepUseSignIn": { "message": "Aktivieren Sie für private Videos oder Videos nur für Mitglieder im selben Menü „Angemeldet bleiben“. Keine Cookie-Dateien mehr." },
   "quality": { "message": "Qualität" },
   "qualityAuto": { "message": "Auto" },
-  "qualityAutoHint": { "message": "Verwendet die in der App eingestellte Qualität." },
   "queued": { "message": "Gespeichert. Der Download startet, sobald GetVideosLocally geöffnet wird." },
   "queueWaiting": {
     "message": "Warten auf die App: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "Video dieser Seite herunterladen" },
-  "commandAudio": { "message": "Audio dieser Seite herunterladen" }
+  "commandAudio": { "message": "Audio dieser Seite herunterladen" },
+  "download": { "message": "Herunterladen" },
+  "fileType": { "message": "Dateityp" },
+  "typeVideo": { "message": "Video" },
+  "typeAudio": { "message": "Audio" },
+  "qualityBest": { "message": "Beste" },
+  "smartLabel": { "message": "Smart-Download" },
+  "noVideo": { "message": "Kein Video auf dieser Seite" },
+  "tryAnyway": { "message": "Trotzdem versuchen" },
+  "staySignedIn": { "message": "Angemeldet bleiben" },
+  "moreInfo": { "message": "Mehr Infos" },
+  "smartHint": {
+    "message": "An: Ein Klick lädt als $CHOICE$ herunter. Aus: Sie wählen jedes Mal selbst.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "Gesendet" },
+  "viewList": { "message": "Liste" },
+  "viewPictures": { "message": "Bilder" }
 }

@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "एक्सटेन्शन फोल्डर तयार करता आले नाही: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "उघडले नाही? अॅड्रेस बारमध्ये {page} पेस्ट करा. ते आधीच कॉपी केले आहे.",
   "Download straight from your browser": "थेट तुमच्या ब्राउझरमधून डाउनलोड करा",
-  "Download video": "व्हिडिओ डाउनलोड करा",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "हायलाइट केलेले <b>browser-extension</b> फोल्डर एक्सटेन्शन्स पेजवर ड्रॅग करा. किंवा <b>अनपॅक केलेले लोड करा</b> वर क्लिक करा आणि त्याचे लोकेशन पेस्ट करा, ते आधीच कॉपी केले आहे.",
   "Folder location copied: {folder}": "फोल्डरचे लोकेशन कॉपी केले: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "साइन-इन लागणारे डाउनलोड चालू राहावेत म्हणून नवीन कुकीज इंपोर्ट करा. आत्ताच करण्यासाठी इथे क्लिक करा.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "एक्सटेन्शनच्या 1.1 आवृत्तीत तुम्ही गुणवत्ता निवडू शकता आणि त्याच्या बटणावर डाउनलोडची प्रगती दिसते. तुमचा ब्राउझर ते आपोआप अपडेट करतो.",
   "TikTok photo posts": "TikTok फोटो पोस्ट",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok फोटो लिंक आता डाउनलोड होतात: आवाजासह फोटोंचा व्हिडिओ म्हणून, किंवा फक्त आवाज म्हणून.",
-  "A clearer Following list": "फॉलो केलेल्यांची अधिक स्पष्ट यादी",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "तुम्ही फॉलो करत असलेले प्रत्येक चॅनेल त्याचे चित्र, फॉरमॅट, गुणवत्ता आणि किती व्हिडिओ डाउनलोड झाले ते दाखवते. लांब यादीत पहिले तीन दिसतात, उरलेल्यांसाठी एक बटण असते.",
-  "Following on other sites": "इतर साइटवर फॉलो करणे",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud आणि इतर साइटवरील खाती त्यांचे चित्र आणि नाव दाखवतात, आणि त्यांचे नवीनतम व्हिडिओ डाउनलोड करताना आता सर्वात नवीन व्हिडिओच निवडले जातात.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "तुमच्या ब्राउझरमधून आलेल्या लिंक तयार: {count}. सर्व डाउनलोड करण्यासाठी \"डाउनलोड सुरू करा\" दाबा.",
     "other": "तुमच्या ब्राउझरमधून आलेल्या लिंक तयार: {count}. सर्व डाउनलोड करण्यासाठी \"डाउनलोड सुरू करा\" दाबा."
   },
-  "Help when YouTube blocks your network": "YouTube तुमचे नेटवर्क अडवते तेव्हा मदत",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "असे होत राहिल्यास, ब्राउझर एक्सटेन्शन जोडा किंवा कुकीज हेल्परने कुकीज इंपोर्ट करा.",
   "Off. Browser links collect in the link box until you press Start.": "बंद. \"डाउनलोड सुरू करा\" दाबेपर्यंत ब्राउझरमधील लिंक लिंक बॉक्समध्ये जमा होतात.",
   "Or wait an hour or so, then retry.": "किंवा साधारण तासभर थांबा, मग पुन्हा प्रयत्न करा.",
   "Turn off any VPN or proxy and retry.": "कोणताही VPN किंवा प्रॉक्सी बंद करा आणि पुन्हा प्रयत्न करा.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "तुम्ही बॉट नाही याची खात्री करायला YouTube सांगते तेव्हा, क्लिक करण्यासारखे काहीच नसलेली विंडो उघडण्याऐवजी आता ॲप काय करायचे ते सांगते.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube सध्या तुमच्या नेटवर्कवरून डाउनलोड अडवत आहे. कोणताही VPN किंवा प्रॉक्सी बंद करा, किंवा थोडा वेळ थांबा, मग पुन्हा प्रयत्न करा. असे होत राहिल्यास, ब्राउझर एक्सटेन्शन जोडा किंवा कुकीज इंपोर्ट करा.",
   "YouTube is blocking your network for now.": "YouTube सध्या तुमचे नेटवर्क अडवत आहे.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube कधी कधी एखाद्या नेटवर्कवरून डाउनलोड थांबवते, बहुतेकदा VPN, शेअर केलेले नेटवर्क किंवा सलग अनेक डाउनलोडनंतर. विंडोमध्ये पूर्ण करण्यासाठी कोणतीही तपासणी नाही.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "तुमच्या VPN किंवा प्रॉक्सीमुळे अडथळा आला",
   "Help": "मदत",
   "More help": "आणखी मदत",
-  "Wait about an hour. Trying over and over does not help.": "सुमारे एक तास थांबा. पुन्हा पुन्हा प्रयत्न केल्याने फायदा होत नाही."
+  "Wait about an hour. Trying over and over does not help.": "सुमारे एक तास थांबा. पुन्हा पुन्हा प्रयत्न केल्याने फायदा होत नाही.",
+  "A cleaner window": "अधिक सुटसुटीत विंडो",
+  "Clear help when a download fails": "डाउनलोड अयशस्वी झाल्यास स्पष्ट मदत",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "वर एकच छोटी पट्टी, जास्तीचा मेनू नाही. Windows टायटल बार परत हवा असल्यास “सेटिंग्ज” उघडा.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Reddit पोस्टची लिंक पेस्ट करा आणि तिचा व्हिडिओ डाउनलोड होतो. Reddit खाते लागत नाही.",
+  "Reddit links without signing in": "साइन इन न करता Reddit लिंक",
+  "The app says what went wrong in plain words, with one button for the next step.": "काय चुकले ते ॲप सोप्या शब्दांत सांगते आणि पुढच्या पायरीसाठी एक बटण देते."
 }

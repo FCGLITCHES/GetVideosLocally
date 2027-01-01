@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "Eklenti klasörü hazırlanamadı: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Açılmadı mı? {page} adresini adres çubuğuna yapıştırın. Adres zaten kopyalandı.",
   "Download straight from your browser": "Doğrudan tarayıcınızdan indirin",
-  "Download video": "Videoyu indir",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Vurgulanan <b>browser-extension</b> klasörünü eklentiler sayfasına sürükleyin. Ya da <b>Paketlenmemiş öğe yükle</b>'ye tıklayıp konumunu yapıştırın; konum zaten kopyalandı.",
   "Folder location copied: {folder}": "Klasör konumu kopyalandı: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Oturum gerektiren indirmeler çalışmaya devam etsin diye yeni çerezleri içe aktarın. Şimdi yapmak için buraya tıklayın.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Eklentinin 1.1 sürümü kaliteyi seçmenize olanak tanır ve düğmesinde indirmelerin ilerlemesini gösterir. Tarayıcınız onu kendiliğinden günceller.",
   "TikTok photo posts": "TikTok fotoğraf gönderileri",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok fotoğraf bağlantıları artık indiriliyor: fotoğrafların sesleriyle birlikte videosu olarak ya da yalnızca ses olarak.",
-  "A clearer Following list": "Daha anlaşılır bir takip listesi",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Takip edilen her kanal resmini, biçimini, kalitesini ve kaç video indirdiğini gösterir. Uzun bir liste ilk üçünü ve geri kalanı için bir düğme gösterir.",
-  "Following on other sites": "Diğer sitelerde takip",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud ve diğer sitelerdeki hesaplar resimlerini ve adlarını gösterir; son videoları indirilirken artık en yenileri seçilir.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Tarayıcınızdan gelen bağlantılar hazır: {count}. Hepsini indirmek için \"İndirmeyi başlat\" düğmesine basın.",
     "other": "Tarayıcınızdan gelen bağlantılar hazır: {count}. Hepsini indirmek için \"İndirmeyi başlat\" düğmesine basın."
   },
-  "Help when YouTube blocks your network": "YouTube ağınızı engellediğinde yardım",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Bu devam ederse tarayıcı eklentisini bağlayın veya çerez yardımcısıyla çerezleri içe aktarın.",
   "Off. Browser links collect in the link box until you press Start.": "Kapalı. Tarayıcıdan gelen bağlantılar, \"İndirmeyi başlat\" düğmesine basana kadar bağlantı kutusunda toplanır.",
   "Or wait an hour or so, then retry.": "Ya da bir saat kadar bekleyip yeniden deneyin.",
   "Turn off any VPN or proxy and retry.": "VPN veya proxy kullanıyorsanız kapatıp yeniden deneyin.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube bot olmadığınızı onaylamanızı istediğinde uygulama artık, tıklanacak hiçbir şeyi olmayan bir pencere açmak yerine ne yapmanız gerektiğini söylüyor.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube şimdilik ağınızdan yapılan indirmeleri engelliyor. VPN veya proxy kullanıyorsanız kapatın ya da biraz bekleyin, sonra yeniden deneyin. Bu devam ederse tarayıcı eklentisini bağlayın veya çerezleri içe aktarın.",
   "YouTube is blocking your network for now.": "YouTube şimdilik ağınızı engelliyor.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube bazen bir ağdan yapılan indirmeleri durdurur; bu çoğunlukla VPN, paylaşılan bir ağ veya art arda çok sayıda indirmeden sonra olur. Bir pencerede tamamlanacak bir doğrulama yoktur.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "VPN'iniz veya proxy'niz engel oldu",
   "Help": "Yardım",
   "More help": "Daha fazla yardım",
-  "Wait about an hour. Trying over and over does not help.": "Yaklaşık bir saat bekleyin. Tekrar tekrar denemek işe yaramaz."
+  "Wait about an hour. Trying over and over does not help.": "Yaklaşık bir saat bekleyin. Tekrar tekrar denemek işe yaramaz.",
+  "A cleaner window": "Daha sade bir pencere",
+  "Clear help when a download fails": "İndirme başarısız olunca net yardım",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Üstte tek bir küçük çubuk var, fazladan menü yok. Windows başlık çubuğunu “Ayarlar” bölümünden geri getirebilirsiniz.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Bir Reddit gönderisi yapıştırın, videosu insin. Reddit hesabı gerekmez.",
+  "Reddit links without signing in": "Oturum açmadan Reddit bağlantıları",
+  "The app says what went wrong in plain words, with one button for the next step.": "Uygulama sorunu basit sözlerle anlatır ve sonraki adım için tek bir düğme gösterir."
 }

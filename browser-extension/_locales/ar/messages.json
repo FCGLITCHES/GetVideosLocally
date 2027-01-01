@@ -3,17 +3,10 @@
   "extDescription": { "message": "أرسل الفيديوهات من متصفحك إلى تطبيق GetVideosLocally بنقرة واحدة، وأبقِ تسجيلات دخولك محدّثة." },
   "actionTitle": { "message": "التنزيل باستخدام GetVideosLocally" },
   "menuDownloadPage": { "message": "تنزيل هذه الصفحة باستخدام GetVideosLocally" },
-  "downloadVideo": { "message": "تنزيل الفيديو" },
-  "downloadAudio": { "message": "الصوت فقط" },
   "notAPage": { "message": "افتح صفحة فيها فيديو لتنزيله." },
-  "sent": { "message": "أُرسل إلى GetVideosLocally." },
   "openedApp": { "message": "جارٍ فتح GetVideosLocally بهذا الرابط…" },
   "blocked": { "message": "هذا الموقع محظور في التطبيق." },
   "failed": { "message": "تعذّر الوصول إلى GetVideosLocally. تأكد من أن التطبيق مثبّت ومفتوح." },
-  "syncLabel": {
-    "message": "أبقِ تسجيل دخولي إلى $SITE$ محدّثًا في التطبيق",
-    "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
-  },
   "syncHint": {
     "message": "للفيديوهات الخاصة أو المخصصة للأعضاء أو المقيّدة بالعمر. تُرسل ملفات تعريف الارتباط الخاصة بـ $SITE$ فقط، وإلى التطبيق على هذا الكمبيوتر فقط.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -29,24 +22,15 @@
   },
   "connecting": { "message": "في انتظار تأكيدك في نافذة GetVideosLocally…" },
   "connect": { "message": "توصيل" },
-  "thisPage": { "message": "هذه الصفحة" },
   "sending": { "message": "جارٍ الإرسال…" },
-  "connectedShort": { "message": "متصل" },
-  "connectingShort": { "message": "جارٍ الاتصال" },
-  "notConnectedShort": { "message": "غير متصل" },
-  "appClosedShort": { "message": "التطبيق مغلق" },
-  "setupKicker": { "message": "خطوة أخيرة" },
   "setupConnectTitle": { "message": "اتصل بالتطبيق" },
-  "setupConnectText": { "message": "بعدها تذهب الفيديوهات التي تختارها هنا مباشرة إلى GetVideosLocally." },
   "setupStartTitle": { "message": "لنبدأ الإعداد" },
   "setupStartText": { "message": "يستغرق الأمر دقيقة تقريبًا. يجب أن يكون GetVideosLocally مثبّتًا على هذا الكمبيوتر." },
   "setupButton": { "message": "إعداد الإضافة" },
   "showSteps": { "message": "أرني الخطوات" },
   "closedTitle": { "message": "GetVideosLocally مغلق" },
-  "closedText": { "message": "افتحه لإرسال الفيديوهات، أو اضغط «تنزيل» وسيفتح والفيديو جاهز." },
   "openApp": { "message": "فتح التطبيق" },
   "getApp": { "message": "ليس لديك التطبيق بعد؟ احصل عليه مجانًا" },
-  "rightClickTip": { "message": "نصيحة: انقر بزر الماوس الأيمن على أي رابط فيديو واختر «التنزيل باستخدام GetVideosLocally»." },
   "syncNeedsPermission": {
     "message": "اسمح بالوصول إلى $SITE$ عندما يطلب متصفحك ذلك، لتتمكن الإضافة من قراءة تسجيل الدخول.",
     "placeholders": { "site": { "content": "$1", "example": "reddit.com" } }
@@ -66,12 +50,11 @@
   "connectDone": { "message": "تم الاتصال! كل شيء جاهز." },
   "tryAgain": { "message": "حاول مرة أخرى" },
   "stepUseTitle": { "message": "نزّل من أي صفحة" },
-  "stepUseClick": { "message": "في صفحة فيها فيديو، انقر على زر GetVideosLocally واختر «تنزيل الفيديو» أو «الصوت فقط»." },
+  "stepUseClick": { "message": "في صفحة فيها فيديو، انقر على زر GetVideosLocally. سيعرض لك الفيديو الذي وجده. اضغط «تنزيل»." },
   "stepUseRightClick": { "message": "أو انقر بزر الماوس الأيمن على رابط فيديو واختر «التنزيل باستخدام GetVideosLocally»." },
-  "stepUseSignIn": { "message": "للفيديوهات الخاصة أو المخصصة للأعضاء، فعّل «أبقِ تسجيل دخولي محدّثًا» في القائمة نفسها. لا مزيد من تصدير ملفات تعريف الارتباط." },
+  "stepUseSignIn": { "message": "للفيديوهات الخاصة أو المخصصة للأعضاء، فعّل «إبقاء تسجيل الدخول» في القائمة نفسها. لا حاجة إلى ملفات تعريف الارتباط بعد الآن." },
   "quality": { "message": "الجودة" },
   "qualityAuto": { "message": "تلقائي" },
-  "qualityAutoHint": { "message": "يستخدم الجودة المحددة في التطبيق." },
   "queued": { "message": "تم الحفظ. يبدأ التنزيل عند فتح GetVideosLocally." },
   "queueWaiting": {
     "message": "في انتظار التطبيق: $COUNT$",
@@ -83,5 +66,22 @@
     "placeholders": { "keys": { "content": "$1", "example": "Alt+Shift+D" } }
   },
   "commandVideo": { "message": "تنزيل فيديو هذه الصفحة" },
-  "commandAudio": { "message": "تنزيل صوت هذه الصفحة" }
+  "commandAudio": { "message": "تنزيل صوت هذه الصفحة" },
+  "download": { "message": "تنزيل" },
+  "fileType": { "message": "نوع الملف" },
+  "typeVideo": { "message": "فيديو" },
+  "typeAudio": { "message": "صوت" },
+  "qualityBest": { "message": "الأفضل" },
+  "smartLabel": { "message": "التنزيل الذكي" },
+  "noVideo": { "message": "لا فيديو في هذه الصفحة" },
+  "tryAnyway": { "message": "المحاولة رغم ذلك" },
+  "staySignedIn": { "message": "إبقاء تسجيل الدخول" },
+  "moreInfo": { "message": "المزيد" },
+  "smartHint": {
+    "message": "مفعّل: نقرة واحدة للتنزيل بصيغة $CHOICE$. متوقف: تختار في كل مرة.",
+    "placeholders": { "choice": { "content": "$1" } }
+  },
+  "sentShort": { "message": "تم الإرسال" },
+  "viewList": { "message": "قائمة" },
+  "viewPictures": { "message": "صور" }
 }

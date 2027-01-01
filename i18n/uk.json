@@ -1217,7 +1217,6 @@
   "Could not prepare the extension folder: {error}": "Не вдалося підготувати папку розширення: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Не відкрилося? Вставте {page} в адресний рядок. Адресу вже скопійовано.",
   "Download straight from your browser": "Завантажуйте просто з браузера",
-  "Download video": "Завантажити відео",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Перетягніть виділену папку <b>browser-extension</b> на сторінку розширень. Або натисніть <b>Завантажити розпаковане розширення</b> і вставте її розташування — його вже скопійовано.",
   "Folder location copied: {folder}": "Розташування папки скопійовано: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Імпортуйте свіжі cookies, щоб завантаження з входом і далі працювали. Натисніть тут, щоб зробити це зараз.",
@@ -1376,22 +1375,16 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Версія 1.1 розширення дає змогу вибрати якість і показує перебіг завантажень на своїй кнопці. Браузер оновлює його сам.",
   "TikTok photo posts": "Дописи з фото в TikTok",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Посилання на фото в TikTok тепер завантажуються: як відео з фотографій з їхнім звуком або лише звук.",
-  "A clearer Following list": "Зрозуміліший список каналів, за якими ви стежите",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Кожен канал, за яким ви стежите, показує своє зображення, формат, якість і кількість завантажених відео. Довгий список показує перші три канали та кнопку для решти.",
-  "Following on other sites": "Стеження на інших сайтах",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Облікові записи TikTok, Twitch, SoundCloud та інших сайтів показують своє зображення й назву, а під час завантаження їхніх останніх відео тепер вибираються найновіші.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Посилання з браузера готові: {count}. Натисніть «Почати завантаження», щоб завантажити їх усі.",
     "few": "Посилання з браузера готові: {count}. Натисніть «Почати завантаження», щоб завантажити їх усі.",
     "many": "Посилання з браузера готові: {count}. Натисніть «Почати завантаження», щоб завантажити їх усі.",
     "other": "Посилання з браузера готові: {count}. Натисніть «Почати завантаження», щоб завантажити їх усі."
   },
-  "Help when YouTube blocks your network": "Допомога, коли YouTube блокує вашу мережу",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Якщо це повторюється, підключіть розширення для браузера або імпортуйте cookies за допомогою помічника cookies.",
   "Off. Browser links collect in the link box until you press Start.": "Вимкнено. Посилання з браузера збираються в полі посилань, доки ви не натиснете «Почати завантаження».",
   "Or wait an hour or so, then retry.": "Або зачекайте близько години й спробуйте знову.",
   "Turn off any VPN or proxy and retry.": "Вимкніть VPN або проксі та спробуйте знову.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Коли YouTube просить підтвердити, що ви не робот, застосунок тепер підказує, що робити, замість того щоб відкривати вікно, де нема чого натиснути.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube поки що блокує завантаження з вашої мережі. Вимкніть VPN або проксі чи трохи зачекайте й спробуйте знову. Якщо це повторюється, підключіть розширення для браузера або імпортуйте cookies.",
   "YouTube is blocking your network for now.": "YouTube поки що блокує вашу мережу.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube іноді зупиняє завантаження з певної мережі, часто через VPN, спільну мережу або після багатьох завантажень поспіль. Перевірки, яку можна пройти у вікні, немає.",
@@ -1486,5 +1479,11 @@
   "Your VPN or proxy got in the way": "Завадив ваш VPN або проксі",
   "Help": "Довідка",
   "More help": "Більше довідки",
-  "Wait about an hour. Trying over and over does not help.": "Зачекайте приблизно годину. Пробувати знову й знову не допоможе."
+  "Wait about an hour. Trying over and over does not help.": "Зачекайте приблизно годину. Пробувати знову й знову не допоможе.",
+  "A cleaner window": "Охайніше вікно",
+  "Clear help when a download fails": "Зрозуміла допомога, коли завантаження не вдалося",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Одна компактна панель угорі й жодного зайвого меню. Повернути рядок заголовка Windows можна в розділі «Налаштування».",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Вставте допис із Reddit, і його відео завантажиться, навіть без облікового запису Reddit.",
+  "Reddit links without signing in": "Посилання Reddit без входу",
+  "The app says what went wrong in plain words, with one button for the next step.": "Застосунок простими словами пояснює, що пішло не так, і дає одну кнопку для наступного кроку."
 }

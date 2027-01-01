@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "Nem sikerült előkészíteni a bővítmény mappáját: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Nem nyílt meg? Illessze be a(z) {page} címet a címsorba. Már ki van másolva.",
   "Download straight from your browser": "Letöltés közvetlenül a böngészőből",
-  "Download video": "Videó letöltése",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Húzza a kiemelt <b>browser-extension</b> mappát a bővítmények oldalára. Vagy kattintson a <b>Kicsomagolt bővítmény betöltése</b> gombra, és illessze be a mappa helyét, amely már ki van másolva.",
   "Folder location copied: {folder}": "Mappa helye kimásolva: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Importáljon friss sütiket, hogy a bejelentkezést igénylő letöltések továbbra is működjenek. Kattintson ide az importáláshoz.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "A bővítmény 1.1-es verziójában kiválaszthatja a minőséget, a gombja pedig mutatja a letöltések állását. A böngésző magától frissíti.",
   "TikTok photo posts": "TikTok-fotóbejegyzések",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "A TikTok-fotólinkek mostantól letölthetők: a fotókból és a hangjukból készült videóként, vagy csak hangként.",
-  "A clearer Following list": "Átláthatóbb követési lista",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Minden követett csatorna megmutatja a képét, a formátumot, a minőséget és a letöltött videók számát. A hosszú lista az első hármat mutatja, a többihez egy gomb tartozik.",
-  "Following on other sites": "Követés más oldalakon",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "A TikTok, a Twitch, a SoundCloud és más oldalak fiókjai megmutatják a képüket és a nevüket, és a legutóbbi videóik letöltésekor mostantól a legújabbak kerülnek kiválasztásra.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "A böngészőből érkezett hivatkozások készen állnak: {count}. Mindet letöltheti a „Letöltés indítása” gombbal.",
     "other": "A böngészőből érkezett hivatkozások készen állnak: {count}. Mindet letöltheti a „Letöltés indítása” gombbal."
   },
-  "Help when YouTube blocks your network": "Segítség, ha a YouTube letiltja a hálózatát",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Ha ez továbbra is előfordul, csatlakoztassa a böngészőbővítményt, vagy importáljon sütiket a sütisegéddel.",
   "Off. Browser links collect in the link box until you press Start.": "Ki. A böngészőből érkező hivatkozások a hivatkozásmezőben gyűlnek, amíg meg nem nyomja a „Letöltés indítása” gombot.",
   "Or wait an hour or so, then retry.": "Vagy várjon nagyjából egy órát, és próbálja újra.",
   "Turn off any VPN or proxy and retry.": "Kapcsolja ki a VPN-t vagy proxyt, és próbálja újra.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Ha a YouTube azt kéri, erősítse meg, hogy nem robot, az alkalmazás most megmondja, mit tegyen, ahelyett hogy egy ablakot nyitna, amelyben nincs mire kattintani.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "A YouTube egyelőre letiltja a letöltéseket az Ön hálózatáról. Kapcsolja ki a VPN-t vagy proxyt, vagy várjon egy kicsit, és próbálja újra. Ha ez továbbra is előfordul, csatlakoztassa a böngészőbővítményt, vagy importáljon sütiket.",
   "YouTube is blocking your network for now.": "A YouTube egyelőre letiltja a hálózatát.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "A YouTube néha leállítja a letöltéseket egy hálózatról, gyakran VPN, megosztott hálózat esetén vagy sok egymás utáni letöltés után. Nincs olyan ellenőrzés, amelyet egy ablakban kellene elvégeznie.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "Közbeszólt a VPN vagy a proxy",
   "Help": "Súgó",
   "More help": "További segítség",
-  "Wait about an hour. Trying over and over does not help.": "Várjon körülbelül egy órát. Az állandó próbálkozás nem segít."
+  "Wait about an hour. Trying over and over does not help.": "Várjon körülbelül egy órát. Az állandó próbálkozás nem segít.",
+  "A cleaner window": "Letisztultabb ablak",
+  "Clear help when a download fails": "Érthető segítség, ha egy letöltés nem sikerül",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Egyetlen keskeny felső sáv, külön menü nélkül. A Windows címsora a Beállítások menüben visszakapcsolható.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Illesszen be egy Reddit-bejegyzést, és a videója letöltődik, Reddit-fiók nélkül.",
+  "Reddit links without signing in": "Reddit-linkek bejelentkezés nélkül",
+  "The app says what went wrong in plain words, with one button for the next step.": "Az alkalmazás egyszerű szavakkal elmondja, mi romlott el, és egy gombot ad a következő lépéshez."
 }

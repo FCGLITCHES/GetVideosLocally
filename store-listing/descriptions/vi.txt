@@ -1,7 +1,7 @@
 Gửi bất kỳ video nào từ trình duyệt đến GetVideosLocally, trình tải video miễn phí cho máy tính, chỉ với một cú nhấp.
 
-• Một cú nhấp: nhấn nút GetVideosLocally trên trang có video rồi chọn Tải xuống video hoặc Chỉ âm thanh. Ứng dụng sẽ bắt đầu tải xuống với định dạng và chất lượng bạn thường dùng.
-• Chọn chất lượng: Tự động, 4K, 1080p, 720p hoặc 480p, ngay trong cửa sổ bật lên. Lựa chọn của bạn sẽ được ghi nhớ.
+• Xem trước: nhấn nút GetVideosLocally trên trang có video. Bạn sẽ thấy video tìm được, kèm hình ảnh, tên và độ dài. Nhấn “Tải xuống”.
+• Một cú nhấp hoặc tự chọn: khi bật “Tải xuống thông minh”, ứng dụng dùng định dạng và chất lượng bạn thường dùng. Tắt đi để tự chọn loại tệp và chất lượng.
 • Nhấp chuột phải: chọn “Tải xuống bằng GetVideosLocally” trên bất kỳ liên kết video hoặc trình phát nào.
 • Phím tắt: nhấn Alt+Shift+D để tải xuống video trên trang bạn đang xem. Bạn có thể đổi phím trong phần cài đặt của trình duyệt.
 • Xem tiến trình: trong khi ứng dụng tải xuống, nút của tiện ích hiển thị phần trăm.

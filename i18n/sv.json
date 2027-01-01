@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "Det gick inte att förbereda tilläggsmappen: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Öppnades den inte? Klistra in {page} i adressfältet. Den är redan kopierad.",
   "Download straight from your browser": "Ladda ner direkt från webbläsaren",
-  "Download video": "Ladda ner video",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Dra den markerade mappen <b>browser-extension</b> till tilläggssidan. Eller klicka på <b>Läs in okomprimerat tillägg</b> och klistra in platsen, som redan är kopierad.",
   "Folder location copied: {folder}": "Mappens plats kopierad: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Importera nya cookies så att nedladdningar som kräver inloggning fortsätter att fungera. Klicka här för att göra det nu.",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Version 1.1 av tillägget låter dig välja kvalitet och visar på sin knapp hur långt nedladdningarna har kommit. Webbläsaren uppdaterar det själv.",
   "TikTok photo posts": "TikTok-bildinlägg",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok-bildlänkar kan nu laddas ned: som en video av bilderna med deras ljud, eller bara ljudet.",
-  "A clearer Following list": "En tydligare lista över kanaler du följer",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Varje kanal du följer visar sin bild, format, kvalitet och hur många videor den har laddat ned. En lång lista visar de tre första, med en knapp för resten.",
-  "Following on other sites": "Följ på andra webbplatser",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Konton på TikTok, Twitch, SoundCloud och andra webbplatser visar sin bild och sitt namn, och när deras senaste videor laddas ned väljs nu de nyaste.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Länkar från webbläsaren klara: {count}. Tryck på ”Börja ladda ner” för att ladda ner alla.",
     "other": "Länkar från webbläsaren klara: {count}. Tryck på ”Börja ladda ner” för att ladda ner alla."
   },
-  "Help when YouTube blocks your network": "Hjälp när YouTube blockerar ditt nätverk",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Om det fortsätter, anslut webbläsartillägget eller importera cookies med cookie-hjälpen.",
   "Off. Browser links collect in the link box until you press Start.": "Av. Länkar från webbläsaren samlas i länkfältet tills du trycker på ”Börja ladda ner”.",
   "Or wait an hour or so, then retry.": "Eller vänta ungefär en timme och försök igen.",
   "Turn off any VPN or proxy and retry.": "Stäng av VPN eller proxy och försök igen.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "När YouTube ber dig bekräfta att du inte är en robot säger appen nu vad du ska göra, i stället för att öppna ett fönster utan något att klicka på.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube blockerar för tillfället nedladdningar från ditt nätverk. Stäng av VPN eller proxy, eller vänta en stund, och försök igen. Om det fortsätter, anslut webbläsartillägget eller importera cookies.",
   "YouTube is blocking your network for now.": "YouTube blockerar ditt nätverk för tillfället.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube stoppar ibland nedladdningar från ett nätverk, ofta ett VPN, ett delat nätverk eller efter många nedladdningar i rad. Det finns ingen kontroll att slutföra i ett fönster.",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "Din VPN eller proxy var i vägen",
   "Help": "Hjälp",
   "More help": "Mer hjälp",
-  "Wait about an hour. Trying over and over does not help.": "Vänta ungefär en timme. Det hjälper inte att försöka om och om igen."
+  "Wait about an hour. Trying over and over does not help.": "Vänta ungefär en timme. Det hjälper inte att försöka om och om igen.",
+  "A cleaner window": "Ett renare fönster",
+  "Clear help when a download fails": "Tydlig hjälp när en nedladdning misslyckas",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "En smal rad högst upp och ingen extra meny. Öppna Inställningar om du vill ha tillbaka Windows namnlist.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Klistra in länken till ett Reddit-inlägg så laddas videon ner, helt utan Reddit-konto.",
+  "Reddit links without signing in": "Reddit-länkar utan att logga in",
+  "The app says what went wrong in plain words, with one button for the next step.": "Appen berättar med enkla ord vad som gick fel, med en knapp för nästa steg."
 }

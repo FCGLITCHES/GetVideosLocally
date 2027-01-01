@@ -1153,7 +1153,6 @@
   "Could not prepare the extension folder: {error}": "এক্সটেনশন ফোল্ডার প্রস্তুত করা যায়নি: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "খোলেনি? অ্যাড্রেস বারে {page} পেস্ট করুন। এটি আগেই কপি করা আছে।",
   "Download straight from your browser": "সরাসরি আপনার ব্রাউজার থেকে ডাউনলোড করুন",
-  "Download video": "ভিডিও ডাউনলোড করুন",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "হাইলাইট করা <b>browser-extension</b> ফোল্ডারটি এক্সটেনশন পেজে টেনে আনুন। অথবা <b>আনপ্যাক করা এক্সটেনশন লোড করুন</b>-এ ক্লিক করে এর লোকেশন পেস্ট করুন, যা আগেই কপি করা আছে।",
   "Folder location copied: {folder}": "ফোল্ডারের লোকেশন কপি হয়েছে: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "সাইন-ইন লাগে এমন ডাউনলোড চালু রাখতে নতুন কুকি ইমপোর্ট করুন। এখনই করতে এখানে ক্লিক করুন।",
@@ -1304,20 +1303,14 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "এক্সটেনশনের 1.1 সংস্করণে আপনি মান বেছে নিতে পারেন এবং এর বোতামে ডাউনলোডের অগ্রগতি দেখা যায়। আপনার ব্রাউজার নিজেই এটি আপডেট করে।",
   "TikTok photo posts": "TikTok ফটো পোস্ট",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "TikTok ফটো লিংক এখন ডাউনলোড হয়: শব্দসহ ছবিগুলোর ভিডিও হিসেবে, অথবা শুধু শব্দ হিসেবে।",
-  "A clearer Following list": "আরও পরিষ্কার অনুসরণ তালিকা",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "আপনার অনুসরণ করা প্রতিটি চ্যানেল তার ছবি, ফরম্যাট, মান এবং কতগুলো ভিডিও ডাউনলোড হয়েছে তা দেখায়। লম্বা তালিকায় প্রথম তিনটি দেখা যায়, বাকিগুলোর জন্য একটি বোতাম থাকে।",
-  "Following on other sites": "অন্যান্য সাইটে অনুসরণ",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "TikTok, Twitch, SoundCloud ও অন্যান্য সাইটের অ্যাকাউন্ট তাদের ছবি ও নাম দেখায়, আর তাদের সর্বশেষ ভিডিও ডাউনলোড করার সময় এখন সবচেয়ে নতুনগুলোই বেছে নেওয়া হয়।",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "আপনার ব্রাউজার থেকে আসা লিংক প্রস্তুত: {count}টি। সবগুলো ডাউনলোড করতে “ডাউনলোড শুরু করুন” চাপুন।",
     "other": "আপনার ব্রাউজার থেকে আসা লিংক প্রস্তুত: {count}টি। সবগুলো ডাউনলোড করতে “ডাউনলোড শুরু করুন” চাপুন।"
   },
-  "Help when YouTube blocks your network": "YouTube আপনার নেটওয়ার্ক আটকালে সাহায্য",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "বারবার এমন হলে ব্রাউজার এক্সটেনশনটি সংযুক্ত করুন, অথবা কুকি সহায়ক দিয়ে কুকি ইমপোর্ট করুন।",
   "Off. Browser links collect in the link box until you press Start.": "বন্ধ। “ডাউনলোড শুরু করুন” না চাপা পর্যন্ত ব্রাউজারের লিংকগুলো লিংকের ঘরে জমা হয়।",
   "Or wait an hour or so, then retry.": "অথবা ঘণ্টাখানেক অপেক্ষা করে আবার চেষ্টা করুন।",
   "Turn off any VPN or proxy and retry.": "কোনো VPN বা প্রক্সি বন্ধ করে আবার চেষ্টা করুন।",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "YouTube যখন আপনি বট নন তা নিশ্চিত করতে বলে, অ্যাপ এখন জানিয়ে দেয় কী করতে হবে, ক্লিক করার কিছু নেই এমন উইন্ডো খোলার বদলে।",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube আপাতত আপনার নেটওয়ার্ক থেকে ডাউনলোড আটকাচ্ছে। কোনো VPN বা প্রক্সি বন্ধ করুন, অথবা কিছুক্ষণ অপেক্ষা করুন, তারপর আবার চেষ্টা করুন। বারবার এমন হলে ব্রাউজার এক্সটেনশনটি সংযুক্ত করুন অথবা কুকি ইমপোর্ট করুন।",
   "YouTube is blocking your network for now.": "YouTube আপাতত আপনার নেটওয়ার্ক আটকাচ্ছে।",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube মাঝে মাঝে কোনো নেটওয়ার্ক থেকে ডাউনলোড থামিয়ে দেয়, প্রায়ই VPN, শেয়ার করা নেটওয়ার্ক বা পরপর অনেক ডাউনলোডের পরে। উইন্ডোতে সম্পূর্ণ করার মতো কোনো যাচাই নেই।",
@@ -1412,5 +1405,11 @@
   "Your VPN or proxy got in the way": "আপনার VPN বা প্রক্সি বাধা দিয়েছে",
   "Help": "সাহায্য",
   "More help": "আরও সাহায্য",
-  "Wait about an hour. Trying over and over does not help.": "প্রায় এক ঘণ্টা অপেক্ষা করুন। বারবার চেষ্টা করলে লাভ হয় না।"
+  "Wait about an hour. Trying over and over does not help.": "প্রায় এক ঘণ্টা অপেক্ষা করুন। বারবার চেষ্টা করলে লাভ হয় না।",
+  "A cleaner window": "আরও ছিমছাম উইন্ডো",
+  "Clear help when a download fails": "ডাউনলোড ব্যর্থ হলে সহজ সাহায্য",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "উপরে একটিই ছোট বার, বাড়তি কোনো মেনু নেই। “সেটিংস” থেকে Windows টাইটেল বার ফিরিয়ে আনা যায়।",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Reddit পোস্টের লিংক পেস্ট করুন, ভিডিও ডাউনলোড হয়ে যাবে। Reddit অ্যাকাউন্ট লাগবে না।",
+  "Reddit links without signing in": "সাইন ইন না করেই Reddit লিংক",
+  "The app says what went wrong in plain words, with one button for the next step.": "কী সমস্যা হয়েছে তা অ্যাপ সহজ কথায় জানায়, সঙ্গে থাকে পরের ধাপের জন্য একটি বোতাম।"
 }

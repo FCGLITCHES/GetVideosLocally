@@ -1185,7 +1185,6 @@
   "Could not prepare the extension folder: {error}": "Mapu proširenja nije moguće pripremiti: {error}",
   "Didn't open? Paste {page} into the address bar. It is already copied.": "Nije se otvorilo? Zalijepite {page} u adresnu traku. Već je kopirano.",
   "Download straight from your browser": "Preuzimajte izravno iz preglednika",
-  "Download video": "Preuzmi videozapis",
   "Drag the highlighted <b>browser-extension</b> folder onto the extensions page. Or click <b>Load unpacked</b> and paste its location, which is already copied.": "Povucite označenu mapu <b>browser-extension</b> na stranicu proširenja. Ili kliknite <b>Učitaj raspakirano</b> i zalijepite njezinu lokaciju, koja je već kopirana.",
   "Folder location copied: {folder}": "Lokacija mape kopirana: {folder}",
   "Import fresh cookies so signed-in downloads keep working. Click here to do it now.": "Uvezite svježe kolačiće kako bi preuzimanja uz prijavu i dalje radila. Kliknite ovdje da to učinite sada.",
@@ -1340,21 +1339,15 @@
   "Version 1.1 of the extension lets you pick the quality and shows download progress on its button. Your browser updates it by itself.": "Verzija 1.1 proširenja omogućuje odabir kvalitete i na svom gumbu prikazuje napredak preuzimanja. Preglednik je ažurira sam.",
   "TikTok photo posts": "TikTok objave s fotografijama",
   "TikTok photo links now download: as a video of the photos with their sound, or as the sound alone.": "Poveznice na TikTok fotografije sada se preuzimaju: kao video od fotografija s njihovim zvukom ili samo kao zvuk.",
-  "A clearer Following list": "Pregledniji popis praćenih kanala",
-  "Each channel you follow shows its picture, format, quality and how many videos it has downloaded. A long list shows the first three, with a button for the rest.": "Svaki praćeni kanal prikazuje svoju sliku, format, kvalitetu i broj preuzetih videozapisa. Dugačak popis prikazuje prva tri, s gumbom za ostale.",
-  "Following on other sites": "Praćenje na drugim stranicama",
-  "Accounts on TikTok, Twitch, SoundCloud and other sites show their picture and name, and downloading their latest videos now picks the newest ones.": "Računi na TikToku, Twitchu, SoundCloudu i drugim stranicama prikazuju svoju sliku i ime, a pri preuzimanju njihovih najnovijih videozapisa sada se biraju zaista najnoviji.",
   "{count} links from your browser are ready. Press Start to download them all.": {
     "one": "Poveznice iz preglednika spremne za preuzimanje: {count}. Pritisnite „Započni preuzimanje” da biste ih preuzeli sve.",
     "few": "Poveznice iz preglednika spremne za preuzimanje: {count}. Pritisnite „Započni preuzimanje” da biste ih preuzeli sve.",
     "other": "Poveznice iz preglednika spremne za preuzimanje: {count}. Pritisnite „Započni preuzimanje” da biste ih preuzeli sve."
   },
-  "Help when YouTube blocks your network": "Pomoć kada YouTube blokira vašu mrežu",
   "If it keeps happening, connect the browser extension or import cookies with the cookies helper.": "Ako se to ponavlja, povežite proširenje preglednika ili uvezite kolačiće pomoću pomoćnika za kolačiće.",
   "Off. Browser links collect in the link box until you press Start.": "Isključeno. Poveznice iz preglednika skupljaju se u polju za poveznice dok ne pritisnete „Započni preuzimanje”.",
   "Or wait an hour or so, then retry.": "Ili pričekajte otprilike sat vremena pa pokušajte ponovno.",
   "Turn off any VPN or proxy and retry.": "Isključite VPN ili proxy i pokušajte ponovno.",
-  "When YouTube asks you to confirm you are not a bot, the app now says what to do, instead of opening a window with nothing to click.": "Kada vas YouTube zatraži da potvrdite da niste bot, aplikacija sada kaže što učiniti, umjesto da otvori prozor u kojem nema ničega za kliknuti.",
   "YouTube is blocking downloads from your network for now. Turn off any VPN or proxy, or wait a while, then retry. If it keeps happening, connect the browser extension or import cookies.": "YouTube zasad blokira preuzimanja s vaše mreže. Isključite VPN ili proxy ili malo pričekajte pa pokušajte ponovno. Ako se to ponavlja, povežite proširenje preglednika ili uvezite kolačiće.",
   "YouTube is blocking your network for now.": "YouTube zasad blokira vašu mrežu.",
   "YouTube sometimes stops downloads from a network, often a VPN, a shared network, or after many downloads in a row. There is no check to complete in a window.": "YouTube ponekad zaustavi preuzimanja s neke mreže, često s VPN-a, dijeljene mreže ili nakon mnogo preuzimanja zaredom. U prozoru nema provjere koju biste trebali dovršiti.",
@@ -1449,5 +1442,11 @@
   "Your VPN or proxy got in the way": "Smetao je vaš VPN ili proxy",
   "Help": "Pomoć",
   "More help": "Više pomoći",
-  "Wait about an hour. Trying over and over does not help.": "Pričekajte otprilike sat vremena. Stalno pokušavanje ne pomaže."
+  "Wait about an hour. Trying over and over does not help.": "Pričekajte otprilike sat vremena. Stalno pokušavanje ne pomaže.",
+  "A cleaner window": "Uredniji prozor",
+  "Clear help when a download fails": "Jasna pomoć kad preuzimanje ne uspije",
+  "One compact top bar and no extra menu. Settings can bring the Windows title bar back.": "Jedna mala traka na vrhu, bez dodatnog izbornika. Naslovnu traku sustava Windows možete vratiti u izborniku Postavke.",
+  "Paste a Reddit post and its video downloads, with no Reddit account.": "Zalijepite objavu s Reddita i njezin se videozapis preuzima, bez Reddit računa.",
+  "Reddit links without signing in": "Reddit poveznice bez prijavljivanja",
+  "The app says what went wrong in plain words, with one button for the next step.": "Aplikacija jednostavnim riječima kaže što je pošlo po zlu i nudi jedan gumb za sljedeći korak."
 }

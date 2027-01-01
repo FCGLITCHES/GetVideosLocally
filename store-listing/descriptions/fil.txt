@@ -1,7 +1,7 @@
 Ipadala ang kahit anong video mula sa browser mo papunta sa GetVideosLocally, ang libreng desktop video downloader, sa isang click.
 
-• Isang click: pindutin ang button ng GetVideosLocally sa page na may video at piliin ang I-download ang video o Audio lang. Sisimulan ng app ang download gamit ang karaniwan mong format at kalidad.
-• Piliin ang kalidad: Auto, 4K, 1080p, 720p o 480p, doon mismo sa popup. Tinatandaan ang pinili mo.
+• Tingnan muna: pindutin ang button ng GetVideosLocally sa page na may video. Ipapakita nito ang nahanap na video, kasama ang larawan, pamagat at haba nito. Pindutin ang I-download.
+• Isang click o ikaw ang pipili: kapag naka-on ang Smart download, ginagamit ng app ang karaniwan mong format at kalidad. I-off ito para ikaw mismo ang pumili ng uri ng file at kalidad.
 • Right-click: piliin ang "I-download gamit ang GetVideosLocally" sa kahit anong video link o player.
 • Shortcut: pindutin ang Alt+Shift+D para i-download ang video sa page na kinaroroonan mo. Mapapalitan mo ang mga key sa settings ng browser mo.
 • Tingnan ang progreso: habang nagda-download ang app, ipinapakita ng button ng extension ang porsyento.
