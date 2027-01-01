@@ -48,7 +48,7 @@
         try { parsed = new URL(value); } catch (_) { return { id: 'incomplete' }; }
         const host = parsed.hostname.toLowerCase();
         // A cut-off site name; a computer on the home network (http://nas/a.mp4) is fine.
-        if (/^[^.[]+$/.test(host) && host !== 'localhost' && !parsed.port && parsed.pathname === '/') return { id: 'incomplete' };
+        if (/^[^.[]+$/.test(host) && host !== 'localhost' && !parsed.port && !parsed.search && parsed.pathname === '/') return { id: 'incomplete' };
         const has = (name) => Boolean(parsed.searchParams.get(name));
         const locked = LOCKED.find(([pattern]) => pattern.test(host));
         if (locked) return { id: 'locked', site: locked[1] };

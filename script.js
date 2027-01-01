@@ -1298,7 +1298,9 @@ document.addEventListener('DOMContentLoaded', () => {
         signInFix.coversLink = waiting.some(([, state]) => window.linkCheck.sameVideo(state.videoUrl, signInFix.url));
         if (!signInFix.done) return;
         document.getElementById('signInFixDoneBtn').focus();
-        for (const [itemId] of waiting) await handleRetryDownload(itemId);
+        for (const [itemId] of waiting) {
+            if (!await handleRetryDownload(itemId) && signInFix) signInFix.coversLink = false;
+        }
         if (waiting.length) hideFailureHelp();
         else if (group) scheduleYoutubePreview({ immediate: true, forceRefresh: true });
     }

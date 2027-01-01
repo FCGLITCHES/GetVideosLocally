@@ -22,7 +22,7 @@ test("links that open one video, a playlist or a profile are left alone", () => 
     "https://example.com/",
     "http://localhost:8080/video.mp4",
     "http://nas:8080/video.mp4",
-    "http://nas/video.mp4",
+    "http://nas/video.mp4", "http://nas/?file=video.mp4",
     "a few words",
     "",
   ]) assert.equal(checkLink(link), null, link);
