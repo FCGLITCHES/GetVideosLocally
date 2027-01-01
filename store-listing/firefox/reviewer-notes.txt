@@ -5,7 +5,7 @@ HOW TO TEST (Windows)
 2. Install the add-on. Its setup page opens. Click "Connect to GetVideosLocally", allow Firefox to open the getvideoslocally link, then click Connect in the app's window. The setup page shows "Connected".
 3. Open a page with a video, for example https://vimeo.com/1084537 . Click the add-on's toolbar button. The popup shows the video's picture and title. Press "Download". The download starts in the app. At this first download Firefox asks for access to all websites and to authentication information; with either answer the download goes ahead.
 4. Right-click a video link, or press Alt+Shift+D, for the same without the popup.
-5. With app 3.4 or newer the popup also has the Smart download switch. Turned off, it offers the file type and quality. On a page with several videos, a strip of pictures lets the user pick one.
+5. With app 3.4 or newer the popup also has the Smart download switch. Turned off, it offers the file type and quality. On a page with several videos, a list lets the user pick one (two small buttons switch between the list and a picture view).
 Without the app installed, the popup shows "Let's get you set up" with a link to the app, and nothing is sent anywhere.
 
 SOURCE CODE
@@ -24,4 +24,4 @@ DATA (data_collection_permissions)
 All of it goes only to the app on the same computer; nothing goes to the developer or third parties.
 
 TESTED
-Firefox 162 on Windows 11 against app 3.3.3.
+Firefox 162 on Windows 11.
